@@ -1,0 +1,20 @@
+{
+  "additionalOracles": [
+    {
+      "name": "same club 3 consecutive matches, multiple dates and competition/edition; unknown failure leaves input unchanged; fresh wrapper after failure equals full valid batch",
+      "passed": true,
+      "hash": "b283656f716a3ff0978fd6d9db28e47da02c3624e5bc605753a3c0643eb94750",
+      "beforeSnapshotHash": "8052196b762e3c2285327920b13a2a5ea39120824c203024c2c44888bd4a7863",
+      "afterSnapshotHash": "8052196b762e3c2285327920b13a2a5ea39120824c203024c2c44888bd4a7863"
+    },
+    {
+      "name": "duplicate discipline keys retain last value and first insertion ordinal",
+      "passed": true,
+      "hash": "a61f77c902ed54318a4885c7053c38fa3a9050f7758b1bee291a8cb1ccd28830",
+      "inputEntries": 3,
+      "uniqueEntries": 2
+    }
+  ],
+  "contract": "buildMany(snapshot,requests) owns local mutable maps; it returns no partially applied state on error. Reuse means invoking a fresh buildMany with unchanged original snapshot; no public reusable mutable buildNext instance or Map. Final snapshots require copies/read-only runtime views.",
+  "notes": "No simulation or DB operation; same cached fact0 reused in first two boundary requests; third match has no player effects/cards to serve existing suspension without allowing a suspended participant. Initial repeated-cards request correctly raised discipline_suspended_participant and was replaced by this legal boundary request; baseline and indexed invoke unchanged domain builder."
+}

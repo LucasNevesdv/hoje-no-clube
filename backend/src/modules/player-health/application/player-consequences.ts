@@ -116,3 +116,59 @@ export function buildPlayerConsequences(snapshot: PlayerConsequenceSnapshot, fix
   });
   return { health, discipline };
 }
+
+export interface PlayerConsequenceRequest {
+  readonly fixture: MatchFixture;
+  readonly effects: readonly MatchPhysicalEffect[];
+  readonly cards: readonly MatchAggregateCard[];
+  readonly played: boolean;
+}
+
+/** Local batch fold. No partially advanced state or mutable index escapes on success or failure. */
+export function buildManyPlayerConsequences(snapshot: PlayerConsequenceSnapshot, requests: readonly PlayerConsequenceRequest[]):
+  readonly Pick<PlayerConsequenceBatch, "health" | "discipline">[] {
+  const health = new Map(snapshot.health);
+  type Entry = { state: DisciplineState; ordinal: number };
+  const states = new Map<string, Entry>();
+  const buckets = new Map<string, Map<string, Entry>>();
+  const stateKey = (s: DisciplineState) => JSON.stringify([s.competitionId, s.editionId, s.occurrenceId]);
+  const bucketKey = (club: string, competition: string, edition: string) => JSON.stringify([club, competition, edition]);
+  function update(state: DisciplineState): void {
+    const key = stateKey(state);
+    let entry = states.get(key);
+    if (entry) entry.state = state;
+    else { entry = { state, ordinal: states.size }; states.set(key, entry); }
+    const club = snapshot.memberships.get(state.occurrenceId)?.clubId;
+    if (club === undefined || club === null) return;
+    const bucket = bucketKey(club, state.competitionId, state.editionId);
+    let entries = buckets.get(bucket);
+    if (!entries) { entries = new Map(); buckets.set(bucket, entries); }
+    entries.set(key, entry);
+  }
+  for (const state of snapshot.discipline) update(state);
+  function candidates(fixture: MatchFixture): DisciplineState[] {
+    const leftKey = bucketKey(fixture.homeClubId, fixture.competitionId, fixture.editionId);
+    const rightKey = bucketKey(fixture.awayClubId, fixture.competitionId, fixture.editionId);
+    const left = (buckets.get(leftKey)?.values() ?? [][Symbol.iterator]());
+    if (leftKey === rightKey) return [...left].map(entry => entry.state);
+    const right = (buckets.get(rightKey)?.values() ?? [][Symbol.iterator]());
+    const result: DisciplineState[] = [];
+    let a = left.next(), b = right.next();
+    // Each bucket retains first-insertion order, which is also its global ordinal order.
+    while (!a.done || !b.done) {
+      if (b.done || !a.done && a.value.ordinal < b.value.ordinal) { result.push(a.value!.state); a = left.next(); }
+      else { result.push(b.value.state); b = right.next(); }
+    }
+    return result;
+  }
+  const changes: Pick<PlayerConsequenceBatch, "health" | "discipline">[] = [];
+  for (const request of requests) {
+    const effect = buildPlayerConsequences({ ...snapshot, health, discipline: candidates(request.fixture) },
+      request.fixture, request.effects, request.cards, request.played);
+    // Publish to the local fold only after the entire fixture has passed its domain rules.
+    for (const change of effect.health) health.set(change.state.personId, change.state);
+    for (const change of effect.discipline) update(change.state);
+    changes.push(effect);
+  }
+  return changes;
+}

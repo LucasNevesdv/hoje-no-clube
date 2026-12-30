@@ -6,7 +6,7 @@ import type { Pool } from "pg";
 import type { SaveContext } from "../../src/modules/save-context/domain/model.js";
 import { PostgresUnitOfWork } from "../../src/modules/save-context/infrastructure/postgres/postgres-unit-of-work.js";
 import { PostgresPlayerConsequenceStore } from "../../src/modules/player-health/infrastructure/postgres-player-consequences.js";
-import { buildPlayerConsequences, type PlayerConsequenceMany, type PlayerConsequenceSnapshot } from "../../src/modules/player-health/application/player-consequences.js";
+import { buildManyPlayerConsequences, type PlayerConsequenceMany, type PlayerConsequenceSnapshot } from "../../src/modules/player-health/application/player-consequences.js";
 import { calendarDate, resolveContractDates, type CareerOrigin } from "../../src/modules/tactics/domain/contract-dates.js";
 import { fromPreparedRoster } from "../../src/modules/player-health/application/consequence-snapshot.js";
 import type { PreparedMatchDay } from "../../src/modules/match-simulation/application/match-day-preparation.js";
@@ -162,19 +162,23 @@ export class Task030C20Effects {
     enterPhase("build");
     const health = new Map(snapshot.health);
     const discipline = new Map(snapshot.discipline.map(state => [JSON.stringify([state.competitionId, state.editionId, state.occurrenceId]), state]));
-    const matches: PlayerConsequenceMany["matches"][number][] = [];
-    for (const fixture of day.fixtures) {
+    const requests = day.fixtures.map(fixture => {
       const fact = facts.get(calendarMatchKey(fixture)); assert(fact);
       const aggregate = fact.format === "aggregate" ? aggregatePacket(Buffer.from(fact.payload)).facts : (() => {
         const timeline = decodeMatchTimeline(JSON.parse(fact.payload.toString("utf8")) as CompactMatchTimeline);
         return { physicalEffects: timeline.physicalEffects, cards: timeline.events.flatMap(event => event.type === "card"
           ? [{ side: event.side, playerId: event.playerId, card: event.card }] : []) };
       })();
-      const changes = buildPlayerConsequences({ ...snapshot, health, discipline: [...discipline.values()] }, fixture, aggregate.physicalEffects ?? [], aggregate.cards ?? [], true);
-      for (const change of changes.health) health.set(change.state.personId, change.state);
-      for (const change of changes.discipline) discipline.set(JSON.stringify([change.state.competitionId, change.state.editionId, change.state.occurrenceId]), change.state);
       const attempt = attempts.get(calendarMatchKey(fixture)); assert(attempt);
-      matches.push({ fixture, ...changes, attemptId: attempt.attemptId, engineVersion: 4, parametersVersion: 4 });
+      return { fixture, effects: aggregate.physicalEffects ?? [], cards: aggregate.cards ?? [], played: true, attempt };
+    });
+    const changes = buildManyPlayerConsequences(snapshot, requests);
+    const matches: PlayerConsequenceMany["matches"][number][] = requests.map((request, index) => ({ fixture: request.fixture,
+      ...changes[index]!, attemptId: request.attempt.attemptId, engineVersion: 4, parametersVersion: 4 }));
+    // Reconstruct the expected final state once, linearly, for the same in-clock reconciliation below.
+    for (const change of changes) {
+      for (const effect of change.health) health.set(effect.state.personId, effect.state);
+      for (const effect of change.discipline) discipline.set(JSON.stringify([effect.state.competitionId, effect.state.editionId, effect.state.occurrenceId]), effect.state);
     }
     const buildMs = performance.now() - buildStart;
     diagnostics.matches=matches.length;diagnostics.healthChanges=matches.reduce((n,m)=>n+m.health.length,0);diagnostics.disciplineChanges=matches.reduce((n,m)=>n+m.discipline.length,0);

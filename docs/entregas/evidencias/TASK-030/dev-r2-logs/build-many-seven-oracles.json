@@ -1,0 +1,33 @@
+{
+  "results": [
+    {
+      "case": "nonrostered injured active serves suspension",
+      "passed": true
+    },
+    {
+      "case": "zero state retains revision when card arrives",
+      "passed": true
+    },
+    {
+      "case": "expired membership does not serve",
+      "passed": true
+    },
+    {
+      "case": "expired card still throws",
+      "passed": true
+    },
+    {
+      "case": "unknown card still throws",
+      "passed": true
+    },
+    {
+      "case": "history edition does not serve",
+      "passed": true
+    },
+    {
+      "case": "future suspension not served",
+      "passed": true
+    }
+  ],
+  "noSimulation": true
+}

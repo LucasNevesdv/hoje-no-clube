@@ -17,3 +17,5 @@
 /backend/migrations/0093_fast_health_validator.sql text eol=lf
 # Captured SQL is kept byte-for-byte with the diagnostic hash, including an empty template line.
 /docs/entregas/evidencias/TASK-030/qa/readmany-plan-replay5/attempt2/contract.sql whitespace=-blank-at-eol
+# Preserve the executed diagnostic script, including its terminal empty line.
+/docs/entregas/evidencias/TASK-030/dev-r2-logs/build-many-two-proof.mts.txt whitespace=-blank-at-eof

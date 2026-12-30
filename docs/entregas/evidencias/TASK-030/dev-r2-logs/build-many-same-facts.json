@@ -1,0 +1,21 @@
+{
+  "results": [
+    {
+      "matches": 500,
+      "oldHash": "45f9ea622ce1c649abd98256dd5baf75edc533f2f24b714e42f0859b24df2391",
+      "newHash": "45f9ea622ce1c649abd98256dd5baf75edc533f2f24b714e42f0859b24df2391",
+      "equal": true
+    },
+    {
+      "matches": 1663,
+      "oldHash": "97c7270eac042edaeee006e4e5b0c7a1303819e15f5287f49de56a63410957b9",
+      "newHash": "97c7270eac042edaeee006e4e5b0c7a1303819e15f5287f49de56a63410957b9",
+      "equal": true
+    }
+  ],
+  "factsHash": "1c269422c86a6480972fee1cb3d563f98205c35685b1f492e7c38eca4baf6be1",
+  "inputSnapshotUnchanged": true,
+  "noSimulation": true,
+  "noDatabase": true,
+  "noTiming": true
+}

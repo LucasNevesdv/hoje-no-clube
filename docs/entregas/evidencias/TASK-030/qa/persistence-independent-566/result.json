@@ -1,0 +1,1144 @@
+{
+  "sourceSha": "566d51a154b85fa8db2ab0117dcf7844be0de15a",
+  "checks": [
+    {
+      "id": "C01-model1-0",
+      "status": "passed",
+      "before": {
+        "saves": {
+          "count": 1,
+          "hash": "995cd05e5d4f26e219820f27052450973525f12d76dd80fdb4294ae183d99748"
+        },
+        "save_player_health": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "command_receipts": {
+          "count": 2,
+          "hash": "35b16465d39dd5ae9585cd0df681f35811dce703173a9bbabefecdd0951506b2"
+        },
+        "events": {
+          "count": 2,
+          "hash": "b9f57a77792681b1d90b6ca348a3b57f2eec14c7fc38634a8fdd188c54da57f6"
+        },
+        "event_outbox": {
+          "count": 2,
+          "hash": "dc31eb496d5e646cbacc4b9336eb264fa169320ae791d1fddbc943af8876a68f"
+        }
+      },
+      "after": {
+        "saves": {
+          "count": 1,
+          "hash": "97c01c5d86fae79dc79c7c953449e55a198b89e20bfa63ed0be15b1b488aa69e"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "489cddcd770af5436594966c45df32e89755c4034d5bf624fceb648223c7de43"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 1,
+          "hash": "56c77c7174f8a48f93f9dca4802a53f1aaba6c0ce066f9d2ead83efc23e2ce67"
+        },
+        "command_receipts": {
+          "count": 3,
+          "hash": "2f7848f5feba1419af56b92ad51d0847f9fbe1dfb056cfb635d06b41a26ce6b9"
+        },
+        "events": {
+          "count": 3,
+          "hash": "1c109f241fda911bf9a20e14d1da10950643979dc976c53e5f657826c62f8575"
+        },
+        "event_outbox": {
+          "count": 3,
+          "hash": "7e2026fbfbe7cc51abdcfa92e40f9d29932952c5e34ccbf8a0b8849403fbf6b5"
+        }
+      },
+      "condition": 10000,
+      "load": 0
+    },
+    {
+      "id": "C01-model1-1",
+      "status": "passed",
+      "before": {
+        "saves": {
+          "count": 1,
+          "hash": "97c01c5d86fae79dc79c7c953449e55a198b89e20bfa63ed0be15b1b488aa69e"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "489cddcd770af5436594966c45df32e89755c4034d5bf624fceb648223c7de43"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 1,
+          "hash": "56c77c7174f8a48f93f9dca4802a53f1aaba6c0ce066f9d2ead83efc23e2ce67"
+        },
+        "command_receipts": {
+          "count": 3,
+          "hash": "2f7848f5feba1419af56b92ad51d0847f9fbe1dfb056cfb635d06b41a26ce6b9"
+        },
+        "events": {
+          "count": 3,
+          "hash": "1c109f241fda911bf9a20e14d1da10950643979dc976c53e5f657826c62f8575"
+        },
+        "event_outbox": {
+          "count": 3,
+          "hash": "7e2026fbfbe7cc51abdcfa92e40f9d29932952c5e34ccbf8a0b8849403fbf6b5"
+        }
+      },
+      "after": {
+        "saves": {
+          "count": 1,
+          "hash": "79f181ee4d54ac4ad1584ece90e2976e1d1a9e20208626182e08f39cb1f423e5"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "1274f8094b2022e5d9d6613c7602569ac5d3ec533e3f8168c2e323af44ea8735"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 2,
+          "hash": "b8d9a589a2cc00c9c0eed0b926859ce0bbd68fc86a13b22be25fa6c33a54cd25"
+        },
+        "command_receipts": {
+          "count": 4,
+          "hash": "219c9c5903e1a1fd5c6da237de2c8dbd3ae9f96dd17a49f5da8016b20f5609b2"
+        },
+        "events": {
+          "count": 4,
+          "hash": "48e3bd7a5b829f0a5a0a5670381a9ea71b764351b39049fba02e7b1551cb7e95"
+        },
+        "event_outbox": {
+          "count": 4,
+          "hash": "f3e70466580d915f968e071679b4835ff046ae247dd4df25a39f7296a92848b4"
+        }
+      },
+      "condition": 9975,
+      "load": 1
+    },
+    {
+      "id": "C01-model1-35",
+      "status": "passed",
+      "before": {
+        "saves": {
+          "count": 1,
+          "hash": "79f181ee4d54ac4ad1584ece90e2976e1d1a9e20208626182e08f39cb1f423e5"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "1274f8094b2022e5d9d6613c7602569ac5d3ec533e3f8168c2e323af44ea8735"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 2,
+          "hash": "b8d9a589a2cc00c9c0eed0b926859ce0bbd68fc86a13b22be25fa6c33a54cd25"
+        },
+        "command_receipts": {
+          "count": 4,
+          "hash": "219c9c5903e1a1fd5c6da237de2c8dbd3ae9f96dd17a49f5da8016b20f5609b2"
+        },
+        "events": {
+          "count": 4,
+          "hash": "48e3bd7a5b829f0a5a0a5670381a9ea71b764351b39049fba02e7b1551cb7e95"
+        },
+        "event_outbox": {
+          "count": 4,
+          "hash": "f3e70466580d915f968e071679b4835ff046ae247dd4df25a39f7296a92848b4"
+        }
+      },
+      "after": {
+        "saves": {
+          "count": 1,
+          "hash": "63b6e352c76c0101928accf3d31136962f966f0ae0ee9938ecf7184be4ce01b9"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "ceaf079292651f20a04a2af7cf9603d4c9f734236731dbe6016abcfcfade0c06"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 3,
+          "hash": "c5a1fe5ef1c8f2b00af9f34a38c27d6a421401d2c774544f64783a8e53d92c25"
+        },
+        "command_receipts": {
+          "count": 5,
+          "hash": "6e70aeb1bbf873fad22a03b5ec7cd7f00a4549a0ab1f2d3478f0959f39316e77"
+        },
+        "events": {
+          "count": 5,
+          "hash": "82f04e587ed24a404f49fa7f7d05f715c34a493133a8bb08611e5742ac21165a"
+        },
+        "event_outbox": {
+          "count": 5,
+          "hash": "ebe8b4bbf322ae4652570b0b93f330e3ae1fa7cd1c422e234ddfad0d00cb44cc"
+        }
+      },
+      "condition": 9175,
+      "load": 33
+    },
+    {
+      "id": "C01-model1-45",
+      "status": "passed",
+      "before": {
+        "saves": {
+          "count": 1,
+          "hash": "63b6e352c76c0101928accf3d31136962f966f0ae0ee9938ecf7184be4ce01b9"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "ceaf079292651f20a04a2af7cf9603d4c9f734236731dbe6016abcfcfade0c06"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 3,
+          "hash": "c5a1fe5ef1c8f2b00af9f34a38c27d6a421401d2c774544f64783a8e53d92c25"
+        },
+        "command_receipts": {
+          "count": 5,
+          "hash": "6e70aeb1bbf873fad22a03b5ec7cd7f00a4549a0ab1f2d3478f0959f39316e77"
+        },
+        "events": {
+          "count": 5,
+          "hash": "82f04e587ed24a404f49fa7f7d05f715c34a493133a8bb08611e5742ac21165a"
+        },
+        "event_outbox": {
+          "count": 5,
+          "hash": "ebe8b4bbf322ae4652570b0b93f330e3ae1fa7cd1c422e234ddfad0d00cb44cc"
+        }
+      },
+      "after": {
+        "saves": {
+          "count": 1,
+          "hash": "a25eeeb3fa5d3f3e126fc41cf6e04fb7a0ecfb193868eb9fccc1fe823164833e"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "25b559612e1fa99cce8160801e24613e95811060126ebbb8768697e712314707"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 4,
+          "hash": "a6d535f4abb5ecc265a8ab88e32280e6e316efacff37dc5e54244b10d378c239"
+        },
+        "command_receipts": {
+          "count": 6,
+          "hash": "776e1ba7fa11496aed748c7bf01c1dcbf5ca507e1944f076933f8e57341472cd"
+        },
+        "events": {
+          "count": 6,
+          "hash": "138adcd1eb2806512ce0cf3ef93bd17481dc4066866d3dabccff43e5fec4fd19"
+        },
+        "event_outbox": {
+          "count": 6,
+          "hash": "112c122611c8b6c6c9761aca0ddd08840fda435456c50eae916c64de77273cc8"
+        }
+      },
+      "condition": 8150,
+      "load": 74
+    },
+    {
+      "id": "C01-model1-90",
+      "status": "passed",
+      "before": {
+        "saves": {
+          "count": 1,
+          "hash": "a25eeeb3fa5d3f3e126fc41cf6e04fb7a0ecfb193868eb9fccc1fe823164833e"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "25b559612e1fa99cce8160801e24613e95811060126ebbb8768697e712314707"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 4,
+          "hash": "a6d535f4abb5ecc265a8ab88e32280e6e316efacff37dc5e54244b10d378c239"
+        },
+        "command_receipts": {
+          "count": 6,
+          "hash": "776e1ba7fa11496aed748c7bf01c1dcbf5ca507e1944f076933f8e57341472cd"
+        },
+        "events": {
+          "count": 6,
+          "hash": "138adcd1eb2806512ce0cf3ef93bd17481dc4066866d3dabccff43e5fec4fd19"
+        },
+        "event_outbox": {
+          "count": 6,
+          "hash": "112c122611c8b6c6c9761aca0ddd08840fda435456c50eae916c64de77273cc8"
+        }
+      },
+      "after": {
+        "saves": {
+          "count": 1,
+          "hash": "f8652709a4982e3de284220ad8a4f45a5548271bd9357ef187f1ae672ac6aa1f"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "ec5254d25bcf475bfb19a8ead2cbd70f92bae2d6949ade5244fe3ffe22a6935a"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 5,
+          "hash": "968d884a72e85adeb35092146bc9bdec81de5134a917aecb8a76e0d26e845ecc"
+        },
+        "command_receipts": {
+          "count": 7,
+          "hash": "af69cf8fa8de387fade2a829dc0916f7cd44a45a52891a2d40bee1e439f17ae9"
+        },
+        "events": {
+          "count": 7,
+          "hash": "b255f2b79d0e6971aa391f73d1378cc6002ed475baf3eb75dfee7462009c67b2"
+        },
+        "event_outbox": {
+          "count": 7,
+          "hash": "c1c3dea85145f34bab4c24a8ac98f23124603482dba4de1951acdf10291e4cb2"
+        }
+      },
+      "condition": 6075,
+      "load": 157
+    },
+    {
+      "id": "C01-model1-120",
+      "status": "passed",
+      "before": {
+        "saves": {
+          "count": 1,
+          "hash": "f8652709a4982e3de284220ad8a4f45a5548271bd9357ef187f1ae672ac6aa1f"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "ec5254d25bcf475bfb19a8ead2cbd70f92bae2d6949ade5244fe3ffe22a6935a"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 5,
+          "hash": "968d884a72e85adeb35092146bc9bdec81de5134a917aecb8a76e0d26e845ecc"
+        },
+        "command_receipts": {
+          "count": 7,
+          "hash": "af69cf8fa8de387fade2a829dc0916f7cd44a45a52891a2d40bee1e439f17ae9"
+        },
+        "events": {
+          "count": 7,
+          "hash": "b255f2b79d0e6971aa391f73d1378cc6002ed475baf3eb75dfee7462009c67b2"
+        },
+        "event_outbox": {
+          "count": 7,
+          "hash": "c1c3dea85145f34bab4c24a8ac98f23124603482dba4de1951acdf10291e4cb2"
+        }
+      },
+      "after": {
+        "saves": {
+          "count": 1,
+          "hash": "1102f2a90ee299d260438d52204b4c765bf2a4f8e2ccb04936e43ad85b3a5d11"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "016fbbe6f8ed94bc38cf70addb9254cdf751b1de24797bc411342df84ca7fc02"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 6,
+          "hash": "621994d8a7f41e922abc4bc894fff6b330b9a8fc3c4c2229d04038c26d1dc3f8"
+        },
+        "command_receipts": {
+          "count": 8,
+          "hash": "2aa42e770b4692658816bc4635b8233d7993768185d352de0551a6659c39b7e5"
+        },
+        "events": {
+          "count": 8,
+          "hash": "da88fd7fcc9359b30dde6b6b316ad7fd2c89eb0a8e905646aab43c2342b98e2f"
+        },
+        "event_outbox": {
+          "count": 8,
+          "hash": "5327d850abde23dfa33bde716aacb1c44a12ea0745b27ad91c4e868c19849bb2"
+        }
+      },
+      "condition": 3325,
+      "load": 267
+    },
+    {
+      "id": "C02-model1-read-pure",
+      "status": "passed"
+    },
+    {
+      "id": "C03-model1-composition-recovery",
+      "status": "passed",
+      "dailyIntervalEqual": true,
+      "processRestartRecovery": false
+    },
+    {
+      "id": "C16-model1-lost-after-COMMIT-restart-retry",
+      "status": "passed",
+      "before": {
+        "saves": {
+          "count": 1,
+          "hash": "1102f2a90ee299d260438d52204b4c765bf2a4f8e2ccb04936e43ad85b3a5d11"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "016fbbe6f8ed94bc38cf70addb9254cdf751b1de24797bc411342df84ca7fc02"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 6,
+          "hash": "621994d8a7f41e922abc4bc894fff6b330b9a8fc3c4c2229d04038c26d1dc3f8"
+        },
+        "command_receipts": {
+          "count": 8,
+          "hash": "2aa42e770b4692658816bc4635b8233d7993768185d352de0551a6659c39b7e5"
+        },
+        "events": {
+          "count": 8,
+          "hash": "da88fd7fcc9359b30dde6b6b316ad7fd2c89eb0a8e905646aab43c2342b98e2f"
+        },
+        "event_outbox": {
+          "count": 8,
+          "hash": "5327d850abde23dfa33bde716aacb1c44a12ea0745b27ad91c4e868c19849bb2"
+        }
+      },
+      "after": {
+        "saves": {
+          "count": 1,
+          "hash": "8db36cb3fd35a51cfb8535d474b3f4ce31d2c095c915409c207e05a067147b5e"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "06fb23bb1855248128d581e80cb420672f98ae05e4243365e46f2fb101b60515"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 7,
+          "hash": "67dd2f1c6b4e9cdad517878a4123637fe105861adccc289a69bb8284373c4092"
+        },
+        "command_receipts": {
+          "count": 9,
+          "hash": "491c5a05e5bdc5e5535268c7e7e88e4866cb1822c4287caa30ea0d0c627ba4e1"
+        },
+        "events": {
+          "count": 9,
+          "hash": "b3b956f79bf586189a1ceee3bec904ec28e42528658a6220c71d0a187c09e8f6"
+        },
+        "event_outbox": {
+          "count": 9,
+          "hash": "b500c82ca6aeb847bfef07559f4043a1c9ae485e672c380720a4fd4481e14ad2"
+        }
+      }
+    },
+    {
+      "id": "C16-model1-two-node-UOW",
+      "status": "passed",
+      "before": {
+        "saves": {
+          "count": 1,
+          "hash": "8db36cb3fd35a51cfb8535d474b3f4ce31d2c095c915409c207e05a067147b5e"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "06fb23bb1855248128d581e80cb420672f98ae05e4243365e46f2fb101b60515"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 7,
+          "hash": "67dd2f1c6b4e9cdad517878a4123637fe105861adccc289a69bb8284373c4092"
+        },
+        "command_receipts": {
+          "count": 9,
+          "hash": "491c5a05e5bdc5e5535268c7e7e88e4866cb1822c4287caa30ea0d0c627ba4e1"
+        },
+        "events": {
+          "count": 9,
+          "hash": "b3b956f79bf586189a1ceee3bec904ec28e42528658a6220c71d0a187c09e8f6"
+        },
+        "event_outbox": {
+          "count": 9,
+          "hash": "b500c82ca6aeb847bfef07559f4043a1c9ae485e672c380720a4fd4481e14ad2"
+        }
+      },
+      "after": {
+        "saves": {
+          "count": 1,
+          "hash": "16909b78b24cd4e254103ac2d61c837b05784a49aeadee3f7146b5593a1abf14"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "9afe6522404acc794b278037118a8b8a7988a03d141ae3f6702fb1e6b472d452"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 8,
+          "hash": "ef3440b8e4515a33f2d9f1619bbb3b4be4ec9dcbb3804cbb8dc91d6e51cba7ab"
+        },
+        "command_receipts": {
+          "count": 10,
+          "hash": "44fb001d5bed9452477ee0bc1e66237888c3951f286dff5862c3d789e50399b8"
+        },
+        "events": {
+          "count": 10,
+          "hash": "9972d2757095394c7c06e96d47942c4283aca46baf6313f6f8f57988b1a72c16"
+        },
+        "event_outbox": {
+          "count": 10,
+          "hash": "78dd265b0f5345637109ebca9be6e3aaf1df6fa338c10852f7ebc3c7d622675c"
+        }
+      },
+      "flags": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "C16-model1-rollback",
+      "status": "passed"
+    },
+    {
+      "id": "C17-model1-foreign-homonymous-manager",
+      "status": "passed"
+    },
+    {
+      "id": "C18-model1-malformed-no-partial",
+      "status": "passed"
+    },
+    {
+      "id": "C01-model2-0",
+      "status": "passed",
+      "before": {
+        "saves": {
+          "count": 1,
+          "hash": "dc6566874c01a00d64f9c50fd5c3ae0e5f3b9ec15734754b3ce7edcec512e6c4"
+        },
+        "save_player_health": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "command_receipts": {
+          "count": 2,
+          "hash": "83ab25268dc403f1573bd56d933389cfd378f6af6d8ce064110d975cca2caaf8"
+        },
+        "events": {
+          "count": 2,
+          "hash": "2e02bae86ce77cb7a45e3556e687fd614b1418f14d50623fc67ee3ededa51615"
+        },
+        "event_outbox": {
+          "count": 2,
+          "hash": "fe97dfff4240341942c6d66ed01ea01733267e271059941e55a8922f9d4886b6"
+        }
+      },
+      "after": {
+        "saves": {
+          "count": 1,
+          "hash": "2e457cac06b34b19d657e5ba79ce10e41d645996434238aa90d2755026a8e5bd"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "01ca1fef4de8c93550a3a7d0158df608cffb906cf4934f32080a5e4df4f6aa6b"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 1,
+          "hash": "0e0c67b1e6cc5c631ed9364cc915f6488218a3645194a92c3652af7b5984c33a"
+        },
+        "command_receipts": {
+          "count": 3,
+          "hash": "18e5c6b1afa57401d19ba1cfcd57bc64c54cfdebdd81c570134299afed03be09"
+        },
+        "events": {
+          "count": 3,
+          "hash": "5af343a92557722e8437b147eca9a3edac57bfcddbb49df5040e50180d4d0265"
+        },
+        "event_outbox": {
+          "count": 3,
+          "hash": "7212326af2868aa7e61c0a936aa34920596321d6e46b4ed5081702d5883653cb"
+        }
+      },
+      "condition": 10000,
+      "load": 0
+    },
+    {
+      "id": "C01-model2-1",
+      "status": "passed",
+      "before": {
+        "saves": {
+          "count": 1,
+          "hash": "2e457cac06b34b19d657e5ba79ce10e41d645996434238aa90d2755026a8e5bd"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "01ca1fef4de8c93550a3a7d0158df608cffb906cf4934f32080a5e4df4f6aa6b"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 1,
+          "hash": "0e0c67b1e6cc5c631ed9364cc915f6488218a3645194a92c3652af7b5984c33a"
+        },
+        "command_receipts": {
+          "count": 3,
+          "hash": "18e5c6b1afa57401d19ba1cfcd57bc64c54cfdebdd81c570134299afed03be09"
+        },
+        "events": {
+          "count": 3,
+          "hash": "5af343a92557722e8437b147eca9a3edac57bfcddbb49df5040e50180d4d0265"
+        },
+        "event_outbox": {
+          "count": 3,
+          "hash": "7212326af2868aa7e61c0a936aa34920596321d6e46b4ed5081702d5883653cb"
+        }
+      },
+      "after": {
+        "saves": {
+          "count": 1,
+          "hash": "3e31d67c849cdaa67999f9af8294b7a9834ef6d6d3231b24a4d3f400d58df0f4"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "45ab0171dead100ff385f252dee19a515459cbd7f7c86df2c97a1f52ab6d08d5"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 2,
+          "hash": "293ea58068d77d2ea474c4bf58d76b0a929e24039b11ddb7973ffe59422e3041"
+        },
+        "command_receipts": {
+          "count": 4,
+          "hash": "547748012a8f0515d818de57e79d8dadb765e18445bb8c92dff335c9f6ddb5c3"
+        },
+        "events": {
+          "count": 4,
+          "hash": "09980b2d397e2fc21e6781954eedec6eb01c461aea3046d95930e98f03d987db"
+        },
+        "event_outbox": {
+          "count": 4,
+          "hash": "af0f4c23e01e8c270ad983ea036313a864a568def48dd2ff1fc01c2118b27a72"
+        }
+      },
+      "condition": 9975,
+      "load": 1
+    },
+    {
+      "id": "C01-model2-35",
+      "status": "passed",
+      "before": {
+        "saves": {
+          "count": 1,
+          "hash": "3e31d67c849cdaa67999f9af8294b7a9834ef6d6d3231b24a4d3f400d58df0f4"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "45ab0171dead100ff385f252dee19a515459cbd7f7c86df2c97a1f52ab6d08d5"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 2,
+          "hash": "293ea58068d77d2ea474c4bf58d76b0a929e24039b11ddb7973ffe59422e3041"
+        },
+        "command_receipts": {
+          "count": 4,
+          "hash": "547748012a8f0515d818de57e79d8dadb765e18445bb8c92dff335c9f6ddb5c3"
+        },
+        "events": {
+          "count": 4,
+          "hash": "09980b2d397e2fc21e6781954eedec6eb01c461aea3046d95930e98f03d987db"
+        },
+        "event_outbox": {
+          "count": 4,
+          "hash": "af0f4c23e01e8c270ad983ea036313a864a568def48dd2ff1fc01c2118b27a72"
+        }
+      },
+      "after": {
+        "saves": {
+          "count": 1,
+          "hash": "d2b76ecd11d63446bd853cb2d40f43a3ec5de3593b86fb84188f817fb1e5a7c9"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "2ddea23c76976bffd06ef2f88ea8da4055b870ed321960f79dc832306d7f2ccf"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 3,
+          "hash": "8095be8e557f78761c99002c73a295c8bf95469be2fc79437936dee3e42ac458"
+        },
+        "command_receipts": {
+          "count": 5,
+          "hash": "c28177901efe94a0c86d21ab589a4f0dd65bc1208687bcd5d23480049c90c500"
+        },
+        "events": {
+          "count": 5,
+          "hash": "a720d48d7ddd04c46880a6bc67299ced7193f4b9065bd37250927c7cfa7c3a78"
+        },
+        "event_outbox": {
+          "count": 5,
+          "hash": "f9c7c54c46af44cc987f5742722afc42dab48844c1e37baf0ac4a8b0023367c4"
+        }
+      },
+      "condition": 9175,
+      "load": 33
+    },
+    {
+      "id": "C01-model2-45",
+      "status": "passed",
+      "before": {
+        "saves": {
+          "count": 1,
+          "hash": "d2b76ecd11d63446bd853cb2d40f43a3ec5de3593b86fb84188f817fb1e5a7c9"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "2ddea23c76976bffd06ef2f88ea8da4055b870ed321960f79dc832306d7f2ccf"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 3,
+          "hash": "8095be8e557f78761c99002c73a295c8bf95469be2fc79437936dee3e42ac458"
+        },
+        "command_receipts": {
+          "count": 5,
+          "hash": "c28177901efe94a0c86d21ab589a4f0dd65bc1208687bcd5d23480049c90c500"
+        },
+        "events": {
+          "count": 5,
+          "hash": "a720d48d7ddd04c46880a6bc67299ced7193f4b9065bd37250927c7cfa7c3a78"
+        },
+        "event_outbox": {
+          "count": 5,
+          "hash": "f9c7c54c46af44cc987f5742722afc42dab48844c1e37baf0ac4a8b0023367c4"
+        }
+      },
+      "after": {
+        "saves": {
+          "count": 1,
+          "hash": "a7c992d6fd82dc5d0b51cc8e34394fe1aa9a7dcf8704110161f29a1c9ee602a9"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "1c5ce8b10da7a538b7b19fb42408b1e3cdd32b5c59607c2160b416942d94c5c9"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 4,
+          "hash": "61807d66beb765842ae73ce580d303f53f34dc7620022739a9a6a16a339c7bf7"
+        },
+        "command_receipts": {
+          "count": 6,
+          "hash": "0b81ed222ebb7d8eb6b7c7ae98caa90f5f55bb9459dcd11671db79341615e9a1"
+        },
+        "events": {
+          "count": 6,
+          "hash": "a975a2ea4e87547e6410c6fda0f98aedfeb0710da2f6e869472ceb2ca01e0a08"
+        },
+        "event_outbox": {
+          "count": 6,
+          "hash": "3fe776ec5f275d83869793753a1b7606c4830a05b69c8e80c12267c9a7aee53e"
+        }
+      },
+      "condition": 8150,
+      "load": 74
+    },
+    {
+      "id": "C01-model2-90",
+      "status": "passed",
+      "before": {
+        "saves": {
+          "count": 1,
+          "hash": "a7c992d6fd82dc5d0b51cc8e34394fe1aa9a7dcf8704110161f29a1c9ee602a9"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "1c5ce8b10da7a538b7b19fb42408b1e3cdd32b5c59607c2160b416942d94c5c9"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 4,
+          "hash": "61807d66beb765842ae73ce580d303f53f34dc7620022739a9a6a16a339c7bf7"
+        },
+        "command_receipts": {
+          "count": 6,
+          "hash": "0b81ed222ebb7d8eb6b7c7ae98caa90f5f55bb9459dcd11671db79341615e9a1"
+        },
+        "events": {
+          "count": 6,
+          "hash": "a975a2ea4e87547e6410c6fda0f98aedfeb0710da2f6e869472ceb2ca01e0a08"
+        },
+        "event_outbox": {
+          "count": 6,
+          "hash": "3fe776ec5f275d83869793753a1b7606c4830a05b69c8e80c12267c9a7aee53e"
+        }
+      },
+      "after": {
+        "saves": {
+          "count": 1,
+          "hash": "555e7f4b482ee0dbc3201771772d27a1b48ad82391ca879bd837861bbb574369"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "da7610b70194f6c5ff18eaf2eea9e2b2124bac5490c666c53947c95d64e9f8cb"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 5,
+          "hash": "0ce618a698aea59d0b5ff930d5a554c39117720b388a69aab15678a6b29eb455"
+        },
+        "command_receipts": {
+          "count": 7,
+          "hash": "cecfb791fbadb32f851e773e83263a349c4ab588371c3a3be055e476dd6a75cb"
+        },
+        "events": {
+          "count": 7,
+          "hash": "b8d7ce09886d92e0c749efc9502b5dd1067680a63ce4244b404713d3f703e99f"
+        },
+        "event_outbox": {
+          "count": 7,
+          "hash": "ff6daff820d99ca755dee806f7dce4ad1250987e875777fe58bd98cce94ec074"
+        }
+      },
+      "condition": 6075,
+      "load": 157
+    },
+    {
+      "id": "C01-model2-120",
+      "status": "passed",
+      "before": {
+        "saves": {
+          "count": 1,
+          "hash": "555e7f4b482ee0dbc3201771772d27a1b48ad82391ca879bd837861bbb574369"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "da7610b70194f6c5ff18eaf2eea9e2b2124bac5490c666c53947c95d64e9f8cb"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 5,
+          "hash": "0ce618a698aea59d0b5ff930d5a554c39117720b388a69aab15678a6b29eb455"
+        },
+        "command_receipts": {
+          "count": 7,
+          "hash": "cecfb791fbadb32f851e773e83263a349c4ab588371c3a3be055e476dd6a75cb"
+        },
+        "events": {
+          "count": 7,
+          "hash": "b8d7ce09886d92e0c749efc9502b5dd1067680a63ce4244b404713d3f703e99f"
+        },
+        "event_outbox": {
+          "count": 7,
+          "hash": "ff6daff820d99ca755dee806f7dce4ad1250987e875777fe58bd98cce94ec074"
+        }
+      },
+      "after": {
+        "saves": {
+          "count": 1,
+          "hash": "d23e45a86c219c979f3d70e2ec96694784c189e552d442d4b10c2c14aa98907a"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "89a54909455465e9a6fff6686476a21af496ee45ea700faa70600e8fef57ca66"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 6,
+          "hash": "d43785b4d4da3d34bdc98be48e353450f0b546a248b6a8e131f394b32f34f9d3"
+        },
+        "command_receipts": {
+          "count": 8,
+          "hash": "1df674901263926b62f1fb346dbbb0d57c842675258268321d45a95348976128"
+        },
+        "events": {
+          "count": 8,
+          "hash": "2490f7429f9be0d75383b3504e3f0bf0ce868a04957472e6916aa1a7e84be702"
+        },
+        "event_outbox": {
+          "count": 8,
+          "hash": "82189f66a08dacf463808a17882b86423a8f58f09581e1dd2f0bac55919cd3c3"
+        }
+      },
+      "condition": 3325,
+      "load": 267
+    },
+    {
+      "id": "C02-model2-read-pure",
+      "status": "passed"
+    },
+    {
+      "id": "C03-model2-composition-recovery",
+      "status": "passed",
+      "dailyIntervalEqual": true,
+      "processRestartRecovery": false
+    },
+    {
+      "id": "C16-model2-lost-after-COMMIT-restart-retry",
+      "status": "passed",
+      "before": {
+        "saves": {
+          "count": 1,
+          "hash": "d23e45a86c219c979f3d70e2ec96694784c189e552d442d4b10c2c14aa98907a"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "89a54909455465e9a6fff6686476a21af496ee45ea700faa70600e8fef57ca66"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 6,
+          "hash": "d43785b4d4da3d34bdc98be48e353450f0b546a248b6a8e131f394b32f34f9d3"
+        },
+        "command_receipts": {
+          "count": 8,
+          "hash": "1df674901263926b62f1fb346dbbb0d57c842675258268321d45a95348976128"
+        },
+        "events": {
+          "count": 8,
+          "hash": "2490f7429f9be0d75383b3504e3f0bf0ce868a04957472e6916aa1a7e84be702"
+        },
+        "event_outbox": {
+          "count": 8,
+          "hash": "82189f66a08dacf463808a17882b86423a8f58f09581e1dd2f0bac55919cd3c3"
+        }
+      },
+      "after": {
+        "saves": {
+          "count": 1,
+          "hash": "0f93b0af7358ce1a0ca31000ea28f4e3f936e82c37cfa36e94a145933c007e51"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "20075fc8b1fe3d4ed4e586af1a040955c1760d9ef8674b32c9ba4ceae4561ca4"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 7,
+          "hash": "ec424d5d6abc971b9274cfd17badc0dc5124434101cc85ef2cab419959dabc01"
+        },
+        "command_receipts": {
+          "count": 9,
+          "hash": "e7b2ec3abfa7f4e04858f12368b9db36bdaf6dee09a31a2d86faf2bb8b9f5402"
+        },
+        "events": {
+          "count": 9,
+          "hash": "95182a9c2530163126acea3519ea161d51828f7947bfcf19f100fff808b3d282"
+        },
+        "event_outbox": {
+          "count": 9,
+          "hash": "00489580bd9e50a67300c9995c1ef6c722f5690dee1bf82aef9f99aa4d1e1ad0"
+        }
+      }
+    },
+    {
+      "id": "C16-model2-two-node-UOW",
+      "status": "passed",
+      "before": {
+        "saves": {
+          "count": 1,
+          "hash": "0f93b0af7358ce1a0ca31000ea28f4e3f936e82c37cfa36e94a145933c007e51"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "20075fc8b1fe3d4ed4e586af1a040955c1760d9ef8674b32c9ba4ceae4561ca4"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 7,
+          "hash": "ec424d5d6abc971b9274cfd17badc0dc5124434101cc85ef2cab419959dabc01"
+        },
+        "command_receipts": {
+          "count": 9,
+          "hash": "e7b2ec3abfa7f4e04858f12368b9db36bdaf6dee09a31a2d86faf2bb8b9f5402"
+        },
+        "events": {
+          "count": 9,
+          "hash": "95182a9c2530163126acea3519ea161d51828f7947bfcf19f100fff808b3d282"
+        },
+        "event_outbox": {
+          "count": 9,
+          "hash": "00489580bd9e50a67300c9995c1ef6c722f5690dee1bf82aef9f99aa4d1e1ad0"
+        }
+      },
+      "after": {
+        "saves": {
+          "count": 1,
+          "hash": "135a0a91763bc0f31f55f8c78ce10374e488f2e0ff4a7096faa644bd6867f2e6"
+        },
+        "save_player_health": {
+          "count": 1,
+          "hash": "14964e4303427752b7705acb5200feaf8433c456225d378e2525ca74b9136d48"
+        },
+        "save_player_discipline": {
+          "count": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "save_player_effect_batches": {
+          "count": 8,
+          "hash": "018796bd6d157445aea64eed689c2c5f89def7359d8ad573190d853b7f9c1ca7"
+        },
+        "command_receipts": {
+          "count": 10,
+          "hash": "d11f5af2786c0161504c27072febb2fc9f6dae5883f00e90ec56e9921dafb4e1"
+        },
+        "events": {
+          "count": 10,
+          "hash": "ac6f116d7ed519a2a012737e637dd17cd222d9a35baa42753c732c1c5c6043bd"
+        },
+        "event_outbox": {
+          "count": 10,
+          "hash": "9dd8a1cb4bb77f89ebc5db1ec5828afbeb7a2487d8a4b400607eafb82e4a3081"
+        }
+      },
+      "flags": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "C16-model2-rollback",
+      "status": "passed"
+    },
+    {
+      "id": "C17-model2-foreign-homonymous-manager",
+      "status": "passed"
+    },
+    {
+      "id": "C18-model2-malformed-no-partial",
+      "status": "passed"
+    }
+  ],
+  "scopes": [
+    {
+      "accountId": "91a52a7e-0bde-4409-925f-16315c6a9edf",
+      "saveId": "561ea022-609a-5a30-9078-fbe476ac23dc",
+      "model": 1
+    },
+    {
+      "accountId": "4575d87b-3cf9-4733-a1e7-be36a921aebc",
+      "saveId": "efefba8b-664d-51d4-ab38-ecb95ecb87a0",
+      "model": 2
+    }
+  ],
+  "catalogsBefore": [
+    "009734aac3e4756c408fe49054aef4465e756ef203db256b8aa940fab59856f2",
+    "0e324188f6f22eb9cc5fcc88564471991ef5bb05417b9344e6c4aceddfe8f7fa",
+    "526ea5a1ccb8ee9513b2b3e5ae37a1b4388d95a4e6c968a06ee2a4443f09160e",
+    "5d180f5cab262302d0abc21a57e3fc361a9082be379a7936e3cea1ee81b1f698"
+  ],
+  "status": "passed",
+  "before": {
+    "accounts": 0,
+    "saves": 0
+  },
+  "catalog": "ab5752bb2a722409aca8b26133a23273584d0dea3dc992da9c007aa30b2890bd",
+  "catalogCleanup": {
+    "code": "23001",
+    "message": "update or delete on table \"catalog_import_versions\" violates RESTRICT setting of foreign key constraint \"catalog_world_base_versions_source_sha256_fkey\" on table \"catalog_world_base_versions\""
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0
+  },
+  "catalogsAfter": [
+    "009734aac3e4756c408fe49054aef4465e756ef203db256b8aa940fab59856f2",
+    "0e324188f6f22eb9cc5fcc88564471991ef5bb05417b9344e6c4aceddfe8f7fa",
+    "526ea5a1ccb8ee9513b2b3e5ae37a1b4388d95a4e6c968a06ee2a4443f09160e",
+    "5d180f5cab262302d0abc21a57e3fc361a9082be379a7936e3cea1ee81b1f698",
+    "ab5752bb2a722409aca8b26133a23273584d0dea3dc992da9c007aa30b2890bd"
+  ]
+}

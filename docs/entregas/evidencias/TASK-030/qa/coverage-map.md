@@ -1,5 +1,7 @@
 # TASK-030 — mapa auditável de cobertura C01–C22
 
+Atualização independente posterior no SHA566: [persistência independente](persistence-independent-566/README.md),28 verificações passaram nos dois formatos em QA55477, com zero contas/saves antes/depois e quatro catálogos originais preservados. Acrescenta C01 persistido0/1/35/45/90/120 por invariantes; C02 hashes de leitura pura; C03 copy/load e composição após reinício Node; C16 resposta perdida apósCOMMIT/retry, dois processos UOW e rollback; C17 conta alheia e IDs de atletas homônimos; C18 malformados selecionados sem escrita parcial. A primeira rodada26PASS teve saída1 de cleanup e permanece registrada, seguida de limpeza escopada e segunda rodada saída0. As lacunas abaixo devem ser lidas com este adendo: não resta ausência total dessas provas independentes, mas continuam as grades extensivas especificadas no relatório, o fluxo UI cruzado e C20 bloqueado. Não representa worker032 nem equivalência universal.
+
 Corte documental em 30/12/2026. Esta auditoria leu fontes e evidências existentes; não executou testes, SQL ou simulações. Nenhum critério recebe aceite do usuário. A matriz principal permanece em [matrix-preregistered.md](matrix-preregistered.md).
 
 ## Proveniência das provas

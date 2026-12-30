@@ -1,0 +1,42 @@
+{
+  "guard": "Confirm-Targets55477-93",
+  "changes": [
+    {
+      "table": "catalog_world_calendar_templates",
+      "rows": 24
+    },
+    {
+      "table": "catalog_world_player_base",
+      "rows": 74
+    },
+    {
+      "table": "catalog_world_club_base",
+      "rows": 3
+    },
+    {
+      "table": "catalog_world_base_versions",
+      "rows": 1
+    },
+    {
+      "table": "catalog_players",
+      "rows": 74
+    },
+    {
+      "table": "catalog_import_versions",
+      "rows": 1
+    }
+  ],
+  "catalogsPreserved": [
+    "009734aac3e4756c408fe49054aef4465e756ef203db256b8aa940fab59856f2",
+    "0e324188f6f22eb9cc5fcc88564471991ef5bb05417b9344e6c4aceddfe8f7fa",
+    "526ea5a1ccb8ee9513b2b3e5ae37a1b4388d95a4e6c968a06ee2a4443f09160e",
+    "5d180f5cab262302d0abc21a57e3fc361a9082be379a7936e3cea1ee81b1f698"
+  ],
+  "accounts": 0,
+  "saves": 0,
+  "exitCode": 0,
+  "priorCleanupFailures": [
+    "23001 base-version RESTRICT",
+    "23503 previous_club_id cascade order; transaction rolled back"
+  ]
+}

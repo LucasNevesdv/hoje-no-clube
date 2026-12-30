@@ -1,0 +1,22 @@
+import fs from 'node:fs';
+import {deserialize} from 'node:v8';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {fromPreparedRoster} from 'file:///C:/Pj/FUTEBAS/backend/src/modules/player-health/application/consequence-snapshot.ts';
+import {buildManyPlayerConsequences,buildPlayerConsequences} from 'file:///C:/Pj/FUTEBAS/backend/src/modules/player-health/application/player-consequences.ts';
+const file='C:/w/t030-runs/source2-seed2-facts1663.v8';assert(fs.existsSync(file));
+const day=deserialize(fs.readFileSync('C:/w/t030-runs/source2-roster1663.v8')),facts=deserialize(fs.readFileSync(file)),base=fromPreparedRoster(day.roster);
+const key=s=>JSON.stringify([s.competitionId,s.editionId,s.occurrenceId]);
+const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+const snapshotHash=s=>hash({health:[...s.health],discipline:s.discipline,memberships:[...s.memberships],origin:s.origin});
+const before=snapshotHash(base),results=[];
+for(const n of [500,1663]){
+ const requests=facts.slice(0,n).map(f=>({fixture:f.fixture,effects:f.result.physicalEffects??[],cards:f.result.cards,played:true}));
+ const fold=changes=>{const health=new Map(base.health),discipline=new Map(base.discipline.map(s=>[key(s),s]));for(const change of changes){for(const c of change.health)health.set(c.state.personId,c.state);for(const c of change.discipline)discipline.set(key(c.state),c.state);}return{changes,health:[...health],discipline:[...discipline]};};
+ const health=new Map(base.health),discipline=new Map(base.discipline.map(s=>[key(s),s])),changes=[];
+ for(const r of requests){const change=buildPlayerConsequences({...base,health,discipline:[...discipline.values()]},r.fixture,r.effects,r.cards,r.played);for(const c of change.health)health.set(c.state.personId,c.state);for(const c of change.discipline)discipline.set(key(c.state),c.state);changes.push(change);}
+ const old={changes,health:[...health],discipline:[...discipline]},next=fold(buildManyPlayerConsequences(base,requests));assert.deepEqual(next,old);
+ assert.equal(snapshotHash(base),before);results.push({matches:n,oldHash:hash(old),newHash:hash(next),equal:true});
+}
+fs.writeFileSync('C:/Pj/FUTEBAS/docs/entregas/evidencias/TASK-030/dev-r2-logs/build-many-same-facts.json',JSON.stringify({results,factsHash:createHash('sha256').update(fs.readFileSync(file)).digest('hex'),inputSnapshotUnchanged:snapshotHash(base)===before,noSimulation:true,noDatabase:true,noTiming:true},null,2));
+console.log(JSON.stringify(results));
