@@ -1,5 +1,6 @@
 import type { PostgresQueryExecutor } from "../../../save-context/infrastructure/postgres/postgres-transaction.js";
 import type { Pool } from "pg";
+import { createOwnedJsonFactory } from "../../../../shared/owned-json.js";
 import { formatDivisionDisplayName } from "../../../catalog/domain/display-names.js";
 import type { SaveContext } from "../../../save-context/domain/model.js";
 import {
@@ -114,8 +115,10 @@ export class PostgresWorldStateReader implements WorldStateReader {
     if (clubIds.some(id => !clubs.has(id))) throw new WorldQueryError("CLUB_NOT_FOUND_IN_CATALOG");
     const players = header.storage_model === "catalog_base_v2" ?
       await this.readPreparedMatchPlayers(context, clubIds, header) : await this.readSnapshotMatchPlayers(context, clubIds);
+    const ownership = createOwnedJsonFactory();
     const consequenceSourceMap = new Map<string, WorldConsequenceSource>();
-    for (const player of await this.applyPlayerConsequences(context, players, header.world_date, origin, consequenceSourceMap)) clubs.get(player.clubId!)!.players.push(player);
+    for (const player of await this.applyPlayerConsequences(context, players, header.world_date, origin, consequenceSourceMap)) clubs.get(player.clubId!)!.players.push(ownership.record(player));
+    for (const [id, club] of clubs) clubs.set(id, ownership.record({ ...club, players: ownership.array(club.players) }));
     return { worldDate: header.world_date, origin, clubs, consequenceSourceMap };
   }
 
@@ -137,15 +140,16 @@ export class PostgresWorldStateReader implements WorldStateReader {
   private async readSnapshotMatchPlayers(context: SaveContext, clubIds: string[]): Promise<WorldMatchRosterPlayer[]>;
   private async readSnapshotMatchPlayers(context: SaveContext, clubIds: string[], projection: "membership", occurrenceIds?: readonly string[]): Promise<WorldContractMembership[]>;
   private async readSnapshotMatchPlayers(context: SaveContext, clubIds: string[], projection: "match" | "membership" = "match", occurrenceIds?: readonly string[]): Promise<WorldContractMembership[]> {
+    const ownership = projection === "match" ? createOwnedJsonFactory() : undefined;
     const { rows } = await this.pool.query<MatchRosterIdentityRow & {
-      club_id: string; profile: Record<string, unknown>; contract_years: number | null;
+      club_id: string; profile: Record<string, unknown>; profile_json: string | null; contract_years: number | null;
       salary_cents: string | null; assignment_kind: string | null;
     }>(`SELECT p.occurrence_id,p.person_id::text,${projection === "match" ? "c.name," : ""}p.club_id,k.years_remaining AS contract_years,
          k.monthly_salary_cents::text AS salary_cents,k.assignment_kind,
          ${projection === "membership" ? "jsonb_build_object('contractData',p.base_state->'contractData')" : `jsonb_build_object('overall',p.base_state->'overall','primaryPosition',p.base_state->'primaryPosition',
            'secondaryPositions',p.base_state->'secondaryPositions','attributes',p.base_state->'attributes',
            'overallByPosition',p.base_state->'overallByPosition','initialState',p.base_state->'initialState',
-           'contractData',p.base_state->'contractData')`} AS profile
+           'contractData',p.base_state->'contractData')`} ${projection === "match" ? "::text AS profile_json" : "AS profile"}
        FROM save_world_players p
        JOIN catalog_players c ON c.source_sha256=p.source_sha256 AND c.id=p.occurrence_id
        LEFT JOIN save_world_player_contracts k ON k.account_id=p.account_id AND k.save_id=p.save_id AND k.occurrence_id=p.occurrence_id
@@ -158,13 +162,14 @@ export class PostgresWorldStateReader implements WorldStateReader {
         yearsRemaining: requireContractNumber(row.contract_years), assignmentKind: requireAssignmentKind(row.assignment_kind)
       };
       return projection === "membership" ? { occurrenceId: row.occurrence_id, personId: row.person_id,
-        clubId: row.club_id, contractData: row.profile.contractData, contract } : matchRosterPlayer(row, row.profile, row.club_id, contract);
+        clubId: row.club_id, contractData: row.profile.contractData, contract } : matchRosterPlayer(row, ownership!.json<Record<string, unknown>>(row.profile_json), row.club_id, contract);
     });
   }
 
   private async readPreparedMatchPlayers(context: SaveContext, clubIds: string[], header: WorldHeader): Promise<WorldMatchRosterPlayer[]>;
   private async readPreparedMatchPlayers(context: SaveContext, clubIds: string[], header: WorldHeader, projection: "membership", occurrenceIds?: readonly string[]): Promise<WorldContractMembership[]>;
   private async readPreparedMatchPlayers(context: SaveContext, clubIds: string[], header: WorldHeader, projection: "match" | "membership" = "match", occurrenceIds?: readonly string[]): Promise<WorldContractMembership[]> {
+    const ownership = projection === "match" ? createOwnedJsonFactory() : undefined;
     const source = header.source_sha256;
     const version = header.world_base_version ?? 0;
     const seed = header.random_seed.toString("hex");
@@ -180,6 +185,8 @@ export class PostgresWorldStateReader implements WorldStateReader {
     const { rows } = await this.pool.query<MatchRosterIdentityRow & {
       original_club_id: string | null; club_id: string; overall: number; primary_position: string; secondary_positions: string[];
       attributes: unknown; overall_by_position: unknown; initial_state: unknown; contract_data: unknown;
+      secondary_positions_json: string | null; attributes_json: string | null; overall_by_position_json: string | null;
+      initial_state_json: string | null; contract_data_json: string | null; state_overrides_json: string | null;
       state_overrides: Record<string, unknown> | null;
       initial_monthly_salary: string | null; contract_state: "active" | "released" | null; contract_club_id: string | null;
       contract_years: number | null; contract_salary: string | null;
@@ -192,9 +199,9 @@ export class PostgresWorldStateReader implements WorldStateReader {
        )` : ""}
        SELECT base.occurrence_id,base.person_id::text,base.original_club_id,${projection === "match" ? "p.name," : ""}
          CASE WHEN COALESCE(o.club_override_present,false) THEN o.club_id ELSE base.original_club_id END AS club_id,
-         ${projection === "match" ? "p.overall,p.primary_position,p.secondary_positions,p.attributes,p.overall_by_position,p.initial_state," : ""}p.contract_data,
+         ${projection === "match" ? "p.overall,p.primary_position,to_json(p.secondary_positions)::text AS secondary_positions_json,p.attributes::text AS attributes_json,p.overall_by_position::text AS overall_by_position_json,p.initial_state::text AS initial_state_json,p.contract_data::text AS contract_data_json" : "p.contract_data"},
          p.financial_data->>'salario_mensal' AS initial_monthly_salary,
-         ${projection === "match" ? "o.state_overrides" : "CASE WHEN o.state_overrides ? 'contractData' THEN jsonb_build_object('contractData',o.state_overrides->'contractData') ELSE '{}'::jsonb END"} AS state_overrides,
+         ${projection === "match" ? "o.state_overrides::text AS state_overrides_json" : "CASE WHEN o.state_overrides ? 'contractData' THEN jsonb_build_object('contractData',o.state_overrides->'contractData') ELSE '{}'::jsonb END AS state_overrides"},
          co.state AS contract_state,co.club_id AS contract_club_id,co.years_remaining AS contract_years,co.monthly_salary_cents::text AS contract_salary
        FROM catalog_world_player_base base
        ${useCandidates ? "JOIN roster_candidates candidates ON candidates.occurrence_id=base.occurrence_id" : ""}
@@ -215,11 +222,12 @@ export class PostgresWorldStateReader implements WorldStateReader {
       });
       if (contract?.clubId !== row.club_id) throw new WorldQueryError("ROSTER_CONTRACT_STATE_INVALID");
       const baseState = projection === "membership" ? { contractData: row.contract_data } : {
-        overall: row.overall, primaryPosition: row.primary_position, secondaryPositions: row.secondary_positions,
-        attributes: row.attributes, overallByPosition: row.overall_by_position, initialState: row.initial_state,
-        contractData: row.contract_data
+        overall: row.overall, primaryPosition: row.primary_position, secondaryPositions: ownership!.json(row.secondary_positions_json),
+        attributes: ownership!.json(row.attributes_json), overallByPosition: ownership!.json(row.overall_by_position_json), initialState: ownership!.json(row.initial_state_json),
+        contractData: ownership!.json(row.contract_data_json)
       };
-      const state = resolvePlayerState(baseState, row.club_id, { clubOverridePresent: false, clubId: row.club_id, stateOverrides: row.state_overrides ?? {} });
+      const overrides = projection === "match" ? ownership!.json<Record<string, unknown> | null>(row.state_overrides_json) : row.state_overrides;
+      const state = resolvePlayerState(baseState, row.club_id, { clubOverridePresent: false, clubId: row.club_id, stateOverrides: overrides ?? {} });
       const resolved = { yearsRemaining: contract.yearsRemaining, assignmentKind: contract.assignmentKind };
       return projection === "membership" ? { occurrenceId: row.occurrence_id, personId: row.person_id,
         clubId: row.club_id, contractData: state.contractData, contract: resolved } : matchRosterPlayer(row, state, row.club_id, resolved);

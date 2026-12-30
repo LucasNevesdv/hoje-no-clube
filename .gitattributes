@@ -15,3 +15,5 @@
 /backend/migrations/0091_preserve_player_effect_origins.sql text eol=lf
 /backend/migrations/0092_canonical_effective_initial_state.sql text eol=lf
 /backend/migrations/0093_fast_health_validator.sql text eol=lf
+# Captured SQL is kept byte-for-byte with the diagnostic hash, including an empty template line.
+/docs/entregas/evidencias/TASK-030/qa/readmany-plan-replay5/attempt2/contract.sql whitespace=-blank-at-eol

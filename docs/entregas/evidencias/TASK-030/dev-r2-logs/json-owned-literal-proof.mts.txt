@@ -1,0 +1,40 @@
+import { randomUUID } from 'node:crypto';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { writeFile } from 'node:fs/promises';
+import { strict as assert } from 'node:assert';
+import { PostgresWorldStateReader as Old } from './worldreader-0e-reference.mts';
+import { PostgresWorldStateReader as Next } from 'file:///C:/Pj/FUTEBAS/backend/src/modules/world-initialization/infrastructure/postgres/postgres-world-state-reader.ts';
+import { createBackendComposition } from 'file:///C:/Pj/FUTEBAS/backend/src/shared/composition.ts';
+import { createPostgresPool } from 'file:///C:/Pj/FUTEBAS/backend/src/modules/save-context/infrastructure/postgres/database-pool.ts';
+import { verifyDatabaseIdentity } from 'file:///C:/Pj/FUTEBAS/backend/src/modules/save-context/infrastructure/postgres/migration-runner.ts';
+import { prepareMatchQaCatalog, qaAwayClub } from 'file:///C:/Pj/FUTEBAS/backend/tests/fixtures/match-simulation-qa-catalog.ts';
+import { tacticsClub } from 'file:///C:/Pj/FUTEBAS/backend/tests/fixtures/catalog/tactics-fixture.ts';
+import { qaMatch, qaTeam } from 'file:///C:/Pj/FUTEBAS/backend/tests/fixtures/match-simulation-qa-fixture.ts';
+import { buildMatchTeams } from 'file:///C:/Pj/FUTEBAS/backend/src/modules/match-simulation/application/load-tactics-match-input.ts';
+import { deriveMatchRosterDigest } from 'file:///C:/Pj/FUTEBAS/backend/src/modules/match-simulation/infrastructure/match-roster-digest.ts';
+import { isOwnedJson } from 'file:///C:/Pj/FUTEBAS/backend/src/shared/owned-json.ts';
+const admin=createPostgresPool(process.env.TEST_MIGRATOR_DATABASE_URL!,1), runtime=createPostgresPool(process.env.TEST_DATABASE_URL!,2), app=createBackendComposition('test');
+const ids:string[]=[], proofs=[];
+try{
+ await verifyDatabaseIdentity(admin,'test','futebas_migrator');await verifyDatabaseIdentity(runtime,'test','futebas_app');
+ const catalog=await prepareMatchQaCatalog(admin);
+ for(const model of [1,2]){
+  const accountId=randomUUID();ids.push(accountId);await admin.query('INSERT INTO accounts(id) VALUES($1)',[accountId]);
+  const created=await app.savesApplication.create(accountId,randomUUID(),{managerName:'QA OWNERSHIP PROOF',catalogVersion:catalog,clubId:tacticsClub,slotNumber:1});
+  const scope={accountId,saveId:created.save.id};
+  if(model===1)await admin.query('UPDATE saves SET world_model=1 WHERE account_id=$1 AND id=$2',[scope.accountId,scope.saveId]);
+  await promisify(execFile)(process.execPath,['--import','tsx','backend/src/workers/main.ts','--target=test',`--save-id=${scope.saveId}`,'--once'],{windowsHide:true,timeout:30000});
+  const old=await new Old(runtime).getMatchPreparationData(scope,[tacticsClub,qaAwayClub]), next=await new Next(runtime).getMatchPreparationData(scope,[tacticsClub,qaAwayClub]);
+  assert.deepEqual(next,old);
+  const fixture={...qaMatch(qaTeam(tacticsClub),qaTeam(qaAwayClub)).fixture,date:old.worldDate};
+  const before={...old,confirmed:new Map()},after={...next,confirmed:new Map()};
+  assert.deepEqual(buildMatchTeams(after,fixture),buildMatchTeams(before,fixture));
+  const digest=deriveMatchRosterDigest(before,[fixture]);assert.equal(deriveMatchRosterDigest(after,[fixture]),digest);
+  for(const club of next.clubs.values())assert(isOwnedJson(club));
+  assert.deepEqual(await new Next(runtime).getContractMembershipData(scope,[tacticsClub,qaAwayClub]),await new Old(runtime).getContractMembershipData(scope,[tacticsClub,qaAwayClub]));
+  proofs.push({model,players:[...next.clubs.values()].reduce((n,c)=>n+c.players.length,0),literalBaseline:'0e045dd',preparedEqual:true,teamsEqual:true,digest,nominalEqual:true,clubCertified:true});
+ }
+ await writeFile('C:/Pj/FUTEBAS/docs/entregas/evidencias/TASK-030/dev-r2-logs/json-owned-literal0e.json',JSON.stringify({proofs,kind:'Functional PostgreSQL proof, no performance benchmark, own test careers only'},null,2));
+ console.log(JSON.stringify(proofs));
+}finally{if(ids.length)await admin.query('DELETE FROM accounts WHERE id=ANY($1::uuid[])',[ids]);await Promise.all([app.close(),admin.end(),runtime.end()]);}

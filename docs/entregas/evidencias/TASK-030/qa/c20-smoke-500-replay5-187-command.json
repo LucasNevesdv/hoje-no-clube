@@ -1,0 +1,12 @@
+{
+  "sourceSha": "1871dc16a1d27f05793ca915de245f847691d427",
+  "worktree": "C:/w/q30uf-93",
+  "noDotEnv": true,
+  "command": "node --import tsx backend/tests/qa/task030-c20-smoke.ts <private-profile5> <new-output> 500 5 <baseline2-facts> <baseline2-state-digests>",
+  "environment": {
+    "TASK030_C20_EXPECTED_SHA": "1871dc16a1d27f05793ca915de245f847691d427",
+    "TASK030_C20_PREPARED_SNAPSHOT": "1"
+  },
+  "exitCode": 0,
+  "previousEightScopesUnchanged": true
+}

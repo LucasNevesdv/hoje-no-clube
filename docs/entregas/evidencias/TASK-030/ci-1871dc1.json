@@ -1,0 +1,16 @@
+{
+  "commit": "1871dc16a1d27f05793ca915de245f847691d427",
+  "runId": 52819188444,
+  "jobId": 163500270325,
+  "runNumber": 232,
+  "url": "https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52819188444",
+  "conclusion": "success",
+  "summaries": [
+    "2026-12-30T19:08:18.3579333Z  Test Files  105 passed | 1 skipped (106)",
+    "2026-12-30T19:08:18.3585183Z       Tests  818 passed | 1 skipped (819)",
+    "2026-12-30T19:13:02.2128608Z   2 skipped",
+    "2026-12-30T19:13:02.2129374Z   57 passed (4.7m)"
+  ],
+  "specializedTask024": "Two specialized workflows reported skipped; suites not executed.",
+  "scope": "Ordinary CI checkpoint; C20 remains blocked."
+}

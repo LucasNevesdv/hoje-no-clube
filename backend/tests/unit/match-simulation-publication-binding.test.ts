@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import type { Pool } from "pg";
 import { describe, expect, it, vi } from "vitest";
+import { createOwnedJsonFactory } from "../../src/shared/owned-json.js";
 import { calendarMatchKey } from "../../src/modules/competition-catalog/domain/calendar/model.js";
 import type { MatchDayBlockResult } from "../../src/modules/match-simulation/application/match-day-execution.js";
 import type { MatchFixture } from "../../src/modules/match-simulation/domain/model.js";
@@ -15,6 +16,16 @@ const newDestination = (): ProjectionAttempt => ({ account: "qa-account", save: 
   revision: 1, target: "2027-07-29", engine: 2, params: 2, packet: 2 });
 
 describe("captura QA da publicação de partidas", () => {
+  it("reuses privately certified SQL-owned clubs while preserving the sporting digest", () => {
+    const destination = newDestination(), day = syntheticDay(1, 4, destination, false), factory = createOwnedJsonFactory();
+    const clubs = new Map([...day.roster!.clubs].map(([id, club]) => [id, factory.record(club)]));
+    const roster = { ...day.roster!, clubs };
+    const attempts = new Map(day.fixtures.map(fixture => [calendarMatchKey(fixture), qaBatchAttempt(4)]));
+    const before = deriveMatchRosterDigest(roster, day.fixtures);
+    const binding = capturePublicationBinding(destination, { ...day, roster }, attempts);
+    expect(binding.roster!.clubs.get(day.fixtures[0]!.homeClubId)).toBe(clubs.get(day.fixtures[0]!.homeClubId));
+    expect(deriveMatchRosterDigest(binding.roster!, day.fixtures)).toBe(before);
+  });
   it("isola o conteúdo aninhado de elencos, regras, tática, semente e identidades de destino", () => {
     const destination = newDestination();
     const day = syntheticDay(1, 4, destination, false);

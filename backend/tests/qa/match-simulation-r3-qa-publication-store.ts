@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { isDeepStrictEqual, types } from "node:util";
 import type { Pool, PoolClient } from "pg";
+import { isOwnedJson } from "../../src/shared/owned-json.js";
 import { calendarMatchKey } from "../../src/modules/competition-catalog/domain/calendar/model.js";
 import {
   consolidateMatch, decodeMatchTimeline, MATCH_ENGINE_VERSION, MATCH_PARAMETERS_VERSION,
@@ -140,7 +141,7 @@ function ownCapturedData<T>(source: T, copies: WeakMap<object, unknown>): T {
     if (typeof source === "function" || typeof source === "symbol") throw new Error("qa_capture_data_type");
     return source;
   }
-  if (hasOwnedSyntheticPublicationMaterial(source)) return source;
+  if (hasOwnedSyntheticPublicationMaterial(source) || isOwnedJson(source)) return source;
   if (types.isProxy(source)) throw new Error("qa_capture_data_type");
   const existing = copies.get(source);
   if (existing !== undefined) return existing as T;

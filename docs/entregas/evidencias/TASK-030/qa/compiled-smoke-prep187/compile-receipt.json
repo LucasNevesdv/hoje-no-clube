@@ -1,0 +1,378 @@
+{
+  "sourceSha": "1871dc16a1d27f05793ca915de245f847691d427",
+  "command": "npx tsc -p backend/tsconfig.qa-match-clock.json",
+  "exitCode": 0,
+  "wallMs": 3475.8067,
+  "node": "v26.14.0",
+  "typescript": "6.0.3",
+  "worktree": "C:/w/q30uf-93",
+  "noDotEnv": true,
+  "artifactDigest": "e3e5cb36c6a5e1943e9416ff38d2242f0556992fb6a2f0869bbf8e953a37eef4",
+  "files": [
+    {
+      "path": "dist/qa-match-clock/src/modules/catalog/domain/display-names.js",
+      "sha256": "eb860c69e43a724f6d8633b0b3ff6eb71fb28a07672d4e286893029166f6f0ac"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/competition-catalog/domain/calendar/model.js",
+      "sha256": "5a02cfe81d56be66850c58935cd9a39ce61eaaa0e191793e59d1b675a58352c1"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/competition-catalog/domain/calendar/revision-delta.js",
+      "sha256": "88c2942ed0720cb55df098a8ff132c672541a0c5d47676762d3b7fb57eccfaad"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/competition-catalog/domain/cup/tie-resolution.js",
+      "sha256": "ab93ca7757de1046b6b51e614af78ac99c51fe185a9a34cdea94689f8265bbbd"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/competition-catalog/domain/model.js",
+      "sha256": "1b5286b953e8f073aec133cbfdb9aaa04cdf6808387ea665858b6b501052e88e"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/discipline/application/ports.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/discipline/domain/edition-context.js",
+      "sha256": "9be576d4ecdeda3948bdf1712bf3f456bed95552388d982ef9f9c1120353d373"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/discipline/domain/model.js",
+      "sha256": "394f8fc96589be05e7a64f53676fddb04a959591c612bc54a227ee8d88dc06be"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/discipline/infrastructure/discipline-record.js",
+      "sha256": "c6eac7112b69677f07f4ced078c324db20fd4cef4b80a659b56602b5ad6f2935"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/discipline/infrastructure/postgres-edition-contexts.js",
+      "sha256": "86b5f71f00f65c8ea9968e17ceef56ea5d6d6ecc4bf48ac22f904c575842329d"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/finance/domain/ledger.js",
+      "sha256": "5ea8081e3750275098b2d5ab0f7aae6ad143db6c1e695f2b2e53adee1f26a68c"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/finance/domain/obligations.js",
+      "sha256": "7b6bb25f224d2f9da2cc049a41319eada11b997e9f4a3a38976a873b381e5047"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/finance/domain/recurring-contracts.js",
+      "sha256": "684c6c64c89e21455e40de72a4f232796dd2e7c170ba3aa28fdea650c3421699"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/match-simulation/application/load-tactics-match-input.js",
+      "sha256": "f2b1878c3897d3902880531e224e4d5e66121dffd0290ddc0296103989cfa88a"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/match-simulation/application/match-day-execution.js",
+      "sha256": "f0ce9d8b985dcea3a56ab4a7be2a684102623c8e02bf0ade6a80d7d9cee82b98"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/match-simulation/application/match-day-preparation.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/match-simulation/application/match-execution.js",
+      "sha256": "f75a9541ea14c3b0b34598e951f9f9fb521928375577045c07abae710a2ce75a"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/match-simulation/application/match-lineup-cache.js",
+      "sha256": "6ce4155a03f10a141fc553902c2ac436e796ce581abecb02170d5168ee8916f3"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/match-simulation/domain/aggregate-codec.js",
+      "sha256": "00028e4c943c7776850ff52079d252650cfa0764b80bee3aa264edebc58e709f"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/match-simulation/domain/aggregate-integrity.js",
+      "sha256": "c947007562c396ae5f8029efd5ce41dbe2f0100bd6e91596ed84ef52fcd416e0"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/match-simulation/domain/index.js",
+      "sha256": "289abe269f27bad92b2024f69e760ff75ec0953309e95fcc40326eeced1c4330"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/match-simulation/domain/model.js",
+      "sha256": "5720550506007f67561828310a289deffdae43a4a14c2edeb78a72e6d227de66"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/match-simulation/domain/parameters.js",
+      "sha256": "908eddd121d2115cc098b67decfbd73da380a11fd4ae5b71db7a4ab2a12dafb5"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/match-simulation/domain/physical-effects.js",
+      "sha256": "cd9993eb9f52cd0be2d0a94e6f4f47e091a682627868b4bb18203b0041086a57"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/match-simulation/domain/physical-match.js",
+      "sha256": "2ad6d52c4590bad7b8f4b8535d25b50eab831697b2aac462bbb9f26815d4b6e0"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/match-simulation/domain/possessions.js",
+      "sha256": "fdfe7e7a5d4905039bf1a1424487e3e19d7d3521544851db2e1b693164f996eb"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/match-simulation/domain/profiles.js",
+      "sha256": "bd70f2497673936bae4ba0d4741622714229f2a9bfc466ebe88da52a8c95146d"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/match-simulation/domain/random.js",
+      "sha256": "ae15386f0509acf34bb1eee02dc68fa17a7d944013af45623481c1a3836483b7"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/match-simulation/domain/resolve-sport.js",
+      "sha256": "75c943a6243a25c27b4235e9de96b3be2f5db2b30053f094428e1debb81ae45f"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/match-simulation/domain/simulate-match.js",
+      "sha256": "47eaf6186ede9ba2eb378c9bf33c30a8c64c35e95cd6ac3138fb1aac16916f1a"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/match-simulation/domain/statistics.js",
+      "sha256": "26c2b0fc3147b6e8160a05c25dba3730db620f384f9496630dd132b82fe163d4"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/match-simulation/domain/timeline-codec.js",
+      "sha256": "a943d96499aa218f481c66763cf5db471fc0096457ad845f32528790af5120db"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/match-simulation/domain/timeline-integrity.js",
+      "sha256": "c3aa6d360797ef36e32dd10d194c065ed711460d1d7befa6dd444a7a51878a0d"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/match-simulation/domain/timeline-participants.js",
+      "sha256": "32c3a7fb1f7bbb58b5e806775c571f93debfa575f305324305f5d0ae4ecd7e0c"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/match-simulation/domain/validate-input.js",
+      "sha256": "8b1e3424e3ee5515f4fb3ba0e536626a9643abd55783af2aa079a33ed780a1ae"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/match-simulation/infrastructure/match-day-worker.js",
+      "sha256": "45823623fc8b8e867285102df8aef2b3f594b3ea9c8b7f8cf3553f7c270cd6e0"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/match-simulation/infrastructure/match-roster-digest.js",
+      "sha256": "305ba34ba8b77fe2277e14acf58571ec8e6436fcb2d7ed3b6b957f58b35c08ca"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/match-simulation/infrastructure/match-worker-pool.js",
+      "sha256": "e6014d52935d6d0d5a0ae6f970f01b5202b6eb4d59553f20b5f8ccaac64e0ac4"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/match-simulation/infrastructure/postgres-match-day-preparation.js",
+      "sha256": "d5178296e3a6911df980cb1c587662be11144b944410b1e0153b20eb8daad75d"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/player-health/application/consequence-snapshot.js",
+      "sha256": "3d25b300ec1471e8aec0e42e13c163df1e11c55c70f66c878534303dae2a6d6c"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/player-health/application/player-consequences.js",
+      "sha256": "a56684d21285f930efda049410bead53e7413cd44a7b667c30ed41fa28389a18"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/player-health/domain/legacy-health.js",
+      "sha256": "71043bd0dff7d6d407c0fa9ee85046ca1f824333b9fc13166d997b5b391c3139"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/player-health/domain/model.js",
+      "sha256": "4d53fdac6c6701e10063dde8b5478dbcdb2d21b38321560ca3106b096b0710b4"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/player-health/infrastructure/postgres-player-consequences.js",
+      "sha256": "99d9b942bd0389e73e78733fba79b99b0fcb03e950b216ac552a4dad5d2f275d"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/save-context/application/canonical-json.js",
+      "sha256": "56de61c960d3f00a8295f7bfbc7e7b589029cc630773ca5101ec89048d7967f3"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/save-context/application/errors.js",
+      "sha256": "5de0e6922b9d0eaf32018e5f3b5c53ebe25b0bc68055208386071f069781eb2b"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/save-context/application/ports.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/save-context/application/use-cases/execute-idempotent-command.js",
+      "sha256": "1987ac60cc8aa8e1067bc115946978a487f7e732952465a6e98e73c5ab7c52bf"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/save-context/domain/model.js",
+      "sha256": "8d483bf7a80ba7faace3df1261eae06c4ad1865909fe34783a329e716413c227"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/save-context/infrastructure/postgres/database-identity-error.js",
+      "sha256": "5d3f7c9846ab20896de63746c552105845f67fe2122d92be99a99952c5c1549d"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/save-context/infrastructure/postgres/database-pool.js",
+      "sha256": "d6de34cecf0833d93ae476c20504b91a9e42672d8a0325d2ea08a97efe8dfaf9"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/save-context/infrastructure/postgres/migration-runner.js",
+      "sha256": "978457ef243cc634f7faa3fb7c97a9f62c50031988ad92c5037f477de96f871f"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/save-context/infrastructure/postgres/postgres-transaction.js",
+      "sha256": "d5454b18ae43007b870fdee693b94cc1e3083e1799238e59940852fca3cce3ae"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/save-context/infrastructure/postgres/postgres-unit-of-work.js",
+      "sha256": "0d396968cad7eb7f55afa85a86f693804c3b7029cb6d0f91df94f9c6ada22c90"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/save-context/infrastructure/postgres/repositories/postgres-catalog-save-reference-store.js",
+      "sha256": "9a00afece5a4154f27ea1d8cc317c315c1b8a3379ce76f608d1365f1cd319fd7"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/save-context/infrastructure/postgres/repositories/postgres-command-receipt-store.js",
+      "sha256": "961cd3e4ef750fd557c964670d044a7cb9ca44c10da5daef389d5b8215139356"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/save-context/infrastructure/postgres/repositories/postgres-event-store.js",
+      "sha256": "a8d720ad6e4681df570d0d8abc8f11e9537cc67aee42988c2a0f40181bafc2b0"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/save-context/infrastructure/postgres/repositories/postgres-save-lifecycle-store.js",
+      "sha256": "f86efe43a120b4929f637d104b8704f87e6355471606d7e6f2ded0f776540b44"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/save-context/infrastructure/postgres/repositories/postgres-save-slot-store.js",
+      "sha256": "a85605d6353a2b530bffbaa5503a6365656b93f336668e26b23b2c73594eed32"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/save-context/infrastructure/postgres/repositories/postgres-save-store.js",
+      "sha256": "d06595a396623b09f591a211c199121ad505934b28456619361cbb3b2e9bac80"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/tactics/application/manage-tactics.js",
+      "sha256": "31ca972d6b80a3f4433227d64248082f2b7eef5b040f562c8539ad3d279febdb"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/tactics/application/ports.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/tactics/domain/coach-selection.js",
+      "sha256": "eb7aa13864fea35621e164f1c97f0605fad996cf49032669e6692bc99146981a"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/tactics/domain/contract-dates.js",
+      "sha256": "ffd7e599a5a7043e06d5c67faedf6cfca9689cc28993f5775e0dcb6410bc3da4"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/tactics/domain/lineup.js",
+      "sha256": "a22998782e2f46f9fee452c198e0daada1490499ae3f03ff2be02fff60447dff"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/tactics/domain/player-assessment.js",
+      "sha256": "02673286b8375c9a977d3859c4d44bc8f74c50dd3b70459fe244edfa9ca14056"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/tactics/infrastructure/postgres-tactics-store.js",
+      "sha256": "b2824c77d47a71ad77ec0fcd61d0339f4051a681961311931d8abb5f62adc933"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/world-initialization/application/world-state-reader.js",
+      "sha256": "64d0ec325ea62b252cbc15dd60531f4aab7871da0c0c44c02ba614ae01bf3efc"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/world-initialization/domain/initial-contracts.js",
+      "sha256": "f8ba6d1bd9da440588f53340750fa8e563eaa94225cb051b994b0494de1bab47"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/world-initialization/domain/player-age.js",
+      "sha256": "da6a4bc495d35b83c044031406264a2520007d73c79c322b13d96a76fadadc7e"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/world-initialization/domain/world-state-resolution.js",
+      "sha256": "0422017222da640c59af38f960d1977b3ec36e9a958f34456d7954c9473a9ce1"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/world-initialization/infrastructure/postgres/postgres-world-state-reader.js",
+      "sha256": "ef8122adea58ad7103aa9a1a0b36fb24aff909ca8d42863f983460777dd95fba"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/world-time/application/ports.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/world-time/infrastructure/postgres/postgres-world-time-store.js",
+      "sha256": "75259453ec48d3e4ba1343aac3498eaaa974e44a4e9c734ca53d325b42606c6d"
+    },
+    {
+      "path": "dist/qa-match-clock/src/modules/world-time/infrastructure/postgres/world-advance-notifications.js",
+      "sha256": "cc1829f57e2d33c5c1651c291b2dad613a9fd731bbcb4cb11917a56b194f2bf7"
+    },
+    {
+      "path": "dist/qa-match-clock/src/shared/config/database-config.js",
+      "sha256": "1d5b6159b8e3a1a360626a6fd7ff2b22aa2eef8581e26327d6b6e7defcb07dc8"
+    },
+    {
+      "path": "dist/qa-match-clock/src/shared/perf-profile.js",
+      "sha256": "dd14d7e8e9cb393b0e941642de1cf623693167ee9bc971b929c0b005e32d848d"
+    },
+    {
+      "path": "dist/qa-match-clock/tests/fixtures/match-simulation-qa-batch.js",
+      "sha256": "c0148954849d80c30a53f7a20aafab603746d4862ed07d7c4ac4ed066cb7e255"
+    },
+    {
+      "path": "dist/qa-match-clock/tests/fixtures/match-simulation-qa-fixture.js",
+      "sha256": "642281034b909e0b33c81ebeb765d7a788400ff22a3438351ee796d33d5d900a"
+    },
+    {
+      "path": "dist/qa-match-clock/tests/qa/match-simulation-r3-qa-publication-store.js",
+      "sha256": "bc9afaab430fc293df15815bab223fa03b5ed929e81e3d000a11e840559530fd"
+    },
+    {
+      "path": "dist/qa-match-clock/tests/qa/match-simulation-r3-qa-publication-wire.js",
+      "sha256": "6dd01bf6aa50d1ee31866f36914d67554d5626ce0e4a00dc87eb68115a691850"
+    },
+    {
+      "path": "dist/qa-match-clock/tests/qa/match-simulation-r3-qa-publication.js",
+      "sha256": "2bc889018f63fb7922058ccd617c525b26e56ac471fa91276b5ea65af2188955"
+    },
+    {
+      "path": "dist/qa-match-clock/tests/qa/task030-c20-adapter.js",
+      "sha256": "77f7c0020884d3bba11ea6519a0609d53d4f67394d0b8be380cc489bca376a93"
+    },
+    {
+      "path": "dist/qa-match-clock/tests/qa/task030-c20-digests.js",
+      "sha256": "fde7682fbbdab6ac541cf243ec8993954235bf347b34c0440884012eb8df33d3"
+    },
+    {
+      "path": "dist/qa-match-clock/tests/qa/task030-c20-profile-digest.js",
+      "sha256": "4c58facdae87e33433d24d569e1fee44af6fa878af910e9834f71da1c9300e55"
+    },
+    {
+      "path": "dist/qa-match-clock/tests/qa/task030-c20-source.js",
+      "sha256": "2806b0ba22d8d5b90e98b809306265c9d697478a62ee8903fb0d58c728a1904c"
+    }
+  ],
+  "configs": [
+    {
+      "path": "backend/tsconfig.qa-match-clock.json",
+      "sha256": "3271eed8939c1da34eb8ecd4ae78985bf2657c5775a246c9bf61d14458a895be"
+    },
+    {
+      "path": "backend/tsconfig.build.json",
+      "sha256": "f795f8f6371bd11ab6e7f69af4410644d35707d74f9895687c59aa3e8cfdaab1"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "4e48d74ec6ff1cc9ca1e3497bd11a0d1fca14de4d612ffa8df8a133a626dcc99"
+    }
+  ],
+  "outputEntry": "dist/qa-match-clock/tests/qa/match-simulation-r3-qa-publication.js",
+  "typecheck": {
+    "command": "npx tsc --noEmit",
+    "exitCode": 0
+  },
+  "simulationExecuted": false,
+  "compileIncludedInClocks": false
+}

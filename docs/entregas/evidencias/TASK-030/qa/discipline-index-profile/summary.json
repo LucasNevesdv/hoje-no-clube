@@ -1,0 +1,50 @@
+{
+  "kind": "offline causal benchmark; exactly one generation per immutable source/seed2 fixture, reused facts",
+  "generationMs": 0,
+  "factsHash": "1c269422c86a6480972fee1cb3d563f98205c35685b1f492e7c38eca4baf6be1",
+  "results": [
+    {
+      "n": 500,
+      "indexed": false,
+      "elapsedMs": 123.88980000000015,
+      "visits": 368754,
+      "updates": 1459,
+      "states": 1459,
+      "hash": "45f9ea622ce1c649abd98256dd5baf75edc533f2f24b714e42f0859b24df2391"
+    },
+    {
+      "n": 500,
+      "indexed": true,
+      "elapsedMs": 65.9715000000001,
+      "visits": 0,
+      "updates": 1459,
+      "states": 1459,
+      "hash": "45f9ea622ce1c649abd98256dd5baf75edc533f2f24b714e42f0859b24df2391"
+    },
+    {
+      "n": 1663,
+      "indexed": false,
+      "elapsedMs": 1161.4716000000003,
+      "visits": 4097326,
+      "updates": 4900,
+      "states": 4900,
+      "hash": "97c7270eac042edaeee006e4e5b0c7a1303819e15f5287f49de56a63410957b9"
+    },
+    {
+      "n": 1663,
+      "indexed": true,
+      "elapsedMs": 156.22019999999975,
+      "visits": 0,
+      "updates": 4900,
+      "states": 4900,
+      "hash": "97c7270eac042edaeee006e4e5b0c7a1303819e15f5287f49de56a63410957b9"
+    }
+  ],
+  "adversarial": {
+    "extraNonRosterAndHistoryStates": 2,
+    "exactHash": "300bd72f53cea4c1f0d68fec44769e383c0c5e5ca87ee9396a1562840e1cbd22",
+    "indexedHash": "300bd72f53cea4c1f0d68fec44769e383c0c5e5ca87ee9396a1562840e1cbd22",
+    "passed": true
+  },
+  "notes": "Same unmodified buildPlayerConsequences invoked with global vs two-club/edition discipline subset. Original ordinal preserved; global health/memberships remain. One ordered pair per load, GC uncontrolled; no C20 or DB operation."
+}

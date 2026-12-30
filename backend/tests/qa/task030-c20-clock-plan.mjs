@@ -47,7 +47,10 @@ const proof={kind:'private C20 clock plan; no execution',scenario,samples,source
   templateSha256:createHash('sha256').update(source).digest('hex'),overlaySha256:createHash('sha256').update(content).digest('hex'),
   projection:'three real QA careers; immutable source, financial API career, separate effect target; not official TASK032 atomicity',
   envRequired:['FUTEBAS_QA_TASK030_PROFILE='+profilePath,'FUTEBAS_TASK029_CLOCK_MANIFEST='+manifestPath,'FUTEBAS_TASK029_CLOCK_OUTPUT=<new JSON>',
+    'FUTEBAS_QA_COMPILED_PROJECTION=1',
     ...(requestedLoad==='native'?['FUTEBAS_TASK029_PROBE_MANIFEST='+profilePath]:[])],
   limits:'gross click includes read/build/applyMany/COMMIT/reread; known measurement overhead is reported, not silently subtracted',
+  compilePreparation:{command:'npx tsc -p backend/tsconfig.qa-match-clock.json',beforeAnyClick:true,includedInClocks:false,
+    runtime:'compiled-node; same opt-in flag and entry as the R4 clock reference',optionalSmokeReceipt:'TASK030_C20_COMPILE_PROOF=<compile receipt JSON>'},
   warmPolicy:'synthetic runner first case is cold and later cases share workers; native runner starts on first click and warms before later cases. No sample is relabeled or discarded.'};
 writeFileSync(proofPath,JSON.stringify(proof,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({scenario,samples,templateUnchanged:true}));

@@ -1,0 +1,135 @@
+{
+  "kind": "read-only preflight before C20 replay5",
+  "rows": [
+    {
+      "scope": {
+        "accountId": "8e1ad541-990b-4fe2-895b-128ee2cd8bf5",
+        "saveId": "90425ef4-35ff-51d8-904e-2ec5fd399090"
+      },
+      "world_date": "2027-07-29",
+      "revision": "58",
+      "health": 0,
+      "assessed_min": null,
+      "assessed_max": null,
+      "discipline": 0,
+      "batches": 0,
+      "commands": 0
+    },
+    {
+      "scope": {
+        "accountId": "0d0648d3-f8f9-48e4-b280-ebf153c13e25",
+        "saveId": "eb9f4b42-eb1c-525b-9e01-3a0beb59dc96"
+      },
+      "world_date": "2027-07-29",
+      "revision": "58",
+      "health": 0,
+      "assessed_min": null,
+      "assessed_max": null,
+      "discipline": 0,
+      "batches": 0,
+      "commands": 0
+    },
+    {
+      "scope": {
+        "accountId": "23abe75b-f5c5-4515-9827-916a88ee8ffc",
+        "saveId": "320cddf5-b867-5430-a809-9b30811abe0a"
+      },
+      "world_date": "2027-07-29",
+      "revision": "58",
+      "health": 0,
+      "assessed_min": null,
+      "assessed_max": null,
+      "discipline": 0,
+      "batches": 0,
+      "commands": 0
+    },
+    {
+      "scope": {
+        "accountId": "54988cd8-723d-4b79-ba7e-118c46c3189e",
+        "saveId": "26cb3192-1c30-5530-98cf-412d9a15d208"
+      },
+      "world_date": "2027-07-29",
+      "revision": "58",
+      "health": 0,
+      "assessed_min": null,
+      "assessed_max": null,
+      "discipline": 0,
+      "batches": 0,
+      "commands": 0
+    },
+    {
+      "scope": {
+        "accountId": "4269b30c-dfb1-45f5-9e42-e9d234611448",
+        "saveId": "fac47fa3-3596-5616-b15d-4e004d835e14"
+      },
+      "world_date": "2027-07-29",
+      "revision": "58",
+      "health": 0,
+      "assessed_min": null,
+      "assessed_max": null,
+      "discipline": 0,
+      "batches": 0,
+      "commands": 0
+    },
+    {
+      "scope": {
+        "accountId": "83593b5c-61e5-411b-ab79-f1af204bd500",
+        "saveId": "7da3177a-3785-5472-97cb-2d87a40f4c52"
+      },
+      "world_date": "2027-07-29",
+      "revision": "59",
+      "health": 10999,
+      "assessed_min": "2027-07-30",
+      "assessed_max": "2027-07-30",
+      "discipline": 1489,
+      "batches": 500,
+      "commands": 1
+    },
+    {
+      "scope": {
+        "accountId": "01b552e6-ff3c-4fd0-a0f0-b22266faae1c",
+        "saveId": "d209541b-2fa1-5eef-9fd4-8b531c6dda60"
+      },
+      "world_date": "2027-07-29",
+      "revision": "59",
+      "health": 11000,
+      "assessed_min": "2027-07-30",
+      "assessed_max": "2027-07-30",
+      "discipline": 1459,
+      "batches": 500,
+      "commands": 1
+    },
+    {
+      "scope": {
+        "accountId": "04ef0563-7dc1-4c47-ae18-790fa4ca3579",
+        "saveId": "d5f71ea3-c37e-5e2e-bcad-d802081bf10b"
+      },
+      "world_date": "2027-07-29",
+      "revision": "59",
+      "health": 11000,
+      "assessed_min": "2027-07-30",
+      "assessed_max": "2027-07-30",
+      "discipline": 1459,
+      "batches": 500,
+      "commands": 1
+    },
+    {
+      "scope": {
+        "accountId": "b3e4df63-0c23-4133-b96f-a4e9b30f1cc4",
+        "saveId": "edd9820a-44e1-5236-bb3a-ad0c826104f6"
+      },
+      "world_date": "2027-07-29",
+      "revision": "59",
+      "health": 11000,
+      "assessed_min": "2027-07-30",
+      "assessed_max": "2027-07-30",
+      "discipline": 1459,
+      "batches": 500,
+      "commands": 1
+    }
+  ],
+  "projection": {
+    "scopes": 0,
+    "published": 0
+  }
+}

@@ -45,3 +45,13 @@ Não executou PostgreSQL, IPC real ou desempenho completo nessa revisão. O diag
 O Sol executou 336 combinações em memória de clube original, override, flag e clubes solicitados, incluindo null, listas vazias e repetidas: nenhuma divergência funcional. A leitura confirmou filtros de catálogo, versão, conta/save, contratos, colunas, ocorrências, ordenação, chosenRows e o caminho snapshot preservados. Checkout limpo, diff check aprovado.
 
 Ressalvou a falta de medição para poucos clubes e subsets contratuais; não executou PostgreSQL. O coordenador pediu essa contraprova, e o desenvolvimento reproduziu regressão real nas consultas pequenas. A correção conserva o plano anterior abaixo de 1.000 clubes únicos sem filtro explícito de ocorrências. O parecer sobre a retirada incondicional não equivale a revisão dessa nova seleção de plano. C20 continua aberto.
+
+## Roteamento: a1e1c53
+
+O Sol confirmou deduplicação nos dois leitores públicos e executou 24 combinações próprias, incluindo 999/1.000 clubes, ocorrências ausentes, vazias e preenchidas e clubes repetidos após deduplicação. Todas escolheram o caminho esperado. Filtros, escopo, parâmetros e ordenação foram mantidos. Sem novo achado no delta, diff check e checkout limpo. Não mediu PostgreSQL nessa rodada nem qualificou C20.
+
+## Validador incremental: 1871dc1
+
+Leitura comparativa sem divergência comprovada nos predicados da 0093: campos, tipos, limites, integralidade, roundtrip de datas, buckets únicos e não futuros, lesão completa e exceções. Conferiu o loop vazio protegido e a assinatura substituída sem DML ou alteração de CHECK. Considerou `search_path=pg_catalog` compatível com os nomes do corpo.
+
+Não executou equivalência, ownership/ACL ou custo do proconfig no PostgreSQL. Pediu contraprova da função pública efetivamente instalada, com configuração real e casos extremos. O QA executou onze casos independentes, incluindo escala de 4.096 casas além da precisão JavaScript, JSON/SQL null, parse inválido, buckets e datas, com zero divergências contra a referência literal 0090. O smoke5 mediu escrita persistente real com a 0093, mas o total de 3.560,475 ms continuou acima do teto. Microperfil TEMP não foi tratado como ganho total de produto.

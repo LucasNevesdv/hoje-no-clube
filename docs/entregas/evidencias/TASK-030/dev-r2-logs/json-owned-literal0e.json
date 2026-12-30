@@ -1,0 +1,25 @@
+{
+  "proofs": [
+    {
+      "model": 1,
+      "players": 72,
+      "literalBaseline": "0e045dd",
+      "preparedEqual": true,
+      "teamsEqual": true,
+      "digest": "d84ccff3eace8466c080716fdd04538606b782beaa67a433dcd9b1de262c9afe",
+      "nominalEqual": true,
+      "clubCertified": true
+    },
+    {
+      "model": 2,
+      "players": 72,
+      "literalBaseline": "0e045dd",
+      "preparedEqual": true,
+      "teamsEqual": true,
+      "digest": "7b1acaf49213e3613f720b5805e5ed73243c92f1cfb605a07910889f07eede3a",
+      "nominalEqual": true,
+      "clubCertified": true
+    }
+  ],
+  "kind": "Functional PostgreSQL proof, no performance benchmark, own test careers only"
+}

@@ -2,6 +2,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { isOwnedJson } from "../../src/shared/owned-json.js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Pool } from "pg";
 import { createPostgresPool } from "../../src/modules/save-context/infrastructure/postgres/database-pool.js";
@@ -630,12 +631,24 @@ describe.each([0, 1])("TASK030 persisted consequences storage model %i", modelIn
     const metadata = await new PostgresWorldStateReader({ query: (sql, values) => { queries.push(sql); return executor.query(sql, values); } }).getContractMembershipData(scope, clubIds);
     expect(queries.join("\n")).not.toMatch(/save_player_health|save_player_discipline|p\.attributes|p\.overall_by_position|p\.initial_state|base_state->'initialState'/);
     const sport = await reader.getMatchPreparationData(scope, clubIds);
+    for (const club of sport.clubs.values()) {
+      expect(isOwnedJson(club)).toBe(true); expect(isOwnedJson(club.players)).toBe(true);
+      for (const player of club.players) { expect(isOwnedJson(player)).toBe(true); expect(Object.isFrozen(player)).toBe(true); }
+    }
     const snapshot = await new PostgresPlayerConsequenceStore(runtime).readMany(scope, { personIds: [], clubIds });
     const converted = fromPreparedRoster(sport);
     const normalized = (value: typeof snapshot) => ({ ...value, discipline: [...value.discipline].sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b))) });
     expect(normalized(converted)).toEqual(normalized(snapshot));
+    // Only the sporting club graph is certified; provenance maps/raw canonical records stay outside that boundary.
+    const clubGraph = JSON.stringify([...sport.clubs]);
+    const rawSource = [...sport.consequenceSourceMap!.values()].find(source => source.health !== undefined && source.health !== null);
+    expect(rawSource).toBeDefined();
+    const rawHealth = rawSource!.health as { conditionBps: number };
+    rawHealth.conditionBps = rawHealth.conditionBps === 0 ? 1 : 0;
+    expect(JSON.stringify([...sport.clubs])).toBe(clubGraph);
     expect(sport.consequenceSourceMap!.size).toBe([...sport.clubs.values()].reduce((sum, club) => sum + club.players.length, 0));
     const publicRoster = await reader.getRoster(scope, tacticsClub);
+    expect(isOwnedJson(publicRoster.players[0])).toBe(false);
     expect(publicRoster).not.toHaveProperty("consequenceSourceMap");
     expect(publicRoster.players.every(player => !Object.hasOwn(player, "consequenceSourceMap"))).toBe(true);
     expect(metadata.origin).toEqual(sport.origin);

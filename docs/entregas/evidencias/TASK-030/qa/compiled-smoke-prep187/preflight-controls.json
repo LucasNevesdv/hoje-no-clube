@@ -1,0 +1,24 @@
+{
+  "tests": [
+    {
+      "id": "compiled entry missing rejected before profile/git/output",
+      "expectedFailure": true,
+      "exitCode": 1,
+      "noOutputArtifacts": true
+    },
+    {
+      "id": "compiled artifacts and receipt validate before missing profile",
+      "expectedFailure": true,
+      "exitCode": 1,
+      "noOutputArtifacts": true
+    },
+    {
+      "id": "default TSX path remains available without compiled flag",
+      "expectedFailure": true,
+      "exitCode": 1,
+      "noOutputArtifacts": true
+    }
+  ],
+  "simulationExecuted": false,
+  "dbOpenedBySmoke": false
+}
