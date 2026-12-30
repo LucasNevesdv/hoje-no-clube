@@ -1,0 +1,3421 @@
+{
+  "comparison": {
+    "candidate": "3ed9200adbc0c3209fab4365c010afdfee93d9f6",
+    "comparison": "b786833d4a7ac9dd17b3f8c627edc5005d89776d",
+    "summary": {
+      "minimumMs": 990.0999999046326,
+      "medianMs": 1163.2000000476837,
+      "maximumMs": 1275.2999999523163,
+      "over1500": 0,
+      "coldTimes": [
+        1164.7999999523163,
+        1144.7999999523163
+      ],
+      "minimumMarginMs": 224.70000004768372
+    },
+    "pairs": [
+      {
+        "group": "a",
+        "seed": 1,
+        "beforeCold": true,
+        "currentCold": true,
+        "prior": {
+          "totalMs": 1548.3000000715256,
+          "centralMs": 1548.3000000715256,
+          "sportsMs": 701.7000000476837,
+          "queueMs": 12,
+          "transactionMs": 1400.7284999999974,
+          "readMs": 290.4206000000013,
+          "calculationMs": 155.76499999999942,
+          "writeMs": 831.7804000000033,
+          "commitMs": 81.9256000000023,
+          "postingMs": 439.615600000001,
+          "postingSqlMs": 437.5633999999991,
+          "postingSerializationMs": 1.905800000000454,
+          "openingMs": 153.45880000000034,
+          "queries": 14,
+          "postingRows": 3325,
+          "bytes": 3252810
+        },
+        "candidate": {
+          "totalMs": 1164.7999999523163,
+          "centralMs": 1164.7999999523163,
+          "sportsMs": 527.1000000238419,
+          "queueMs": 14,
+          "transactionMs": 1003.5995000000003,
+          "readMs": 281.64949999999953,
+          "calculationMs": 198.7967000000026,
+          "writeMs": 415.4307000000008,
+          "commitMs": 71.88950000000114,
+          "postingMs": 185.11819999999716,
+          "postingSqlMs": 183.1854999999996,
+          "postingSerializationMs": 1.7413999999989755,
+          "openingMs": 75.70960000000196,
+          "queries": 14,
+          "postingRows": 3325,
+          "bytes": 1351476
+        },
+        "totalDeltaMs": -383.5000001192093,
+        "postingSqlDeltaMs": -254.3778999999995,
+        "requests": [
+          {
+            "route": "/world-time/continue",
+            "method": "POST",
+            "startMs": 0.7000000476837158,
+            "durationMs": 20.799999952316284
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 23,
+            "durationMs": 26.5
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 51.10000002384186,
+            "durationMs": 21.899999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 181,
+            "durationMs": 18.799999952316284
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 310.39999997615814,
+            "durationMs": 18
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 430.7999999523163,
+            "durationMs": 19.300000071525574
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 561,
+            "durationMs": 17.700000047683716
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 680.2000000476837,
+            "durationMs": 16.59999990463257
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 798.7000000476837,
+            "durationMs": 17.399999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 925.1000000238419,
+            "durationMs": 16.799999952316284
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 1047.6000000238419,
+            "durationMs": 15.299999952316284
+          }
+        ]
+      },
+      {
+        "group": "a",
+        "seed": 2,
+        "beforeCold": false,
+        "currentCold": false,
+        "prior": {
+          "totalMs": 1010.5,
+          "centralMs": 1010.5,
+          "sportsMs": 246.89999997615814,
+          "queueMs": 12,
+          "transactionMs": 812.046699999999,
+          "readMs": 214.29179999999906,
+          "calculationMs": 129.10719999999856,
+          "writeMs": 373.1664000000019,
+          "commitMs": 63.53570000000036,
+          "postingMs": 167.8833999999988,
+          "postingSqlMs": 165.51280000000042,
+          "postingSerializationMs": 2.285200000002078,
+          "openingMs": 79.6639000000032,
+          "queries": 14,
+          "postingRows": 3325,
+          "bytes": 3252810
+        },
+        "candidate": {
+          "totalMs": 990.0999999046326,
+          "centralMs": 990.0999999046326,
+          "sportsMs": 245.89999997615814,
+          "queueMs": 12,
+          "transactionMs": 806.2274999999972,
+          "readMs": 210.29190000000017,
+          "calculationMs": 126.19280000000072,
+          "writeMs": 368.97550000000047,
+          "commitMs": 68.5077999999994,
+          "postingMs": 178.66439999999784,
+          "postingSqlMs": 176.9200000000019,
+          "postingSerializationMs": 1.6517000000021653,
+          "openingMs": 75.5648000000001,
+          "queries": 14,
+          "postingRows": 3325,
+          "bytes": 1351476
+        },
+        "totalDeltaMs": -20.40000009536743,
+        "postingSqlDeltaMs": 11.407200000001467,
+        "requests": [
+          {
+            "route": "/world-time/continue",
+            "method": "POST",
+            "startMs": 0.3999999761581421,
+            "durationMs": 19.899999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 22,
+            "durationMs": 23.09999990463257
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 46.89999997615814,
+            "durationMs": 20.299999952316284
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 178.69999992847443,
+            "durationMs": 15.899999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 297.89999997615814,
+            "durationMs": 15.299999952316284
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 414.39999997615814,
+            "durationMs": 16.399999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 534.6999999284744,
+            "durationMs": 16
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 659.5999999046326,
+            "durationMs": 18
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 780.7999999523163,
+            "durationMs": 14.899999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 897.5,
+            "durationMs": 16.399999976158142
+          }
+        ]
+      },
+      {
+        "group": "b",
+        "seed": 3,
+        "beforeCold": false,
+        "currentCold": true,
+        "prior": {
+          "totalMs": 1127.2999999523163,
+          "centralMs": 1127.2999999523163,
+          "sportsMs": 257.10000002384186,
+          "queueMs": 18,
+          "transactionMs": 915.1070999999974,
+          "readMs": 198.26290000000154,
+          "calculationMs": 134.3143999999993,
+          "writeMs": 487.10839999999735,
+          "commitMs": 66.52169999999751,
+          "postingMs": 220.18150000000242,
+          "postingSqlMs": 218.0676999999996,
+          "postingSerializationMs": 2.0231000000021595,
+          "openingMs": 120.6987999999983,
+          "queries": 14,
+          "postingRows": 3325,
+          "bytes": 3252810
+        },
+        "candidate": {
+          "totalMs": 1144.7999999523163,
+          "centralMs": 1144.7999999523163,
+          "sportsMs": 503.5,
+          "queueMs": 17,
+          "transactionMs": 946.1251999999995,
+          "readMs": 256.22879999999986,
+          "calculationMs": 193.84239999999954,
+          "writeMs": 381.28180000000066,
+          "commitMs": 82.30590000000029,
+          "postingMs": 167.16269999999986,
+          "postingSqlMs": 165.29509999999937,
+          "postingSerializationMs": 1.7076999999999316,
+          "openingMs": 91.57240000000002,
+          "queries": 14,
+          "postingRows": 3325,
+          "bytes": 1351476
+        },
+        "totalDeltaMs": 17.5,
+        "postingSqlDeltaMs": -52.77260000000024,
+        "requests": [
+          {
+            "route": "/world-time/continue",
+            "method": "POST",
+            "startMs": 0.5,
+            "durationMs": 21.700000047683716
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 23.600000023841858,
+            "durationMs": 27
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 52.10000002384186,
+            "durationMs": 21.699999928474426
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 179.70000004768372,
+            "durationMs": 20.899999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 309.89999997615814,
+            "durationMs": 18.5
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 429.7999999523163,
+            "durationMs": 19.700000047683716
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 554.7000000476837,
+            "durationMs": 15.899999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 679.2999999523163,
+            "durationMs": 17.100000023841858
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 806.7000000476837,
+            "durationMs": 16.899999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 929.2000000476837,
+            "durationMs": 15.599999904632568
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 1046,
+            "durationMs": 18.100000023841858
+          }
+        ]
+      },
+      {
+        "group": "b",
+        "seed": 4,
+        "beforeCold": false,
+        "currentCold": false,
+        "prior": {
+          "totalMs": 905.6000000238419,
+          "centralMs": 905.6000000238419,
+          "sportsMs": 243.69999992847443,
+          "queueMs": 20,
+          "transactionMs": 753.1959999999999,
+          "readMs": 200.34130000000005,
+          "calculationMs": 120.79429999999775,
+          "writeMs": 344.73769999999786,
+          "commitMs": 59.268199999998615,
+          "postingMs": 170.85529999999926,
+          "postingSqlMs": 169.3179999999993,
+          "postingSerializationMs": 1.3850000000020373,
+          "openingMs": 73.7313000000031,
+          "queries": 14,
+          "postingRows": 3325,
+          "bytes": 3252810
+        },
+        "candidate": {
+          "totalMs": 1275.2999999523163,
+          "centralMs": 1275.2999999523163,
+          "sportsMs": 247.59999990463257,
+          "queueMs": 7,
+          "transactionMs": 1038.0789000000004,
+          "readMs": 217.3129000000008,
+          "calculationMs": 168.03169999999955,
+          "writeMs": 552.6905000000006,
+          "commitMs": 65.83089999999902,
+          "postingMs": 292.89230000000134,
+          "postingSqlMs": 290.3197999999993,
+          "postingSerializationMs": 2.4243999999998778,
+          "openingMs": 111.90940000000046,
+          "queries": 14,
+          "postingRows": 3325,
+          "bytes": 1351476
+        },
+        "totalDeltaMs": 369.6999999284744,
+        "postingSqlDeltaMs": 121.0018,
+        "requests": [
+          {
+            "route": "/world-time/continue",
+            "method": "POST",
+            "startMs": 0.3999999761581421,
+            "durationMs": 22.100000023841858
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 24,
+            "durationMs": 23.399999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 49.199999928474426,
+            "durationMs": 20.600000023841858
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 181.79999995231628,
+            "durationMs": 21.299999952316284
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 307.1999999284744,
+            "durationMs": 16.300000071525574
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 430.59999990463257,
+            "durationMs": 18.100000023841858
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 557.2999999523163,
+            "durationMs": 17.600000023841858
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 680.6999999284744,
+            "durationMs": 16.300000071525574
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 806.6999999284744,
+            "durationMs": 17.600000023841858
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 931.0999999046326,
+            "durationMs": 17.700000047683716
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 1057,
+            "durationMs": 16.5
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 1181,
+            "durationMs": 13.5
+          }
+        ]
+      },
+      {
+        "group": "b",
+        "seed": 5,
+        "beforeCold": false,
+        "currentCold": false,
+        "prior": {
+          "totalMs": 894.5,
+          "centralMs": 894.5,
+          "sportsMs": 241.20000004768372,
+          "queueMs": 10,
+          "transactionMs": 744.6777000000002,
+          "readMs": 201.13840000000346,
+          "calculationMs": 105.45349999999598,
+          "writeMs": 345.7115000000049,
+          "commitMs": 60.52580000000307,
+          "postingMs": 165.46190000000206,
+          "postingSqlMs": 163.51150000000052,
+          "postingSerializationMs": 1.738100000002305,
+          "openingMs": 79.79460000000108,
+          "queries": 14,
+          "postingRows": 3325,
+          "bytes": 3252810
+        },
+        "candidate": {
+          "totalMs": 1163.2000000476837,
+          "centralMs": 1163.2000000476837,
+          "sportsMs": 255.39999997615814,
+          "queueMs": 8,
+          "transactionMs": 953.0116999999991,
+          "readMs": 220.6882000000005,
+          "calculationMs": 181.32330000000002,
+          "writeMs": 430.83929999999964,
+          "commitMs": 85.52279999999882,
+          "postingMs": 161.23409999999967,
+          "postingSqlMs": 159.10800000000017,
+          "postingSerializationMs": 2.018100000001141,
+          "openingMs": 132.11419999999998,
+          "queries": 14,
+          "postingRows": 3325,
+          "bytes": 1351476
+        },
+        "totalDeltaMs": 268.7000000476837,
+        "postingSqlDeltaMs": -4.403500000000349,
+        "requests": [
+          {
+            "route": "/world-time/continue",
+            "method": "POST",
+            "startMs": 0.30000007152557373,
+            "durationMs": 20
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 21.700000047683716,
+            "durationMs": 25.5
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 48.700000047683716,
+            "durationMs": 20.899999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 182.10000002384186,
+            "durationMs": 24.700000047683716
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 309.10000002384186,
+            "durationMs": 15.100000023841858
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 431.2000000476837,
+            "durationMs": 15.799999952316284
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 557.7000000476837,
+            "durationMs": 15.899999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 680.1000000238419,
+            "durationMs": 19
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 813.7000000476837,
+            "durationMs": 16.199999928474426
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 944.3000000715256,
+            "durationMs": 16.399999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 1064.1000000238419,
+            "durationMs": 13.200000047683716
+          }
+        ]
+      }
+    ],
+    "audits": [
+      {
+        "mode": "capture",
+        "comparison": {
+          "date": "2027-08-01",
+          "trials": 5,
+          "clubs": 16630,
+          "identical": true,
+          "digest": "fa291ab0aef704f19191b3ad94e17772826ab558b32b6ae0361a48d1460285e3"
+        }
+      },
+      {
+        "mode": "receipt-capture",
+        "comparison": {
+          "date": "2027-08-01",
+          "trials": 5,
+          "receipts": [
+            637,
+            637,
+            637,
+            637,
+            637
+          ],
+          "identical": true,
+          "digest": "8f17ed23ba3340f947b8f3d68ed4fb9d2450604966e2fb82d020d7e7e389b316"
+        }
+      },
+      {
+        "mode": "opening-capture",
+        "comparison": {
+          "date": "2027-08-01",
+          "trials": 5,
+          "openings": [
+            3326,
+            3326,
+            3326,
+            3326,
+            3326
+          ],
+          "identical": true,
+          "digest": "91fe0408ba93f97539f0f4dbca3b30679d93a491f7b881e64349b8ae768dd33b"
+        }
+      }
+    ]
+  },
+  "A": {
+    "head": "3ed9200adbc0c3209fab4365c010afdfee93d9f6",
+    "source": "r4-3ed9200-postings-a",
+    "port": 55458,
+    "catalog": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+    "chromium": "Playwright chromium",
+    "http5xx": 0,
+    "samples": [
+      {
+        "trial": 1,
+        "date": "2027-07-30",
+        "maxMs": 1500,
+        "kind": "ordinary",
+        "load": null,
+        "worldTimeRequests": [
+          {
+            "route": "/world-time/continue",
+            "method": "POST",
+            "startMs": 1,
+            "durationMs": 48.699999928474426
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 51.199999928474426,
+            "durationMs": 19.800000071525574
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 72.10000002384186,
+            "durationMs": 17.199999928474426
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 192.89999997615814,
+            "durationMs": 14.799999952316284
+          }
+        ],
+        "status": 202,
+        "acceptedMs": 49.699999928474426,
+        "usefulMs": 276.60000002384186,
+        "fullMs": 316.1999999284744,
+        "combinedMs": null,
+        "worldReadyMs": null,
+        "initializationMs": null,
+        "startedProbeOnClick": false,
+        "marginTo1500Ms": 1183.8000000715256,
+        "exceeded": false,
+        "exceededFinancialReference": false,
+        "display": {
+          "date": "2027-07-30",
+          "revision": "60",
+          "cashCents": "18442900000"
+        },
+        "endToEndMs": 316.1999999284744,
+        "apiRequestMs": 42.46180000000095,
+        "requestToClaimStartMs": 53,
+        "apiToClaimStartMs": 10,
+        "apiToTransactionStartMs": 12,
+        "queue": {
+          "listenerReady": true,
+          "notifications": [
+            {
+              "afterApiMs": -1,
+              "busy": false
+            }
+          ],
+          "phasesDuringWait": [
+            {
+              "phase": "worker.initialization",
+              "overlapMs": 3
+            }
+          ]
+        },
+        "browserAcceptedToCentralMs": 266.5,
+        "claimMs": 1.7871000000013737,
+        "transactionMs": 71.3686000000016,
+        "commitMs": 0.9261000000005879,
+        "readMs": 0,
+        "calculationMs": 0,
+        "writeMs": 0,
+        "instrumentedNonOverlappingMs": 0,
+        "transactionResidualMs": 70.44250000000102,
+        "readStages": {},
+        "calculationStages": {},
+        "writeStages": {}
+      },
+      {
+        "trial": 1,
+        "date": "2027-07-31",
+        "maxMs": 5000,
+        "kind": "finance",
+        "load": "qa-finance-overlap",
+        "worldTimeRequests": [
+          {
+            "route": "/world-time/continue",
+            "method": "POST",
+            "startMs": 0.7000000476837158,
+            "durationMs": 20.799999952316284
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 23,
+            "durationMs": 26.5
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 51.10000002384186,
+            "durationMs": 21.899999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 181,
+            "durationMs": 18.799999952316284
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 310.39999997615814,
+            "durationMs": 18
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 430.7999999523163,
+            "durationMs": 19.300000071525574
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 561,
+            "durationMs": 17.700000047683716
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 680.2000000476837,
+            "durationMs": 16.59999990463257
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 798.7000000476837,
+            "durationMs": 17.399999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 925.1000000238419,
+            "durationMs": 16.799999952316284
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 1047.6000000238419,
+            "durationMs": 15.299999952316284
+          }
+        ],
+        "status": 202,
+        "acceptedMs": 21.5,
+        "usefulMs": 1133,
+        "fullMs": 1164.7999999523163,
+        "combinedMs": 1164.7999999523163,
+        "worldReadyMs": 527.1000000238419,
+        "projection": {
+          "type": "done",
+          "method": "values",
+          "source": "official_read_only",
+          "date": "2027-08-01",
+          "startup": {
+            "importsFinishedMs": 133.4872,
+            "identityFinishedMs": 193.1019,
+            "schemaFinishedMs": 205.3709,
+            "firstReadyMs": 256.0415
+          },
+          "bindingReadyMs": 105.59820000000002,
+          "manifestReadyMs": 126.9488,
+          "preparationMs": 86.7278,
+          "durableMs": 230.73520000000002,
+          "readyMs": 233.87330000000003,
+          "rereadMs": 2.301899999999989,
+          "validationMs": 0,
+          "workerValidationMs": 1.747600000000034,
+          "verificationMs": 1.5205000000000268,
+          "witnessedBlocks": 2,
+          "fallbackBlocks": 0,
+          "rosterValidation": {
+            "submitted": 2,
+            "digest": 0,
+            "replay": 0
+          },
+          "preparationQueries": 13,
+          "revalidationMs": 7.281999999999982,
+          "revalidationQueries": 6,
+          "games": 10,
+          "clubs": 20,
+          "pending": 0,
+          "events": 0,
+          "bytes": 2240,
+          "timeline": {
+            "matches": 0,
+            "events": 0,
+            "bytes": 0
+          },
+          "aggregate": {
+            "matches": 10,
+            "facts": 34,
+            "bytes": 2240,
+            "goals": 34,
+            "cards": 0,
+            "injuries": 0
+          },
+          "digest": "0497ef5d9f3b209a8230b70f99b7d21ad317417c42dcc3c66c64ee398314ee6b",
+          "transportBytes": 4328,
+          "walBytes": 65752,
+          "peakRss": 122155008,
+          "blockSize": 8,
+          "writerConcurrency": 1,
+          "firstWriteMs": 195.43779999999998,
+          "workerPreparationMs": 43.90489999999983,
+          "workerSimulationMs": 17.90310000000011,
+          "workerPackingMs": 0.3219000000000847,
+          "queueMs": 5.471799999999973,
+          "publishMs": 6.4202999999999975,
+          "publishCommitMs": 0.6292000000000257
+        },
+        "initializationMs": 289.80319999999983,
+        "startedProbeOnClick": true,
+        "projectionSeedIndex": 1,
+        "projectionRuntime": "compiled-node",
+        "marginTo1500Ms": 335.2000000476837,
+        "exceeded": false,
+        "exceededFinancialReference": false,
+        "display": {
+          "date": "2027-07-31",
+          "revision": "699",
+          "cashCents": "19522865000"
+        },
+        "endToEndMs": 1164.7999999523163,
+        "apiRequestMs": 16.715400000000955,
+        "requestToClaimStartMs": 29,
+        "apiToClaimStartMs": 13,
+        "apiToTransactionStartMs": 14,
+        "queue": {
+          "listenerReady": true,
+          "notifications": [
+            {
+              "afterApiMs": 0,
+              "busy": false
+            }
+          ],
+          "phasesDuringWait": [
+            {
+              "phase": "worker.initialization",
+              "overlapMs": 5
+            }
+          ]
+        },
+        "browserAcceptedToCentralMs": 1143.2999999523163,
+        "claimMs": 1.3125,
+        "transactionMs": 1003.5995000000003,
+        "commitMs": 71.88950000000114,
+        "readMs": 281.64949999999953,
+        "calculationMs": 198.7967000000026,
+        "writeMs": 415.4307000000008,
+        "instrumentedNonOverlappingMs": 895.8769000000029,
+        "transactionResidualMs": 35.83309999999619,
+        "readStages": {
+          "controlHistoryMs": 2.9754999999968277,
+          "originEventsMs": 0.5768000000025495,
+          "originReceiptsMs": 0.4694999999992433,
+          "progressMs": 0.6090000000003783,
+          "aiPayrollPreparationManifestMs": 2.3096000000005006,
+          "catalogClubsMs": 40.69920000000275,
+          "salaryOriginIndexMs": 5.023199999999633,
+          "revenueOriginIndexMs": 1.6605999999992491,
+          "catalogSalarySummaryMs": 25.15100000000166,
+          "recurringContractsMs": 70.90499999999884,
+          "recurringCandidateMs": 96.35610000000088,
+          "aiGroupKeysMs": 1.0090999999993073,
+          "aiRevenueGroupKeysMs": 2.2333999999973457,
+          "materializedOriginsMs": 0.055099999997764826,
+          "existingReceiptsMs": 5.14890000000014,
+          "balancesMs": 20.620200000001205,
+          "openAlertsMs": 0.6495999999970081,
+          "dueObligationsMs": 0.8730000000032305,
+          "overduePayablesMs": 0.45720000000073924,
+          "aiCompactOutstandingMs": 0.908899999998539
+        },
+        "calculationStages": {
+          "recurringPlanMs": 6.9914000000026135,
+          "obligationReceiptsEventsMs": 64.01590000000215,
+          "newDueMapMs": 12.74659999999858,
+          "dueSelectionMs": 45.23489999999947,
+          "alertPlanMs": 5.521199999999226,
+          "dueReceiptsEventsMs": 42.57879999999932
+        },
+        "writeStages": {
+          "openingsMs": 75.70960000000196,
+          "openingsMsSerializationMs": 0,
+          "openingsMsSqlMs": 74.08300000000236,
+          "openingsMsOtherMs": 1.6265999999995984,
+          "receiptsMs": 67.56559999999808,
+          "receiptsMsSerializationMs": 7.816100000000006,
+          "receiptsMsSqlMs": 59.53529999999955,
+          "receiptsMsOtherMs": 0.21419999999852735,
+          "eventsMs": 22.048500000000786,
+          "eventsMsSerializationMs": 0,
+          "eventsMsSqlMs": 19.470000000001164,
+          "eventsMsOtherMs": 2.5784999999996217,
+          "outboxMs": 10.258800000003248,
+          "outboxMsSerializationMs": 0,
+          "outboxMsSqlMs": 10.056300000000192,
+          "outboxMsOtherMs": 0.2025000000030559,
+          "aiDailyPostingsMs": 185.11819999999716,
+          "aiDailyPostingsMsSerializationMs": 1.7413999999989755,
+          "aiDailyPostingsMsSqlMs": 183.1854999999996,
+          "aiDailyPostingsMsOtherMs": 0.19129999999859137,
+          "aiLateSettlementsMs": 0.01780000000144355,
+          "aiLateSettlementsMsSerializationMs": 0,
+          "aiLateSettlementsMsSqlMs": 0,
+          "aiLateSettlementsMsOtherMs": 0.01780000000144355,
+          "transactionsMs": 18.07259999999951,
+          "transactionsMsSerializationMs": 0,
+          "transactionsMsSqlMs": 17.81489999999758,
+          "transactionsMsOtherMs": 0.2577000000019325,
+          "entriesMs": 13.166000000001077,
+          "entriesMsSerializationMs": 0,
+          "entriesMsSqlMs": 12.875200000002224,
+          "entriesMsOtherMs": 0.2907999999988533,
+          "aiGroupHeadersMs": 0.016200000001845183,
+          "aiGroupHeadersMsSerializationMs": 0,
+          "aiGroupHeadersMsSqlMs": 0,
+          "aiGroupHeadersMsOtherMs": 0.016200000001845183,
+          "aiGroupDetailsMs": 0.007299999997485429,
+          "aiGroupDetailsMsSerializationMs": 0,
+          "aiGroupDetailsMsSqlMs": 0,
+          "aiGroupDetailsMsOtherMs": 0.007299999997485429,
+          "aiRevenueGroupHeadersMs": 0.0027000000009138603,
+          "aiRevenueGroupHeadersMsSerializationMs": 0,
+          "aiRevenueGroupHeadersMsSqlMs": 0,
+          "aiRevenueGroupHeadersMsOtherMs": 0.0027000000009138603,
+          "aiRevenueGroupDetailsMs": 0.0027000000009138603,
+          "aiRevenueGroupDetailsMsSerializationMs": 0,
+          "aiRevenueGroupDetailsMsSqlMs": 0,
+          "aiRevenueGroupDetailsMsOtherMs": 0.0027000000009138603,
+          "obligationInsertsMs": 21.166399999998248,
+          "obligationInsertsMsSerializationMs": 0.16649999999935972,
+          "obligationInsertsMsSqlMs": 20.740399999998772,
+          "obligationInsertsMsOtherMs": 0.2595000000001164,
+          "aiPayrollPostingMs": 0.0020000000004074536,
+          "aiPayrollPostingMsSerializationMs": 0,
+          "aiPayrollPostingMsSqlMs": 0,
+          "aiPayrollPostingMsOtherMs": 0.0020000000004074536,
+          "existingSettlementUpdatesMs": 0.008300000001327135,
+          "existingSettlementUpdatesMsSerializationMs": 0,
+          "existingSettlementUpdatesMsSqlMs": 0,
+          "existingSettlementUpdatesMsOtherMs": 0.008300000001327135,
+          "existingOverdueUpdatesMs": 0.003400000001420267,
+          "existingOverdueUpdatesMsSerializationMs": 0,
+          "existingOverdueUpdatesMsSqlMs": 0,
+          "existingOverdueUpdatesMsOtherMs": 0.003400000001420267,
+          "alertsMs": 0.16420000000289292,
+          "alertsMsSerializationMs": 0,
+          "alertsMsSqlMs": 0,
+          "alertsMsOtherMs": 0.16420000000289292,
+          "progressAndRevisionMs": 1.4291999999986729,
+          "progressAndRevisionMsSerializationMs": 0,
+          "progressAndRevisionMsSqlMs": 1.3597000000008848,
+          "progressAndRevisionMsOtherMs": 0.06949999999778811,
+          "diagnostics.openingCandidates.rows": 3326,
+          "diagnostics.openingCandidates.chunks": 1,
+          "diagnostics.openingWrites.rows": 3326,
+          "diagnostics.openingWrites.chunks": 1,
+          "diagnostics.openingRowsInserted.rows": 3326,
+          "diagnostics.receipts.rows": 637,
+          "diagnostics.receipts.chunks": 1,
+          "diagnostics.receipts.csvUtf8Bytes": 1894963,
+          "diagnostics.events.rows": 497,
+          "diagnostics.events.chunks": 1,
+          "diagnostics.outbox.rows": 497,
+          "diagnostics.outbox.chunks": 1,
+          "diagnostics.aiDailyPostings.rows": 3325,
+          "diagnostics.aiDailyPostings.chunks": 1,
+          "diagnostics.aiLateSettlements.rows": 0,
+          "diagnostics.aiLateSettlements.chunks": 0,
+          "diagnostics.transactions.rows": 40,
+          "diagnostics.transactions.chunks": 1,
+          "diagnostics.entries.rows": 80,
+          "diagnostics.entries.chunks": 1,
+          "diagnostics.payrollGroups.rows": 0,
+          "diagnostics.payrollGroups.chunks": 0,
+          "diagnostics.payrollDetails.rows": 0,
+          "diagnostics.payrollDetails.chunks": 0,
+          "diagnostics.revenueGroups.rows": 0,
+          "diagnostics.revenueGroups.chunks": 0,
+          "diagnostics.revenueDetails.rows": 0,
+          "diagnostics.revenueDetails.chunks": 0,
+          "diagnostics.obligations.rows": 40,
+          "diagnostics.obligations.chunks": 1,
+          "diagnostics.settlementUpdates.rows": 0,
+          "diagnostics.settlementUpdates.chunks": 0,
+          "diagnostics.overdueUpdates.rows": 0,
+          "diagnostics.overdueUpdates.chunks": 0,
+          "diagnostics.alertActions.rows": 0,
+          "diagnostics.alertActions.upsertChunks": 0,
+          "diagnostics.alertActions.clearQueries": 0,
+          "diagnostics.writerQueries": 14,
+          "diagnostics.serializedJsonUtf8Bytes": 1351476
+        }
+      },
+      {
+        "trial": 1,
+        "date": "2027-08-01",
+        "reloadAfter": true,
+        "maxMs": 1500,
+        "kind": "rollover",
+        "load": "native-rollover",
+        "worldTimeRequests": [
+          {
+            "route": "/world-time/continue",
+            "method": "POST",
+            "startMs": 0.40000009536743164,
+            "durationMs": 26.09999990463257
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 28.300000071525574,
+            "durationMs": 32
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 62.10000002384186,
+            "durationMs": 24.399999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 196.40000009536743,
+            "durationMs": 17.399999976158142
+          }
+        ],
+        "status": 202,
+        "acceptedMs": 26.5,
+        "usefulMs": 282.10000002384186,
+        "fullMs": 314.7000000476837,
+        "combinedMs": 514.3000000715256,
+        "worldReadyMs": 514.3000000715256,
+        "projection": {
+          "type": "done",
+          "method": "values",
+          "source": "official_read_only",
+          "date": "2027-08-01",
+          "startup": {
+            "importsFinishedMs": 140.5821,
+            "identityFinishedMs": 199.7106,
+            "schemaFinishedMs": 210.1798,
+            "firstReadyMs": 255.2927
+          },
+          "bindingReadyMs": 114.49549999999999,
+          "manifestReadyMs": 133.14660000000003,
+          "preparationMs": 95.9142,
+          "durableMs": 224.18290000000002,
+          "readyMs": 226.88620000000003,
+          "rereadMs": 1.8741999999999734,
+          "validationMs": 0,
+          "workerValidationMs": 1.5283000000001152,
+          "verificationMs": 1.4974000000000842,
+          "witnessedBlocks": 2,
+          "fallbackBlocks": 0,
+          "rosterValidation": {
+            "submitted": 2,
+            "digest": 0,
+            "replay": 0
+          },
+          "preparationQueries": 13,
+          "revalidationMs": 4.872099999999989,
+          "revalidationQueries": 6,
+          "games": 10,
+          "clubs": 20,
+          "pending": 0,
+          "events": 0,
+          "bytes": 2240,
+          "timeline": {
+            "matches": 0,
+            "events": 0,
+            "bytes": 0
+          },
+          "aggregate": {
+            "matches": 10,
+            "facts": 34,
+            "bytes": 2240,
+            "goals": 34,
+            "cards": 0,
+            "injuries": 0
+          },
+          "digest": "0497ef5d9f3b209a8230b70f99b7d21ad317417c42dcc3c66c64ee398314ee6b",
+          "transportBytes": 4328,
+          "walBytes": 37544,
+          "peakRss": 123539456,
+          "blockSize": 8,
+          "writerConcurrency": 1,
+          "firstWriteMs": 195.30310000000003,
+          "workerPreparationMs": 42.97819999999996,
+          "workerSimulationMs": 17.958399999999926,
+          "workerPackingMs": 0.3086999999999307,
+          "queueMs": 4.63839999999999,
+          "publishMs": 5.098000000000013,
+          "publishCommitMs": 0.3657999999999788
+        },
+        "initializationMs": 284.9364999999998,
+        "startedProbeOnClick": true,
+        "projectionSeedIndex": 1,
+        "projectionRuntime": "compiled-node",
+        "marginTo1500Ms": 985.6999999284744,
+        "exceeded": false,
+        "exceededFinancialReference": false,
+        "display": {
+          "date": "2027-08-01",
+          "revision": "701",
+          "cashCents": "19522865000"
+        },
+        "endToEndMs": 514.3000000715256,
+        "apiRequestMs": 21.935499999999593,
+        "requestToClaimStartMs": 30,
+        "apiToClaimStartMs": 8,
+        "apiToTransactionStartMs": 10,
+        "queue": {
+          "listenerReady": true,
+          "notifications": [
+            {
+              "afterApiMs": -1,
+              "busy": false
+            }
+          ],
+          "phasesDuringWait": [
+            {
+              "phase": "worker.initialization",
+              "overlapMs": 6
+            }
+          ]
+        },
+        "browserAcceptedToCentralMs": 288.2000000476837,
+        "claimMs": 1.4831000000012864,
+        "transactionMs": 45.95759999999791,
+        "commitMs": 1.2043000000012398,
+        "readMs": 0,
+        "calculationMs": 0,
+        "writeMs": 0,
+        "instrumentedNonOverlappingMs": 0,
+        "transactionResidualMs": 44.75329999999667,
+        "readStages": {},
+        "calculationStages": {},
+        "writeStages": {}
+      },
+      {
+        "trial": 2,
+        "date": "2027-07-30",
+        "maxMs": 1500,
+        "kind": "ordinary",
+        "load": null,
+        "worldTimeRequests": [
+          {
+            "route": "/world-time/continue",
+            "method": "POST",
+            "startMs": 0.6000000238418579,
+            "durationMs": 23.5
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 25.700000047683716,
+            "durationMs": 21.100000023841858
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 48,
+            "durationMs": 16.800000071525574
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 169.39999997615814,
+            "durationMs": 15.600000023841858
+          }
+        ],
+        "status": 202,
+        "acceptedMs": 24.100000023841858,
+        "usefulMs": 247.5,
+        "fullMs": 269.89999997615814,
+        "combinedMs": null,
+        "worldReadyMs": null,
+        "initializationMs": null,
+        "startedProbeOnClick": false,
+        "marginTo1500Ms": 1230.1000000238419,
+        "exceeded": false,
+        "exceededFinancialReference": false,
+        "display": {
+          "date": "2027-07-30",
+          "revision": "60",
+          "cashCents": "18442900000"
+        },
+        "endToEndMs": 269.89999997615814,
+        "apiRequestMs": 18.734300000000076,
+        "requestToClaimStartMs": 28,
+        "apiToClaimStartMs": 10,
+        "apiToTransactionStartMs": 11,
+        "queue": {
+          "listenerReady": true,
+          "notifications": [
+            {
+              "afterApiMs": 0,
+              "busy": false
+            }
+          ],
+          "phasesDuringWait": [
+            {
+              "phase": "worker.initialization",
+              "overlapMs": 4
+            }
+          ]
+        },
+        "browserAcceptedToCentralMs": 245.79999995231628,
+        "claimMs": 1.1451999999990221,
+        "transactionMs": 33.83399999999892,
+        "commitMs": 0.8536999999996624,
+        "readMs": 0,
+        "calculationMs": 0,
+        "writeMs": 0,
+        "instrumentedNonOverlappingMs": 0,
+        "transactionResidualMs": 32.98029999999926,
+        "readStages": {},
+        "calculationStages": {},
+        "writeStages": {}
+      },
+      {
+        "trial": 2,
+        "date": "2027-07-31",
+        "maxMs": 5000,
+        "kind": "finance",
+        "load": "qa-finance-overlap",
+        "worldTimeRequests": [
+          {
+            "route": "/world-time/continue",
+            "method": "POST",
+            "startMs": 0.3999999761581421,
+            "durationMs": 19.899999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 22,
+            "durationMs": 23.09999990463257
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 46.89999997615814,
+            "durationMs": 20.299999952316284
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 178.69999992847443,
+            "durationMs": 15.899999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 297.89999997615814,
+            "durationMs": 15.299999952316284
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 414.39999997615814,
+            "durationMs": 16.399999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 534.6999999284744,
+            "durationMs": 16
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 659.5999999046326,
+            "durationMs": 18
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 780.7999999523163,
+            "durationMs": 14.899999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 897.5,
+            "durationMs": 16.399999976158142
+          }
+        ],
+        "status": 202,
+        "acceptedMs": 20.299999952316284,
+        "usefulMs": 965.2999999523163,
+        "fullMs": 990.0999999046326,
+        "combinedMs": 990.0999999046326,
+        "worldReadyMs": 245.89999997615814,
+        "projection": {
+          "type": "done",
+          "method": "values",
+          "source": "official_read_only",
+          "date": "2027-08-01",
+          "startup": {
+            "importsFinishedMs": 89.595,
+            "identityFinishedMs": 142.7785,
+            "schemaFinishedMs": 151.1258,
+            "firstReadyMs": 188.2829
+          },
+          "bindingReadyMs": 116.2072,
+          "manifestReadyMs": 139.60989999999998,
+          "preparationMs": 97.77109999999999,
+          "durableMs": 240.37080000000003,
+          "readyMs": 243.28860000000003,
+          "rereadMs": 1.9771000000000072,
+          "validationMs": 0,
+          "workerValidationMs": 1.6863999999998782,
+          "verificationMs": 1.5476999999999634,
+          "witnessedBlocks": 2,
+          "fallbackBlocks": 0,
+          "rosterValidation": {
+            "submitted": 2,
+            "digest": 0,
+            "replay": 0
+          },
+          "preparationQueries": 13,
+          "revalidationMs": 4.802599999999984,
+          "revalidationQueries": 6,
+          "games": 10,
+          "clubs": 20,
+          "pending": 0,
+          "events": 0,
+          "bytes": 2400,
+          "timeline": {
+            "matches": 0,
+            "events": 0,
+            "bytes": 0
+          },
+          "aggregate": {
+            "matches": 10,
+            "facts": 43,
+            "bytes": 2400,
+            "goals": 43,
+            "cards": 0,
+            "injuries": 0
+          },
+          "digest": "5485c183b88e9fac631d13d7ab001554d2723a5b6fc6888727a5a3a1077aa298",
+          "transportBytes": 4488,
+          "walBytes": 48672,
+          "peakRss": 122871808,
+          "blockSize": 8,
+          "writerConcurrency": 1,
+          "firstWriteMs": 210.98270000000002,
+          "workerPreparationMs": 54.96549999999985,
+          "workerSimulationMs": 18.97390000000013,
+          "workerPackingMs": 0.3312000000000239,
+          "queueMs": 6.22950000000003,
+          "publishMs": 7.3063999999999965,
+          "publishCommitMs": 0.5495999999999981
+        },
+        "initializationMs": 214.5583999999999,
+        "startedProbeOnClick": false,
+        "projectionSeedIndex": 2,
+        "projectionRuntime": "compiled-node",
+        "marginTo1500Ms": 509.90000009536743,
+        "exceeded": false,
+        "exceededFinancialReference": false,
+        "display": {
+          "date": "2027-07-31",
+          "revision": "699",
+          "cashCents": "19522865000"
+        },
+        "endToEndMs": 990.0999999046326,
+        "apiRequestMs": 16.33259999999791,
+        "requestToClaimStartMs": 27,
+        "apiToClaimStartMs": 11,
+        "apiToTransactionStartMs": 12,
+        "queue": {
+          "listenerReady": true,
+          "notifications": [
+            {
+              "afterApiMs": -1,
+              "busy": false
+            }
+          ],
+          "phasesDuringWait": [
+            {
+              "phase": "worker.initialization",
+              "overlapMs": 5
+            }
+          ]
+        },
+        "browserAcceptedToCentralMs": 969.7999999523163,
+        "claimMs": 1.0728999999992084,
+        "transactionMs": 806.2274999999972,
+        "commitMs": 68.5077999999994,
+        "readMs": 210.29190000000017,
+        "calculationMs": 126.19280000000072,
+        "writeMs": 368.97550000000047,
+        "instrumentedNonOverlappingMs": 705.4602000000014,
+        "transactionResidualMs": 32.25949999999648,
+        "readStages": {
+          "controlHistoryMs": 0.2632999999987078,
+          "originEventsMs": 0.32549999999901047,
+          "originReceiptsMs": 0.30939999999827705,
+          "progressMs": 0.27479999999923166,
+          "aiPayrollPreparationManifestMs": 0.344199999999546,
+          "catalogClubsMs": 43.86189999999988,
+          "salaryOriginIndexMs": 1.4095999999990454,
+          "revenueOriginIndexMs": 0.506599999996979,
+          "catalogSalarySummaryMs": 14.42949999999837,
+          "recurringContractsMs": 15.35490000000209,
+          "recurringCandidateMs": 113.53909999999814,
+          "aiGroupKeysMs": 0.7083999999995285,
+          "aiRevenueGroupKeysMs": 0.5100999999995111,
+          "materializedOriginsMs": 0.004499999999097781,
+          "existingReceiptsMs": 2.3944999999985157,
+          "balancesMs": 12.453599999997095,
+          "openAlertsMs": 0.5046000000002095,
+          "dueObligationsMs": 0.6483000000007451,
+          "overduePayablesMs": 0.3430999999982305,
+          "aiCompactOutstandingMs": 0.7147000000004482
+        },
+        "calculationStages": {
+          "recurringPlanMs": 5.092999999997119,
+          "obligationReceiptsEventsMs": 35.23210000000108,
+          "newDueMapMs": 10.667600000000675,
+          "dueSelectionMs": 26.69850000000224,
+          "alertPlanMs": 7.219499999999243,
+          "dueReceiptsEventsMs": 22.908800000001065
+        },
+        "writeStages": {
+          "openingsMs": 75.5648000000001,
+          "openingsMsSerializationMs": 0,
+          "openingsMsSqlMs": 74.28529999999955,
+          "openingsMsOtherMs": 1.279500000000553,
+          "receiptsMs": 61.34679999999935,
+          "receiptsMsSerializationMs": 7.567399999999907,
+          "receiptsMsSqlMs": 53.622299999999086,
+          "receiptsMsOtherMs": 0.15710000000035507,
+          "eventsMs": 18.75040000000081,
+          "eventsMsSerializationMs": 0,
+          "eventsMsSqlMs": 17.27009999999791,
+          "eventsMsOtherMs": 1.4803000000028987,
+          "outboxMs": 13.558600000000297,
+          "outboxMsSerializationMs": 0,
+          "outboxMsSqlMs": 13.454699999994773,
+          "outboxMsOtherMs": 0.10390000000552391,
+          "aiDailyPostingsMs": 178.66439999999784,
+          "aiDailyPostingsMsSerializationMs": 1.6517000000021653,
+          "aiDailyPostingsMsSqlMs": 176.9200000000019,
+          "aiDailyPostingsMsOtherMs": 0.09269999999378342,
+          "aiLateSettlementsMs": 0.017400000000634464,
+          "aiLateSettlementsMsSerializationMs": 0,
+          "aiLateSettlementsMsSqlMs": 0,
+          "aiLateSettlementsMsOtherMs": 0.017400000000634464,
+          "transactionsMs": 5.428599999999278,
+          "transactionsMsSerializationMs": 0,
+          "transactionsMsSqlMs": 5.33810000000085,
+          "transactionsMsOtherMs": 0.0904999999984284,
+          "entriesMs": 4.00090000000273,
+          "entriesMsSerializationMs": 0,
+          "entriesMsSqlMs": 3.8417999999983294,
+          "entriesMsOtherMs": 0.1591000000044005,
+          "aiGroupHeadersMs": 0.006999999997788109,
+          "aiGroupHeadersMsSerializationMs": 0,
+          "aiGroupHeadersMsSqlMs": 0,
+          "aiGroupHeadersMsOtherMs": 0.006999999997788109,
+          "aiGroupDetailsMs": 0.00210000000151922,
+          "aiGroupDetailsMsSerializationMs": 0,
+          "aiGroupDetailsMsSqlMs": 0,
+          "aiGroupDetailsMsOtherMs": 0.00210000000151922,
+          "aiRevenueGroupHeadersMs": 0.0020000000004074536,
+          "aiRevenueGroupHeadersMsSerializationMs": 0,
+          "aiRevenueGroupHeadersMsSqlMs": 0,
+          "aiRevenueGroupHeadersMsOtherMs": 0.0020000000004074536,
+          "aiRevenueGroupDetailsMs": 0.0018999999992956873,
+          "aiRevenueGroupDetailsMsSerializationMs": 0,
+          "aiRevenueGroupDetailsMsSqlMs": 0,
+          "aiRevenueGroupDetailsMsOtherMs": 0.0018999999992956873,
+          "obligationInsertsMs": 10.387199999997392,
+          "obligationInsertsMsSerializationMs": 0.1422000000020489,
+          "obligationInsertsMsSqlMs": 10.193699999999808,
+          "obligationInsertsMsOtherMs": 0.05129999999553547,
+          "aiPayrollPostingMs": 0.002300000000104774,
+          "aiPayrollPostingMsSerializationMs": 0,
+          "aiPayrollPostingMsSqlMs": 0,
+          "aiPayrollPostingMsOtherMs": 0.002300000000104774,
+          "existingSettlementUpdatesMs": 0.004899999999906868,
+          "existingSettlementUpdatesMsSerializationMs": 0,
+          "existingSettlementUpdatesMsSqlMs": 0,
+          "existingSettlementUpdatesMsOtherMs": 0.004899999999906868,
+          "existingOverdueUpdatesMs": 0.0025000000023283064,
+          "existingOverdueUpdatesMsSerializationMs": 0,
+          "existingOverdueUpdatesMsSqlMs": 0,
+          "existingOverdueUpdatesMsOtherMs": 0.0025000000023283064,
+          "alertsMs": 0.015499999997700797,
+          "alertsMsSerializationMs": 0,
+          "alertsMsSqlMs": 0,
+          "alertsMsOtherMs": 0.015499999997700797,
+          "progressAndRevisionMs": 1.0118000000002212,
+          "progressAndRevisionMsSerializationMs": 0,
+          "progressAndRevisionMsSqlMs": 0.9539000000004307,
+          "progressAndRevisionMsOtherMs": 0.05789999999979045,
+          "diagnostics.openingCandidates.rows": 3326,
+          "diagnostics.openingCandidates.chunks": 1,
+          "diagnostics.openingWrites.rows": 3326,
+          "diagnostics.openingWrites.chunks": 1,
+          "diagnostics.openingRowsInserted.rows": 3326,
+          "diagnostics.receipts.rows": 637,
+          "diagnostics.receipts.chunks": 1,
+          "diagnostics.receipts.csvUtf8Bytes": 1894963,
+          "diagnostics.events.rows": 497,
+          "diagnostics.events.chunks": 1,
+          "diagnostics.outbox.rows": 497,
+          "diagnostics.outbox.chunks": 1,
+          "diagnostics.aiDailyPostings.rows": 3325,
+          "diagnostics.aiDailyPostings.chunks": 1,
+          "diagnostics.aiLateSettlements.rows": 0,
+          "diagnostics.aiLateSettlements.chunks": 0,
+          "diagnostics.transactions.rows": 40,
+          "diagnostics.transactions.chunks": 1,
+          "diagnostics.entries.rows": 80,
+          "diagnostics.entries.chunks": 1,
+          "diagnostics.payrollGroups.rows": 0,
+          "diagnostics.payrollGroups.chunks": 0,
+          "diagnostics.payrollDetails.rows": 0,
+          "diagnostics.payrollDetails.chunks": 0,
+          "diagnostics.revenueGroups.rows": 0,
+          "diagnostics.revenueGroups.chunks": 0,
+          "diagnostics.revenueDetails.rows": 0,
+          "diagnostics.revenueDetails.chunks": 0,
+          "diagnostics.obligations.rows": 40,
+          "diagnostics.obligations.chunks": 1,
+          "diagnostics.settlementUpdates.rows": 0,
+          "diagnostics.settlementUpdates.chunks": 0,
+          "diagnostics.overdueUpdates.rows": 0,
+          "diagnostics.overdueUpdates.chunks": 0,
+          "diagnostics.alertActions.rows": 0,
+          "diagnostics.alertActions.upsertChunks": 0,
+          "diagnostics.alertActions.clearQueries": 0,
+          "diagnostics.writerQueries": 14,
+          "diagnostics.serializedJsonUtf8Bytes": 1351476
+        }
+      },
+      {
+        "trial": 2,
+        "date": "2027-08-01",
+        "reloadAfter": true,
+        "maxMs": 1500,
+        "kind": "rollover",
+        "load": "native-rollover",
+        "worldTimeRequests": [
+          {
+            "route": "/world-time/continue",
+            "method": "POST",
+            "startMs": 0.2999999523162842,
+            "durationMs": 19.600000023841858
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 21.299999952316284,
+            "durationMs": 21
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 43.699999928474426,
+            "durationMs": 22.700000047683716
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 177.39999997615814,
+            "durationMs": 18.600000023841858
+          }
+        ],
+        "status": 202,
+        "acceptedMs": 19.899999976158142,
+        "usefulMs": 263.89999997615814,
+        "fullMs": 296.6999999284744,
+        "combinedMs": 296.6999999284744,
+        "worldReadyMs": 243.89999997615814,
+        "projection": {
+          "type": "done",
+          "method": "values",
+          "source": "official_read_only",
+          "date": "2027-08-01",
+          "startup": {
+            "importsFinishedMs": 114.1429,
+            "identityFinishedMs": 172.8947,
+            "schemaFinishedMs": 183.0892,
+            "firstReadyMs": 328.2264
+          },
+          "bindingReadyMs": 113.48770000000002,
+          "manifestReadyMs": 134.55669999999998,
+          "preparationMs": 96.41329999999999,
+          "durableMs": 238.28339999999997,
+          "readyMs": 240.70199999999994,
+          "rereadMs": 1.316599999999994,
+          "validationMs": 0,
+          "workerValidationMs": 1.6724000000002661,
+          "verificationMs": 1.757199999999898,
+          "witnessedBlocks": 2,
+          "fallbackBlocks": 0,
+          "rosterValidation": {
+            "submitted": 2,
+            "digest": 0,
+            "replay": 0
+          },
+          "preparationQueries": 13,
+          "revalidationMs": 5.113299999999981,
+          "revalidationQueries": 6,
+          "games": 10,
+          "clubs": 20,
+          "pending": 0,
+          "events": 0,
+          "bytes": 2400,
+          "timeline": {
+            "matches": 0,
+            "events": 0,
+            "bytes": 0
+          },
+          "aggregate": {
+            "matches": 10,
+            "facts": 43,
+            "bytes": 2400,
+            "goals": 43,
+            "cards": 0,
+            "injuries": 0
+          },
+          "digest": "5485c183b88e9fac631d13d7ab001554d2723a5b6fc6888727a5a3a1077aa298",
+          "transportBytes": 4488,
+          "walBytes": 96096,
+          "peakRss": 122589184,
+          "blockSize": 8,
+          "writerConcurrency": 1,
+          "firstWriteMs": 203.81850000000003,
+          "workerPreparationMs": 51.33860000000004,
+          "workerSimulationMs": 20.84559999999999,
+          "workerPackingMs": 0.3722999999996546,
+          "queueMs": 4.797799999999995,
+          "publishMs": 6.774999999999977,
+          "publishCommitMs": 0.7871999999999844
+        },
+        "initializationMs": 351.89540000000034,
+        "startedProbeOnClick": false,
+        "projectionSeedIndex": 2,
+        "projectionRuntime": "compiled-node",
+        "marginTo1500Ms": 1203.3000000715256,
+        "exceeded": false,
+        "exceededFinancialReference": false,
+        "display": {
+          "date": "2027-08-01",
+          "revision": "701",
+          "cashCents": "19522865000"
+        },
+        "endToEndMs": 296.6999999284744,
+        "apiRequestMs": 15.887400000003254,
+        "requestToClaimStartMs": 32,
+        "apiToClaimStartMs": 16,
+        "apiToTransactionStartMs": 17,
+        "queue": {
+          "listenerReady": true,
+          "notifications": [
+            {
+              "afterApiMs": -1,
+              "busy": false
+            }
+          ],
+          "phasesDuringWait": [
+            {
+              "phase": "worker.initialization",
+              "overlapMs": 5
+            }
+          ]
+        },
+        "browserAcceptedToCentralMs": 276.7999999523163,
+        "claimMs": 1.2079000000012456,
+        "transactionMs": 36.62749999999869,
+        "commitMs": 1.0413000000007742,
+        "readMs": 0,
+        "calculationMs": 0,
+        "writeMs": 0,
+        "instrumentedNonOverlappingMs": 0,
+        "transactionResidualMs": 35.586199999997916,
+        "readStages": {},
+        "calculationStages": {},
+        "writeStages": {}
+      }
+    ]
+  },
+  "B": {
+    "head": "3ed9200adbc0c3209fab4365c010afdfee93d9f6",
+    "source": "r4-3ed9200-postings-b",
+    "port": 55458,
+    "catalog": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+    "chromium": "Playwright chromium",
+    "http5xx": 0,
+    "samples": [
+      {
+        "trial": 1,
+        "date": "2027-07-30",
+        "maxMs": 1500,
+        "kind": "ordinary",
+        "load": null,
+        "worldTimeRequests": [
+          {
+            "route": "/world-time/continue",
+            "method": "POST",
+            "startMs": 0.8999999761581421,
+            "durationMs": 54.10000002384186
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 57,
+            "durationMs": 26.699999928474426
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 87,
+            "durationMs": 29.100000023841858
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 218.89999997615814,
+            "durationMs": 14.200000047683716
+          }
+        ],
+        "status": 202,
+        "acceptedMs": 55,
+        "usefulMs": 293.7999999523163,
+        "fullMs": 332,
+        "combinedMs": null,
+        "worldReadyMs": null,
+        "initializationMs": null,
+        "startedProbeOnClick": false,
+        "marginTo1500Ms": 1168,
+        "exceeded": false,
+        "exceededFinancialReference": false,
+        "display": {
+          "date": "2027-07-30",
+          "revision": "60",
+          "cashCents": "18442900000"
+        },
+        "endToEndMs": 332,
+        "apiRequestMs": 48.70169999999962,
+        "requestToClaimStartMs": 54,
+        "apiToClaimStartMs": 5,
+        "apiToTransactionStartMs": 8,
+        "queue": {
+          "listenerReady": true,
+          "notifications": [
+            {
+              "afterApiMs": -1,
+              "busy": false
+            }
+          ],
+          "phasesDuringWait": [
+            {
+              "phase": "worker.initialization",
+              "overlapMs": 5
+            }
+          ]
+        },
+        "browserAcceptedToCentralMs": 277,
+        "claimMs": 2.6580000000003565,
+        "transactionMs": 82.93289999999979,
+        "commitMs": 0.7457000000003973,
+        "readMs": 0,
+        "calculationMs": 0,
+        "writeMs": 0,
+        "instrumentedNonOverlappingMs": 0,
+        "transactionResidualMs": 82.1871999999994,
+        "readStages": {},
+        "calculationStages": {},
+        "writeStages": {}
+      },
+      {
+        "trial": 1,
+        "date": "2027-07-31",
+        "maxMs": 5000,
+        "kind": "finance",
+        "load": "qa-finance-overlap",
+        "worldTimeRequests": [
+          {
+            "route": "/world-time/continue",
+            "method": "POST",
+            "startMs": 0.5,
+            "durationMs": 21.700000047683716
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 23.600000023841858,
+            "durationMs": 27
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 52.10000002384186,
+            "durationMs": 21.699999928474426
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 179.70000004768372,
+            "durationMs": 20.899999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 309.89999997615814,
+            "durationMs": 18.5
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 429.7999999523163,
+            "durationMs": 19.700000047683716
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 554.7000000476837,
+            "durationMs": 15.899999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 679.2999999523163,
+            "durationMs": 17.100000023841858
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 806.7000000476837,
+            "durationMs": 16.899999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 929.2000000476837,
+            "durationMs": 15.599999904632568
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 1046,
+            "durationMs": 18.100000023841858
+          }
+        ],
+        "status": 202,
+        "acceptedMs": 22.200000047683716,
+        "usefulMs": 1115.8999999761581,
+        "fullMs": 1144.7999999523163,
+        "combinedMs": 1144.7999999523163,
+        "worldReadyMs": 503.5,
+        "projection": {
+          "type": "done",
+          "method": "values",
+          "source": "official_read_only",
+          "date": "2027-08-01",
+          "startup": {
+            "importsFinishedMs": 125.6871,
+            "identityFinishedMs": 185.6756,
+            "schemaFinishedMs": 197.2874,
+            "firstReadyMs": 244.4953
+          },
+          "bindingReadyMs": 99.80479999999997,
+          "manifestReadyMs": 120.9788,
+          "preparationMs": 81.07459999999998,
+          "durableMs": 224.1686,
+          "readyMs": 227.5209,
+          "rereadMs": 2.5172000000000025,
+          "validationMs": 0,
+          "workerValidationMs": 1.6467999999999279,
+          "verificationMs": 1.9605999999999995,
+          "witnessedBlocks": 2,
+          "fallbackBlocks": 0,
+          "rosterValidation": {
+            "submitted": 2,
+            "digest": 0,
+            "replay": 0
+          },
+          "preparationQueries": 13,
+          "revalidationMs": 5.273199999999974,
+          "revalidationQueries": 6,
+          "games": 10,
+          "clubs": 20,
+          "pending": 0,
+          "events": 0,
+          "bytes": 2149,
+          "timeline": {
+            "matches": 0,
+            "events": 0,
+            "bytes": 0
+          },
+          "aggregate": {
+            "matches": 10,
+            "facts": 30,
+            "bytes": 2149,
+            "goals": 30,
+            "cards": 0,
+            "injuries": 0
+          },
+          "digest": "d108ac016a19432ce61a0e69d2926caf0c1ed2e5add17e3d5450f5b8f539f240",
+          "transportBytes": 4237,
+          "walBytes": 29272,
+          "peakRss": 122368000,
+          "blockSize": 8,
+          "writerConcurrency": 1,
+          "firstWriteMs": 189.33759999999998,
+          "workerPreparationMs": 50.47270000000009,
+          "workerSimulationMs": 20.15469999999999,
+          "workerPackingMs": 0.8195000000000618,
+          "queueMs": 5.588300000000004,
+          "publishMs": 6.146000000000015,
+          "publishCommitMs": 0.441599999999994
+        },
+        "initializationMs": 272.31960000000004,
+        "startedProbeOnClick": true,
+        "projectionSeedIndex": 3,
+        "projectionRuntime": "compiled-node",
+        "marginTo1500Ms": 355.2000000476837,
+        "exceeded": false,
+        "exceededFinancialReference": false,
+        "display": {
+          "date": "2027-07-31",
+          "revision": "699",
+          "cashCents": "19522865000"
+        },
+        "endToEndMs": 1144.7999999523163,
+        "apiRequestMs": 17.224600000000464,
+        "requestToClaimStartMs": 33,
+        "apiToClaimStartMs": 15,
+        "apiToTransactionStartMs": 17,
+        "queue": {
+          "listenerReady": true,
+          "notifications": [
+            {
+              "afterApiMs": -1,
+              "busy": false
+            }
+          ],
+          "phasesDuringWait": [
+            {
+              "phase": "worker.initialization",
+              "overlapMs": 5
+            }
+          ]
+        },
+        "browserAcceptedToCentralMs": 1122.5999999046326,
+        "claimMs": 1.8968999999997322,
+        "transactionMs": 946.1251999999995,
+        "commitMs": 82.30590000000029,
+        "readMs": 256.22879999999986,
+        "calculationMs": 193.84239999999954,
+        "writeMs": 381.28180000000066,
+        "instrumentedNonOverlappingMs": 831.3530000000001,
+        "transactionResidualMs": 32.46629999999914,
+        "readStages": {
+          "controlHistoryMs": 2.6851000000006024,
+          "originEventsMs": 0.5784000000003289,
+          "originReceiptsMs": 0.4919999999992797,
+          "progressMs": 0.5183999999999287,
+          "aiPayrollPreparationManifestMs": 2.6165000000000873,
+          "catalogClubsMs": 50.14220000000023,
+          "salaryOriginIndexMs": 5.361299999999574,
+          "revenueOriginIndexMs": 1.8283000000001266,
+          "catalogSalarySummaryMs": 24.369400000000496,
+          "recurringContractsMs": 16.847999999999956,
+          "recurringCandidateMs": 119.88729999999941,
+          "aiGroupKeysMs": 0.8841999999995096,
+          "aiRevenueGroupKeysMs": 1.8596999999999753,
+          "materializedOriginsMs": 0.0433999999995649,
+          "existingReceiptsMs": 2.4780000000000655,
+          "balancesMs": 19.797999999999774,
+          "openAlertsMs": 0.9741000000003623,
+          "dueObligationsMs": 0.8565000000007785,
+          "overduePayablesMs": 0.47340000000076543,
+          "aiCompactOutstandingMs": 1.046200000000681
+        },
+        "calculationStages": {
+          "recurringPlanMs": 10.55659999999989,
+          "obligationReceiptsEventsMs": 68.35220000000027,
+          "newDueMapMs": 7.8015000000004875,
+          "dueSelectionMs": 32.45849999999973,
+          "alertPlanMs": 8.384600000000319,
+          "dueReceiptsEventsMs": 39.84990000000016
+        },
+        "writeStages": {
+          "openingsMs": 91.57240000000002,
+          "openingsMsSerializationMs": 0,
+          "openingsMsSqlMs": 89.54219999999987,
+          "openingsMsOtherMs": 2.03020000000015,
+          "receiptsMs": 59.15189999999984,
+          "receiptsMsSerializationMs": 7.249399999999696,
+          "receiptsMsSqlMs": 51.69800000000032,
+          "receiptsMsOtherMs": 0.20449999999982538,
+          "eventsMs": 16.731299999999464,
+          "eventsMsSerializationMs": 0,
+          "eventsMsSqlMs": 14.984600000000682,
+          "eventsMsOtherMs": 1.746699999998782,
+          "outboxMs": 15.40689999999995,
+          "outboxMsSerializationMs": 0,
+          "outboxMsSqlMs": 15.199499999999716,
+          "outboxMsOtherMs": 0.20740000000023429,
+          "aiDailyPostingsMs": 167.16269999999986,
+          "aiDailyPostingsMsSerializationMs": 1.7076999999999316,
+          "aiDailyPostingsMsSqlMs": 165.29509999999937,
+          "aiDailyPostingsMsOtherMs": 0.1599000000005617,
+          "aiLateSettlementsMs": 0.0136000000002241,
+          "aiLateSettlementsMsSerializationMs": 0,
+          "aiLateSettlementsMsSqlMs": 0,
+          "aiLateSettlementsMsOtherMs": 0.0136000000002241,
+          "transactionsMs": 8.941100000000006,
+          "transactionsMsSerializationMs": 0,
+          "transactionsMsSqlMs": 8.737900000000081,
+          "transactionsMsOtherMs": 0.20319999999992433,
+          "entriesMs": 4.770900000000438,
+          "entriesMsSerializationMs": 0,
+          "entriesMsSqlMs": 4.507000000000517,
+          "entriesMsOtherMs": 0.2638999999999214,
+          "aiGroupHeadersMs": 0.009900000000016007,
+          "aiGroupHeadersMsSerializationMs": 0,
+          "aiGroupHeadersMsSqlMs": 0,
+          "aiGroupHeadersMsOtherMs": 0.009900000000016007,
+          "aiGroupDetailsMs": 0.014000000000123691,
+          "aiGroupDetailsMsSerializationMs": 0,
+          "aiGroupDetailsMsSqlMs": 0,
+          "aiGroupDetailsMsOtherMs": 0.014000000000123691,
+          "aiRevenueGroupHeadersMs": 0.00680000000011205,
+          "aiRevenueGroupHeadersMsSerializationMs": 0,
+          "aiRevenueGroupHeadersMsSqlMs": 0,
+          "aiRevenueGroupHeadersMsOtherMs": 0.00680000000011205,
+          "aiRevenueGroupDetailsMs": 0.004500000000007276,
+          "aiRevenueGroupDetailsMsSerializationMs": 0,
+          "aiRevenueGroupDetailsMsSqlMs": 0,
+          "aiRevenueGroupDetailsMsOtherMs": 0.004500000000007276,
+          "obligationInsertsMs": 15.081900000000132,
+          "obligationInsertsMsSerializationMs": 0.13439999999991414,
+          "obligationInsertsMsSqlMs": 14.772600000000239,
+          "obligationInsertsMsOtherMs": 0.17489999999997963,
+          "aiPayrollPostingMs": 0.0014000000001033186,
+          "aiPayrollPostingMsSerializationMs": 0,
+          "aiPayrollPostingMsSqlMs": 0,
+          "aiPayrollPostingMsOtherMs": 0.0014000000001033186,
+          "existingSettlementUpdatesMs": 0.006699999999909778,
+          "existingSettlementUpdatesMsSerializationMs": 0,
+          "existingSettlementUpdatesMsSqlMs": 0,
+          "existingSettlementUpdatesMsOtherMs": 0.006699999999909778,
+          "existingOverdueUpdatesMs": 0.0030999999999039574,
+          "existingOverdueUpdatesMsSerializationMs": 0,
+          "existingOverdueUpdatesMsSqlMs": 0,
+          "existingOverdueUpdatesMsOtherMs": 0.0030999999999039574,
+          "alertsMs": 0.15160000000014406,
+          "alertsMsSerializationMs": 0,
+          "alertsMsSqlMs": 0,
+          "alertsMsOtherMs": 0.15160000000014406,
+          "progressAndRevisionMs": 1.5237999999999374,
+          "progressAndRevisionMsSerializationMs": 0,
+          "progressAndRevisionMsSqlMs": 1.4552000000003318,
+          "progressAndRevisionMsOtherMs": 0.06859999999960564,
+          "diagnostics.openingCandidates.rows": 3326,
+          "diagnostics.openingCandidates.chunks": 1,
+          "diagnostics.openingWrites.rows": 3326,
+          "diagnostics.openingWrites.chunks": 1,
+          "diagnostics.openingRowsInserted.rows": 3326,
+          "diagnostics.receipts.rows": 637,
+          "diagnostics.receipts.chunks": 1,
+          "diagnostics.receipts.csvUtf8Bytes": 1894963,
+          "diagnostics.events.rows": 497,
+          "diagnostics.events.chunks": 1,
+          "diagnostics.outbox.rows": 497,
+          "diagnostics.outbox.chunks": 1,
+          "diagnostics.aiDailyPostings.rows": 3325,
+          "diagnostics.aiDailyPostings.chunks": 1,
+          "diagnostics.aiLateSettlements.rows": 0,
+          "diagnostics.aiLateSettlements.chunks": 0,
+          "diagnostics.transactions.rows": 40,
+          "diagnostics.transactions.chunks": 1,
+          "diagnostics.entries.rows": 80,
+          "diagnostics.entries.chunks": 1,
+          "diagnostics.payrollGroups.rows": 0,
+          "diagnostics.payrollGroups.chunks": 0,
+          "diagnostics.payrollDetails.rows": 0,
+          "diagnostics.payrollDetails.chunks": 0,
+          "diagnostics.revenueGroups.rows": 0,
+          "diagnostics.revenueGroups.chunks": 0,
+          "diagnostics.revenueDetails.rows": 0,
+          "diagnostics.revenueDetails.chunks": 0,
+          "diagnostics.obligations.rows": 40,
+          "diagnostics.obligations.chunks": 1,
+          "diagnostics.settlementUpdates.rows": 0,
+          "diagnostics.settlementUpdates.chunks": 0,
+          "diagnostics.overdueUpdates.rows": 0,
+          "diagnostics.overdueUpdates.chunks": 0,
+          "diagnostics.alertActions.rows": 0,
+          "diagnostics.alertActions.upsertChunks": 0,
+          "diagnostics.alertActions.clearQueries": 0,
+          "diagnostics.writerQueries": 14,
+          "diagnostics.serializedJsonUtf8Bytes": 1351476
+        }
+      },
+      {
+        "trial": 1,
+        "date": "2027-08-01",
+        "reloadAfter": true,
+        "maxMs": 1500,
+        "kind": "rollover",
+        "load": "native-rollover",
+        "worldTimeRequests": [
+          {
+            "route": "/world-time/continue",
+            "method": "POST",
+            "startMs": 0.3999999761581421,
+            "durationMs": 25.600000023841858
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 27.799999952316284,
+            "durationMs": 28
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 57.699999928474426,
+            "durationMs": 20.300000071525574
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 180.69999992847443,
+            "durationMs": 16.100000023841858
+          }
+        ],
+        "status": 202,
+        "acceptedMs": 26,
+        "usefulMs": 299.39999997615814,
+        "fullMs": 299.39999997615814,
+        "combinedMs": 597.2999999523163,
+        "worldReadyMs": 597.2999999523163,
+        "projection": {
+          "type": "done",
+          "method": "values",
+          "source": "official_read_only",
+          "date": "2027-08-01",
+          "startup": {
+            "importsFinishedMs": 129.8475,
+            "identityFinishedMs": 308.9396,
+            "schemaFinishedMs": 321.3011,
+            "firstReadyMs": 366.0284
+          },
+          "bindingReadyMs": 95.50190000000003,
+          "manifestReadyMs": 115.0949,
+          "preparationMs": 77.82440000000003,
+          "durableMs": 203.44580000000002,
+          "readyMs": 206.59049999999996,
+          "rereadMs": 2.2133999999999787,
+          "validationMs": 0,
+          "workerValidationMs": 1.555700000000229,
+          "verificationMs": 1.3806999999999334,
+          "witnessedBlocks": 2,
+          "fallbackBlocks": 0,
+          "rosterValidation": {
+            "submitted": 2,
+            "digest": 0,
+            "replay": 0
+          },
+          "preparationQueries": 13,
+          "revalidationMs": 4.941900000000032,
+          "revalidationQueries": 6,
+          "games": 10,
+          "clubs": 20,
+          "pending": 0,
+          "events": 0,
+          "bytes": 2149,
+          "timeline": {
+            "matches": 0,
+            "events": 0,
+            "bytes": 0
+          },
+          "aggregate": {
+            "matches": 10,
+            "facts": 30,
+            "bytes": 2149,
+            "goals": 30,
+            "cards": 0,
+            "injuries": 0
+          },
+          "digest": "d108ac016a19432ce61a0e69d2926caf0c1ed2e5add17e3d5450f5b8f539f240",
+          "transportBytes": 4237,
+          "walBytes": 38496,
+          "peakRss": 121749504,
+          "blockSize": 8,
+          "writerConcurrency": 1,
+          "firstWriteMs": 172.49640000000005,
+          "workerPreparationMs": 41.50999999999999,
+          "workerSimulationMs": 17.29909999999984,
+          "workerPackingMs": 0.391699999999787,
+          "queueMs": 5.117999999999995,
+          "publishMs": 5.823100000000068,
+          "publishCommitMs": 0.3865000000000691
+        },
+        "initializationMs": 388.08629999999994,
+        "startedProbeOnClick": true,
+        "projectionSeedIndex": 3,
+        "projectionRuntime": "compiled-node",
+        "marginTo1500Ms": 902.7000000476837,
+        "exceeded": false,
+        "exceededFinancialReference": false,
+        "display": {
+          "date": "2027-08-01",
+          "revision": "701",
+          "cashCents": "19522865000"
+        },
+        "endToEndMs": 597.2999999523163,
+        "apiRequestMs": 21.72269999999935,
+        "requestToClaimStartMs": 29,
+        "apiToClaimStartMs": 7,
+        "apiToTransactionStartMs": 8,
+        "queue": {
+          "listenerReady": true,
+          "notifications": [
+            {
+              "afterApiMs": -1,
+              "busy": false
+            }
+          ],
+          "phasesDuringWait": [
+            {
+              "phase": "worker.initialization",
+              "overlapMs": 6
+            },
+            {
+              "phase": "worker.world",
+              "overlapMs": 1
+            }
+          ]
+        },
+        "browserAcceptedToCentralMs": 273.39999997615814,
+        "claimMs": 1.5689999999995052,
+        "transactionMs": 42.932700000000295,
+        "commitMs": 0.9009000000005472,
+        "readMs": 0,
+        "calculationMs": 0,
+        "writeMs": 0,
+        "instrumentedNonOverlappingMs": 0,
+        "transactionResidualMs": 42.03179999999975,
+        "readStages": {},
+        "calculationStages": {},
+        "writeStages": {}
+      },
+      {
+        "trial": 2,
+        "date": "2027-07-30",
+        "maxMs": 1500,
+        "kind": "ordinary",
+        "load": null,
+        "worldTimeRequests": [
+          {
+            "route": "/world-time/continue",
+            "method": "POST",
+            "startMs": 0.5,
+            "durationMs": 55.799999952316284
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 60,
+            "durationMs": 21.699999928474426
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 83.59999990463257,
+            "durationMs": 23.5
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 209.79999995231628,
+            "durationMs": 15.299999952316284
+          }
+        ],
+        "status": 202,
+        "acceptedMs": 56.299999952316284,
+        "usefulMs": 297.39999997615814,
+        "fullMs": 339.09999990463257,
+        "combinedMs": null,
+        "worldReadyMs": null,
+        "initializationMs": null,
+        "startedProbeOnClick": false,
+        "marginTo1500Ms": 1160.9000000953674,
+        "exceeded": false,
+        "exceededFinancialReference": false,
+        "display": {
+          "date": "2027-07-30",
+          "revision": "60",
+          "cashCents": "18442900000"
+        },
+        "endToEndMs": 339.09999990463257,
+        "apiRequestMs": 50.14879999999903,
+        "requestToClaimStartMs": 65,
+        "apiToClaimStartMs": 14,
+        "apiToTransactionStartMs": 15,
+        "queue": {
+          "listenerReady": true,
+          "notifications": [
+            {
+              "afterApiMs": -1,
+              "busy": false
+            }
+          ],
+          "phasesDuringWait": [
+            {
+              "phase": "worker.initialization",
+              "overlapMs": 4
+            },
+            {
+              "phase": "worker.world",
+              "overlapMs": 1
+            }
+          ]
+        },
+        "browserAcceptedToCentralMs": 282.7999999523163,
+        "claimMs": 1.6760000000003856,
+        "transactionMs": 44.933100000000195,
+        "commitMs": 1.221799999999348,
+        "readMs": 0,
+        "calculationMs": 0,
+        "writeMs": 0,
+        "instrumentedNonOverlappingMs": 0,
+        "transactionResidualMs": 43.71130000000085,
+        "readStages": {},
+        "calculationStages": {},
+        "writeStages": {}
+      },
+      {
+        "trial": 2,
+        "date": "2027-07-31",
+        "maxMs": 5000,
+        "kind": "finance",
+        "load": "qa-finance-overlap",
+        "worldTimeRequests": [
+          {
+            "route": "/world-time/continue",
+            "method": "POST",
+            "startMs": 0.3999999761581421,
+            "durationMs": 22.100000023841858
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 24,
+            "durationMs": 23.399999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 49.199999928474426,
+            "durationMs": 20.600000023841858
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 181.79999995231628,
+            "durationMs": 21.299999952316284
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 307.1999999284744,
+            "durationMs": 16.300000071525574
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 430.59999990463257,
+            "durationMs": 18.100000023841858
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 557.2999999523163,
+            "durationMs": 17.600000023841858
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 680.6999999284744,
+            "durationMs": 16.300000071525574
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 806.6999999284744,
+            "durationMs": 17.600000023841858
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 931.0999999046326,
+            "durationMs": 17.700000047683716
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 1057,
+            "durationMs": 16.5
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 1181,
+            "durationMs": 13.5
+          }
+        ],
+        "status": 202,
+        "acceptedMs": 22.5,
+        "usefulMs": 1247.8999999761581,
+        "fullMs": 1275.2999999523163,
+        "combinedMs": 1275.2999999523163,
+        "worldReadyMs": 247.59999990463257,
+        "projection": {
+          "type": "done",
+          "method": "values",
+          "source": "official_read_only",
+          "date": "2027-08-01",
+          "startup": {
+            "importsFinishedMs": 104.7019,
+            "identityFinishedMs": 157.8363,
+            "schemaFinishedMs": 167.7637,
+            "firstReadyMs": 210.9601
+          },
+          "bindingReadyMs": 121.97800000000004,
+          "manifestReadyMs": 141.5028,
+          "preparationMs": 102.79950000000002,
+          "durableMs": 240.59990000000002,
+          "readyMs": 244.1622,
+          "rereadMs": 2.591000000000008,
+          "validationMs": 0,
+          "workerValidationMs": 1.7616000000001577,
+          "verificationMs": 1.8678000000000452,
+          "witnessedBlocks": 2,
+          "fallbackBlocks": 0,
+          "rosterValidation": {
+            "submitted": 2,
+            "digest": 0,
+            "replay": 0
+          },
+          "preparationQueries": 13,
+          "revalidationMs": 4.225900000000024,
+          "revalidationQueries": 6,
+          "games": 10,
+          "clubs": 20,
+          "pending": 0,
+          "events": 0,
+          "bytes": 2171,
+          "timeline": {
+            "matches": 0,
+            "events": 0,
+            "bytes": 0
+          },
+          "aggregate": {
+            "matches": 10,
+            "facts": 27,
+            "bytes": 2171,
+            "goals": 27,
+            "cards": 0,
+            "injuries": 0
+          },
+          "digest": "0872c5cb57d2f3fa920c4f4c5444034490cee5aedb4f002e02a49248a55356fd",
+          "transportBytes": 4259,
+          "walBytes": 29256,
+          "peakRss": 122568704,
+          "blockSize": 8,
+          "writerConcurrency": 1,
+          "firstWriteMs": 212.03280000000004,
+          "workerPreparationMs": 47.306599999999946,
+          "workerSimulationMs": 20.48230000000001,
+          "workerPackingMs": 0.36529999999976326,
+          "queueMs": 5.206700000000012,
+          "publishMs": 5.621500000000026,
+          "publishCommitMs": 0.21479999999996835
+        },
+        "initializationMs": 236.28909999999996,
+        "startedProbeOnClick": false,
+        "projectionSeedIndex": 4,
+        "projectionRuntime": "compiled-node",
+        "marginTo1500Ms": 224.70000004768372,
+        "exceeded": false,
+        "exceededFinancialReference": false,
+        "display": {
+          "date": "2027-07-31",
+          "revision": "699",
+          "cashCents": "19522865000"
+        },
+        "endToEndMs": 1275.2999999523163,
+        "apiRequestMs": 18.02930000000015,
+        "requestToClaimStartMs": 23,
+        "apiToClaimStartMs": 5,
+        "apiToTransactionStartMs": 7,
+        "queue": {
+          "listenerReady": true,
+          "notifications": [
+            {
+              "afterApiMs": -1,
+              "busy": false
+            }
+          ],
+          "phasesDuringWait": [
+            {
+              "phase": "worker.initialization",
+              "overlapMs": 5
+            }
+          ]
+        },
+        "browserAcceptedToCentralMs": 1252.7999999523163,
+        "claimMs": 1.7729999999992287,
+        "transactionMs": 1038.0789000000004,
+        "commitMs": 65.83089999999902,
+        "readMs": 217.3129000000008,
+        "calculationMs": 168.03169999999955,
+        "writeMs": 552.6905000000006,
+        "instrumentedNonOverlappingMs": 938.035100000001,
+        "transactionResidualMs": 34.212900000000445,
+        "readStages": {
+          "controlHistoryMs": 0.41820000000006985,
+          "originEventsMs": 0.5169999999998254,
+          "originReceiptsMs": 0.44280000000071595,
+          "progressMs": 0.3396000000011554,
+          "aiPayrollPreparationManifestMs": 0.41080000000147265,
+          "catalogClubsMs": 38.772500000000946,
+          "salaryOriginIndexMs": 1.0055000000011205,
+          "revenueOriginIndexMs": 0.46670000000085565,
+          "catalogSalarySummaryMs": 15.819400000000314,
+          "recurringContractsMs": 10.905099999999948,
+          "recurringCandidateMs": 120.16510000000017,
+          "aiGroupKeysMs": 0.8148999999993976,
+          "aiRevenueGroupKeysMs": 0.7425999999995838,
+          "materializedOriginsMs": 0.008099999999103602,
+          "existingReceiptsMs": 8.421000000000276,
+          "balancesMs": 12.974099999999453,
+          "openAlertsMs": 0.5838000000003376,
+          "dueObligationsMs": 0.6764000000002852,
+          "overduePayablesMs": 0.4223999999994703,
+          "aiCompactOutstandingMs": 0.7968000000000757
+        },
+        "calculationStages": {
+          "recurringPlanMs": 7.7181000000000495,
+          "obligationReceiptsEventsMs": 46.67150000000038,
+          "newDueMapMs": 16.87830000000031,
+          "dueSelectionMs": 29.60570000000007,
+          "alertPlanMs": 8.314899999999398,
+          "dueReceiptsEventsMs": 29.207800000000134
+        },
+        "writeStages": {
+          "openingsMs": 111.90940000000046,
+          "openingsMsSerializationMs": 0,
+          "openingsMsSqlMs": 110.08039999999892,
+          "openingsMsOtherMs": 1.8290000000015425,
+          "receiptsMs": 90.05429999999978,
+          "receiptsMsSerializationMs": 11.171400000001086,
+          "receiptsMsSqlMs": 78.6880000000001,
+          "receiptsMsOtherMs": 0.1948999999985972,
+          "eventsMs": 24.55040000000008,
+          "eventsMsSerializationMs": 0,
+          "eventsMsSqlMs": 21.99079999999958,
+          "eventsMsOtherMs": 2.5596000000005006,
+          "outboxMs": 15.413500000000568,
+          "outboxMsSerializationMs": 0,
+          "outboxMsSqlMs": 15.186400000000503,
+          "outboxMsOtherMs": 0.22710000000006403,
+          "aiDailyPostingsMs": 292.89230000000134,
+          "aiDailyPostingsMsSerializationMs": 2.4243999999998778,
+          "aiDailyPostingsMsSqlMs": 290.3197999999993,
+          "aiDailyPostingsMsOtherMs": 0.1481000000021595,
+          "aiLateSettlementsMs": 0.017099999999118154,
+          "aiLateSettlementsMsSerializationMs": 0,
+          "aiLateSettlementsMsSqlMs": 0,
+          "aiLateSettlementsMsOtherMs": 0.017099999999118154,
+          "transactionsMs": 4.34400000000096,
+          "transactionsMsSerializationMs": 0,
+          "transactionsMsSqlMs": 4.253600000000006,
+          "transactionsMsOtherMs": 0.0904000000009546,
+          "entriesMs": 4.402999999998428,
+          "entriesMsSerializationMs": 0,
+          "entriesMsSqlMs": 4.236100000000079,
+          "entriesMsOtherMs": 0.1668999999983498,
+          "aiGroupHeadersMs": 0.008700000000317232,
+          "aiGroupHeadersMsSerializationMs": 0,
+          "aiGroupHeadersMsSqlMs": 0,
+          "aiGroupHeadersMsOtherMs": 0.008700000000317232,
+          "aiGroupDetailsMs": 0.002500000000509317,
+          "aiGroupDetailsMsSerializationMs": 0,
+          "aiGroupDetailsMsSqlMs": 0,
+          "aiGroupDetailsMsOtherMs": 0.002500000000509317,
+          "aiRevenueGroupHeadersMs": 0.002500000000509317,
+          "aiRevenueGroupHeadersMsSerializationMs": 0,
+          "aiRevenueGroupHeadersMsSqlMs": 0,
+          "aiRevenueGroupHeadersMsOtherMs": 0.002500000000509317,
+          "aiRevenueGroupDetailsMs": 0.00210000000151922,
+          "aiRevenueGroupDetailsMsSerializationMs": 0,
+          "aiRevenueGroupDetailsMsSqlMs": 0,
+          "aiRevenueGroupDetailsMsOtherMs": 0.00210000000151922,
+          "obligationInsertsMs": 7.852399999999761,
+          "obligationInsertsMsSerializationMs": 0.16439999999965949,
+          "obligationInsertsMsSqlMs": 7.634200000000419,
+          "obligationInsertsMsOtherMs": 0.05379999999968277,
+          "aiPayrollPostingMs": 0.0017000000007101335,
+          "aiPayrollPostingMsSerializationMs": 0,
+          "aiPayrollPostingMsSqlMs": 0,
+          "aiPayrollPostingMsOtherMs": 0.0017000000007101335,
+          "existingSettlementUpdatesMs": 0.004100000000107684,
+          "existingSettlementUpdatesMsSerializationMs": 0,
+          "existingSettlementUpdatesMsSqlMs": 0,
+          "existingSettlementUpdatesMsOtherMs": 0.004100000000107684,
+          "existingOverdueUpdatesMs": 0.002300000000104774,
+          "existingOverdueUpdatesMsSerializationMs": 0,
+          "existingOverdueUpdatesMsSqlMs": 0,
+          "existingOverdueUpdatesMsOtherMs": 0.002300000000104774,
+          "alertsMs": 0.012899999999717693,
+          "alertsMsSerializationMs": 0,
+          "alertsMsSqlMs": 0,
+          "alertsMsOtherMs": 0.012899999999717693,
+          "progressAndRevisionMs": 1.0057999999989988,
+          "progressAndRevisionMsSerializationMs": 0,
+          "progressAndRevisionMsSqlMs": 0.9425999999984924,
+          "progressAndRevisionMsOtherMs": 0.0632000000005064,
+          "diagnostics.openingCandidates.rows": 3326,
+          "diagnostics.openingCandidates.chunks": 1,
+          "diagnostics.openingWrites.rows": 3326,
+          "diagnostics.openingWrites.chunks": 1,
+          "diagnostics.openingRowsInserted.rows": 3326,
+          "diagnostics.receipts.rows": 637,
+          "diagnostics.receipts.chunks": 1,
+          "diagnostics.receipts.csvUtf8Bytes": 1894963,
+          "diagnostics.events.rows": 497,
+          "diagnostics.events.chunks": 1,
+          "diagnostics.outbox.rows": 497,
+          "diagnostics.outbox.chunks": 1,
+          "diagnostics.aiDailyPostings.rows": 3325,
+          "diagnostics.aiDailyPostings.chunks": 1,
+          "diagnostics.aiLateSettlements.rows": 0,
+          "diagnostics.aiLateSettlements.chunks": 0,
+          "diagnostics.transactions.rows": 40,
+          "diagnostics.transactions.chunks": 1,
+          "diagnostics.entries.rows": 80,
+          "diagnostics.entries.chunks": 1,
+          "diagnostics.payrollGroups.rows": 0,
+          "diagnostics.payrollGroups.chunks": 0,
+          "diagnostics.payrollDetails.rows": 0,
+          "diagnostics.payrollDetails.chunks": 0,
+          "diagnostics.revenueGroups.rows": 0,
+          "diagnostics.revenueGroups.chunks": 0,
+          "diagnostics.revenueDetails.rows": 0,
+          "diagnostics.revenueDetails.chunks": 0,
+          "diagnostics.obligations.rows": 40,
+          "diagnostics.obligations.chunks": 1,
+          "diagnostics.settlementUpdates.rows": 0,
+          "diagnostics.settlementUpdates.chunks": 0,
+          "diagnostics.overdueUpdates.rows": 0,
+          "diagnostics.overdueUpdates.chunks": 0,
+          "diagnostics.alertActions.rows": 0,
+          "diagnostics.alertActions.upsertChunks": 0,
+          "diagnostics.alertActions.clearQueries": 0,
+          "diagnostics.writerQueries": 14,
+          "diagnostics.serializedJsonUtf8Bytes": 1351476
+        }
+      },
+      {
+        "trial": 2,
+        "date": "2027-08-01",
+        "reloadAfter": true,
+        "maxMs": 1500,
+        "kind": "rollover",
+        "load": "native-rollover",
+        "worldTimeRequests": [
+          {
+            "route": "/world-time/continue",
+            "method": "POST",
+            "startMs": 0.5,
+            "durationMs": 20.399999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 22.299999952316284,
+            "durationMs": 22.399999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 46.299999952316284,
+            "durationMs": 22.5
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 181.19999992847443,
+            "durationMs": 15.400000095367432
+          }
+        ],
+        "status": 202,
+        "acceptedMs": 20.899999976158142,
+        "usefulMs": 265,
+        "fullMs": 294.60000002384186,
+        "combinedMs": 294.60000002384186,
+        "worldReadyMs": 259.2999999523163,
+        "projection": {
+          "type": "done",
+          "method": "values",
+          "source": "official_read_only",
+          "date": "2027-08-01",
+          "startup": {
+            "importsFinishedMs": 93.7695,
+            "identityFinishedMs": 250.5455,
+            "schemaFinishedMs": 260.6772,
+            "firstReadyMs": 294.1444
+          },
+          "bindingReadyMs": 115.1209,
+          "manifestReadyMs": 137.512,
+          "preparationMs": 95.8904,
+          "durableMs": 245.2919,
+          "readyMs": 249.67289999999997,
+          "rereadMs": 3.2462999999999056,
+          "validationMs": 0,
+          "workerValidationMs": 1.940200000000118,
+          "verificationMs": 1.754799999999932,
+          "witnessedBlocks": 2,
+          "fallbackBlocks": 0,
+          "rosterValidation": {
+            "submitted": 2,
+            "digest": 0,
+            "replay": 0
+          },
+          "preparationQueries": 13,
+          "revalidationMs": 5.251899999999978,
+          "revalidationQueries": 6,
+          "games": 10,
+          "clubs": 20,
+          "pending": 0,
+          "events": 0,
+          "bytes": 2171,
+          "timeline": {
+            "matches": 0,
+            "events": 0,
+            "bytes": 0
+          },
+          "aggregate": {
+            "matches": 10,
+            "facts": 27,
+            "bytes": 2171,
+            "goals": 27,
+            "cards": 0,
+            "injuries": 0
+          },
+          "digest": "0872c5cb57d2f3fa920c4f4c5444034490cee5aedb4f002e02a49248a55356fd",
+          "transportBytes": 4259,
+          "walBytes": 39328,
+          "peakRss": 122155008,
+          "blockSize": 8,
+          "writerConcurrency": 1,
+          "firstWriteMs": 210.63950000000006,
+          "workerPreparationMs": 56.25619999999992,
+          "workerSimulationMs": 21.86490000000026,
+          "workerPackingMs": 0.38719999999943866,
+          "queueMs": 5.492199999999968,
+          "publishMs": 6.129000000000019,
+          "publishCommitMs": 0.6214999999999691
+        },
+        "initializationMs": 313.6898999999994,
+        "startedProbeOnClick": false,
+        "projectionSeedIndex": 4,
+        "projectionRuntime": "compiled-node",
+        "marginTo1500Ms": 1205.3999999761581,
+        "exceeded": false,
+        "exceededFinancialReference": false,
+        "display": {
+          "date": "2027-08-01",
+          "revision": "701",
+          "cashCents": "19522865000"
+        },
+        "endToEndMs": 294.60000002384186,
+        "apiRequestMs": 16.625899999999092,
+        "requestToClaimStartMs": 36,
+        "apiToClaimStartMs": 19,
+        "apiToTransactionStartMs": 21,
+        "queue": {
+          "listenerReady": true,
+          "notifications": [
+            {
+              "afterApiMs": -1,
+              "busy": false
+            }
+          ],
+          "phasesDuringWait": [
+            {
+              "phase": "worker.initialization",
+              "overlapMs": 5
+            }
+          ]
+        },
+        "browserAcceptedToCentralMs": 273.7000000476837,
+        "claimMs": 1.3841000000011263,
+        "transactionMs": 36.03260000000046,
+        "commitMs": 0.9673000000002503,
+        "readMs": 0,
+        "calculationMs": 0,
+        "writeMs": 0,
+        "instrumentedNonOverlappingMs": 0,
+        "transactionResidualMs": 35.06530000000021,
+        "readStages": {},
+        "calculationStages": {},
+        "writeStages": {}
+      },
+      {
+        "trial": 3,
+        "date": "2027-07-30",
+        "maxMs": 1500,
+        "kind": "ordinary",
+        "load": null,
+        "worldTimeRequests": [
+          {
+            "route": "/world-time/continue",
+            "method": "POST",
+            "startMs": 0.6999999284744263,
+            "durationMs": 22.800000071525574
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 24.799999952316284,
+            "durationMs": 19.600000023841858
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 45.89999997615814,
+            "durationMs": 16.899999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 175.29999995231628,
+            "durationMs": 13.100000023841858
+          }
+        ],
+        "status": 202,
+        "acceptedMs": 23.5,
+        "usefulMs": 261.89999997615814,
+        "fullMs": 299,
+        "combinedMs": null,
+        "worldReadyMs": null,
+        "initializationMs": null,
+        "startedProbeOnClick": false,
+        "marginTo1500Ms": 1201,
+        "exceeded": false,
+        "exceededFinancialReference": false,
+        "display": {
+          "date": "2027-07-30",
+          "revision": "60",
+          "cashCents": "18442900000"
+        },
+        "endToEndMs": 299,
+        "apiRequestMs": 18.008299999999508,
+        "requestToClaimStartMs": 33,
+        "apiToClaimStartMs": 15,
+        "apiToTransactionStartMs": 16,
+        "queue": {
+          "listenerReady": true,
+          "notifications": [
+            {
+              "afterApiMs": -1,
+              "busy": false
+            }
+          ],
+          "phasesDuringWait": [
+            {
+              "phase": "worker.initialization",
+              "overlapMs": 3
+            }
+          ]
+        },
+        "browserAcceptedToCentralMs": 275.5,
+        "claimMs": 1.073500000000422,
+        "transactionMs": 31.18119999999908,
+        "commitMs": 1.2969999999986612,
+        "readMs": 0,
+        "calculationMs": 0,
+        "writeMs": 0,
+        "instrumentedNonOverlappingMs": 0,
+        "transactionResidualMs": 29.88420000000042,
+        "readStages": {},
+        "calculationStages": {},
+        "writeStages": {}
+      },
+      {
+        "trial": 3,
+        "date": "2027-07-31",
+        "maxMs": 5000,
+        "kind": "finance",
+        "load": "qa-finance-overlap",
+        "worldTimeRequests": [
+          {
+            "route": "/world-time/continue",
+            "method": "POST",
+            "startMs": 0.30000007152557373,
+            "durationMs": 20
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 21.700000047683716,
+            "durationMs": 25.5
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 48.700000047683716,
+            "durationMs": 20.899999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 182.10000002384186,
+            "durationMs": 24.700000047683716
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 309.10000002384186,
+            "durationMs": 15.100000023841858
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 431.2000000476837,
+            "durationMs": 15.799999952316284
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 557.7000000476837,
+            "durationMs": 15.899999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 680.1000000238419,
+            "durationMs": 19
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 813.7000000476837,
+            "durationMs": 16.199999928474426
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 944.3000000715256,
+            "durationMs": 16.399999976158142
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 1064.1000000238419,
+            "durationMs": 13.200000047683716
+          }
+        ],
+        "status": 202,
+        "acceptedMs": 20.300000071525574,
+        "usefulMs": 1131,
+        "fullMs": 1163.2000000476837,
+        "combinedMs": 1163.2000000476837,
+        "worldReadyMs": 255.39999997615814,
+        "projection": {
+          "type": "done",
+          "method": "values",
+          "source": "official_read_only",
+          "date": "2027-08-01",
+          "startup": {
+            "importsFinishedMs": 112.6725,
+            "identityFinishedMs": 165.8505,
+            "schemaFinishedMs": 175.7931,
+            "firstReadyMs": 220.976
+          },
+          "bindingReadyMs": 124.13610000000003,
+          "manifestReadyMs": 146.3495,
+          "preparationMs": 105.42749999999998,
+          "durableMs": 250.10080000000002,
+          "readyMs": 252.3993,
+          "rereadMs": 1.3088999999999942,
+          "validationMs": 0,
+          "workerValidationMs": 1.8745000000000687,
+          "verificationMs": 1.9196999999999207,
+          "witnessedBlocks": 2,
+          "fallbackBlocks": 0,
+          "rosterValidation": {
+            "submitted": 2,
+            "digest": 0,
+            "replay": 0
+          },
+          "preparationQueries": 13,
+          "revalidationMs": 4.315999999999974,
+          "revalidationQueries": 6,
+          "games": 10,
+          "clubs": 20,
+          "pending": 0,
+          "events": 0,
+          "bytes": 2081,
+          "timeline": {
+            "matches": 0,
+            "events": 0,
+            "bytes": 0
+          },
+          "aggregate": {
+            "matches": 10,
+            "facts": 29,
+            "bytes": 2081,
+            "goals": 29,
+            "cards": 0,
+            "injuries": 0
+          },
+          "digest": "f0edca8c3c4b0b29459eeb7f57a121f5cc3095042a398d7b23bcd6dd803293d4",
+          "transportBytes": 4169,
+          "walBytes": 48936,
+          "peakRss": 122281984,
+          "blockSize": 8,
+          "writerConcurrency": 1,
+          "firstWriteMs": 216.7094,
+          "workerPreparationMs": 46.8374,
+          "workerSimulationMs": 21.822900000000004,
+          "workerPackingMs": 0.3886999999999148,
+          "queueMs": 5.518599999999992,
+          "publishMs": 8.541999999999973,
+          "publishCommitMs": 0.5164000000000328
+        },
+        "initializationMs": 247.59529999999904,
+        "startedProbeOnClick": false,
+        "projectionSeedIndex": 5,
+        "projectionRuntime": "compiled-node",
+        "marginTo1500Ms": 336.7999999523163,
+        "exceeded": false,
+        "exceededFinancialReference": false,
+        "display": {
+          "date": "2027-07-31",
+          "revision": "699",
+          "cashCents": "19522865000"
+        },
+        "endToEndMs": 1163.2000000476837,
+        "apiRequestMs": 16.15560000000005,
+        "requestToClaimStartMs": 23,
+        "apiToClaimStartMs": 7,
+        "apiToTransactionStartMs": 8,
+        "queue": {
+          "listenerReady": true,
+          "notifications": [
+            {
+              "afterApiMs": -1,
+              "busy": false
+            }
+          ],
+          "phasesDuringWait": [
+            {
+              "phase": "worker.initialization",
+              "overlapMs": 6
+            }
+          ]
+        },
+        "browserAcceptedToCentralMs": 1142.8999999761581,
+        "claimMs": 1.4413999999997031,
+        "transactionMs": 953.0116999999991,
+        "commitMs": 85.52279999999882,
+        "readMs": 220.6882000000005,
+        "calculationMs": 181.32330000000002,
+        "writeMs": 430.83929999999964,
+        "instrumentedNonOverlappingMs": 832.8508000000002,
+        "transactionResidualMs": 34.63810000000012,
+        "readStages": {
+          "controlHistoryMs": 0.3556000000007771,
+          "originEventsMs": 0.4452999999994063,
+          "originReceiptsMs": 0.41150000000016007,
+          "progressMs": 0.3261000000002241,
+          "aiPayrollPreparationManifestMs": 0.35460000000057335,
+          "catalogClubsMs": 45.09350000000086,
+          "salaryOriginIndexMs": 1.0892000000003463,
+          "revenueOriginIndexMs": 0.5689000000002125,
+          "catalogSalarySummaryMs": 15.618999999998778,
+          "recurringContractsMs": 11.97650000000067,
+          "recurringCandidateMs": 120.09979999999996,
+          "aiGroupKeysMs": 0.8055999999996857,
+          "aiRevenueGroupKeysMs": 0.7572000000000116,
+          "materializedOriginsMs": 0.008700000000317232,
+          "existingReceiptsMs": 2.733799999999974,
+          "balancesMs": 15.398300000000745,
+          "openAlertsMs": 0.6248000000014144,
+          "dueObligationsMs": 0.6546000000016647,
+          "overduePayablesMs": 0.35829999999987194,
+          "aiCompactOutstandingMs": 0.933999999999287
+        },
+        "calculationStages": {
+          "recurringPlanMs": 7.2796999999991385,
+          "obligationReceiptsEventsMs": 56.553399999998874,
+          "newDueMapMs": 13.18159999999989,
+          "dueSelectionMs": 36.868099999999686,
+          "alertPlanMs": 7.029300000000148,
+          "dueReceiptsEventsMs": 30.539199999999255
+        },
+        "writeStages": {
+          "openingsMs": 132.11419999999998,
+          "openingsMsSerializationMs": 0,
+          "openingsMsSqlMs": 130.84619999999995,
+          "openingsMsOtherMs": 1.268000000000029,
+          "receiptsMs": 81.4951000000001,
+          "receiptsMsSerializationMs": 11.272299999998722,
+          "receiptsMsSqlMs": 70.04080000000067,
+          "receiptsMsOtherMs": 0.1820000000006985,
+          "eventsMs": 17.95970000000125,
+          "eventsMsSerializationMs": 0,
+          "eventsMsSqlMs": 16.37579999999798,
+          "eventsMsOtherMs": 1.5839000000032684,
+          "outboxMs": 15.033499999999549,
+          "outboxMsSerializationMs": 0,
+          "outboxMsSqlMs": 14.78769999999895,
+          "outboxMsOtherMs": 0.24580000000059954,
+          "aiDailyPostingsMs": 161.23409999999967,
+          "aiDailyPostingsMsSerializationMs": 2.018100000001141,
+          "aiDailyPostingsMsSqlMs": 159.10800000000017,
+          "aiDailyPostingsMsOtherMs": 0.10799999999835563,
+          "aiLateSettlementsMs": 0.009200000000419095,
+          "aiLateSettlementsMsSerializationMs": 0,
+          "aiLateSettlementsMsSqlMs": 0,
+          "aiLateSettlementsMsOtherMs": 0.009200000000419095,
+          "transactionsMs": 5.60530000000108,
+          "transactionsMsSerializationMs": 0,
+          "transactionsMsSqlMs": 5.528199999998833,
+          "transactionsMsOtherMs": 0.07710000000224682,
+          "entriesMs": 5.489800000001196,
+          "entriesMsSerializationMs": 0,
+          "entriesMsSqlMs": 5.370699999999488,
+          "entriesMsOtherMs": 0.1191000000017084,
+          "aiGroupHeadersMs": 0.006900000000314321,
+          "aiGroupHeadersMsSerializationMs": 0,
+          "aiGroupHeadersMsSqlMs": 0,
+          "aiGroupHeadersMsOtherMs": 0.006900000000314321,
+          "aiGroupDetailsMs": 0.003800000000410364,
+          "aiGroupDetailsMsSerializationMs": 0,
+          "aiGroupDetailsMsSqlMs": 0,
+          "aiGroupDetailsMsOtherMs": 0.003800000000410364,
+          "aiRevenueGroupHeadersMs": 0.003899999999703141,
+          "aiRevenueGroupHeadersMsSerializationMs": 0,
+          "aiRevenueGroupHeadersMsSqlMs": 0,
+          "aiRevenueGroupHeadersMsOtherMs": 0.003899999999703141,
+          "aiRevenueGroupDetailsMs": 0.002500000000509317,
+          "aiRevenueGroupDetailsMsSerializationMs": 0,
+          "aiRevenueGroupDetailsMsSqlMs": 0,
+          "aiRevenueGroupDetailsMsOtherMs": 0.002500000000509317,
+          "obligationInsertsMs": 10.618899999999485,
+          "obligationInsertsMsSerializationMs": 0.21440000000075088,
+          "obligationInsertsMsSqlMs": 10.32760000000053,
+          "obligationInsertsMsOtherMs": 0.0768999999982043,
+          "aiPayrollPostingMs": 0.0005000000001018634,
+          "aiPayrollPostingMsSerializationMs": 0,
+          "aiPayrollPostingMsSqlMs": 0,
+          "aiPayrollPostingMsOtherMs": 0.0005000000001018634,
+          "existingSettlementUpdatesMs": 0.005800000000817818,
+          "existingSettlementUpdatesMsSerializationMs": 0,
+          "existingSettlementUpdatesMsSqlMs": 0,
+          "existingSettlementUpdatesMsOtherMs": 0.005800000000817818,
+          "existingOverdueUpdatesMs": 0.004000000000814907,
+          "existingOverdueUpdatesMsSerializationMs": 0,
+          "existingOverdueUpdatesMsSqlMs": 0,
+          "existingOverdueUpdatesMsOtherMs": 0.004000000000814907,
+          "alertsMs": 0.018299999999726424,
+          "alertsMsSerializationMs": 0,
+          "alertsMsSqlMs": 0,
+          "alertsMsOtherMs": 0.018299999999726424,
+          "progressAndRevisionMs": 1.0128999999997177,
+          "progressAndRevisionMsSerializationMs": 0,
+          "progressAndRevisionMsSqlMs": 0.9668999999994412,
+          "progressAndRevisionMsOtherMs": 0.046000000000276486,
+          "diagnostics.openingCandidates.rows": 3326,
+          "diagnostics.openingCandidates.chunks": 1,
+          "diagnostics.openingWrites.rows": 3326,
+          "diagnostics.openingWrites.chunks": 1,
+          "diagnostics.openingRowsInserted.rows": 3326,
+          "diagnostics.receipts.rows": 637,
+          "diagnostics.receipts.chunks": 1,
+          "diagnostics.receipts.csvUtf8Bytes": 1894963,
+          "diagnostics.events.rows": 497,
+          "diagnostics.events.chunks": 1,
+          "diagnostics.outbox.rows": 497,
+          "diagnostics.outbox.chunks": 1,
+          "diagnostics.aiDailyPostings.rows": 3325,
+          "diagnostics.aiDailyPostings.chunks": 1,
+          "diagnostics.aiLateSettlements.rows": 0,
+          "diagnostics.aiLateSettlements.chunks": 0,
+          "diagnostics.transactions.rows": 40,
+          "diagnostics.transactions.chunks": 1,
+          "diagnostics.entries.rows": 80,
+          "diagnostics.entries.chunks": 1,
+          "diagnostics.payrollGroups.rows": 0,
+          "diagnostics.payrollGroups.chunks": 0,
+          "diagnostics.payrollDetails.rows": 0,
+          "diagnostics.payrollDetails.chunks": 0,
+          "diagnostics.revenueGroups.rows": 0,
+          "diagnostics.revenueGroups.chunks": 0,
+          "diagnostics.revenueDetails.rows": 0,
+          "diagnostics.revenueDetails.chunks": 0,
+          "diagnostics.obligations.rows": 40,
+          "diagnostics.obligations.chunks": 1,
+          "diagnostics.settlementUpdates.rows": 0,
+          "diagnostics.settlementUpdates.chunks": 0,
+          "diagnostics.overdueUpdates.rows": 0,
+          "diagnostics.overdueUpdates.chunks": 0,
+          "diagnostics.alertActions.rows": 0,
+          "diagnostics.alertActions.upsertChunks": 0,
+          "diagnostics.alertActions.clearQueries": 0,
+          "diagnostics.writerQueries": 14,
+          "diagnostics.serializedJsonUtf8Bytes": 1351476
+        }
+      },
+      {
+        "trial": 3,
+        "date": "2027-08-01",
+        "reloadAfter": true,
+        "maxMs": 1500,
+        "kind": "rollover",
+        "load": "native-rollover",
+        "worldTimeRequests": [
+          {
+            "route": "/world-time/continue",
+            "method": "POST",
+            "startMs": 0.5,
+            "durationMs": 23
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 24.899999976158142,
+            "durationMs": 21.800000071525574
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 49.10000002384186,
+            "durationMs": 20.100000023841858
+          },
+          {
+            "route": "/world-time",
+            "method": "GET",
+            "startMs": 178.10000002384186,
+            "durationMs": 13.299999952316284
+          }
+        ],
+        "status": 202,
+        "acceptedMs": 23.5,
+        "usefulMs": 265.2999999523163,
+        "fullMs": 297,
+        "combinedMs": 297,
+        "worldReadyMs": 252.60000002384186,
+        "projection": {
+          "type": "done",
+          "method": "values",
+          "source": "official_read_only",
+          "date": "2027-08-01",
+          "startup": {
+            "importsFinishedMs": 91.2117,
+            "identityFinishedMs": 140.6473,
+            "schemaFinishedMs": 149.0118,
+            "firstReadyMs": 184.5971
+          },
+          "bindingReadyMs": 112.1482,
+          "manifestReadyMs": 134.74750000000003,
+          "preparationMs": 95.21270000000001,
+          "durableMs": 240.20830000000004,
+          "readyMs": 243.72960000000003,
+          "rereadMs": 2.5394000000000005,
+          "validationMs": 0,
+          "workerValidationMs": 1.848799999999926,
+          "verificationMs": 1.4519000000000233,
+          "witnessedBlocks": 2,
+          "fallbackBlocks": 0,
+          "rosterValidation": {
+            "submitted": 2,
+            "digest": 0,
+            "replay": 0
+          },
+          "preparationQueries": 13,
+          "revalidationMs": 6.1539000000000215,
+          "revalidationQueries": 6,
+          "games": 10,
+          "clubs": 20,
+          "pending": 0,
+          "events": 0,
+          "bytes": 2081,
+          "timeline": {
+            "matches": 0,
+            "events": 0,
+            "bytes": 0
+          },
+          "aggregate": {
+            "matches": 10,
+            "facts": 29,
+            "bytes": 2081,
+            "goals": 29,
+            "cards": 0,
+            "injuries": 0
+          },
+          "digest": "f0edca8c3c4b0b29459eeb7f57a121f5cc3095042a398d7b23bcd6dd803293d4",
+          "transportBytes": 4169,
+          "walBytes": 29056,
+          "peakRss": 122142720,
+          "blockSize": 8,
+          "writerConcurrency": 1,
+          "firstWriteMs": 207.9825,
+          "workerPreparationMs": 55.19840000000005,
+          "workerSimulationMs": 20.843599999999924,
+          "workerPackingMs": 0.3523999999999319,
+          "queueMs": 5.957599999999957,
+          "publishMs": 5.425200000000018,
+          "publishCommitMs": 0.3124000000000251
+        },
+        "initializationMs": 205.69560000000092,
+        "startedProbeOnClick": false,
+        "projectionSeedIndex": 5,
+        "projectionRuntime": "compiled-node",
+        "marginTo1500Ms": 1203,
+        "exceeded": false,
+        "exceededFinancialReference": false,
+        "display": {
+          "date": "2027-08-01",
+          "revision": "701",
+          "cashCents": "19522865000"
+        },
+        "endToEndMs": 297,
+        "apiRequestMs": 19.23910000000069,
+        "requestToClaimStartMs": 25,
+        "apiToClaimStartMs": 6,
+        "apiToTransactionStartMs": 8,
+        "queue": {
+          "listenerReady": true,
+          "notifications": [
+            {
+              "afterApiMs": -1,
+              "busy": false
+            }
+          ],
+          "phasesDuringWait": [
+            {
+              "phase": "worker.initialization",
+              "overlapMs": 4
+            }
+          ]
+        },
+        "browserAcceptedToCentralMs": 273.5,
+        "claimMs": 2.146099999999933,
+        "transactionMs": 37.92319999999927,
+        "commitMs": 0.44090000000142027,
+        "readMs": 0,
+        "calculationMs": 0,
+        "writeMs": 0,
+        "instrumentedNonOverlappingMs": 0,
+        "transactionResidualMs": 37.48229999999785,
+        "readStages": {},
+        "calculationStages": {},
+        "writeStages": {}
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { join, resolve } from 'node:path';
+
+const [sha, output] = process.argv.slice(2);
+assert.match(sha, /^[a-f0-9]{40}$/);
+assert(output);
+const privateDir = 'C:/w/t029r4-runs';
+const raw = 'C:/w/t029r3-runs';
+const label = 'r4-' + sha.slice(0, 7) + '-postings';
+const baseline = resolve('docs/entregas/evidencias/TASK-029/r4/finance/0088-qa/relogio-cinco-pares.json');
+const load = file => JSON.parse(readFileSync(file, 'utf8'));
+
+function stages(s) {
+  const writes = s.writeStages;
+  return { totalMs:s.combinedMs, centralMs:s.fullMs, sportsMs:s.worldReadyMs, queueMs:s.apiToTransactionStartMs,
+    transactionMs:s.transactionMs, readMs:s.readMs, calculationMs:s.calculationMs, writeMs:s.writeMs, commitMs:s.commitMs,
+    postingMs:writes.aiDailyPostingsMs, postingSqlMs:writes.aiDailyPostingsMsSqlMs,
+    postingSerializationMs:writes.aiDailyPostingsMsSerializationMs, openingMs:writes.openingsMs,
+    queries:writes['diagnostics.writerQueries'], postingRows:writes['diagnostics.aiDailyPostings.rows'],
+    bytes:writes['diagnostics.serializedJsonUtf8Bytes'] };
+}
+
+const reference = load(baseline);
+const old = reference.measurements.filter(row => row.kind === 'finance');
+const groups = ['a','b'].map(suffix => ({ suffix, evidence:load(join(privateDir,label+'-'+suffix+'.json')) }));
+const pairs = [];
+for(const {suffix,evidence} of groups){
+  assert.equal(evidence.head,sha);
+  assert.equal(evidence.http5xx,0);
+  const scenarios=evidence.samples.filter(s=>s.kind==='finance');
+  assert.equal(scenarios.length,suffix==='a'?2:3);
+  assert.equal(scenarios.filter(s=>s.startedProbeOnClick).length,1);
+  assert(scenarios[0].startedProbeOnClick);
+  for(const s of scenarios){
+    const before=old.find(x=>x.projectionSeedIndex===s.projectionSeedIndex);
+    assert(before);
+    assert.equal(s.projection.games,10);
+    assert.equal(s.projection.digest,before.projection.digest);
+    assert.equal(s.display.cashCents,before.display.cashCents);
+    const prior=stages(before), candidate=stages(s);
+    const requests=s.worldTimeRequests;
+    if(requests) assert(requests.every(r=>['/world-time','/world-time/continue'].includes(r.route)&&
+      r.method===(r.route==='/world-time'?'GET':'POST')&&Number.isFinite(r.startMs)&&Number.isFinite(r.durationMs)));
+    pairs.push({group:suffix,seed:s.projectionSeedIndex,beforeCold:before.startedProbeOnClick,currentCold:s.startedProbeOnClick,
+      prior,candidate,totalDeltaMs:candidate.totalMs-prior.totalMs, postingSqlDeltaMs:candidate.postingSqlMs-prior.postingSqlMs,
+      ...(requests?{requests}: {})});
+  }
+}
+assert.deepEqual(pairs.map(x=>x.seed),[1,2,3,4,5]);
+const times=pairs.map(x=>x.candidate.totalMs).sort((a,b)=>a-b);
+const summary={minimumMs:times[0],medianMs:times[2],maximumMs:times[4],over1500:pairs.filter(x=>x.candidate.totalMs>1500).length,
+  coldTimes:pairs.filter(x=>x.currentCold).map(x=>x.candidate.totalMs),minimumMarginMs:1500-times[4]};
+const oracle='backend/tests/qa/match-simulation-r4-finance-oracle.mjs';
+const audits=['capture','receipt-capture','opening-capture'].map(mode=>{
+  const comparison=JSON.parse(execFileSync(process.execPath,[oracle,'compare',join(raw,'r4-f145-julho-'+mode+'-after.json'),join(raw,label+'-'+mode+'-after.json')],{encoding:'utf8'}));
+  assert(comparison.identical&&comparison.trials===5);
+  return {mode,comparison};
+});
+writeFileSync(output,JSON.stringify({candidate:sha,comparison:reference.candidate,summary,pairs,audits},null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify(summary));

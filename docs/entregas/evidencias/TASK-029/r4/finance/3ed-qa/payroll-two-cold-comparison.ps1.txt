@@ -1,0 +1,81 @@
+[CmdletBinding()]
+param(
+ [Parameter(Mandatory)][string]$Tree,
+ [Parameter(Mandatory)][ValidatePattern('^[a-f0-9]{40}$')][string]$Sha,
+ [switch]$ResourceTiming
+)
+
+$ErrorActionPreference='Stop'
+$treePath=(Resolve-Path -LiteralPath $Tree).Path
+$q='C:/w/t029r3-runs'
+$audit='C:/w/t029r4-runs'
+$sink='C:/w/t029r3-qa55450'
+$tag=$Sha.Substring(0,7)
+$label="r4-$tag-postings"
+$manifest="$q/clock-$label.private.json"
+$marker="$audit/reserva-latencia"
+Set-Location -LiteralPath $treePath
+if ((git rev-parse HEAD).Trim() -ne $Sha -or (Test-Path '.env') -or (Test-Path -LiteralPath $manifest)) { throw 'SHA ou coorte QA incorreto' }
+
+[IO.File]::Open($marker,[IO.FileMode]::CreateNew).Dispose()
+try {
+ Start-Sleep -Seconds 3
+ . "$q/ctx.ps1" 55458
+ Confirm-Targets
+ $env:PGPASSWORD=[Uri]::UnescapeDataString(([Uri]$env:TEST_MIGRATOR_DATABASE_URL).UserInfo.Split(':',2)[1])
+ $status = & 'C:/Program Files/PostgreSQL/18/bin/psql.exe' -X -w -At -h 127.0.0.1 -p 55458 -U futebas_migrator -d gestor_futebol_test `
+   -c "SELECT system_identifier,(SELECT count(*) FROM catalog_monthly_payroll_projection p JOIN catalog_payroll_projection_epochs e USING(source_sha256) JOIN catalog_world_base_versions b USING(source_sha256,projection_version) WHERE p.source_sha256='d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987' AND b.is_current AND p.epoch=e.epoch AND e.epoch>=1),(SELECT count(*) FROM pg_stat_all_tables WHERE schemaname='public' AND relname IN ('catalog_clubs','catalog_initial_player_salary','catalog_world_player_base') AND analyze_count>0) FROM pg_control_system()"
+ if($LASTEXITCODE -or $status -ne '7724723439810978440|3326|3') { throw 'Época ou ANALYZE divergiu do cenário medido' }
+ $env:FUTEBAS_QA_SINK_RUNTIME_PASSWORD=[IO.File]::ReadAllText("$sink/runtime-auth.local").Trim()
+ $env:FUTEBAS_QA_SINK_MIGRATOR_PASSWORD=[IO.File]::ReadAllText("$sink/migrator-auth.local").Trim()
+ $app=[Uri]::EscapeDataString($env:FUTEBAS_QA_SINK_RUNTIME_PASSWORD)
+ $mig=[Uri]::EscapeDataString($env:FUTEBAS_QA_SINK_MIGRATOR_PASSWORD)
+ $env:FUTEBAS_QA_SINK_RUNTIME_URL="postgresql://futebas_app:${app}@127.0.0.1:55450/gestor_futebol_test"
+ $env:FUTEBAS_QA_SINK_MIGRATOR_URL="postgresql://futebas_migrator:${mig}@127.0.0.1:55450/gestor_futebol_test"
+ $env:FUTEBAS_QA_MATCH_TOAST='lz4'
+ $env:FUTEBAS_QA_MATCH_WRITERS='2'
+ $env:FUTEBAS_QA_SOURCE_DATABASE_URL=$env:TEST_DATABASE_URL
+ $env:FUTEBAS_TASK029_PROBE_MANIFEST="$q/qa-l2-readonly.json"
+ node --import tsx backend/tests/qa/match-simulation-r3-clock-fixture.ts 55458 7724723439810978440 $manifest 5 2027-07-29 crossed *> "$q/clock-$label-seed.log"
+ if($LASTEXITCODE) { throw 'Não criou a coorte focal de cinco carreiras' }
+ $oracle='backend/tests/qa/match-simulation-r4-finance-oracle.mjs'
+ node $oracle capture 55458 $manifest 2027-07-29 "$q/$label-before.json"
+ if($LASTEXITCODE) { throw 'Captura inicial falhou' }
+ node $oracle compare "$q/r4-f145-julho-before.json" "$q/$label-before.json"
+ if($LASTEXITCODE) { throw 'Estado inicial divergiu' }
+ $mother=ConvertFrom-Json ([IO.File]::ReadAllText($manifest))
+ $reference=ConvertFrom-Json ([IO.File]::ReadAllText("$q/clock-r4-f145-julho.private.json"))
+ $groups=@(@{Suffix='a';Pairs=@(1,2)},@{Suffix='b';Pairs=@(3,4,5)})
+ $clockRunner="$treePath/backend/tests/qa/run-r4-finance-clock.ps1"
+ if($ResourceTiming) {
+  $overlay="$audit/clock-overlay-$tag"
+  node "$audit/payroll-postings-network-overlay.mjs" $treePath $overlay
+  if($LASTEXITCODE) { throw 'Falha preparando overlay de Resource Timing' }
+  $clockRunner="$overlay/run-r4-finance-clock.ps1"
+ }
+ foreach($group in $groups) {
+  $groupLabel="$label-$($group.Suffix)"
+  $privateManifest="$q/clock-$groupLabel.private.json"
+  if(Test-Path -LiteralPath $privateManifest) { throw 'Grupo focal já existe' }
+  $cases=@(for($i=0;$i -lt $group.Pairs.Count;$i++) {
+    $pair=$group.Pairs[$i]
+    $entry=$mother.cases[$pair-1]
+    @{trial=$i+1; projectionSeedIndex=$pair; login=$entry.login; password=$entry.password; saveId=$entry.saveId}
+  })
+  $body=@{catalogVersion=$mother.catalogVersion;start=$mother.start;cases=$cases;scenarios=$reference.scenarios}
+  [IO.File]::WriteAllText($privateManifest,(($body|ConvertTo-Json -Depth 8 -Compress)+"`n"),[Text.UTF8Encoding]::new($false))
+  & $clockRunner -Tree $treePath -ExpectedSha $Sha -Port 55458 -Manifest $privateManifest -OutputDirectory $q -Label $groupLabel -CompiledProjection -FinancialOverlap
+  node backend/tests/qa/match-simulation-r4-finance-clock-summary.mjs $q $groupLabel $Sha 55458 "$audit/$groupLabel.json"
+  if($LASTEXITCODE) { throw 'Sanitização focal falhou' }
+  $so=ConvertFrom-Json ([IO.File]::ReadAllText("$audit/$groupLabel.json"))
+  if(!($so.samples | Where-Object { $_.kind -eq 'finance' -and $_.trial -eq 1 -and $_.startedProbeOnClick })) { throw 'Primeiro fechamento do processo não foi frio' }
+ }
+ foreach($mode in 'capture','receipt-capture','opening-capture') {
+  node $oracle $mode 55458 $manifest 2027-08-01 "$q/$label-$mode-after.json"
+  if($LASTEXITCODE) { throw "Captura de $mode falhou" }
+  node $oracle compare "$q/r4-f145-julho-$mode-after.json" "$q/$label-$mode-after.json"
+  if($LASTEXITCODE) { throw "Oráculo de $mode divergiu" }
+ }
+} finally {
+ Remove-Item -LiteralPath $marker
+}

@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const [tree] = process.argv.slice(2);
+assert(tree);
+const folder = join(tree,'backend/tests/qa');
+const source = readFileSync(join(folder,'match-simulation-r3-clock-fixture.ts'),'utf8').replaceAll('\r\n','\n');
+const old = `? await admin.query<{ id: string; start: string }>("SELECT home_club_id AS id, '2027-07-01' AS start FROM catalog_world_match_templates " +
+      "WHERE source_sha256=$1 AND projection_version=1 AND edition_id LIKE 'de-bundesliga-2027-28%' ORDER BY match_date,match_id LIMIT 1", [catalogVersion])`;
+const picked = `? await admin.query<{ id: string; start: string }>(\`
+        SELECT c.id,t.world_date::text AS start FROM catalog_world_calendar_templates t
+        JOIN catalog_clubs c USING(source_sha256,division_id)
+        WHERE t.source_sha256=$1 AND t.projection_version=1 AND t.calendar_type='crossed' AND t.is_default AND t.world_date='2027-07-01'
+          AND (SELECT count(*) FROM catalog_world_player_base b WHERE b.source_sha256=t.source_sha256 AND b.projection_version=t.projection_version
+            AND b.original_club_id=c.id)>=16
+          AND NOT EXISTS (SELECT 1 FROM catalog_world_match_templates m WHERE m.source_sha256=t.source_sha256
+            AND m.projection_version=t.projection_version AND m.world_date=t.world_date AND m.match_date<'2027-09-02'
+            AND (m.home_club_id=c.id OR m.away_club_id=c.id))
+        ORDER BY (c.financial_data->>'caixa_inicial')::numeric DESC, c.id LIMIT 1\`, [catalogVersion])`;
+assert.equal(source.split(old).length,2);
+writeFileSync(join(folder,'payroll-advanced-fixture.local.ts'),source.replace(old,picked),{flag:'wx'});

@@ -1,0 +1,705 @@
+{
+  "A": {
+    "head": "b786833d4a7ac9dd17b3f8c627edc5005d89776d",
+    "source": "r4-3ed-agosto-a",
+    "port": 55458,
+    "catalog": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+    "chromium": "Playwright chromium",
+    "http5xx": 0,
+    "samples": [
+      {
+        "trial": 1,
+        "date": "2027-08-30",
+        "maxMs": 1500,
+        "kind": "ordinary",
+        "load": null,
+        "status": 202,
+        "acceptedMs": 37,
+        "usefulMs": 280.2000000476837,
+        "fullMs": 302.7000000476837,
+        "combinedMs": null,
+        "worldReadyMs": null,
+        "initializationMs": null,
+        "startedProbeOnClick": false,
+        "marginTo1500Ms": 1197.2999999523163,
+        "exceeded": false,
+        "exceededFinancialReference": false,
+        "display": {
+          "date": "2027-08-30",
+          "revision": "759",
+          "cashCents": "42387890000"
+        },
+        "endToEndMs": 302.7000000476837,
+        "apiRequestMs": 31.753999999999905,
+        "requestToClaimStartMs": 47,
+        "apiToClaimStartMs": 16,
+        "apiToTransactionStartMs": 18,
+        "queue": {
+          "listenerReady": true,
+          "notifications": [
+            {
+              "afterApiMs": 0,
+              "busy": false
+            }
+          ],
+          "phasesDuringWait": [
+            {
+              "phase": "worker.initialization",
+              "overlapMs": 3
+            }
+          ]
+        },
+        "browserAcceptedToCentralMs": 265.7000000476837,
+        "claimMs": 1.356499999999869,
+        "transactionMs": 70.01009999999951,
+        "commitMs": 0.6397999999999229,
+        "readMs": 0,
+        "calculationMs": 0,
+        "writeMs": 0,
+        "instrumentedNonOverlappingMs": 0,
+        "transactionResidualMs": 69.37029999999959,
+        "readStages": {},
+        "calculationStages": {},
+        "writeStages": {}
+      },
+      {
+        "trial": 1,
+        "date": "2027-08-31",
+        "maxMs": 5000,
+        "kind": "finance",
+        "load": null,
+        "status": 202,
+        "acceptedMs": 20,
+        "usefulMs": 1482.2000000476837,
+        "fullMs": 1508.2000000476837,
+        "combinedMs": null,
+        "worldReadyMs": null,
+        "initializationMs": null,
+        "startedProbeOnClick": false,
+        "marginTo1500Ms": -8.200000047683716,
+        "exceeded": false,
+        "exceededFinancialReference": false,
+        "display": {
+          "date": "2027-08-31",
+          "revision": "1398",
+          "cashCents": "44671980000"
+        },
+        "endToEndMs": 1508.2000000476837,
+        "apiRequestMs": 15.917199999999866,
+        "requestToClaimStartMs": 33,
+        "apiToClaimStartMs": 17,
+        "apiToTransactionStartMs": 18,
+        "queue": {
+          "listenerReady": true,
+          "notifications": [
+            {
+              "afterApiMs": -1,
+              "busy": false
+            }
+          ],
+          "phasesDuringWait": [
+            {
+              "phase": "worker.initialization",
+              "overlapMs": 4
+            }
+          ]
+        },
+        "browserAcceptedToCentralMs": 1488.2000000476837,
+        "claimMs": 1.1054999999996653,
+        "transactionMs": 1282.8856000000005,
+        "commitMs": 102.6226000000006,
+        "readMs": 556.9548000000004,
+        "calculationMs": 171.99009999999998,
+        "writeMs": 417.40579999999954,
+        "instrumentedNonOverlappingMs": 1146.3507,
+        "transactionResidualMs": 33.91229999999996,
+        "readStages": {
+          "controlHistoryMs": 1.6693999999997686,
+          "originEventsMs": 0.30909999999948923,
+          "originReceiptsMs": 0.5293000000001484,
+          "progressMs": 0.4540999999999258,
+          "aiPayrollPreparationManifestMs": 1.0285000000003492,
+          "catalogClubsMs": 36.36749999999938,
+          "salaryOriginIndexMs": 4.615799999999581,
+          "revenueOriginIndexMs": 1.5306000000000495,
+          "catalogSalarySummaryMs": 330.46590000000015,
+          "recurringContractsMs": 15.892699999999422,
+          "recurringCandidateMs": 126.8132999999998,
+          "aiGroupKeysMs": 1.6140999999997803,
+          "aiRevenueGroupKeysMs": 3.6684000000004744,
+          "materializedOriginsMs": 1.8926000000001295,
+          "existingReceiptsMs": 2.9934000000002925,
+          "balancesMs": 21.759000000000015,
+          "openAlertsMs": 1.0195000000003347,
+          "dueObligationsMs": 0.7737000000006446,
+          "overduePayablesMs": 0.40719999999964784,
+          "aiCompactOutstandingMs": 1.0478000000002794
+        },
+        "calculationStages": {
+          "recurringPlanMs": 5.453000000000429,
+          "obligationReceiptsEventsMs": 54.40650000000005,
+          "newDueMapMs": 9.001600000000508,
+          "dueSelectionMs": 32.70899999999983,
+          "alertPlanMs": 7.127800000000207,
+          "dueReceiptsEventsMs": 34.71339999999964
+        },
+        "writeStages": {
+          "openingsMs": 1.3231000000005224,
+          "openingsMsSerializationMs": 0,
+          "openingsMsSqlMs": 0,
+          "openingsMsOtherMs": 1.3231000000005224,
+          "receiptsMs": 69.08770000000004,
+          "receiptsMsSerializationMs": 9.181899999999587,
+          "receiptsMsSqlMs": 59.33509999999933,
+          "receiptsMsOtherMs": 0.5707000000011249,
+          "eventsMs": 19.85900000000038,
+          "eventsMsSerializationMs": 0,
+          "eventsMsSqlMs": 18.14980000000105,
+          "eventsMsOtherMs": 1.7091999999993277,
+          "outboxMs": 10.876599999999598,
+          "outboxMsSerializationMs": 0,
+          "outboxMsSqlMs": 10.68289999999979,
+          "outboxMsOtherMs": 0.19369999999980791,
+          "aiDailyPostingsMs": 274.3775999999998,
+          "aiDailyPostingsMsSerializationMs": 1.526600000000144,
+          "aiDailyPostingsMsSqlMs": 272.6980999999996,
+          "aiDailyPostingsMsOtherMs": 0.1529000000000451,
+          "aiLateSettlementsMs": 0.02250000000003638,
+          "aiLateSettlementsMsSerializationMs": 0,
+          "aiLateSettlementsMsSqlMs": 0,
+          "aiLateSettlementsMsOtherMs": 0.02250000000003638,
+          "transactionsMs": 11.660000000000764,
+          "transactionsMsSerializationMs": 0,
+          "transactionsMsSqlMs": 11.326600000000326,
+          "transactionsMsOtherMs": 0.333400000000438,
+          "entriesMs": 7.210299999999734,
+          "entriesMsSerializationMs": 0,
+          "entriesMsSqlMs": 6.884200000000419,
+          "entriesMsOtherMs": 0.3260999999993146,
+          "aiGroupHeadersMs": 0.021400000000539876,
+          "aiGroupHeadersMsSerializationMs": 0,
+          "aiGroupHeadersMsSqlMs": 0,
+          "aiGroupHeadersMsOtherMs": 0.021400000000539876,
+          "aiGroupDetailsMs": 0.01330000000052678,
+          "aiGroupDetailsMsSerializationMs": 0,
+          "aiGroupDetailsMsSqlMs": 0,
+          "aiGroupDetailsMsOtherMs": 0.01330000000052678,
+          "aiRevenueGroupHeadersMs": 0.004799999999704596,
+          "aiRevenueGroupHeadersMsSerializationMs": 0,
+          "aiRevenueGroupHeadersMsSqlMs": 0,
+          "aiRevenueGroupHeadersMsOtherMs": 0.004799999999704596,
+          "aiRevenueGroupDetailsMs": 0.0037999999995008693,
+          "aiRevenueGroupDetailsMsSerializationMs": 0,
+          "aiRevenueGroupDetailsMsSqlMs": 0,
+          "aiRevenueGroupDetailsMsOtherMs": 0.0037999999995008693,
+          "obligationInsertsMs": 20.42069999999967,
+          "obligationInsertsMsSerializationMs": 0.10300000000006548,
+          "obligationInsertsMsSqlMs": 20.043499999999767,
+          "obligationInsertsMsOtherMs": 0.274199999999837,
+          "aiPayrollPostingMs": 0.0020000000004074536,
+          "aiPayrollPostingMsSerializationMs": 0,
+          "aiPayrollPostingMsSqlMs": 0,
+          "aiPayrollPostingMsOtherMs": 0.0020000000004074536,
+          "existingSettlementUpdatesMs": 0.009399999999914144,
+          "existingSettlementUpdatesMsSerializationMs": 0,
+          "existingSettlementUpdatesMsSqlMs": 0,
+          "existingSettlementUpdatesMsOtherMs": 0.009399999999914144,
+          "existingOverdueUpdatesMs": 0.003499999999803549,
+          "existingOverdueUpdatesMsSerializationMs": 0,
+          "existingOverdueUpdatesMsSqlMs": 0,
+          "existingOverdueUpdatesMsOtherMs": 0.003499999999803549,
+          "alertsMs": 0.17619999999988067,
+          "alertsMsSerializationMs": 0,
+          "alertsMsSqlMs": 0,
+          "alertsMsOtherMs": 0.17619999999988067,
+          "progressAndRevisionMs": 1.3815000000004147,
+          "progressAndRevisionMsSerializationMs": 0,
+          "progressAndRevisionMsSqlMs": 1.286799999998948,
+          "progressAndRevisionMsOtherMs": 0.09470000000146683,
+          "diagnostics.openingCandidates.rows": 3326,
+          "diagnostics.openingCandidates.chunks": 1,
+          "diagnostics.openingWrites.rows": 0,
+          "diagnostics.openingWrites.chunks": 0,
+          "diagnostics.openingRowsInserted.rows": 0,
+          "diagnostics.receipts.rows": 637,
+          "diagnostics.receipts.chunks": 1,
+          "diagnostics.events.rows": 497,
+          "diagnostics.events.chunks": 1,
+          "diagnostics.outbox.rows": 497,
+          "diagnostics.outbox.chunks": 1,
+          "diagnostics.aiDailyPostings.rows": 3325,
+          "diagnostics.aiDailyPostings.chunks": 1,
+          "diagnostics.aiLateSettlements.rows": 0,
+          "diagnostics.aiLateSettlements.chunks": 0,
+          "diagnostics.transactions.rows": 40,
+          "diagnostics.transactions.chunks": 1,
+          "diagnostics.entries.rows": 80,
+          "diagnostics.entries.chunks": 1,
+          "diagnostics.payrollGroups.rows": 0,
+          "diagnostics.payrollGroups.chunks": 0,
+          "diagnostics.payrollDetails.rows": 0,
+          "diagnostics.payrollDetails.chunks": 0,
+          "diagnostics.revenueGroups.rows": 0,
+          "diagnostics.revenueGroups.chunks": 0,
+          "diagnostics.revenueDetails.rows": 0,
+          "diagnostics.revenueDetails.chunks": 0,
+          "diagnostics.obligations.rows": 40,
+          "diagnostics.obligations.chunks": 1,
+          "diagnostics.settlementUpdates.rows": 0,
+          "diagnostics.settlementUpdates.chunks": 0,
+          "diagnostics.overdueUpdates.rows": 0,
+          "diagnostics.overdueUpdates.chunks": 0,
+          "diagnostics.alertActions.rows": 0,
+          "diagnostics.alertActions.upsertChunks": 0,
+          "diagnostics.alertActions.clearQueries": 0,
+          "diagnostics.writerQueries": 13,
+          "diagnostics.serializedJsonUtf8Bytes": 3254125
+        }
+      },
+      {
+        "trial": 1,
+        "date": "2027-09-01",
+        "reloadAfter": true,
+        "maxMs": 1500,
+        "kind": "rollover",
+        "load": null,
+        "status": 202,
+        "acceptedMs": 22.5,
+        "usefulMs": 246.29999995231628,
+        "fullMs": 265.39999997615814,
+        "combinedMs": null,
+        "worldReadyMs": null,
+        "initializationMs": null,
+        "startedProbeOnClick": false,
+        "marginTo1500Ms": 1234.6000000238419,
+        "exceeded": false,
+        "exceededFinancialReference": false,
+        "display": {
+          "date": "2027-09-01",
+          "revision": "1400",
+          "cashCents": "44671980000"
+        },
+        "endToEndMs": 265.39999997615814,
+        "apiRequestMs": 17.887400000000525,
+        "requestToClaimStartMs": 31,
+        "apiToClaimStartMs": 13,
+        "apiToTransactionStartMs": 14,
+        "queue": {
+          "listenerReady": true,
+          "notifications": [
+            {
+              "afterApiMs": -1,
+              "busy": false
+            }
+          ],
+          "phasesDuringWait": [
+            {
+              "phase": "worker.initialization",
+              "overlapMs": 5
+            }
+          ]
+        },
+        "browserAcceptedToCentralMs": 242.89999997615814,
+        "claimMs": 1.402499999999236,
+        "transactionMs": 34.30659999999989,
+        "commitMs": 0.9385000000002037,
+        "readMs": 0,
+        "calculationMs": 0,
+        "writeMs": 0,
+        "instrumentedNonOverlappingMs": 0,
+        "transactionResidualMs": 33.368099999999686,
+        "readStages": {},
+        "calculationStages": {},
+        "writeStages": {}
+      }
+    ]
+  },
+  "B": {
+    "head": "3ed9200adbc0c3209fab4365c010afdfee93d9f6",
+    "source": "r4-3ed-agosto-b",
+    "port": 55458,
+    "catalog": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+    "chromium": "Playwright chromium",
+    "http5xx": 0,
+    "samples": [
+      {
+        "trial": 1,
+        "date": "2027-08-30",
+        "maxMs": 1500,
+        "kind": "ordinary",
+        "load": null,
+        "status": 202,
+        "acceptedMs": 34.700000047683716,
+        "usefulMs": 264.3000000715256,
+        "fullMs": 293.8000000715256,
+        "combinedMs": null,
+        "worldReadyMs": null,
+        "initializationMs": null,
+        "startedProbeOnClick": false,
+        "marginTo1500Ms": 1206.1999999284744,
+        "exceeded": false,
+        "exceededFinancialReference": false,
+        "display": {
+          "date": "2027-08-30",
+          "revision": "759",
+          "cashCents": "42387890000"
+        },
+        "endToEndMs": 293.8000000715256,
+        "apiRequestMs": 29.321200000000317,
+        "requestToClaimStartMs": 41,
+        "apiToClaimStartMs": 12,
+        "apiToTransactionStartMs": 14,
+        "queue": {
+          "listenerReady": true,
+          "notifications": [
+            {
+              "afterApiMs": 1,
+              "busy": false
+            }
+          ],
+          "phasesDuringWait": [
+            {
+              "phase": "worker.initialization",
+              "overlapMs": 5
+            }
+          ]
+        },
+        "browserAcceptedToCentralMs": 259.10000002384186,
+        "claimMs": 2.309900000000198,
+        "transactionMs": 64.89779999999973,
+        "commitMs": 0.793999999999869,
+        "readMs": 0,
+        "calculationMs": 0,
+        "writeMs": 0,
+        "instrumentedNonOverlappingMs": 0,
+        "transactionResidualMs": 64.10379999999986,
+        "readStages": {},
+        "calculationStages": {},
+        "writeStages": {}
+      },
+      {
+        "trial": 1,
+        "date": "2027-08-31",
+        "maxMs": 5000,
+        "kind": "finance",
+        "load": null,
+        "status": 202,
+        "acceptedMs": 18.09999990463257,
+        "usefulMs": 1500,
+        "fullMs": 1523.2999999523163,
+        "combinedMs": null,
+        "worldReadyMs": null,
+        "initializationMs": null,
+        "startedProbeOnClick": false,
+        "marginTo1500Ms": -23.299999952316284,
+        "exceeded": false,
+        "exceededFinancialReference": false,
+        "display": {
+          "date": "2027-08-31",
+          "revision": "1398",
+          "cashCents": "44671980000"
+        },
+        "endToEndMs": 1523.2999999523163,
+        "apiRequestMs": 14.318500000000313,
+        "requestToClaimStartMs": 32,
+        "apiToClaimStartMs": 18,
+        "apiToTransactionStartMs": 21,
+        "queue": {
+          "listenerReady": true,
+          "notifications": [
+            {
+              "afterApiMs": 0,
+              "busy": false
+            }
+          ],
+          "phasesDuringWait": [
+            {
+              "phase": "worker.initialization",
+              "overlapMs": 6
+            }
+          ]
+        },
+        "browserAcceptedToCentralMs": 1505.2000000476837,
+        "claimMs": 2.803899999999885,
+        "transactionMs": 1253.3162000000002,
+        "commitMs": 99.63400000000001,
+        "readMs": 486.21230000000014,
+        "calculationMs": 195.28669999999966,
+        "writeMs": 435.15479999999934,
+        "instrumentedNonOverlappingMs": 1116.6537999999991,
+        "transactionResidualMs": 37.02840000000106,
+        "readStages": {
+          "controlHistoryMs": 1.7416000000002896,
+          "originEventsMs": 0.3073000000003958,
+          "originReceiptsMs": 0.5180000000000291,
+          "progressMs": 0.3536999999996624,
+          "aiPayrollPreparationManifestMs": 1.4804000000003725,
+          "catalogClubsMs": 35.11290000000008,
+          "salaryOriginIndexMs": 4.2127999999993335,
+          "revenueOriginIndexMs": 1.3130000000001019,
+          "catalogSalarySummaryMs": 285.41499999999996,
+          "recurringContractsMs": 14.860400000000482,
+          "recurringCandidateMs": 104.92489999999998,
+          "aiGroupKeysMs": 1.9449000000004162,
+          "aiRevenueGroupKeysMs": 3.526600000000144,
+          "materializedOriginsMs": 1.649199999999837,
+          "existingReceiptsMs": 2.7305999999998676,
+          "balancesMs": 20.651499999999942,
+          "openAlertsMs": 1.034599999999955,
+          "dueObligationsMs": 0.7568999999994048,
+          "overduePayablesMs": 0.4124000000001615,
+          "aiCompactOutstandingMs": 0.8049999999993815
+        },
+        "calculationStages": {
+          "recurringPlanMs": 7.154000000000451,
+          "obligationReceiptsEventsMs": 55.27800000000025,
+          "newDueMapMs": 11.26680000000033,
+          "dueSelectionMs": 39.354200000000674,
+          "alertPlanMs": 9.807599999999184,
+          "dueReceiptsEventsMs": 38.96900000000005
+        },
+        "writeStages": {
+          "openingsMs": 1.1369000000004235,
+          "openingsMsSerializationMs": 0,
+          "openingsMsSqlMs": 0,
+          "openingsMsOtherMs": 1.1369000000004235,
+          "receiptsMs": 82.80239999999958,
+          "receiptsMsSerializationMs": 11.579200000000128,
+          "receiptsMsSqlMs": 70.9414999999999,
+          "receiptsMsOtherMs": 0.281699999999546,
+          "eventsMs": 23.0625,
+          "eventsMsSerializationMs": 0,
+          "eventsMsSqlMs": 21.67619999999897,
+          "eventsMsOtherMs": 1.3863000000010288,
+          "outboxMs": 16.47310000000016,
+          "outboxMsSerializationMs": 0,
+          "outboxMsSqlMs": 16.265400000000227,
+          "outboxMsOtherMs": 0.2076999999999316,
+          "aiDailyPostingsMs": 272.59799999999996,
+          "aiDailyPostingsMsSerializationMs": 2.0808999999999287,
+          "aiDailyPostingsMsSqlMs": 270.3132999999998,
+          "aiDailyPostingsMsOtherMs": 0.20380000000022847,
+          "aiLateSettlementsMs": 0.03510000000005675,
+          "aiLateSettlementsMsSerializationMs": 0,
+          "aiLateSettlementsMsSqlMs": 0,
+          "aiLateSettlementsMsOtherMs": 0.03510000000005675,
+          "transactionsMs": 9.387400000000525,
+          "transactionsMsSerializationMs": 0,
+          "transactionsMsSqlMs": 9.139199999999619,
+          "transactionsMsOtherMs": 0.24820000000090658,
+          "entriesMs": 7.4859000000005835,
+          "entriesMsSerializationMs": 0,
+          "entriesMsSqlMs": 7.146499999999833,
+          "entriesMsOtherMs": 0.3394000000007509,
+          "aiGroupHeadersMs": 0.021600000000034925,
+          "aiGroupHeadersMsSerializationMs": 0,
+          "aiGroupHeadersMsSqlMs": 0,
+          "aiGroupHeadersMsOtherMs": 0.021600000000034925,
+          "aiGroupDetailsMs": 0.017600000000129512,
+          "aiGroupDetailsMsSerializationMs": 0,
+          "aiGroupDetailsMsSqlMs": 0,
+          "aiGroupDetailsMsOtherMs": 0.017600000000129512,
+          "aiRevenueGroupHeadersMs": 0.004799999999704596,
+          "aiRevenueGroupHeadersMsSerializationMs": 0,
+          "aiRevenueGroupHeadersMsSqlMs": 0,
+          "aiRevenueGroupHeadersMsOtherMs": 0.004799999999704596,
+          "aiRevenueGroupDetailsMs": 0.003200000000106229,
+          "aiRevenueGroupDetailsMsSerializationMs": 0,
+          "aiRevenueGroupDetailsMsSqlMs": 0,
+          "aiRevenueGroupDetailsMsOtherMs": 0.003200000000106229,
+          "obligationInsertsMs": 19.672700000000077,
+          "obligationInsertsMsSerializationMs": 0.09649999999965075,
+          "obligationInsertsMsSqlMs": 19.330300000000534,
+          "obligationInsertsMsOtherMs": 0.24589999999989232,
+          "aiPayrollPostingMs": 0.002300000000104774,
+          "aiPayrollPostingMsSerializationMs": 0,
+          "aiPayrollPostingMsSqlMs": 0,
+          "aiPayrollPostingMsOtherMs": 0.002300000000104774,
+          "existingSettlementUpdatesMs": 0.01209999999991851,
+          "existingSettlementUpdatesMsSerializationMs": 0,
+          "existingSettlementUpdatesMsSqlMs": 0,
+          "existingSettlementUpdatesMsOtherMs": 0.01209999999991851,
+          "existingOverdueUpdatesMs": 0.004899999999906868,
+          "existingOverdueUpdatesMsSerializationMs": 0,
+          "existingOverdueUpdatesMsSqlMs": 0,
+          "existingOverdueUpdatesMsOtherMs": 0.004899999999906868,
+          "alertsMs": 0.19439999999940483,
+          "alertsMsSerializationMs": 0,
+          "alertsMsSqlMs": 0,
+          "alertsMsOtherMs": 0.19439999999940483,
+          "progressAndRevisionMs": 1.2602999999999156,
+          "progressAndRevisionMsSerializationMs": 0,
+          "progressAndRevisionMsSqlMs": 1.187300000000505,
+          "progressAndRevisionMsOtherMs": 0.07299999999941065,
+          "diagnostics.openingCandidates.rows": 3326,
+          "diagnostics.openingCandidates.chunks": 1,
+          "diagnostics.openingWrites.rows": 0,
+          "diagnostics.openingWrites.chunks": 0,
+          "diagnostics.openingRowsInserted.rows": 0,
+          "diagnostics.receipts.rows": 637,
+          "diagnostics.receipts.chunks": 1,
+          "diagnostics.receipts.csvUtf8Bytes": 1896276,
+          "diagnostics.events.rows": 497,
+          "diagnostics.events.chunks": 1,
+          "diagnostics.outbox.rows": 497,
+          "diagnostics.outbox.chunks": 1,
+          "diagnostics.aiDailyPostings.rows": 3325,
+          "diagnostics.aiDailyPostings.chunks": 1,
+          "diagnostics.aiLateSettlements.rows": 0,
+          "diagnostics.aiLateSettlements.chunks": 0,
+          "diagnostics.transactions.rows": 40,
+          "diagnostics.transactions.chunks": 1,
+          "diagnostics.entries.rows": 80,
+          "diagnostics.entries.chunks": 1,
+          "diagnostics.payrollGroups.rows": 0,
+          "diagnostics.payrollGroups.chunks": 0,
+          "diagnostics.payrollDetails.rows": 0,
+          "diagnostics.payrollDetails.chunks": 0,
+          "diagnostics.revenueGroups.rows": 0,
+          "diagnostics.revenueGroups.chunks": 0,
+          "diagnostics.revenueDetails.rows": 0,
+          "diagnostics.revenueDetails.chunks": 0,
+          "diagnostics.obligations.rows": 40,
+          "diagnostics.obligations.chunks": 1,
+          "diagnostics.settlementUpdates.rows": 0,
+          "diagnostics.settlementUpdates.chunks": 0,
+          "diagnostics.overdueUpdates.rows": 0,
+          "diagnostics.overdueUpdates.chunks": 0,
+          "diagnostics.alertActions.rows": 0,
+          "diagnostics.alertActions.upsertChunks": 0,
+          "diagnostics.alertActions.clearQueries": 0,
+          "diagnostics.writerQueries": 13,
+          "diagnostics.serializedJsonUtf8Bytes": 1351478
+        }
+      },
+      {
+        "trial": 1,
+        "date": "2027-09-01",
+        "reloadAfter": true,
+        "maxMs": 1500,
+        "kind": "rollover",
+        "load": null,
+        "status": 202,
+        "acceptedMs": 19,
+        "usefulMs": 266.3000000715256,
+        "fullMs": 290.8000000715256,
+        "combinedMs": null,
+        "worldReadyMs": null,
+        "initializationMs": null,
+        "startedProbeOnClick": false,
+        "marginTo1500Ms": 1209.1999999284744,
+        "exceeded": false,
+        "exceededFinancialReference": false,
+        "display": {
+          "date": "2027-09-01",
+          "revision": "1400",
+          "cashCents": "44671980000"
+        },
+        "endToEndMs": 290.8000000715256,
+        "apiRequestMs": 15.21690000000035,
+        "requestToClaimStartMs": 34,
+        "apiToClaimStartMs": 19,
+        "apiToTransactionStartMs": 20,
+        "queue": {
+          "listenerReady": true,
+          "notifications": [
+            {
+              "afterApiMs": 0,
+              "busy": false
+            }
+          ],
+          "phasesDuringWait": [
+            {
+              "phase": "worker.initialization",
+              "overlapMs": 4
+            }
+          ]
+        },
+        "browserAcceptedToCentralMs": 271.8000000715256,
+        "claimMs": 1.259700000000521,
+        "transactionMs": 39.70380000000023,
+        "commitMs": 0.6902999999992971,
+        "readMs": 0,
+        "calculationMs": 0,
+        "writeMs": 0,
+        "instrumentedNonOverlappingMs": 0,
+        "transactionResidualMs": 39.01350000000093,
+        "readStages": {},
+        "calculationStages": {},
+        "writeStages": {}
+      }
+    ]
+  },
+  "before": [
+    {
+      "mode": "capture",
+      "proof": {
+        "date": "2027-08-29",
+        "trials": 1,
+        "clubs": 3326,
+        "identical": true,
+        "digest": "bfdc54534bba755a81a3044cd706549f0090e651f5499de4a9869562e86447d4"
+      }
+    },
+    {
+      "mode": "receipt-capture",
+      "proof": {
+        "date": "2027-08-29",
+        "trials": 1,
+        "receipts": [
+          637
+        ],
+        "identical": true,
+        "digest": "2b167fc2674d6a699abddc4903980ed72cb76e38aa048c207b966b56dd3a7c08"
+      }
+    },
+    {
+      "mode": "opening-capture",
+      "proof": {
+        "date": "2027-08-29",
+        "trials": 1,
+        "openings": [
+          3326
+        ],
+        "identical": true,
+        "digest": "ea49d23eeab0de27a3ddd12a49f516b51156cc7c10005fff489e9d9bf8f8038a"
+      }
+    }
+  ],
+  "after": [
+    {
+      "mode": "capture",
+      "proof": {
+        "date": "2027-09-01",
+        "trials": 1,
+        "clubs": 3326,
+        "identical": true,
+        "digest": "f7b979262fb850cad6d60e48a1c005a4b21e0cbabc449e0f3929564e411f60c7"
+      }
+    },
+    {
+      "mode": "receipt-capture",
+      "proof": {
+        "date": "2027-09-01",
+        "trials": 1,
+        "receipts": [
+          1274
+        ],
+        "identical": true,
+        "digest": "ce8cca4867edbd351b401426d39ae4fd1817ca1470fcfebf201f53a892b218ba"
+      }
+    },
+    {
+      "mode": "opening-capture",
+      "proof": {
+        "date": "2027-09-01",
+        "trials": 1,
+        "openings": [
+          3326
+        ],
+        "identical": true,
+        "digest": "199a5382b57fab358a5322966b5e314bebc2e9298d6814748691a41693dcc53f"
+      }
+    }
+  ]
+}

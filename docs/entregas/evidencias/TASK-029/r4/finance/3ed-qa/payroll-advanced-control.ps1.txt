@@ -1,0 +1,69 @@
+$ErrorActionPreference='Stop'
+$q='C:/w/t029r3-runs'
+$audit='C:/w/t029r4-runs'
+$marker="$audit/reserva-latencia"
+$manifest="$q/clock-r4-3ed-agosto-mother.private.json"
+$sides=@(
+ @{Arm='A';Tree='C:/w/r4pgb';Sha='b786833d4a7ac9dd17b3f8c627edc5005d89776d';Case=0},
+ @{Arm='B';Tree='C:/w/r4p3ed';Sha='3ed9200adbc0c3209fab4365c010afdfee93d9f6';Case=1}
+)
+if(Test-Path -LiteralPath $manifest) { throw 'Coorte de agosto já existe' }
+foreach($side in $sides) {
+ if((git -C $side.Tree rev-parse HEAD).Trim() -ne $side.Sha -or (Test-Path "$($side.Tree)/.env")) { throw 'Checkout esperado ausente' }
+}
+[IO.File]::Open($marker,[IO.FileMode]::CreateNew).Dispose()
+try {
+ Start-Sleep -Seconds 3
+ Set-Location -LiteralPath $sides[0].Tree
+ . "$q/ctx.ps1" 55458
+ Confirm-Targets
+ $temp='backend/tests/qa/payroll-advanced-fixture.local.ts'
+ node "$audit/payroll-advanced-fixture.mjs" $sides[0].Tree
+ if($LASTEXITCODE) { throw 'Reprodutor avançado não foi gerado' }
+ try {
+  node --import tsx $temp 55458 7724723439810978440 $manifest 2 2027-08-29 crossed *> "$q/r4-3ed-agosto-seed.log"
+  if($LASTEXITCODE) { throw 'Duas carreiras de agosto não foram preparadas' }
+ } finally { Remove-Item -LiteralPath $temp }
+ $mother=ConvertFrom-Json ([IO.File]::ReadAllText($manifest))
+ $scenarios=@(
+   @{kind='ordinary';date='2027-08-30';maxMs=1500},
+   @{kind='finance';date='2027-08-31';maxMs=5000},
+   @{kind='rollover';date='2027-09-01';maxMs=1500;reloadAfter=$true}
+ )
+ Remove-Item -LiteralPath Env:FUTEBAS_TASK029_PROBE_MANIFEST,Env:FUTEBAS_PERF_PROFILE_FILE -ErrorAction SilentlyContinue
+ foreach($side in $sides) {
+  $u=$mother.cases[$side.Case]
+  $file="$q/clock-r4-3ed-agosto-$($side.Arm.ToLower()).private.json"
+  if(Test-Path -LiteralPath $file) { throw 'Manifesto A/B já existe' }
+  $body=@{catalogVersion=$mother.catalogVersion;start=$mother.start;scenarios=$scenarios;
+   cases=@(@{trial=1;login=$u.login;password=$u.password;saveId=$u.saveId})}
+  [IO.File]::WriteAllText($file,(($body|ConvertTo-Json -Depth 8 -Compress)+"`n"),[Text.UTF8Encoding]::new($false))
+  $side.Manifest=$file
+ }
+ $oracle='backend/tests/qa/match-simulation-r4-finance-oracle.mjs'
+ foreach($method in 'capture','receipt-capture','opening-capture') {
+  foreach($side in $sides) {
+   node $oracle $method 55458 $side.Manifest 2027-08-29 "$q/r4-3ed-agosto-before-$($side.Arm)-$method.json"
+   if($LASTEXITCODE){throw "Falha na captura inicial de $method"}
+  }
+  node $oracle compare "$q/r4-3ed-agosto-before-A-$method.json" "$q/r4-3ed-agosto-before-B-$method.json"
+  if($LASTEXITCODE) { throw "Histórico inicial divergiu em $method" }
+ }
+ foreach($side in $sides) {
+  Set-Location -LiteralPath $side.Tree
+  . "$q/ctx.ps1" 55458
+  Confirm-Targets
+  $label="r4-3ed-agosto-$($side.Arm.ToLower())"
+  & "$($side.Tree)/backend/tests/qa/run-r4-finance-clock.ps1" -Tree $side.Tree -ExpectedSha $side.Sha -Port 55458 -Manifest $side.Manifest -OutputDirectory $q -Label $label
+  node backend/tests/qa/match-simulation-r4-finance-clock-summary.mjs $q $label $side.Sha 55458 "$audit/$label.json"
+  if($LASTEXITCODE){throw "Sanitização falhou em $label"}
+ }
+ foreach($method in 'capture','receipt-capture','opening-capture') {
+  foreach($side in $sides) {
+   node $oracle $method 55458 $side.Manifest 2027-09-01 "$q/r4-3ed-agosto-after-$($side.Arm)-$method.json"
+   if($LASTEXITCODE){throw "Falha na captura final de $method"}
+  }
+  node $oracle compare "$q/r4-3ed-agosto-after-A-$method.json" "$q/r4-3ed-agosto-after-B-$method.json"
+  if($LASTEXITCODE) { throw "Histórico final divergiu em $method" }
+ }
+} finally { Remove-Item -LiteralPath $marker }

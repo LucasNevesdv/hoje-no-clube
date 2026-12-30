@@ -1,0 +1,80 @@
+$ErrorActionPreference='Stop'
+$qa='C:/w/t029r3-runs'
+$diagnostics='C:/w/t029r4-runs'
+$sink='C:/w/t029r3-qa55450'
+$bin='C:/Program Files/PostgreSQL/18/bin'
+$tree='C:/w/r4p3ed'
+$sha='3ed9200adbc0c3209fab4365c010afdfee93d9f6'
+$archive='C:/w/t029r4-runs'
+$marker="$diagnostics/reserva-latencia"
+Set-Location -LiteralPath $tree
+if ((git rev-parse HEAD).Trim() -ne $sha -or (Test-Path '.env')) { throw 'Checkout incorreto para o relógio focal' }
+
+[IO.File]::Open($marker,[IO.FileMode]::CreateNew).Dispose()
+try {
+ Start-Sleep -Seconds 3
+ . "$qa/ctx.ps1" 55458
+ Confirm-Targets
+ $inventorySql="SELECT system_identifier::text,(SELECT count(*) FROM accounts),(SELECT count(*) FROM saves), (SELECT md5(string_agg(id::text||':'||revision::text||':'||world_date::text,',' ORDER BY id)) FROM saves), (SELECT count(*) FROM catalog_players) FROM pg_control_system()"
+ $qaRuntimeUri=[Uri]$env:TEST_DATABASE_URL
+ $qaMigrateUri=[Uri]$env:TEST_MIGRATOR_DATABASE_URL
+ $env:PGPASSWORD=[Uri]::UnescapeDataString($qaMigrateUri.UserInfo.Split(':',2)[1])
+ $before=& "$bin/psql.exe" -h 127.0.0.1 -p 55458 -U futebas_migrator -d gestor_futebol_test -X -w -At -c $inventorySql
+ if($LASTEXITCODE -or $before -notmatch '^7724723439810978440\|') { throw 'Inventário inesperado na QA 55458' }
+ node --import tsx backend/scripts/database-cli.ts test *> "$diagnostics/payroll-3ed-migrate-55458.log"
+ if($LASTEXITCODE) { throw 'Migration incremental focal falhou' }
+ $after=& "$bin/psql.exe" -h 127.0.0.1 -p 55458 -U futebas_migrator -d gestor_futebol_test -X -w -At -c $inventorySql
+ if($LASTEXITCODE -or $before -ne $after) { throw 'Inventário da QA 55458 divergiu na migration' }
+ Write-Output 'QA 55458 confirmada com inventário preservado na migração'
+
+ $control=& "$bin/pg_controldata.exe" "$sink/data" | Select-String '7724720926588629420'
+ if (!$control) { throw 'Sink QA tem identificador inesperado' }
+ if (!(Get-NetTCPConnection -State Listen -LocalPort 55450 -ErrorAction SilentlyContinue)) {
+  Start-Process -FilePath "$bin/pg_ctl.exe" -ArgumentList @('-D',"$sink/data",'-l',"$sink/payroll-sink-start.log",'-o','"-p 55450 -h 127.0.0.1"','-w','start') -WindowStyle Hidden
+ }
+ for($i=0;$i -lt 15;$i++) {
+  & "$bin/pg_isready.exe" -h 127.0.0.1 -p 55450 -q
+  if(!$LASTEXITCODE){break}
+  Start-Sleep -Seconds 1
+ }
+ if($LASTEXITCODE) { throw 'Sink QA não ficou pronto' }
+ $env:FUTEBAS_QA_SINK_RUNTIME_PASSWORD=[IO.File]::ReadAllText("$sink/runtime-auth.local").Trim()
+ $env:FUTEBAS_QA_SINK_MIGRATOR_PASSWORD=[IO.File]::ReadAllText("$sink/migrator-auth.local").Trim()
+ $env:PGPASSWORD=$env:FUTEBAS_QA_SINK_MIGRATOR_PASSWORD
+ $verify=& "$bin/psql.exe" -h 127.0.0.1 -p 55450 -U futebas_migrator -d gestor_futebol_test -X -w -At -c "SELECT system_identifier,current_setting('cluster_name'),inet_server_port(),current_user,pg_get_userbyid(datdba),shobj_description(oid,'pg_database'),(SELECT count(*) FROM accounts),(SELECT count(*) FROM saves) FROM pg_control_system(),pg_database WHERE datname=current_database()"
+ if($LASTEXITCODE -or $verify -ne '7724720926588629420|futebas_t029r3qa55450|55450|futebas_migrator|futebas_migrator|futebas:task-004:test|0|0') { throw 'Identidade do sink QA divergiu' }
+ $app=[Uri]::EscapeDataString($env:FUTEBAS_QA_SINK_RUNTIME_PASSWORD)
+ $mig=[Uri]::EscapeDataString($env:FUTEBAS_QA_SINK_MIGRATOR_PASSWORD)
+ $env:FUTEBAS_QA_SINK_RUNTIME_URL="postgresql://futebas_app:${app}@127.0.0.1:55450/gestor_futebol_test"
+ $env:FUTEBAS_QA_SINK_MIGRATOR_URL="postgresql://futebas_migrator:${mig}@127.0.0.1:55450/gestor_futebol_test"
+ $env:FUTEBAS_QA_MATCH_TOAST='lz4'
+ $env:FUTEBAS_QA_MATCH_WRITERS='2'
+ $cases=@(
+  @{ Label='r4-3ed-frio1663-focal'; Source='r4-f145-frio1663'; Date='2027-07-28'; Official=$false }
+ )
+ foreach($case in $cases) {
+  . "$qa/ctx.ps1" 55458
+  Confirm-Targets
+  $label=$case.Label
+  $manifest="$qa/clock-$label.private.json"
+  if(Test-Path -LiteralPath $manifest) { throw 'Manifesto focal já existe' }
+  node --import tsx backend/tests/qa/match-simulation-r3-clock-fixture.ts 55458 7724723439810978440 $manifest 1 $case.Date crossed *> "$qa/clock-$label-seed.log"
+  if($LASTEXITCODE) { throw 'Fixture focal não foi criada' }
+  $old=ConvertFrom-Json ([IO.File]::ReadAllText("$qa/clock-$($case.Source).private.json"))
+  $body=ConvertFrom-Json ([IO.File]::ReadAllText($manifest))
+  $body | Add-Member -NotePropertyName scenarios -NotePropertyValue @($old.scenarios)
+  $body.cases[0] | Add-Member -NotePropertyName projectionSeedIndex -NotePropertyValue 1
+  [IO.File]::WriteAllText($manifest,(($body | ConvertTo-Json -Depth 8 -Compress)+"`n"),[Text.UTF8Encoding]::new($false))
+  if($case.Official) {
+   $env:FUTEBAS_QA_SOURCE_DATABASE_URL=$env:TEST_DATABASE_URL
+   $env:FUTEBAS_TASK029_PROBE_MANIFEST="$qa/qa-l2-readonly.json"
+  } else {
+   Remove-Item -LiteralPath Env:FUTEBAS_TASK029_PROBE_MANIFEST -ErrorAction SilentlyContinue
+  }
+  & "$tree/backend/tests/qa/run-r4-finance-clock.ps1" -Tree $tree -ExpectedSha $sha -Port 55458 -Manifest $manifest -OutputDirectory $qa -Label $label -CompiledProjection -FinancialOverlap:$case.Official
+  node backend/tests/qa/match-simulation-r4-finance-clock-summary.mjs $qa $label $sha 55458 "$archive/$label.json"
+  if($LASTEXITCODE) { throw 'Sanitização de relógio focal falhou' }
+ }
+} finally {
+ Remove-Item -LiteralPath $marker
+}

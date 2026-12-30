@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+
+const [checkout, output] = process.argv.slice(2);
+assert(checkout && output);
+const out=resolve(output);
+assert(!out.startsWith(resolve(checkout)+'\\')&&!out.startsWith(resolve(checkout)+'/'));
+const inputSpec=join(checkout,'frontend/tests/manual/task029-clock-reference.spec.ts');
+const inputRunner=join(checkout,'backend/tests/qa/run-r4-finance-clock.ps1');
+function replaceUnique(text,anchor,replacement){
+  assert.equal(text.split(anchor).length,2,'O protocolo do spec mudou; valide o overlay em separado');
+  return text.replace(anchor,replacement);
+}
+let spec=readFileSync(inputSpec,'utf8');
+spec=replaceUnique(spec,
+  'const marks = await page.evaluate(() => (window as typeof window & { task029Clock: Promise<Marks> }).task029Clock);',
+  `const { marks, worldTimeRequests } = await page.evaluate(async ({ origin, statePath }) => {
+            const marks = await (window as typeof window & { task029Clock: Promise<Marks> }).task029Clock;
+            const stop = Math.max(marks.ready, marks.full ?? marks.ready, marks.worldReady ?? marks.ready);
+            const worldTimeRequests = (performance.getEntriesByType("resource") as PerformanceResourceTiming[]).flatMap(entry => {
+              if ((entry.initiatorType !== "fetch" && entry.initiatorType !== "xmlhttprequest") ||
+                  entry.startTime > stop || entry.responseEnd < marks.click) return [];
+              const url = new URL(entry.name);
+              if (url.origin !== origin) return [];
+              const route = url.pathname === statePath ? "/world-time" :
+                url.pathname === statePath + "/continue" ? "/world-time/continue" : null;
+              if (!route) return [];
+              return [{ route, method: route === "/world-time" ? "GET" : "POST", startMs: entry.startTime - marks.click,
+                durationMs: entry.duration }];
+            });
+            return { marks, worldTimeRequests };
+          }, { origin: new URL(API_BASE_URL).origin, statePath: "/saves/" + saveId + "/world-time" });`);
+spec=replaceUnique(spec,'report.push({ trial, ...scenario, load: plan ? load : null,',
+  'report.push({ trial, ...scenario, load: plan ? load : null, worldTimeRequests,');
+const runner=replaceUnique(readFileSync(inputRunner,'utf8'),
+  "$template = Join-Path $PSScriptRoot '../../../frontend/tests/manual/task029-clock-reference.spec.ts'",
+  "$template = Join-Path $PSScriptRoot 'task029-clock-network.spec.ts'");
+mkdirSync(out);
+writeFileSync(join(out,'task029-clock-network.spec.ts'),spec,{flag:'wx'});
+writeFileSync(join(out,'run-r4-finance-clock.ps1'),runner,{flag:'wx'});

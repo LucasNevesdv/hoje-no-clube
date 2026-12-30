@@ -1,0 +1,69 @@
+$ErrorActionPreference='Stop'
+$tree='C:/w/r4p3ed'
+$q='C:/w/t029r3-runs'
+$audit='C:/w/t029r4-runs'
+$sink='C:/w/t029r3-qa55450'
+$marker="$audit/reserva-latencia"
+$head='3ed9200adbc0c3209fab4365c010afdfee93d9f6'
+Set-Location -LiteralPath $tree
+if((git rev-parse HEAD).Trim() -ne $head -or (Test-Path '.env')) { throw 'Checkout dos controles divergiu' }
+$plans=@(
+ @{Label='r4-3ed-anual'; Date='2027-01-29'; End='2027-02-01'; Type='annual'; Ref='r4-f145final-anual-2'; Pair='r4-f145final-anual'; Stress=$false},
+ @{Label='r4-3ed-cruzado'; Date='2027-07-29'; End='2027-08-01'; Type='crossed'; Ref='r4-f145final-cruzado-controle-2'; Pair='r4-f145final-cruzado-controle'; Stress=$false},
+ @{Label='r4-3ed-pop500'; Date='2027-07-28'; End='2027-08-01'; Type='crossed'; Ref='r4-f145-populoso'; Pair='r4-f145final-cruzado-carga'; Stress=$true}
+)
+$oracle='backend/tests/qa/match-simulation-r4-finance-oracle.mjs'
+[IO.File]::Open($marker,[IO.FileMode]::CreateNew).Dispose()
+try {
+ Start-Sleep -Seconds 3
+ . "$q/ctx.ps1" 55458
+ Confirm-Targets
+ Remove-Item -LiteralPath Env:FUTEBAS_TASK029_PROBE_MANIFEST,Env:FUTEBAS_PERF_PROFILE_FILE -ErrorAction SilentlyContinue
+ $env:FUTEBAS_QA_SINK_RUNTIME_PASSWORD=[IO.File]::ReadAllText("$sink/runtime-auth.local").Trim()
+ $env:FUTEBAS_QA_SINK_MIGRATOR_PASSWORD=[IO.File]::ReadAllText("$sink/migrator-auth.local").Trim()
+ $app=[Uri]::EscapeDataString($env:FUTEBAS_QA_SINK_RUNTIME_PASSWORD)
+ $mig=[Uri]::EscapeDataString($env:FUTEBAS_QA_SINK_MIGRATOR_PASSWORD)
+ $env:FUTEBAS_QA_SINK_RUNTIME_URL="postgresql://futebas_app:${app}@127.0.0.1:55450/gestor_futebol_test"
+ $env:FUTEBAS_QA_SINK_MIGRATOR_URL="postgresql://futebas_migrator:${mig}@127.0.0.1:55450/gestor_futebol_test"
+ $env:FUTEBAS_QA_MATCH_TOAST='lz4'
+ $env:FUTEBAS_QA_MATCH_WRITERS='2'
+ foreach($plan in $plans) {
+  $label=$plan.Label
+  $manifest="$q/clock-$label.private.json"
+  if(Test-Path -LiteralPath $manifest) { throw "Coorte já existe: $label" }
+  node --import tsx backend/tests/qa/match-simulation-r3-clock-fixture.ts 55458 7724723439810978440 $manifest 5 $plan.Date $plan.Type *> "$q/clock-$label-seed.log"
+  if($LASTEXITCODE) { throw "Fixture não criada em $label" }
+  $old=ConvertFrom-Json ([IO.File]::ReadAllText("$q/clock-$($plan.Ref).private.json"))
+  $body=ConvertFrom-Json ([IO.File]::ReadAllText($manifest))
+  if($plan.Stress) {
+   $intermediate=$old.scenarios | Where-Object { $_.stress -eq 1663 }
+   if(@($intermediate).Count -ne 1) { throw 'Falta o dia intermediário da referência' }
+   $intermediate.PSObject.Properties.Remove('stress')
+  }
+  $body | Add-Member -NotePropertyName scenarios -NotePropertyValue @($old.scenarios)
+  [IO.File]::WriteAllText($manifest,(($body | ConvertTo-Json -Depth 8 -Compress)+"`n"),[Text.UTF8Encoding]::new($false))
+  if(!$plan.Stress) {
+   node $oracle capture 55458 $manifest $plan.Date "$q/$label-before.json"
+   if($LASTEXITCODE) { throw "Estado inicial não foi capturado em $label" }
+   foreach($arm in 'A','B') {
+     node $oracle compare "$q/$($plan.Pair)-$arm-before.json" "$q/$label-before.json"
+     if($LASTEXITCODE) { throw "Estado inicial divergente em $label" }
+   }
+  }
+  & "$tree/backend/tests/qa/run-r4-finance-clock.ps1" -Tree $tree -ExpectedSha $head -Port 55458 -Manifest $manifest -OutputDirectory $q -Label $label -CompiledProjection:$plan.Stress
+  node backend/tests/qa/match-simulation-r4-finance-clock-summary.mjs $q $label $head 55458 "$audit/$label.json"
+  if($LASTEXITCODE) { throw "Resumo Chromium falhou em $label" }
+  foreach($mode in 'capture','receipt-capture','opening-capture') {
+   $file="$q/$label-$mode-after.json"
+   node $oracle $mode 55458 $manifest $plan.End $file
+   if($LASTEXITCODE) { throw "Captura $mode falhou em $label" }
+   foreach($arm in 'A','B') {
+    node $oracle compare "$q/$($plan.Pair)-$arm-$mode-after.json" $file
+    if($LASTEXITCODE) { throw "Integridade $mode divergente em $label" }
+   }
+  }
+  Write-Output "Cenário $label e oráculos confirmados"
+ }
+} finally {
+ Remove-Item -LiteralPath $marker
+}
