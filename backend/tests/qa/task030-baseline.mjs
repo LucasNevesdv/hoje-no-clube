@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import process from 'node:process';
+import console from 'node:console';
+import { performance } from 'node:perf_hooks';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
