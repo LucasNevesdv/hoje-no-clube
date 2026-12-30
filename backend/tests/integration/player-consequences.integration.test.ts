@@ -10,7 +10,7 @@ import { createBackendComposition } from "../../src/shared/composition.js";
 import { PostgresPlayerConsequenceStore } from "../../src/modules/player-health/infrastructure/postgres-player-consequences.js";
 import { buildPlayerConsequences, noPhysiotherapy, preparePlayerConsequences, type PhysiotherapyPort, type PlayerConsequenceBatch } from "../../src/modules/player-health/application/player-consequences.js";
 import { addHealthDays, applyHealthExposure, recoverHealth, type PhysiotherapyInterval } from "../../src/modules/player-health/domain/model.js";
-import { PostgresWorldStateReader } from "../../src/modules/world-initialization/infrastructure/postgres/postgres-world-state-reader.js";
+import { PostgresWorldStateReader, useMatchRosterCandidates } from "../../src/modules/world-initialization/infrastructure/postgres/postgres-world-state-reader.js";
 import { fromPreparedRoster } from "../../src/modules/player-health/application/consequence-snapshot.js";
 import { PostgresSaveRecovery } from "../../src/modules/save-context/infrastructure/postgres/postgres-save-recovery.js";
 import type { SaveContext } from "../../src/modules/save-context/domain/model.js";
@@ -465,13 +465,34 @@ describe.each([0, 1])("TASK030 persisted consequences storage model %i", modelIn
       await client.query("BEGIN");
       const reader = new PostgresWorldStateReader(client);
       const executor: PostgresQueryExecutor = client;
+      const unique = Array.from({ length: 1000 }, (_, i) => `strategy-club-${i}`);
+      expect(useMatchRosterCandidates(unique.slice(0, 999))).toBe(true);
+      expect(useMatchRosterCandidates(unique)).toBe(false);
+      expect(useMatchRosterCandidates([])).toBe(true);
+      expect(useMatchRosterCandidates(unique.slice(0, 999), [])).toBe(false);
+      expect(useMatchRosterCandidates([], [])).toBe(false);
+      const routed: string[] = [];
+      const probe = new PostgresWorldStateReader({ query: (sql, values) => { if (sql.includes("FROM catalog_world_player_base base")) routed.push(sql); return executor.query(sql, values); } });
+      await probe.getMatchPreparationData(scope, Array.from({ length: 1000 }, (_, i) => i % 2 ? tacticsClub : qaAwayClub));
+      await probe.getContractMembershipData(scope, [tacticsClub, qaAwayClub], []);
+      if (modelIndex === 1) {
+        expect(routed).toHaveLength(2);
+        expect(routed[0]).toContain("WITH roster_candidates");
+        expect(routed[1]).not.toContain("WITH roster_candidates");
+      }
       const old = new PostgresWorldStateReader({ query: (sql, values) => {
-        if (sql.includes("FROM catalog_world_player_base base") && sql.includes("AS club_id")) {
+        if (sql.includes("FROM catalog_world_player_base base") && sql.includes("AS club_id") && !sql.includes("WITH roster_candidates")) {
           sql = `WITH roster_candidates AS MATERIALIZED (
             SELECT occurrence_id FROM catalog_world_player_base WHERE source_sha256=$3 AND projection_version=$4 AND original_club_id=ANY($5::text[])
             UNION SELECT occurrence_id FROM save_world_player_overrides WHERE account_id=$1 AND save_id=$2 AND club_override_present AND club_id=ANY($5::text[])) ` +
             sql.replace("FROM catalog_world_player_base base", "FROM catalog_world_player_base base JOIN roster_candidates candidates ON candidates.occurrence_id=base.occurrence_id");
         }
+        return executor.query(sql, values);
+      } });
+      // Exercise the large-query SQL shape against real small fixtures and their overrides without inventing catalog clubs.
+      const withoutCandidates = new PostgresWorldStateReader({ query: (sql, values) => {
+        if (sql.includes("WITH roster_candidates") && sql.includes("FROM catalog_world_player_base base"))
+          sql = sql.slice(sql.indexOf("SELECT base.occurrence_id")).replace("JOIN roster_candidates candidates ON candidates.occurrence_id=base.occurrence_id", "");
         return executor.query(sql, values);
       } });
       const initial = await reader.getMatchPreparationData(scope, [tacticsClub, qaAwayClub]);
@@ -504,6 +525,7 @@ describe.each([0, 1])("TASK030 persisted consequences storage model %i", modelIn
         for (const clubs of [[tacticsClub], [qaAwayClub], [qaAwayClub, tacticsClub, tacticsClub], []]) {
           const actual = await reader.getMatchPreparationData(scope, clubs);
           expect(actual).toEqual(await old.getMatchPreparationData(scope, clubs));
+          expect(actual).toEqual(await withoutCandidates.getMatchPreparationData(scope, clubs));
           const contracts = await reader.getContractMembershipData(scope, clubs, [home.occurrenceId, away.occurrenceId]);
           expect(contracts).toEqual(await old.getContractMembershipData(scope, clubs, [home.occurrenceId, away.occurrenceId]));
         }

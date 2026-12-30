@@ -1,0 +1,44 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { createRequire } from 'node:module';
+import { strict as assert } from 'node:assert';
+import { PostgresWorldStateReader } from 'file:///C:/Pj/FUTEBAS/backend/src/modules/world-initialization/infrastructure/postgres/postgres-world-state-reader.ts';
+const {Client}=createRequire('C:/Pj/FUTEBAS/package.json')('pg');
+const original=JSON.parse(await readFile('C:/Pj/FUTEBAS/docs/entregas/evidencias/TASK-030/qa/source-query-plan-profile/original.json','utf8'));
+const scope=original.scope;
+const url=new URL(process.env.TEST_DATABASE_URL!);assert.equal(url.port,'55478');url.searchParams.set('options','-c default_transaction_read_only=on');
+const client=new Client({connectionString:url.toString()});await client.connect();
+const prefix=original.sql.slice(0,original.sql.indexOf('       SELECT base.occurrence_id'));
+const previous=(sql:string)=>prefix+sql.replace('FROM catalog_world_player_base base','FROM catalog_world_player_base base JOIN roster_candidates candidates ON candidates.occurrence_id=base.occurrence_id');
+const reports=[];
+try{
+ await client.query('BEGIN READ ONLY');
+ const h=(await client.query('SELECT source_sha256,world_base_version FROM save_worlds WHERE account_id=$1 AND save_id=$2',[scope.accountId,scope.saveId])).rows[0];
+ for(const count of [1,2,10,20,50,100,250,500]){
+  const clubs=(await client.query('SELECT id FROM catalog_clubs WHERE source_sha256=$1 ORDER BY id LIMIT $2',[h.source_sha256,count])).rows.map((r:any)=>r.id);
+  const ids=(await client.query('SELECT occurrence_id FROM catalog_world_player_base WHERE source_sha256=$1 AND projection_version=$2 AND original_club_id=ANY($3::text[]) ORDER BY occurrence_id LIMIT 128',[h.source_sha256,h.world_base_version,clubs])).rows.map((r:any)=>r.occurrence_id);
+  const scenarios=[{name:'sports',sql:original.sql.slice(original.sql.indexOf('       SELECT base.occurrence_id')).replace(/\s*JOIN roster_candidates candidates ON candidates.occurrence_id=base.occurrence_id/,''),args:[scope.accountId,scope.saveId,h.source_sha256,h.world_base_version,clubs]},];
+  for(const subset of []){
+   let captured:any;
+   const reader=new PostgresWorldStateReader({query:async(sql:string,args?:readonly unknown[])=>{if(sql.includes('FROM catalog_world_player_base base'))captured={sql,args};return client.query(sql,args);}});
+   await reader.getContractMembershipData(scope,clubs,ids.slice(0,subset));
+   assert(captured);scenarios.push({name:'contracts-subset-'+subset,...captured});
+  }
+  for(const scenario of scenarios){
+   let expected:string|undefined;const runs=[];
+   for(const label of ['A','B','B','A']){
+    const sql=label==='A'?previous(scenario.sql):scenario.sql;
+    const start=performance.now(),r=await client.query(sql,scenario.args),clientMs=performance.now()-start;
+    const bytes=JSON.stringify(r.rows),hash=createHash('sha256').update(bytes).digest('hex');
+    if(expected)assert.equal(hash,expected);else expected=hash;
+    const plan=(await client.query('EXPLAIN(ANALYZE,BUFFERS,FORMAT JSON) '+sql,scenario.args)).rows[0]['QUERY PLAN'][0];
+    runs.push({label,clientMs,serverMs:plan['Execution Time'],rows:r.rows.length,bytes:Buffer.byteLength(bytes),hash,buffers:{hit:plan.Plan['Shared Hit Blocks'],read:plan.Plan['Shared Read Blocks'],tempRead:plan.Plan['Temp Read Blocks'],tempWritten:plan.Plan['Temp Written Blocks']}});
+   }
+   const avg=(label:string,key:string)=>runs.filter(r=>r.label===label).reduce((n,r)=>n+r[key],0)/2;
+   reports.push({clubs:count,scenario:scenario.name,requestedSubset:scenario.name.startsWith('contracts')?scenario.args[5].length:null,runs,meanA:avg('A','clientMs'),meanB:avg('B','clientMs'),serverA:avg('A','serverMs'),serverB:avg('B','serverMs')});
+  }
+ }
+ await client.query('ROLLBACK');
+ await writeFile('C:/Pj/FUTEBAS/docs/entregas/evidencias/TASK-030/dev-r2-logs/small-roster-crossover.json',JSON.stringify({source:scope,scope:'QA55478 BEGIN READ ONLY; original CTE A versus published noCTE B',reports},null,2));
+ console.log(JSON.stringify(reports.map(({runs,...rest})=>rest)));
+}finally{await client.end();}

@@ -40,6 +40,11 @@ interface MatchRosterIdentityRow {
   name: string;
 }
 
+/** Infrastructure query strategy. The public readers deduplicate clubs before this decision. */
+export function useMatchRosterCandidates(uniqueClubIds: readonly string[], occurrenceIds?: readonly string[]): boolean {
+  return occurrenceIds === undefined && uniqueClubIds.length < 1000;
+}
+
 function matchRosterPlayer(row: MatchRosterIdentityRow, state: Record<string, unknown>, clubId: string | null,
   contract: WorldMatchRosterPlayer["contract"]): WorldMatchRosterPlayer {
   return {
@@ -169,19 +174,30 @@ export class PostgresWorldStateReader implements WorldStateReader {
     );
     const chosenAssignments = new Map(assignChosenClubContracts(seed, header.selected_club_id, chosenRows.rows.map(row => row.occurrence_id))
       .map(assignment => [assignment.occurrenceId, assignment]));
+    // Small unfiltered rosters need the indexed candidate set. Large batches and explicit occurrence lookups
+    // avoid its redundant materialization; the effective-club WHERE remains authoritative in both paths.
+    const useCandidates = useMatchRosterCandidates(clubIds, occurrenceIds);
     const { rows } = await this.pool.query<MatchRosterIdentityRow & {
       original_club_id: string | null; club_id: string; overall: number; primary_position: string; secondary_positions: string[];
       attributes: unknown; overall_by_position: unknown; initial_state: unknown; contract_data: unknown;
       state_overrides: Record<string, unknown> | null;
       initial_monthly_salary: string | null; contract_state: "active" | "released" | null; contract_club_id: string | null;
       contract_years: number | null; contract_salary: string | null;
-    }>(`SELECT base.occurrence_id,base.person_id::text,base.original_club_id,${projection === "match" ? "p.name," : ""}
+    }>(`${useCandidates ? `WITH roster_candidates AS MATERIALIZED (
+         SELECT occurrence_id FROM catalog_world_player_base
+           WHERE source_sha256=$3 AND projection_version=$4 AND original_club_id=ANY($5::text[])
+         UNION
+         SELECT occurrence_id FROM save_world_player_overrides
+           WHERE account_id=$1 AND save_id=$2 AND club_override_present AND club_id=ANY($5::text[])
+       )` : ""}
+       SELECT base.occurrence_id,base.person_id::text,base.original_club_id,${projection === "match" ? "p.name," : ""}
          CASE WHEN COALESCE(o.club_override_present,false) THEN o.club_id ELSE base.original_club_id END AS club_id,
          ${projection === "match" ? "p.overall,p.primary_position,p.secondary_positions,p.attributes,p.overall_by_position,p.initial_state," : ""}p.contract_data,
          p.financial_data->>'salario_mensal' AS initial_monthly_salary,
          ${projection === "match" ? "o.state_overrides" : "CASE WHEN o.state_overrides ? 'contractData' THEN jsonb_build_object('contractData',o.state_overrides->'contractData') ELSE '{}'::jsonb END"} AS state_overrides,
          co.state AS contract_state,co.club_id AS contract_club_id,co.years_remaining AS contract_years,co.monthly_salary_cents::text AS contract_salary
        FROM catalog_world_player_base base
+       ${useCandidates ? "JOIN roster_candidates candidates ON candidates.occurrence_id=base.occurrence_id" : ""}
        JOIN catalog_players p ON p.source_sha256=base.source_sha256 AND p.id=base.occurrence_id
        LEFT JOIN save_world_player_overrides o ON o.account_id=$1 AND o.save_id=$2 AND o.occurrence_id=base.occurrence_id
        LEFT JOIN save_world_player_contract_overrides co ON co.account_id=$1 AND co.save_id=$2 AND co.occurrence_id=base.occurrence_id

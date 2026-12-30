@@ -39,3 +39,9 @@ Parecer parcial sem novo achado comprovado no delta. O revisor executou 1.700 da
 A guarda confere correspondência entre jogadores e mapa fornecido. Não prova completude se um chamador recortar simultaneamente ambos; a garantia depende da construção interna do mapa pelo leitor. O Sol não encontrou tal recorte no delta.
 
 Não executou PostgreSQL, IPC real ou desempenho completo nessa revisão. O diagnóstico C20 de 3.332,12 ms continua acima de 1.500 ms; não houve aprovação final da tarefa nem relaxamento do teto.
+
+## Consulta sem CTE: bd739b6
+
+O Sol executou 336 combinações em memória de clube original, override, flag e clubes solicitados, incluindo null, listas vazias e repetidas: nenhuma divergência funcional. A leitura confirmou filtros de catálogo, versão, conta/save, contratos, colunas, ocorrências, ordenação, chosenRows e o caminho snapshot preservados. Checkout limpo, diff check aprovado.
+
+Ressalvou a falta de medição para poucos clubes e subsets contratuais; não executou PostgreSQL. O coordenador pediu essa contraprova, e o desenvolvimento reproduziu regressão real nas consultas pequenas. A correção conserva o plano anterior abaixo de 1.000 clubes únicos sem filtro explícito de ocorrências. O parecer sobre a retirada incondicional não equivale a revisão dessa nova seleção de plano. C20 continua aberto.

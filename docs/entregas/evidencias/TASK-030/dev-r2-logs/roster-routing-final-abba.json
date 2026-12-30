@@ -1,0 +1,277 @@
+{
+  "source": {
+    "accountId": "8e1ad541-990b-4fe2-895b-128ee2cd8bf5",
+    "saveId": "90425ef4-35ff-51d8-904e-2ec5fd399090"
+  },
+  "scope": "QA55478 BEGIN READ ONLY; original CTE A versus published noCTE B",
+  "reports": [
+    {
+      "clubs": 1,
+      "scenario": "sports-generated-routing",
+      "requestedSubset": null,
+      "runs": [
+        {
+          "label": "A",
+          "clientMs": 9.701200000000028,
+          "serverMs": 0.641,
+          "rows": 20,
+          "bytes": 24817,
+          "hash": "a84add3610a7278c932c5e717a7bccf7cabf565ab13e780c95f9cbe747305819",
+          "buffers": {
+            "hit": 246,
+            "read": 0,
+            "tempRead": 0,
+            "tempWritten": 0
+          }
+        },
+        {
+          "label": "B",
+          "clientMs": 2.5196000000000254,
+          "serverMs": 0.351,
+          "rows": 20,
+          "bytes": 24817,
+          "hash": "a84add3610a7278c932c5e717a7bccf7cabf565ab13e780c95f9cbe747305819",
+          "buffers": {
+            "hit": 246,
+            "read": 0,
+            "tempRead": 0,
+            "tempWritten": 0
+          }
+        },
+        {
+          "label": "B",
+          "clientMs": 1.629000000000019,
+          "serverMs": 0.331,
+          "rows": 20,
+          "bytes": 24817,
+          "hash": "a84add3610a7278c932c5e717a7bccf7cabf565ab13e780c95f9cbe747305819",
+          "buffers": {
+            "hit": 246,
+            "read": 0,
+            "tempRead": 0,
+            "tempWritten": 0
+          }
+        },
+        {
+          "label": "A",
+          "clientMs": 1.5629999999999882,
+          "serverMs": 0.304,
+          "rows": 20,
+          "bytes": 24817,
+          "hash": "a84add3610a7278c932c5e717a7bccf7cabf565ab13e780c95f9cbe747305819",
+          "buffers": {
+            "hit": 246,
+            "read": 0,
+            "tempRead": 0,
+            "tempWritten": 0
+          }
+        }
+      ],
+      "meanA": 5.632100000000008,
+      "meanB": 2.0743000000000222,
+      "serverA": 0.47250000000000003,
+      "serverB": 0.34099999999999997
+    },
+    {
+      "clubs": 2,
+      "scenario": "sports-generated-routing",
+      "requestedSubset": null,
+      "runs": [
+        {
+          "label": "A",
+          "clientMs": 3.613900000000001,
+          "serverMs": 0.637,
+          "rows": 38,
+          "bytes": 47131,
+          "hash": "bc593618e29da63b61fb9bb3cfbb11109cc5b1ec1212b088fcc2257a2a013b8b",
+          "buffers": {
+            "hit": 388,
+            "read": 0,
+            "tempRead": 0,
+            "tempWritten": 0
+          }
+        },
+        {
+          "label": "B",
+          "clientMs": 1.912300000000016,
+          "serverMs": 0.495,
+          "rows": 38,
+          "bytes": 47131,
+          "hash": "bc593618e29da63b61fb9bb3cfbb11109cc5b1ec1212b088fcc2257a2a013b8b",
+          "buffers": {
+            "hit": 388,
+            "read": 0,
+            "tempRead": 0,
+            "tempWritten": 0
+          }
+        },
+        {
+          "label": "B",
+          "clientMs": 1.9102000000000317,
+          "serverMs": 0.464,
+          "rows": 38,
+          "bytes": 47131,
+          "hash": "bc593618e29da63b61fb9bb3cfbb11109cc5b1ec1212b088fcc2257a2a013b8b",
+          "buffers": {
+            "hit": 388,
+            "read": 0,
+            "tempRead": 0,
+            "tempWritten": 0
+          }
+        },
+        {
+          "label": "A",
+          "clientMs": 1.9115000000000464,
+          "serverMs": 0.446,
+          "rows": 38,
+          "bytes": 47131,
+          "hash": "bc593618e29da63b61fb9bb3cfbb11109cc5b1ec1212b088fcc2257a2a013b8b",
+          "buffers": {
+            "hit": 388,
+            "read": 0,
+            "tempRead": 0,
+            "tempWritten": 0
+          }
+        }
+      ],
+      "meanA": 2.7627000000000237,
+      "meanB": 1.9112500000000239,
+      "serverA": 0.5415,
+      "serverB": 0.47950000000000004
+    },
+    {
+      "clubs": 10,
+      "scenario": "sports-generated-routing",
+      "requestedSubset": null,
+      "runs": [
+        {
+          "label": "A",
+          "clientMs": 7.275900000000036,
+          "serverMs": 2.121,
+          "rows": 224,
+          "bytes": 277206,
+          "hash": "f333e7953d2a87848a87c61631752728d4da4ce7b9697f65df152cded13481fa",
+          "buffers": {
+            "hit": 1807,
+            "read": 0,
+            "tempRead": 0,
+            "tempWritten": 0
+          }
+        },
+        {
+          "label": "B",
+          "clientMs": 4.513899999999978,
+          "serverMs": 1.953,
+          "rows": 224,
+          "bytes": 277206,
+          "hash": "f333e7953d2a87848a87c61631752728d4da4ce7b9697f65df152cded13481fa",
+          "buffers": {
+            "hit": 1807,
+            "read": 0,
+            "tempRead": 0,
+            "tempWritten": 0
+          }
+        },
+        {
+          "label": "B",
+          "clientMs": 4.194700000000012,
+          "serverMs": 1.909,
+          "rows": 224,
+          "bytes": 277206,
+          "hash": "f333e7953d2a87848a87c61631752728d4da4ce7b9697f65df152cded13481fa",
+          "buffers": {
+            "hit": 1807,
+            "read": 0,
+            "tempRead": 0,
+            "tempWritten": 0
+          }
+        },
+        {
+          "label": "A",
+          "clientMs": 4.29159999999996,
+          "serverMs": 1.896,
+          "rows": 224,
+          "bytes": 277206,
+          "hash": "f333e7953d2a87848a87c61631752728d4da4ce7b9697f65df152cded13481fa",
+          "buffers": {
+            "hit": 1807,
+            "read": 0,
+            "tempRead": 0,
+            "tempWritten": 0
+          }
+        }
+      ],
+      "meanA": 5.783749999999998,
+      "meanB": 4.354299999999995,
+      "serverA": 2.0084999999999997,
+      "serverB": 1.931
+    },
+    {
+      "clubs": 1000,
+      "scenario": "sports-generated-routing",
+      "requestedSubset": null,
+      "runs": [
+        {
+          "label": "A",
+          "clientMs": 523.8106,
+          "serverMs": 166.234,
+          "rows": 23639,
+          "bytes": 29246150,
+          "hash": "b82972e367adba5c6a3f33d8d0043f7bf198a92cb5ab0942d70fbdfd34810833",
+          "buffers": {
+            "hit": 96650,
+            "read": 0,
+            "tempRead": 683,
+            "tempWritten": 684
+          }
+        },
+        {
+          "label": "B",
+          "clientMs": 387.1476,
+          "serverMs": 169.446,
+          "rows": 23639,
+          "bytes": 29246150,
+          "hash": "b82972e367adba5c6a3f33d8d0043f7bf198a92cb5ab0942d70fbdfd34810833",
+          "buffers": {
+            "hit": 12321,
+            "read": 8807,
+            "tempRead": 3348,
+            "tempWritten": 3354
+          }
+        },
+        {
+          "label": "B",
+          "clientMs": 356.7574000000002,
+          "serverMs": 125.224,
+          "rows": 23639,
+          "bytes": 29246150,
+          "hash": "b82972e367adba5c6a3f33d8d0043f7bf198a92cb5ab0942d70fbdfd34810833",
+          "buffers": {
+            "hit": 12795,
+            "read": 8337,
+            "tempRead": 3349,
+            "tempWritten": 3354
+          }
+        },
+        {
+          "label": "A",
+          "clientMs": 420.92909999999983,
+          "serverMs": 187.12,
+          "rows": 23639,
+          "bytes": 29246150,
+          "hash": "b82972e367adba5c6a3f33d8d0043f7bf198a92cb5ab0942d70fbdfd34810833",
+          "buffers": {
+            "hit": 96650,
+            "read": 0,
+            "tempRead": 683,
+            "tempWritten": 684
+          }
+        }
+      ],
+      "meanA": 472.36984999999993,
+      "meanB": 371.9525000000001,
+      "serverA": 176.67700000000002,
+      "serverB": 147.335
+    }
+  ]
+}
