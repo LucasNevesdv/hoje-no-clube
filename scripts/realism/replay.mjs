@@ -27,7 +27,7 @@ export function checkReplay(version) {
   const rename=t=>({...t,players:t.players.map(p=>({...p,occurrenceId:tag(p.occurrenceId)})),reserves:t.reserves.map(tag),
     starters:t.starters.map(s=>({...s,occurrenceId:tag(s.occurrenceId)}))});
   const remapped=simulateSeededMatch({...job,input:{...input,home:rename(home),away:rename(away)}});
-  assert.deepEqual(JSON.parse(JSON.stringify(remapped).replaceAll('"renamed-','"')),expected);
+  assert.deepEqual(JSON.parse(JSON.stringify(remapped).replaceAll("renamed-","")),expected);
   const removal={...input,changes:[{side:"home",minute:23,reason:"injected_removal",outOccurrenceId:home.starters[0].occurrenceId},
     {side:"away",minute:64,reason:"injected_substitution",outOccurrenceId:away.starters[5].occurrenceId,inOccurrenceId:away.reserves[0]}]};
   const changed=simulateSeededMatch({...job,input:removal}), observation=observations();
@@ -36,9 +36,10 @@ export function checkReplay(version) {
   assert.equal(observation.perPlayer["home|"+home.starters[0].occurrenceId].minutes,22);
   assert.equal(observation.perPlayer["away|"+away.starters[5].occurrenceId].minutes,63);
   assert.equal(observation.perPlayer["away|"+away.reserves[0]].minutes,(changed.extraTime?120:90)-63);
-  assert.deepEqual([aggregate.cards,aggregate.injuries],[[],[]]);
+  if(version<4)assert.deepEqual([aggregate.cards,aggregate.injuries],[[],[]]);
   assert.equal(changed.events.filter(e=>e.type==="field_change").length,2);
-  assert.equal(changed.events.filter(e=>e.type==="keeper_reassigned").length,Number(version>=2));
+  if(version<4)assert.equal(changed.events.filter(e=>e.type==="keeper_reassigned").length,Number(version>=2));
+  else assert.ok(changed.events.filter(e=>e.type==="keeper_reassigned").length>=1);
   return {version,ordering:3,identityAndRosterOrder:true,removedAndSubstituted:true,events:expected.events.length,
-    naturalDisciplineAndInjuries:"aguarda geração da TASK-030"};
+    naturalDisciplineAndInjuries:version>=4?"generated in shared causal core":"not generated in this historical version"};
 }

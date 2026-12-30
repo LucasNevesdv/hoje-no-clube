@@ -58,6 +58,24 @@ export function trackTimelineParticipants(legacy: boolean, input?: MatchInput) {
   return {
     check(event: MatchEvent): boolean {
       switch (event.type) {
+        case "foul": return active(event.playerId, event.side) && active(event.victimId, opposite(event.side));
+        case "card":
+        case "injury": return active(event.playerId, event.side);
+        case "player_removed": {
+          if (!active(event.playerId, event.side)) return false;
+          removed.add(event.playerId);
+          if (roster) {
+            const team = roster[event.side];
+            team.active.delete(event.playerId);
+            if (team.keeper === event.playerId) team.keeper = null;
+            return team.active.size >= 7;
+          }
+          if (observedKeepers[event.side] === event.playerId || !observedOutfield.has(event.playerId)) {
+            possibleKeeperRemoval[event.side] = event.minute;
+            delete observedKeepers[event.side];
+          }
+          return --remaining[event.side] >= 7;
+        }
         case "possession":
           return legacy || !roster || (roster.home.keeper !== null && roster.away.keeper !== null);
         case "field_change": {

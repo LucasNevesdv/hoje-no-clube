@@ -2,13 +2,14 @@ import { parentPort, workerData } from "node:worker_threads";
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { deserialize } from "node:v8";
-import { MATCH_AGGREGATE_SCHEMA_VERSION, runMatchDayBlock, type MatchDayBlockRequest, type MatchDayBlockResult, type MatchDayLineVerifier }
+import { runMatchDayBlock, type MatchDayBlockRequest, type MatchDayBlockResult, type MatchDayLineVerifier }
   from "../application/match-day-execution.js";
 import { MatchLineupCache } from "../application/match-lineup-cache.js";
 import { MatchSimulationError } from "../domain/model.js";
 import { consolidateMatch } from "../domain/statistics.js";
 import { decodeMatchTimeline } from "../domain/timeline-codec.js";
 import { deriveMatchRosterDigest, validateMatchRosterData } from "./match-roster-digest.js";
+import { encodeMatchAggregate } from "../domain/aggregate-codec.js";
 
 export interface MatchWorkerRequest {
   readonly id: number;
@@ -17,6 +18,7 @@ export interface MatchWorkerRequest {
 }
 
 export type MatchWorkerReply = { readonly id: number; readonly result: MatchDayBlockResult;
+  readonly summariesInCompact?: boolean;
   readonly validatedDigest?: string; readonly rosterDigest?: string; readonly snapshotDigest?: string } |
   { readonly id: number; readonly error: { code: string; message: string } };
 
@@ -25,7 +27,7 @@ const verifyLine: MatchDayLineVerifier = (line, input, summary, eventCount) => {
   const { attemptId, editionId, matchId, ...payload } = summary;
   if ("scorers" in payload) {
     const { engineVersion, parametersVersion } = input;
-    const aggregate = { schemaVersion: MATCH_AGGREGATE_SCHEMA_VERSION, engineVersion, parametersVersion, ...payload };
+    const aggregate = encodeMatchAggregate({ engineVersion, parametersVersion }, payload);
     if (!isDeepStrictEqual(wire, { attemptId, editionId, matchId, eventCount, aggregate })) {
       throw new MatchSimulationError("match_day_wire_validation_failed", "O agregado serializado diverge dos fatos produzidos pelo motor.");
     }
@@ -57,7 +59,8 @@ if (parentPort) {
       }
       const result = runMatchDayBlock(block, cache, workerData.maxBlockBytes, verifyLine);
       const validatedDigest = block.preload ? undefined : createHash("sha256").update(new Uint8Array(result.compact)).digest("hex");
-      port.postMessage({ id, result, validatedDigest, rosterDigest, snapshotDigest } satisfies MatchWorkerReply, [result.compact]);
+      // The attested buffer carries every fact; do not clone expanded health facts a second time through IPC.
+      port.postMessage({ id, result: { ...result, summaries: [] }, summariesInCompact: true, validatedDigest, rosterDigest, snapshotDigest } satisfies MatchWorkerReply, [result.compact]);
     } catch (error) {
       port.postMessage({ id, error: {
         code: error instanceof MatchSimulationError ? error.code : "match_day_worker_error",

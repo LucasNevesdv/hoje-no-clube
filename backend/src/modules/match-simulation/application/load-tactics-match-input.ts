@@ -9,6 +9,8 @@ import type { WorldMatchClubData, WorldMatchPreparationData, WorldMatchRosterPla
 import { MatchSimulationError, type MatchFixture, type MatchPlayer, type MatchTeam } from "../domain/model.js";
 import { MATCH_ATTRIBUTE_KEYS } from "../domain/profiles.js";
 import { validateMatchFixture } from "../domain/validate-input.js";
+import { legacyHealth } from "../../player-health/domain/legacy-health.js";
+import { recoverHealth, type HealthState } from "../../player-health/domain/model.js";
 
 function ratings(value: unknown, keys: readonly string[], occurrenceId: string): Record<string, number | null> {
   const raw = object(value);
@@ -24,12 +26,16 @@ function ratings(value: unknown, keys: readonly string[], occurrenceId: string):
   return result;
 }
 
-function playerProfile(player: WorldMatchRosterPlayer, eligible: boolean): MatchPlayer {
+function playerProfile(player: WorldMatchRosterPlayer, eligible: boolean, date: string): MatchPlayer {
+  if (typeof player.personId !== "string" || !player.personId.trim()) throw new MatchSimulationError("match_player_person_missing", "A ocorrência preparada exige a pessoa canônica da carreira.");
   if (player.clubId === null) {
     throw new MatchSimulationError("match_player_club_invalid", "A ocorrência escalada não possui vínculo com o clube.", player.occurrenceId);
   }
   return {
     occurrenceId: player.occurrenceId,
+    personId: player.personId,
+    health: Object.hasOwn(object(player.initialState), "health")
+      ? recoverHealth(object(player.initialState).health as HealthState, date) : legacyHealth(player.personId, player.initialState, date),
     clubId: player.clubId,
     name: player.name,
     overall: player.overall,
@@ -87,7 +93,7 @@ function buildSide(fixture: MatchFixture, origin: CareerOrigin | null, worldDate
       ({ occurrenceId, position, x, y, ...(roleId && { roleId }) })),
     reserves: lineup.reserves,
     players: available.filter(player => selected.has(player.occurrenceId))
-      .map(player => playerProfile(player, true))
+      .map(player => playerProfile(player, true, fixture.date))
   };
 }
 

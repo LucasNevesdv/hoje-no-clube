@@ -3,11 +3,13 @@ import {add} from "./statistics.mjs";
 
 export function observations() {
   return { perSide:{home:{},away:{}}, scorers:{home:{},away:{}}, byPosition:{}, byPeriod:{}, perPlayer:{}, narrative:[],
-    extraTime:0,shootouts:0,qualified:{}, repeatScorerMinute:0, keeperReassignments:0 };
+    extraTime:0,shootouts:0,qualified:{}, repeatScorerMinute:0, keeperReassignments:0,
+    physical:{fouls:0,yellow:0,second_yellow:0,red:0,injuries:0,participationSeconds:0,severity:{},byMinute:{},byPosition:{}} };
 }
 // Read the clock and participants directly from the timeline, independently of the event consolidator.
 export function observe(o,input,match,seed,index,aggregate) {
   const active={},positions={},started={},goals={home:{},away:{}}, seen=new Set();
+  const cards=[], injuries=[];
   let duration=match.extraTime ? 120 : 90;
   const story={seed,score:match.regulation,extraTime:match.extraTime,penalties:match.penalties,decision:match.decision,chances:[],goals:[]};
   for (const side of ["home","away"]) {
@@ -31,6 +33,27 @@ export function observe(o,input,match,seed,index,aggregate) {
         positions[side].set(e.inOccurrenceId,positions[side].get(e.outOccurrenceId));
       }
     }
+    if(e.type==="player_removed") {
+      assert.ok(active[side].delete(playerId),"retirada de atleta fora de campo");
+      player(side,playerId).minutes+=minute-1+e.second/60-started[side].get(playerId);
+    }
+    if(e.type==="foul") {
+      assert.ok(active[side].has(playerId) && active[side==="home"?"away":"home"].has(e.victimId),"falta sem atores ativos");
+      o.physical.fouls++;
+    }
+    if(e.type==="card") {
+      assert.ok(active[side].has(playerId),"cartão para atleta retirado");
+      const cause=match.events[e.causeSequence-1];
+      assert.ok(cause?.type==="foul" && cause.playerId===playerId && cause.sequence<e.sequence,"cartão sem causa esportiva");
+      o.physical[e.card]++;
+      add(o.physical.byMinute,minute); add(o.physical.byPosition,positions[side].get(playerId));
+      cards.push({side,playerId,card:e.card,minute,sequence:e.sequence});
+    }
+    if(e.type==="injury") {
+      assert.ok(active[side].has(playerId) && minute-1>started[side].get(playerId),"lesão sem exposição prévia");
+      o.physical.injuries++; add(o.physical.severity,e.injury.severity);
+      injuries.push({side,playerId,minute,injury:e.injury});
+    }
     if (e.type==="keeper_reassigned") { assert.ok(active[side].has(playerId)); o.keeperReassignments++; }
     if (e.type==="possession") add(sideStats,"possessionSeconds",e.seconds);
     if (e.type==="chance") {
@@ -39,6 +62,11 @@ export function observe(o,input,match,seed,index,aggregate) {
     }
     if (e.type!=="shot") continue;
     assert.ok(active[side].has(playerId),"chute fora de campo");
+    if(input.engineVersion>=4) {
+      const opponent=side==="home"?"away":"home";
+      assert.ok(e.keeperId===null || active[opponent].has(e.keeperId),"goleiro retirado defendendo");
+      assert.ok(e.assistId===null || active[side].has(e.assistId),"assistente retirado");
+    }
     player(side,playerId).shots++; add(sideStats,"shots"); add(period,"shots");
     if (e.outcome!=="off_target") add(sideStats,"onTarget");
     if (e.outcome==="saved") add(o.perSide[side==="home"?"away":"home"],"saves");
@@ -57,6 +85,10 @@ export function observe(o,input,match,seed,index,aggregate) {
     if (aggregate) assert.deepEqual({...aggregate.scorers[side]},goals[side]);
   }
   if(aggregate) for (const field of ["regulation","extraTime","penalties","decision"]) assert.deepEqual(aggregate[field],match[field]);
+  if(input.engineVersion>=4) {
+    o.physical.participationSeconds+=match.physicalEffects.reduce((sum,e)=>sum+e.participationSeconds,0);
+    if(aggregate) {assert.deepEqual(aggregate.cards,cards);assert.deepEqual(aggregate.injuries,injuries);assert.deepEqual(aggregate.physicalEffects,match.physicalEffects);}
+  }
   if(match.extraTime)o.extraTime++;
   if(match.penalties)o.shootouts++;
   if(match.decision)add(o.qualified,match.decision.winnerClubId);
@@ -70,5 +102,5 @@ export function finishObservation(o) {
     concentration[side]={total,distinct:counts.length,hhi,effective:hhi?1/hhi:null,top3:total?counts.slice(0,3).reduce((a,b)=>a+b,0)/total:null};
   }
   for(const p of Object.values(o.perPlayer)) {p.goalsPer90=p.minutes?90*p.goals/p.minutes:null;p.conversion=p.shots?p.goals/p.shots:null;}
-  return {...o,concentration};
+  return {...o,concentration,physical:{...o.physical,injuriesPer1000PlayerHours:o.physical.participationSeconds?o.physical.injuries*3600000/o.physical.participationSeconds:null}};
 }

@@ -13,6 +13,7 @@ export interface PossessionFlow {
 type MutableDiagnostic = { -readonly [Field in keyof PossessionDiagnostic]: PossessionDiagnostic[Field] };
 
 interface PossessionContext {
+  readonly contest?: (side: Side, offenderId: string, victimId: string, second: number) => boolean;
   readonly legacy: boolean;
   readonly edge: (value: number) => number;
   readonly fixture: MatchFixture;
@@ -88,6 +89,9 @@ export function playPossession(context: PossessionContext, flow: PossessionFlow)
   const passer = profile.outfield[passerIndex]!;
   const receiver = profile.outfield[pickPlayer(lane.receive, random, passerIndex)]!;
   const marker = defence.outfield[pickPlayer(defence.lanes[zone].mark, random)]!;
+  if (context.contest?.(opponent, marker.id, passer.id, second + 1)) {
+    return { lastSide: side, forced: { side, source: "restart" } };
+  }
   const buildup = 0.56 * passer.skills.pass + 0.25 * receiver.skills.control + 0.19 * profile.control;
   const pressure = 0.56 * marker.skills.screen + 0.44 * defence.coverage;
   const buildupEdge = edge(buildup - pressure);

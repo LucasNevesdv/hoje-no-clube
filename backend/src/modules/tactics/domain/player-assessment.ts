@@ -1,5 +1,6 @@
 import {object,positions,positionSector,type Position,type TacticalChoice} from "./lineup.js";
 import {calendarDate as date,hasInvalidExplicitContractDates,resolveContractDates,type CareerOrigin} from "./contract-dates.js";
+import { recoverHealth, type HealthState } from "../../player-health/domain/model.js";
 
 export interface AssessmentPlayer {
   occurrenceId:string;clubId:string|null;overall:number;primaryPosition:string;secondaryPositions:string[];
@@ -71,6 +72,8 @@ export function adaptation(player:AssessmentPlayer,position:Position) {
 export function eligibility(player:AssessmentPlayer,clubId:string,worldDate:string,origin:CareerOrigin|null,match:MatchContext|null,
   readDate = date, initialYearEndCache?: Map<number, string>) {
   const on=match?.date??worldDate;const reasons:string[]=[];const state=object(player.initialState);
+  if(player.initialState===null)reasons.push("health_state_unknown");
+  else if(player.initialState!==undefined&&(typeof player.initialState!=="object"||Array.isArray(player.initialState)))reasons.push("health_state_invalid");
   const contract=resolveContractDates(player.contractData,player.contract,origin,initialYearEndCache,readDate);
   const {startsOn,endsOn}=contract;
   if(player.clubId!==clubId||!player.contract)reasons.push("not_contracted_to_club");
@@ -79,7 +82,16 @@ export function eligibility(player:AssessmentPlayer,clubId:string,worldDate:stri
   else if(!startsOn||!endsOn)reasons.push("contract_dates_unknown");
   const returnDate=[state.injuryUntil,state.previsaoRetorno,state.returnDate].find(value=>typeof value==="string"&&readDate(value)!==null);
   // A forecast is informational; only an explicit recovered state makes the athlete available.
-  if(state.lesionado===true)reasons.push("injured");
+  if(Object.hasOwn(state,"health")) {
+    try {
+      const health=recoverHealth(state.health as HealthState,on);
+      if(health.injury!==null || state.legacyLesionado===true)reasons.push("injured");
+    } catch { reasons.push("health_state_invalid"); }
+  } else if(state.lesionado===true)reasons.push("injured");
+  if(Object.hasOwn(state,"condicao_fisica") && state.condicao_fisica===null)reasons.push("health_condition_unknown");
+  if(Object.hasOwn(state,"lesionado") && state.lesionado===null)reasons.push("health_injury_unknown");
+  else if(state.lesionado!==undefined&&typeof state.lesionado!=="boolean")reasons.push("health_injury_invalid");
+  if(state.condicao_fisica!==undefined&&state.condicao_fisica!==null&&(typeof state.condicao_fisica!=="number"||!Number.isFinite(state.condicao_fisica)||state.condicao_fisica<0||state.condicao_fisica>100))reasons.push("health_condition_invalid");
   const suspensions=Array.isArray(state.suspensions)?state.suspensions.map(object):[];
   const active=suspensions.filter(s=>{
     if(typeof s.competitionId!=="string" || typeof s.editionId!=="string" || typeof s.remainingMatches!=="number" || !(s.remainingMatches>0))return false;
@@ -89,7 +101,7 @@ export function eligibility(player:AssessmentPlayer,clubId:string,worldDate:stri
   const relevant=match?active.filter(s=>s.competitionId===match.competitionId&&s.editionId===match.editionId):active;
   if(relevant.length)reasons.push(match?"suspended_in_competition":"suspended_pending_competition");
   const suspendedCompetitions=relevant.map(s=>({competitionId:String(s.competitionId),editionId:String(s.editionId),remainingMatches:Number(s.remainingMatches)}));
-  const status=reasons.length?reasons.every(r=>r==="contract_dates_unknown")?"eligibility_unknown":"ineligible":match?"eligible":"competition_pending";
+  const status=reasons.length?reasons.every(r=>r==="contract_dates_unknown"||r.startsWith("health_"))?"eligibility_unknown":"ineligible":match?"eligible":"competition_pending";
   return {status,reasons,date:on,competitionId:match?.competitionId??null,competitionName:match?.competitionName??null,editionId:match?.editionId??null,
     returnDate:typeof returnDate==="string"?returnDate:null,suspendedCompetitions,contract};
 }

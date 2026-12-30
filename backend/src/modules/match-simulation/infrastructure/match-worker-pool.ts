@@ -10,6 +10,9 @@ import { MATCH_ENGINE_VERSION, MATCH_PARAMETERS_VERSION, MatchSimulationError, t
 import type { MatchWorkerReply, MatchWorkerRequest } from "./match-day-worker.js";
 
 import { deriveMatchRosterDigest } from "./match-roster-digest.js";
+import { decodeMatchAggregate, type CompactMatchAggregate } from "../domain/aggregate-codec.js";
+import { decodeMatchTimeline } from "../domain/timeline-codec.js";
+import { consolidateMatch } from "../domain/statistics.js";
 
 export { deriveMatchRosterDigest };
 
@@ -67,6 +70,20 @@ interface WorkerWitness extends WorkerProvenance {
 
 const workerWitnesses = new WeakMap<MatchDayBlockResult, WorkerWitness>();
 const submittedRosters = new WeakMap<MatchDayBlockResult, MatchRosterSnapshot>();
+
+function summariesFromCompact(compact: ArrayBuffer, format: MatchDayOutputFormat): MatchDayBlockResult["summaries"] {
+  const lines = new TextDecoder().decode(compact);
+  if (!lines) return [];
+  return lines.split("\n").map(line => {
+    const item = JSON.parse(line) as { attemptId: string; editionId: string; matchId: string; eventCount: number; aggregate: CompactMatchAggregate; timeline: unknown };
+    const facts = format === "aggregate" ? decodeMatchAggregate(item.aggregate) : (() => {
+      const { events, ...summary } = consolidateMatch(decodeMatchTimeline(item.timeline));
+      if (events.length !== item.eventCount) throw new MatchSimulationError("match_day_worker_protocol", "A contagem da cronologia diverge do envelope.");
+      return summary;
+    })();
+    return { ...facts, attemptId: item.attemptId, editionId: item.editionId, matchId: item.matchId };
+  });
+}
 
 /** Identifies the actual references serialized for a validated worker reply.
  * Only a consumer that owns an immutable capture may use this as a content check.
@@ -173,7 +190,18 @@ export function createMatchWorkerPool(options: MatchWorkerPoolOptions): MatchBlo
       const ended = performance.now();
       if ("error" in reply) job.reject(new MatchSimulationError(reply.error.code, reply.error.message));
       else {
-        const { compact, manager, format, summaries, metrics } = reply.result;
+        const { compact, manager, format, metrics } = reply.result;
+        let summaries = reply.result.summaries;
+        try {
+          if (reply.summariesInCompact) {
+            if (!(compact instanceof ArrayBuffer) || compact.byteLength > maxBlockBytes) throw new Error("Invalid compact result");
+            summaries = summariesFromCompact(compact, format);
+          }
+        } catch {
+          job.reject(new MatchSimulationError("match_day_worker_protocol", "O agregado não permite reconstituir o resumo atestado."));
+          dispatch();
+          return;
+        }
         const expectedIds = job.provenance?.jobs ?? [];
         if (!(compact instanceof ArrayBuffer) || compact.byteLength > maxBlockBytes || manager !== job.manager || format !== job.format ||
             !Array.isArray(summaries) || summaries.length !== expectedIds.length ||
@@ -186,7 +214,7 @@ export function createMatchWorkerPool(options: MatchWorkerPoolOptions): MatchBlo
           ? !validDigest(reply.rosterDigest) : reply.snapshotDigest !== job.snapshotDigest))) {
           job.reject(new MatchSimulationError("match_day_worker_protocol", "O worker não atestou a validação do bloco."));
         } else {
-          const delivered = { ...reply.result, metrics: { ...metrics, queueMs: job.started! - job.received, elapsedMs: ended - job.received } };
+          const delivered = { ...reply.result, summaries, metrics: { ...metrics, queueMs: job.started! - job.received, elapsedMs: ended - job.received } };
           if (!workerFactory && job.provenance) {
             workerWitnesses.set(delivered, { ...job.provenance, size: compact.byteLength,
               digest: reply.validatedDigest!, ...(job.snapshotDigest === undefined

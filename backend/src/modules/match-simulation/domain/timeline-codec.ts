@@ -4,7 +4,7 @@ import {
 } from "./model.js";
 import { checkTimelineIntegrity, isAthleteId, isRecord, malformedTimeline as malformed } from "./timeline-integrity.js";
 
-export const MATCH_TIMELINE_SCHEMA_VERSION = 2;
+export const MATCH_TIMELINE_SCHEMA_VERSION = 3;
 
 type Versions = Pick<MatchInput, "engineVersion" | "parametersVersion">;
 type SideCode = 0 | 1;
@@ -22,10 +22,14 @@ type CompactEvent =
   | readonly [type: 7, ...Clock, side: SideCode, player: Athlete, keeper: Athlete | null, outcome: ShotOutcome,
     assist: Athlete | null, chanceSequence: number]
   | readonly [type: 8, ...Clock, side: SideCode, player: Athlete, keeper: Athlete | null, outcome: ShotOutcome]
-  | readonly [type: 9, ...Clock, side: SideCode, player: Athlete];
+  | readonly [type: 9, ...Clock, side: SideCode, player: Athlete]
+  | readonly [type: 10, ...Clock, side: SideCode, player: Athlete, victim: Athlete]
+  | readonly [type: 11, ...Clock, side: SideCode, player: Athlete, card: "yellow" | "second_yellow" | "red", cause: number]
+  | readonly [type: 12, ...Clock, side: SideCode, player: Athlete, injury: import("../../player-health/domain/model.js").PlayerInjury]
+  | readonly [type: 13, ...Clock, side: SideCode, player: Athlete, reason: "injury" | "second_yellow" | "red"];
 
 export interface CompactMatchTimeline extends Versions, Omit<MatchTimeline, "events" | "diagnostics"> {
-  readonly schemaVersion: 1 | typeof MATCH_TIMELINE_SCHEMA_VERSION;
+  readonly schemaVersion: 1 | 2 | typeof MATCH_TIMELINE_SCHEMA_VERSION;
   readonly athletes: readonly string[];
   /** Event sequence is its one-based array index. Athlete references are zero-based. */
   readonly events: readonly CompactEvent[];
@@ -50,6 +54,10 @@ function encodeEvent(event: MatchEvent, athlete: (id: string) => Athlete): Compa
   const actor = (id: string | null): Athlete | null => id === null ? null : athlete(id);
 
   switch (event.type) {
+    case "foul": return [10, ...clock, side(event.side), athlete(event.playerId), athlete(event.victimId)];
+    case "card": return [11, ...clock, side(event.side), athlete(event.playerId), event.card, event.causeSequence];
+    case "injury": return [12, ...clock, side(event.side), athlete(event.playerId), event.injury];
+    case "player_removed": return [13, ...clock, side(event.side), athlete(event.playerId), event.reason];
     case "period_start": return [0, ...clock];
     case "period_end": return [1, ...clock];
     case "field_change": {
@@ -90,10 +98,10 @@ export function encodeMatchTimeline(versions: Versions, timeline: MatchTimeline)
   });
   const { regulation, extraTime, penalties, decision } = timeline;
   return {
-    schemaVersion: versions.engineVersion === LEGACY_MATCH_VERSION ? 1 : MATCH_TIMELINE_SCHEMA_VERSION,
+    schemaVersion: versions.engineVersion === LEGACY_MATCH_VERSION ? 1 : versions.engineVersion < 4 ? 2 : MATCH_TIMELINE_SCHEMA_VERSION,
     engineVersion: versions.engineVersion, parametersVersion: versions.parametersVersion,
     regulation, ...(extraTime && { extraTime }), ...(penalties && { penalties }), ...(decision && { decision }),
-    athletes, events
+    athletes, events, ...(timeline.physicalEffects && { physicalEffects: timeline.physicalEffects })
   };
 }
 
@@ -105,6 +113,10 @@ function decodeEvent(row: CompactEvent, sequence: number, athlete: (id: Athlete)
   const actor = (id: Athlete | null): string | null => id === null ? null : athlete(id);
 
   switch (row[0]) {
+    case 10: return { type: "foul", side: side(row[4]), playerId: athlete(row[5]), victimId: athlete(row[6]), cause: "late_challenge", ...clock };
+    case 11: return { type: "card", side: side(row[4]), playerId: athlete(row[5]), card: row[6], causeSequence: row[7], ...clock };
+    case 12: return { type: "injury", side: side(row[4]), playerId: athlete(row[5]), injury: row[6], ...clock };
+    case 13: return { type: "player_removed", side: side(row[4]), playerId: athlete(row[5]), reason: row[6], ...clock };
     case 0: return { type: "period_start", ...clock };
     case 1: return { type: "period_end", ...clock };
     case 2: return {
@@ -128,7 +140,7 @@ function decodeEvent(row: CompactEvent, sequence: number, athlete: (id: Athlete)
   }
 }
 
-const eventLengths = [4, 4, 6, 7, 8, 7, 7, 10, 8, 6];
+const eventLengths = [4, 4, 6, 7, 8, 7, 7, 10, 8, 6, 7, 8, 7, 7];
 
 function checkRow(row: unknown, legacy: boolean): asserts row is CompactEvent {
   if (!Array.isArray(row) || !Number.isInteger(row[0]) || row[0] < 0 || row[0] >= eventLengths.length ||
@@ -141,7 +153,7 @@ export function decodeMatchTimeline(compact: unknown, input?: MatchInput): Match
   if (!isRecord(compact)) malformed();
   const { schemaVersion, engineVersion, parametersVersion, athletes, events } = compact;
   if (!supportedMatchVersions(engineVersion, parametersVersion) ||
-      schemaVersion !== (engineVersion === LEGACY_MATCH_VERSION ? 1 : MATCH_TIMELINE_SCHEMA_VERSION)) unsupportedVersion();
+      schemaVersion !== (engineVersion === LEGACY_MATCH_VERSION ? 1 : Number(engineVersion) < 4 ? 2 : MATCH_TIMELINE_SCHEMA_VERSION)) unsupportedVersion();
   if (!Array.isArray(athletes) || !Array.isArray(events)) malformed();
   if (new Set(athletes).size !== athletes.length) malformed();
   for (const id of athletes) if (!isAthleteId(id)) malformed();
@@ -153,6 +165,7 @@ export function decodeMatchTimeline(compact: unknown, input?: MatchInput): Match
   const decoded: MatchEvent[] = [];
   for (const row of events) {
     checkRow(row, legacy);
+    if (engineVersion !== 4 && row[0] >= 10) malformed();
     decoded.push(decodeEvent(row, decoded.length + 1, athlete));
   }
   if (input && (input.engineVersion !== engineVersion || input.parametersVersion !== parametersVersion)) malformed();

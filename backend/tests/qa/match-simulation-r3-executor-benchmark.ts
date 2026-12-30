@@ -33,7 +33,7 @@ function makeClubs(size: number): WorldMatchClubData[] {
     const id = "bench-club-" + clubIndex;
     const formation = formations[clubIndex % formations.length]!;
     const players: WorldMatchRosterPlayer[] = Array.from({ length: 16 + rand(17) }, (_, playerIndex) => ({
-      occurrenceId: `${id}-player-${playerIndex}`, name: "Perfil de QA", clubId: id,
+      occurrenceId: `${id}-player-${playerIndex}`, personId: `${id}-person-${playerIndex}`, name: "Perfil de QA", clubId: id,
       overall: 25 + rand(70), primaryPosition: playerIndex < 11 ? formation.slots[playerIndex]!.position : positions[rand(positions.length)]!,
       secondaryPositions: [positions[rand(positions.length)]!], attributes: Object.fromEntries(attributes.map(key => [key, rand(100)])),
       overallByPosition: {}, initialState: { condicao_fisica: rand(100) },

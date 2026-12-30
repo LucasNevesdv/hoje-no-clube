@@ -3,12 +3,13 @@ import { qaBatchJob } from "../fixtures/match-simulation-qa-batch.js";
 import { knockout, qaMatch, qaSeed, qaTeam } from "../fixtures/match-simulation-qa-fixture.js";
 import { simulateSeededMatch } from "../../src/modules/match-simulation/application/match-execution.js";
 import {
-  consolidateMatch, decodeMatchTimeline, encodeMatchTimeline, MATCH_ENGINE_VERSION, MATCH_PARAMETERS_VERSION,
+  consolidateMatch, decodeMatchTimeline, encodeMatchTimeline,
   type FieldChange, type MatchEvent, type MatchInput, type Side
 } from "../../src/modules/match-simulation/domain/index.js";
 
 function current(input: MatchInput): MatchInput {
-  return { ...input, engineVersion: MATCH_ENGINE_VERSION, parametersVersion: MATCH_PARAMETERS_VERSION };
+  // Historical R3 oracle: later engines can naturally remove the reassigned goalkeeper.
+  return { ...input, engineVersion: 3, parametersVersion: 3 };
 }
 
 function keeper(input: MatchInput, side: Side) {

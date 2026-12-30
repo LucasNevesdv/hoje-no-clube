@@ -46,7 +46,7 @@ export interface WorldMatchClubData {
   readonly players: readonly WorldMatchRosterPlayer[];
 }
 
-export type WorldMatchRosterPlayer = Pick<WorldRosterPlayer, "occurrenceId" | "name" | "clubId" | "overall" |
+export type WorldMatchRosterPlayer = Pick<WorldRosterPlayer, "occurrenceId" | "personId" | "name" | "clubId" | "overall" |
   "primaryPosition" | "secondaryPositions" | "attributes" | "overallByPosition" | "initialState" | "contractData"> & {
   contract: Pick<NonNullable<WorldRosterPlayer["contract"]>, "yearsRemaining" | "assignmentKind"> | null;
 };

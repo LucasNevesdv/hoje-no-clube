@@ -7,6 +7,7 @@ import {
 import type { PreparedMatchDay } from "../../src/modules/match-simulation/application/match-day-preparation.js";
 import type { MatchAggregate, MatchFixture } from "../../src/modules/match-simulation/domain/index.js";
 import type { WorldMatchClubData, WorldMatchRosterPlayer } from "../../src/modules/world-initialization/application/world-state-reader.js";
+import { decodeMatchAggregate, type CompactMatchAggregate } from "../../src/modules/match-simulation/domain/aggregate-codec.js";
 import { qaBatchDefinition } from "../fixtures/match-simulation-qa-batch.js";
 import { qaTeam } from "../fixtures/match-simulation-qa-fixture.js";
 import type { ProjectionAttempt, WireFact } from "./match-simulation-r3-qa-publication-store.js";
@@ -34,7 +35,7 @@ export function syntheticDay(size: number, start: number, publication: Projectio
       const initialState = { condicao_fisica: 100 };
       const contract = { yearsRemaining: 2, assignmentKind: "qa" };
       const result: WorldMatchRosterPlayer = {
-        occurrenceId: player.occurrenceId, name: player.name!, clubId: player.clubId, overall: player.overall,
+        occurrenceId: player.occurrenceId, personId: player.personId ?? player.occurrenceId, name: player.name!, clubId: player.clubId, overall: player.overall,
         primaryPosition: player.primaryPosition, secondaryPositions, attributes, overallByPosition,
         initialState, contractData: rosterContract, contract
       };
@@ -88,8 +89,10 @@ export interface AggregatePacket extends MatchAggregate {
 }
 
 export function aggregatePacket(payload: Buffer): { packet: number; engine: number; params: number; facts: MatchAggregate } {
-  const { schemaVersion, engineVersion, parametersVersion, ...facts } = JSON.parse(payload.toString("utf8")) as AggregatePacket;
-  assert.equal(schemaVersion, MATCH_AGGREGATE_SCHEMA_VERSION);
+  const compact = JSON.parse(payload.toString("utf8")) as CompactMatchAggregate;
+  const { schemaVersion, engineVersion, parametersVersion } = compact;
+  const facts = decodeMatchAggregate(compact);
+  assert.equal(schemaVersion, engineVersion < 4 ? 1 : MATCH_AGGREGATE_SCHEMA_VERSION);
   assert(facts.scorers && Array.isArray(facts.cards) && Array.isArray(facts.injuries));
   return { packet: schemaVersion, engine: engineVersion, params: parametersVersion, facts };
 }

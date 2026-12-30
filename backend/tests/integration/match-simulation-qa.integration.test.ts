@@ -369,7 +369,8 @@ it("prepara confrontos em lote nos dois formatos com os mesmos times e consultas
   const load = createPostgresMatchInputLoader(runtime);
   const unit = new PostgresUnitOfWork(runtime);
   const proof = [];
-  for (const [scope, storageModel, expectedReads] of [[snapshot, "snapshot_v1", 6], [catalog, "catalog_base_v2", 7]] as const) {
+  // One additional indexed health/discipline overlay per whole roster batch, independent of fixture count.
+  for (const [scope, storageModel, expectedReads] of [[snapshot, "snapshot_v1", 7], [catalog, "catalog_base_v2", 8]] as const) {
     const before = await state(scope);
     const today = { ...fixture, date: before.game_date };
     const fixtures = [today, {

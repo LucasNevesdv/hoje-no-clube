@@ -1,5 +1,6 @@
 import type { JsonValue } from "./model.js";
 import { diagnoseCalendarRecovery } from "./recovery-calendar.js";
+import { diagnosePlayerConsequenceRecovery } from "./recovery-player-consequences.js";
 import {normalizeLineupRoles,object,validateLineup,type Lineup} from "../../tactics/domain/lineup.js";
 import {hasInvalidExplicitContractDates,resolveCareerOrigin} from "../../tactics/domain/contract-dates.js";
 import { calculateStandings, storedSportVersion, type AlignmentDefinition, type MatchResult } from "../../world-initialization/domain/pre-entry-sport.js";
@@ -33,6 +34,7 @@ export interface RecoverySnapshot {
     invalidContractOverrides: number;
     invalidClubOverrides: number;
     invalidCatalogContractDates?: number;
+    invalidPlayerConsequences?: number;
   };
 }
 
@@ -1021,6 +1023,7 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
     }
   }
   issues.push(...diagnoseCalendarRecovery(snapshot.formatVersion, save, snapshot.tables, hasCatalogClub));
+  issues.push(...diagnosePlayerConsequenceRecovery(snapshot));
   return [...new Set(issues)];
 }
 

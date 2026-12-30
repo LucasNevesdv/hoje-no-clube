@@ -3,12 +3,13 @@ import { LEGACY_MATCH_VERSION, MatchSimulationError, opposite, type EventDetail,
   type MatchResult, type MatchScoreSummary, type MatchSlot, type MatchTeam, type MatchTimeline,
   type Period, type PossessionDiagnostic, type Side } from "./model.js";
 import { calibratedEdge, competitiveEdge, tempos } from "./parameters.js";
-import { activePlayer, emergencyKeeper, teamProfile } from "./profiles.js";
+import { activePlayer, emergencyKeeper, teamProfile, type ActivePlayer } from "./profiles.js";
 import { draw, type MatchRandom } from "./random.js";
 import { resolveSport, shootout } from "./resolve-sport.js";
 import { playPossession, type PossessionFlow } from "./possessions.js";
 import { consolidateMatch, countGoalAuthor } from "./statistics.js";
 import { chronologicalChanges, validateMatchInput } from "./validate-input.js";
+import { assertMinimumPlayers, physicalMatch } from "./physical-match.js";
 
 function field(team: MatchTeam) {
   const players = new Map(team.players.map(player => [player.occurrenceId, player]));
@@ -18,13 +19,14 @@ function field(team: MatchTeam) {
 
 type EmitMatchFact = (event: EventDetail, sequence: number, minute: number, second: number, period: Period) => void;
 
-function playMatch(input: MatchInput, random: MatchRandom, emit: EmitMatchFact, diagnostics?: PossessionDiagnostic[]): MatchScoreSummary {
+function playMatch(input: MatchInput, random: MatchRandom, emit: EmitMatchFact, diagnostics?: PossessionDiagnostic[]): MatchScoreSummary & Pick<MatchTimeline, "physicalEffects"> {
   validateMatchInput(input);
   const legacy = input.engineVersion === LEGACY_MATCH_VERSION;
   const edge = legacy ? (value: number) => value : input.parametersVersion === 2 ? competitiveEdge : calibratedEdge;
   const score: CupScore = { homeGoals: 0, awayGoals: 0 };
   const teams = { home: input.home, away: input.away };
   const fieldBySide = { home: field(input.home), away: field(input.away) };
+  const unfatiguedBySlot = new WeakMap<MatchSlot, ActivePlayer>();
   const profiles = {
     home: teamProfile(fieldBySide.home.active.values(), input.home),
     away: teamProfile(fieldBySide.away.active.values(), input.away)
@@ -39,6 +41,19 @@ function playMatch(input: MatchInput, random: MatchRandom, emit: EmitMatchFact, 
     emit(event, ++sequence, minute, second, period);
     return sequence;
   };
+  const physical = input.engineVersion >= 4 ? physicalMatch(input, random, append, (side, id, second) => {
+    const field = fieldBySide[side];
+    const slot = field.active.get(id)!.slot;
+    field.active.delete(id);
+    assertMinimumPlayers(field.active.size);
+    if (slot.position === "GK") {
+      const keeper = emergencyKeeper(field.active.keys(), field.players, slot);
+      if (!keeper) throw new MatchSimulationError("match_keeper_unavailable", "Nenhum atleta em campo pode assumir o gol.");
+      field.active.set(keeper.id, keeper);
+      append({ type: "keeper_reassigned", side, playerId: keeper.id }, second);
+    }
+    profiles[side] = teamProfile(field.active.values(), teams[side]);
+  }) : undefined;
 
   const playPeriod = (nextPeriod: Period, start: number, end: number, kickoff: Side) => {
     period = nextPeriod;
@@ -50,6 +65,7 @@ function playMatch(input: MatchInput, random: MatchRandom, emit: EmitMatchFact, 
       let vacancies: Partial<Record<Side, MatchSlot>> | undefined;
       while (changes[changeIndex]?.minute === minute) {
         const change = changes[changeIndex++]!;
+        physical?.change(change.outOccurrenceId, change.inOccurrenceId, minute);
         const side = change.side;
         const { players, active } = fieldBySide[side];
         const previousSlot = active.get(change.outOccurrenceId)!.slot;
@@ -74,10 +90,27 @@ function playMatch(input: MatchInput, random: MatchRandom, emit: EmitMatchFact, 
         }
         profiles[side] = teamProfile(field.active.values(), teams[side]);
       }
+      physical?.tick(minute, { home: fieldBySide.home.active, away: fieldBySide.away.active });
+      if (physical && minute % 15 === 0) for (const side of ["home", "away"] as const) {
+        const field = fieldBySide[side];
+        for (const [id, active] of field.active) {
+          const player = field.players.get(id)!;
+          let base = unfatiguedBySlot.get(active.slot);
+          if (!base) {
+            base = activePlayer({ ...player, health: undefined }, active.slot);
+            unfatiguedBySlot.set(active.slot, base);
+          }
+          const fatigue = 1 - physical.condition(id, player.health?.conditionBps ?? 10000) / 10000;
+          field.active.set(id, { ...base, skills: { ...base.skills,
+            movement: base.skills.movement * (1 - fatigue * 0.22), control: base.skills.control * (1 - fatigue * 0.10) } });
+        }
+        profiles[side] = teamProfile(field.active.values(), teams[side]);
+      }
 
       const split = draw(random) < 0.38 + 0.16 * tempo ? 22 + Math.floor(draw(random) * 17) : 60;
       const play = (second: number, duration: number) => playPossession({
-        legacy, edge, fixture: input.fixture, teams, profiles, random, score, minute, second, duration, append, diagnostics
+        legacy, edge, fixture: input.fixture, teams, profiles, random, score, minute, second, duration, append, diagnostics,
+        ...(physical && { contest: physical.contest })
       }, flow);
       flow = play(0, split);
       if (split < 60) flow = play(split, 60 - split);
@@ -99,7 +132,7 @@ function playMatch(input: MatchInput, random: MatchRandom, emit: EmitMatchFact, 
     period = "shootout";
     return shootout(profiles, random, event => append(event, 59));
   });
-  return { regulation, ...deciders };
+  return { regulation, ...deciders, ...(physical && { physicalEffects: physical.effects() }) };
 }
 
 export function generateMatchEvents(input: MatchInput, random: MatchRandom, options: { diagnostics?: boolean } = {}): MatchTimeline {
@@ -114,13 +147,17 @@ export function generateMatchEvents(input: MatchInput, random: MatchRandom, opti
 /** Simulates the same facts and keeps only the ones carried by the aggregate. */
 export function simulateMatchAggregate(input: MatchInput, random: MatchRandom): MatchAggregate {
   const goals = { home: new Map<string, number>(), away: new Map<string, number>() };
-  const score = playMatch(input, random, event => {
+  const cards: MatchAggregate["cards"][number][] = [];
+  const injuries: MatchAggregate["injuries"][number][] = [];
+  const score = playMatch(input, random, (event, sequence, minute) => {
     if (event.type === "shot" && event.outcome === "goal") countGoalAuthor(goals[event.side], event.playerId);
+    if (event.type === "card") cards.push({ side: event.side, playerId: event.playerId, card: event.card, sequence, minute });
+    if (event.type === "injury") injuries.push({ side: event.side, playerId: event.playerId, injury: event.injury, minute });
   });
   return {
     ...score,
     scorers: { home: Object.fromEntries(goals.home), away: Object.fromEntries(goals.away) },
-    cards: [], injuries: []
+    cards, injuries
   };
 }
 

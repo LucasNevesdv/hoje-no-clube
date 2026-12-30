@@ -8,6 +8,7 @@ import { createDirectMatchBlockExecutor, executeMatchDay, prewarmMatchDay, start
   type MatchBlockExecutor, type MatchDayBlockRequest, type MatchDayBlockResult } from "../../src/modules/match-simulation/application/match-day-execution.js";
 import type { MatchDayPreparer, PreparedMatchDay } from "../../src/modules/match-simulation/application/match-day-preparation.js";
 import { MatchLineupCache } from "../../src/modules/match-simulation/application/match-lineup-cache.js";
+import { decodeMatchTimeline } from "../../src/modules/match-simulation/domain/timeline-codec.js";
 import { copyValidatedMatchWorkerBlock, createMatchWorkerPool,
   deriveMatchRosterDigest, hasSubmittedMatchRoster } from "../../src/modules/match-simulation/infrastructure/match-worker-pool.js";
 import { qaSeed } from "../fixtures/match-simulation-qa-fixture.js";
@@ -107,6 +108,10 @@ describe("executor técnico do dia", () => {
       const mixed = await collect(executeMatchDay(day, { attempts, blockSize: 2 }, pool));
       const original = await collect(executeMatchDay(day, { attempts, worldOutput: "timeline" }, createDirectMatchBlockExecutor()));
       const fullById = new Map(original.flatMap(block => block.summaries.map(summary => [summary.matchId, summary] as const)));
+      const fullTimelineById = new Map(wire(original).map(line => {
+        const record = JSON.parse(line) as { matchId: string; timeline: unknown };
+        return [record.matchId, decodeMatchTimeline(record.timeline)] as const;
+      }));
       expect(mixed[0]).toMatchObject({ manager: true, format: "timeline" });
       expect(mixed.slice(1).every(block => !block.manager && block.format === "aggregate")).toBe(true);
       expect(wire(mixed.slice(1)).every(line => JSON.parse(line).timeline === undefined)).toBe(true);
@@ -120,8 +125,12 @@ describe("executor técnico do dia", () => {
           expect(summary.decision).toEqual(full.decision);
           if ("scorers" in summary && "statistics" in full) {
             expect(summary.scorers).toEqual({ home: full.statistics.home.playerGoals, away: full.statistics.away.playerGoals });
-            expect(summary.cards).toEqual([]);
-            expect(summary.injuries).toEqual([]);
+            const timeline = fullTimelineById.get(summary.matchId)!;
+            expect(summary.cards).toEqual(timeline.events.flatMap(event => event.type === "card"
+              ? [{ side: event.side, playerId: event.playerId, card: event.card, minute: event.minute, sequence: event.sequence }] : []));
+            expect(summary.injuries).toEqual(timeline.events.flatMap(event => event.type === "injury"
+              ? [{ side: event.side, playerId: event.playerId, injury: event.injury, minute: event.minute }] : []));
+            expect(summary.physicalEffects).toEqual(timeline.physicalEffects);
           }
         }
       }

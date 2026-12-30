@@ -3,6 +3,8 @@ import { MatchSimulationError, opposite, type MatchEvent, type MatchInput, type 
 import { resolveSport } from "./resolve-sport.js";
 import { trackTimelineParticipants } from "./timeline-participants.js";
 import { validateMatchInput } from "./validate-input.js";
+import { initialHealth, validateHealth } from "../../player-health/domain/model.js";
+import { checkPhysicalEffects } from "./physical-effects.js";
 
 export function malformedTimeline(): never {
   throw new MatchSimulationError("match_timeline_invalid", "A cronologia compacta tem fatos ou referências inválidas.");
@@ -85,20 +87,53 @@ function sportingPeriod(
   let forced: { side?: Side; source: "restart" | "recovered" } | undefined = { side: kickoffSide, source: "restart" };
   const reassigned = new Set<Side>();
   let reassignmentMinute = 0;
+  const yellows = new Set(events.slice(0, start).flatMap(event => event.type === "card" && event.card === "yellow" ? [event.playerId] : []));
+  let pendingRemoval: { id: string; side: Side; reason: "injury" | "second_yellow" | "red" } | undefined;
   for (let index = start + 1; index < events.length; index++) {
     const event = events[index]!;
     const clock = event.minute * 60 + event.second;
     if (event.period !== period || event.minute < first || event.minute > last ||
         event.second < 0 || event.second > 59 || clock < lastClock || !participants.check(event)) malformedTimeline();
     lastClock = clock;
+    if (pendingRemoval && event.type !== "player_removed") malformedTimeline();
     switch (event.type) {
+      case "foul":
+        if (!possession || progression || ended || event.side === possession.side || event.minute !== possession.minute ||
+            event.second !== possession.second + 1 || event.cause !== "late_challenge") malformedTimeline();
+        ended = true;
+        forced = { side: opposite(event.side), source: "restart" };
+        break;
+      case "card": {
+        const cause = events[index - 1];
+        if (cause?.type !== "foul" || cause.sequence !== event.causeSequence || cause.playerId !== event.playerId ||
+            cause.side !== event.side || cause.minute !== event.minute || cause.second !== event.second ||
+            !["yellow", "second_yellow", "red"].includes(event.card)) malformedTimeline();
+        if (event.card === "yellow") {
+          if (yellows.has(event.playerId)) malformedTimeline();
+          yellows.add(event.playerId);
+        } else {
+          if (event.card === "second_yellow" && !yellows.has(event.playerId)) malformedTimeline();
+          pendingRemoval = { id: event.playerId, side: event.side, reason: event.card };
+        }
+        break;
+      }
+      case "injury":
+        if (event.second !== 0 || clock !== nextSecond) malformedTimeline();
+        try { validateHealth({ ...initialHealth(event.playerId, event.injury.startedOn), injury: event.injury }); } catch { malformedTimeline(); }
+        pendingRemoval = { id: event.playerId, side: event.side, reason: "injury" };
+        break;
+      case "player_removed":
+        if (!pendingRemoval || pendingRemoval.id !== event.playerId || pendingRemoval.side !== event.side || pendingRemoval.reason !== event.reason) malformedTimeline();
+        pendingRemoval = undefined;
+        break;
       case "period_end":
         if (!kickoff || event.minute !== last || event.second !== 59 || nextSecond !== (last + 1) * 60 ||
             (possession && (!progression || chance) && !ended)) malformedTimeline();
         return { cursor: index + 1, kickoff };
       case "field_change":
       case "keeper_reassigned":
-        if (event.second !== 0 || nextSecond !== clock) malformedTimeline();
+        if (event.type === "field_change" ? event.second !== 0 || nextSecond !== clock :
+          events[index - 1]?.type !== "player_removed" && (event.second !== 0 || nextSecond !== clock)) malformedTimeline();
         if (reassignmentMinute !== event.minute) reassigned.clear();
         reassignmentMinute = event.minute;
         if (reassigned.has(event.side)) malformedTimeline();
@@ -212,5 +247,7 @@ export function checkTimelineIntegrity(compact: Record<string, unknown>, events:
       (extraTime && !sameScore(extraTimeFacts, extraTime)) || (penalties && !sameScore(penaltiesFacts, penalties))) malformedTimeline();
   const scores = { regulation, ...(extraTime && { extraTime }), ...(penalties && { penalties }), ...(decision && { decision }) };
   checkDecision(scores, input);
-  return { events, ...scores };
+  const physicalEffects = compact.engineVersion === 4 ? checkPhysicalEffects(compact.physicalEffects, events, finalMinute, input) : undefined;
+  if (compact.engineVersion !== 4 && compact.physicalEffects !== undefined) malformedTimeline();
+  return { events, ...scores, ...(physicalEffects && { physicalEffects }) };
 }

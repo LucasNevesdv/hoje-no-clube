@@ -4,12 +4,13 @@ import type { KnockoutFormat } from "../../competition-catalog/domain/model.js";
 import type { Position, TacticalChoice } from "../../tactics/domain/lineup.js";
 
 export const LEGACY_MATCH_VERSION = 1;
-export const MATCH_ENGINE_VERSION = 3;
-export const MATCH_PARAMETERS_VERSION = 3;
+export const MATCH_ENGINE_VERSION = 4;
+export const MATCH_PARAMETERS_VERSION = 4;
 
 export function supportedMatchVersions(engineVersion: unknown, parametersVersion: unknown): boolean {
   return (engineVersion === LEGACY_MATCH_VERSION && parametersVersion === LEGACY_MATCH_VERSION) ||
     (engineVersion === 2 && parametersVersion === 2) ||
+    (engineVersion === 3 && parametersVersion === 3) ||
     (engineVersion === MATCH_ENGINE_VERSION && parametersVersion === MATCH_PARAMETERS_VERSION);
 }
 
@@ -40,6 +41,8 @@ export interface MatchFixture {
 
 export interface MatchPlayer {
   readonly occurrenceId: string;
+  readonly personId?: string;
+  readonly health?: import("../../player-health/domain/model.js").HealthState;
   readonly clubId: string;
   readonly name?: string;
   readonly overall: number;
@@ -79,8 +82,8 @@ export type FieldChange = {
 );
 
 export interface MatchInput {
-  readonly engineVersion: typeof LEGACY_MATCH_VERSION | 2 | typeof MATCH_ENGINE_VERSION;
-  readonly parametersVersion: typeof LEGACY_MATCH_VERSION | 2 | typeof MATCH_PARAMETERS_VERSION;
+  readonly engineVersion: typeof LEGACY_MATCH_VERSION | 2 | 3 | typeof MATCH_ENGINE_VERSION;
+  readonly parametersVersion: typeof LEGACY_MATCH_VERSION | 2 | 3 | typeof MATCH_PARAMETERS_VERSION;
   readonly attemptId: string;
   readonly fixture: MatchFixture;
   readonly home: MatchTeam;
@@ -94,6 +97,10 @@ export type PossessionSource = "restart" | "retained" | "recovered";
 export type ShotOutcome = "off_target" | "saved" | "goal";
 
 export type EventDetail =
+  | { type: "foul"; side: Side; playerId: string; victimId: string; cause: "late_challenge" }
+  | { type: "card"; side: Side; playerId: string; card: "yellow" | "second_yellow" | "red"; causeSequence: number }
+  | { type: "injury"; side: Side; playerId: string; injury: import("../../player-health/domain/model.js").PlayerInjury }
+  | { type: "player_removed"; side: Side; playerId: string; reason: "injury" | "second_yellow" | "red" }
   | { type: "period_start" | "period_end" }
   | ({ type: "field_change" } & Omit<FieldChange, "minute">)
   | { type: "keeper_reassigned"; side: Side; playerId: string }
@@ -155,6 +162,20 @@ export interface MatchScoreSummary {
 export interface MatchTimeline extends MatchScoreSummary {
   readonly events: readonly MatchEvent[];
   readonly diagnostics?: readonly PossessionDiagnostic[];
+  readonly physicalEffects?: readonly MatchPhysicalEffect[];
+}
+
+export interface MatchPhysicalEffect {
+  readonly side: Side;
+  readonly occurrenceId: string;
+  readonly personId: string;
+  /** Exact active exposure, excluding the shootout. Period-end closes its 60 seconds. */
+  readonly participationSeconds: number;
+  /** Completed exposure minutes, floor of elapsed time; minute 1/second 0 is kickoff (0).
+   * Period-end includes its final minute. Shootout adds no exposure. */
+  readonly minutes: number;
+  readonly exposure: import("../../player-health/domain/model.js").PhysicalExposure;
+  readonly injury?: import("../../player-health/domain/model.js").PlayerInjury;
 }
 
 export interface MatchResult extends MatchTimeline {
@@ -164,12 +185,16 @@ export interface MatchResult extends MatchTimeline {
 export interface MatchAggregateCard {
   readonly side: Side;
   readonly playerId: string;
-  readonly card: "yellow" | "red";
+  readonly card: "yellow" | "second_yellow" | "red";
+  readonly minute?: number;
+  readonly sequence?: number;
 }
 
 export interface MatchAggregateInjury {
   readonly side: Side;
   readonly playerId: string;
+  readonly minute?: number;
+  readonly injury?: import("../../player-health/domain/model.js").PlayerInjury;
 }
 
 export interface MatchAggregate extends MatchScoreSummary {
@@ -177,6 +202,7 @@ export interface MatchAggregate extends MatchScoreSummary {
   readonly scorers: Readonly<Record<Side, Readonly<Record<string, number>>>>;
   readonly cards: readonly MatchAggregateCard[];
   readonly injuries: readonly MatchAggregateInjury[];
+  readonly physicalEffects?: readonly MatchPhysicalEffect[];
 }
 
 export function toCalendarResult(result: MatchScoreSummary): CalendarResult {

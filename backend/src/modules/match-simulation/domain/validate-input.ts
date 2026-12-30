@@ -1,4 +1,5 @@
 import { readEvidenceValue } from "../../competition-catalog/domain/cup/tie-resolution.js";
+import { validateHealth } from "../../player-health/domain/model.js";
 import { calendarDate } from "../../tactics/domain/contract-dates.js";
 import { positions, validateLineup } from "../../tactics/domain/lineup.js";
 import { MatchSimulationError, supportedMatchVersions, type FieldChange,
@@ -78,6 +79,10 @@ function validatePlayer(player: MatchPlayer, team: MatchTeam): void {
     reject("match_player_club_invalid", "A ocorrência precisa pertencer ao clube escalado.", player?.occurrenceId);
   }
   const validPosition = (position: string) => (positions as readonly string[]).includes(position);
+  if (player.health !== undefined) {
+    try { validateHealth(player.health); } catch { reject("match_player_health_invalid", "Estado físico inválido."); }
+    if (player.health.personId !== player.personId || player.health.injury) reject("match_player_health_invalid", "Identidade física inválida ou atleta lesionado.");
+  }
   if (!isRating(player.overall) || !validPosition(player.primaryPosition) || !Array.isArray(player.secondaryPositions) ||
       !player.secondaryPositions.every(validPosition) || !isRecord(player.attributes) ||
       !Object.values(player.attributes).every(value => value === null || isRating(value)) ||

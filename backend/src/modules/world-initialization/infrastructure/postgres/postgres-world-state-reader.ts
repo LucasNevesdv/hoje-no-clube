@@ -9,6 +9,9 @@ import {
   type WorldStandingsResult, type WorldStateReader
 } from "../../application/world-state-reader.js";
 import { assignChosenClubContracts } from "../../domain/initial-contracts.js";
+import { legacyHealth, projectPhysicalState } from "../../../player-health/domain/legacy-health.js";
+import { recoverHealth, type HealthState } from "../../../player-health/domain/model.js";
+import { validateDiscipline, type DisciplineState } from "../../../discipline/domain/model.js";
 import { calculatePlayerAgeAtWorldDate } from "../../domain/player-age.js";
 import { resolveCareerOrigin, resolveContractDates, contractRemaining, precontractTemporalEligibility, type CareerOrigin } from "../../../tactics/domain/contract-dates.js";
 import {
@@ -32,13 +35,14 @@ interface WorldHeader {
 
 interface MatchRosterIdentityRow {
   occurrence_id: string;
+  person_id: string;
   name: string;
 }
 
 function matchRosterPlayer(row: MatchRosterIdentityRow, state: Record<string, unknown>, clubId: string | null,
   contract: WorldMatchRosterPlayer["contract"]): WorldMatchRosterPlayer {
   return {
-    occurrenceId: row.occurrence_id, name: row.name, clubId, overall: Number(state.overall),
+    occurrenceId: row.occurrence_id, personId: row.person_id, name: row.name, clubId, overall: Number(state.overall),
     primaryPosition: String(state.primaryPosition ?? ""),
     secondaryPositions: Array.isArray(state.secondaryPositions) ? state.secondaryPositions.map(String) : [],
     attributes: state.attributes, overallByPosition: state.overallByPosition,
@@ -79,7 +83,7 @@ export class PostgresWorldStateReader implements WorldStateReader {
     return {
       saveId: context.saveId, clubId, worldDate: header.world_date, catalogVersion: header.source_sha256,
       worldBaseVersion, rulesVersion: header.rules_version,
-      players: await this.readRosterPlayers(context, clubId, header, origin)
+      players: await this.applyPlayerConsequences(context, await this.readRosterPlayers(context, clubId, header, origin), header.world_date, origin)
     };
   }
 
@@ -104,7 +108,7 @@ export class PostgresWorldStateReader implements WorldStateReader {
     if (clubIds.some(id => !clubs.has(id))) throw new WorldQueryError("CLUB_NOT_FOUND_IN_CATALOG");
     const players = header.storage_model === "catalog_base_v2" ?
       await this.readPreparedMatchPlayers(context, clubIds, header) : await this.readSnapshotMatchPlayers(context, clubIds);
-    for (const player of players) clubs.get(player.clubId!)!.players.push(player);
+    for (const player of await this.applyPlayerConsequences(context, players, header.world_date, origin)) clubs.get(player.clubId!)!.players.push(player);
     return { worldDate: header.world_date, origin, clubs };
   }
 
@@ -112,7 +116,7 @@ export class PostgresWorldStateReader implements WorldStateReader {
     const { rows } = await this.pool.query<MatchRosterIdentityRow & {
       club_id: string; profile: Record<string, unknown>; contract_years: number | null;
       salary_cents: string | null; assignment_kind: string | null;
-    }>(`SELECT p.occurrence_id,c.name,p.club_id,k.years_remaining AS contract_years,
+    }>(`SELECT p.occurrence_id,p.person_id::text,c.name,p.club_id,k.years_remaining AS contract_years,
          k.monthly_salary_cents::text AS salary_cents,k.assignment_kind,
          jsonb_build_object('overall',p.base_state->'overall','primaryPosition',p.base_state->'primaryPosition',
            'secondaryPositions',p.base_state->'secondaryPositions','attributes',p.base_state->'attributes',
@@ -154,7 +158,7 @@ export class PostgresWorldStateReader implements WorldStateReader {
          SELECT occurrence_id FROM save_world_player_overrides
            WHERE account_id=$1 AND save_id=$2 AND club_override_present AND club_id=ANY($5::text[])
        )
-       SELECT base.occurrence_id,base.original_club_id,p.name,
+       SELECT base.occurrence_id,base.person_id::text,base.original_club_id,p.name,
          CASE WHEN COALESCE(o.club_override_present,false) THEN o.club_id ELSE base.original_club_id END AS club_id,
          p.overall,p.primary_position,p.secondary_positions,p.attributes,p.overall_by_position,p.initial_state,p.contract_data,
          p.financial_data->>'salario_mensal' AS initial_monthly_salary,o.state_overrides,
@@ -176,14 +180,53 @@ export class PostgresWorldStateReader implements WorldStateReader {
           yearsRemaining: row.contract_years, monthlySalaryCents: row.contract_salary } : null
       });
       if (contract?.clubId !== row.club_id) throw new WorldQueryError("ROSTER_CONTRACT_STATE_INVALID");
-      const state = {
+      const baseState = {
         overall: row.overall, primaryPosition: row.primary_position, secondaryPositions: row.secondary_positions,
         attributes: row.attributes, overallByPosition: row.overall_by_position, initialState: row.initial_state,
-        contractData: row.contract_data, ...row.state_overrides
+        contractData: row.contract_data
       };
+      const state = resolvePlayerState(baseState, row.club_id, { clubOverridePresent: false, clubId: row.club_id, stateOverrides: row.state_overrides ?? {} });
       return matchRosterPlayer(row, state, row.club_id, {
         yearsRemaining: contract.yearsRemaining, assignmentKind: contract.assignmentKind
       });
+    });
+  }
+
+  /** One indexed overlay query for all relevant people/occurrences, independent of match count. */
+  private async applyPlayerConsequences<T extends { occurrenceId: string; personId: string; initialState: unknown }>(
+    context: SaveContext, players: T[], on: string, origin: CareerOrigin | null): Promise<T[]> {
+    if (!players.length) return players;
+    const rows = await this.pool.query<{ occurrence_id: string; health: HealthState | null; discipline: DisciplineState[] }>(`SELECT p.occurrence_id,h.state AS health,
+      COALESCE(jsonb_agg(d.state) FILTER(WHERE d.occurrence_id IS NOT NULL),'[]'::jsonb) AS discipline
+      FROM jsonb_to_recordset($3::jsonb) AS p(occurrence_id text,person_id uuid)
+      LEFT JOIN save_player_health h ON h.account_id=$1 AND h.save_id=$2 AND h.person_id=p.person_id
+      LEFT JOIN save_player_discipline d ON d.account_id=$1 AND d.save_id=$2 AND d.occurrence_id=p.occurrence_id
+      GROUP BY p.occurrence_id,h.state`, [context.accountId, context.saveId,
+      JSON.stringify(players.map(player => ({ occurrence_id: player.occurrenceId, person_id: player.personId })))]);
+    const byOccurrence = new Map(rows.rows.map(row => [row.occurrence_id, row]));
+    return players.map(player => {
+      const stored = byOccurrence.get(player.occurrenceId);
+      let health = stored?.health ?? undefined;
+      const raw = player.initialState && typeof player.initialState === "object" && !Array.isArray(player.initialState) ? player.initialState as Record<string, unknown> : {};
+      if (player.initialState === null || (player.initialState !== undefined && (typeof player.initialState !== "object" || Array.isArray(player.initialState)))) return player;
+      const knownCondition = raw.condicao_fisica === undefined || typeof raw.condicao_fisica === "number" && Number.isFinite(raw.condicao_fisica) && raw.condicao_fisica >= 0 && raw.condicao_fisica <= 100;
+      const knownInjury = raw.lesionado === undefined || typeof raw.lesionado === "boolean";
+      if (!health && knownCondition && knownInjury) {
+        health = recoverHealth(legacyHealth(player.personId, player.initialState, origin?.date ?? on), on);
+      }
+      const initialState = projectPhysicalState(player.initialState, health, on);
+      if (stored?.discipline.length) {
+        const authoritative = new Map(stored.discipline.map(state => { validateDiscipline(state); return [JSON.stringify([state.competitionId, state.editionId]), state] as const; }));
+        const prior = Array.isArray(initialState.suspensions) ? initialState.suspensions.filter(item => {
+          if (!item || typeof item !== "object") return true;
+          const state = item as Record<string, unknown>;
+          return !authoritative.has(JSON.stringify([state.competitionId, state.editionId]));
+        }) : [];
+        initialState.suspensions = [...prior, ...stored.discipline.map(state => ({ competitionId: state.competitionId, editionId: state.editionId,
+          remainingMatches: state.remainingMatches, effectiveFrom: state.effectiveFrom }))];
+        initialState.discipline = stored.discipline;
+      }
+      return { ...player, initialState };
     });
   }
 

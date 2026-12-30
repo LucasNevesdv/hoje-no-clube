@@ -10,6 +10,7 @@ import { simulateSeededMatch, simulateSeededMatchAggregate } from "./match-execu
 import type { MatchDayIdentity, MatchDayPreparer, MatchDayRequest, PreparedMatchDay } from "./match-day-preparation.js";
 import { MatchLineupCache, type MatchLineupCacheMetrics } from "./match-lineup-cache.js";
 import { validateMatchFixture } from "../domain/validate-input.js";
+import { encodeMatchAggregate } from "../domain/aggregate-codec.js";
 
 export interface DayMatchAttempt {
   readonly attemptId: string;
@@ -29,7 +30,7 @@ interface DayBlockJob {
 }
 
 export type MatchDayOutputFormat = "timeline" | "aggregate";
-export const MATCH_AGGREGATE_SCHEMA_VERSION = 1;
+export const MATCH_AGGREGATE_SCHEMA_VERSION = 2;
 
 export type MatchDayBlockRequest = {
   readonly day: MatchDayIdentity;
@@ -130,7 +131,7 @@ function packAggregate({ engineVersion, parametersVersion }: MatchInput, summary
   const count = (goals: Readonly<Record<string, number>>) =>
     Object.values(goals).reduce((total, goalsByAthlete) => total + goalsByAthlete, 0);
   return { summary, eventCount: count(summary.scorers.home) + count(summary.scorers.away) + summary.cards.length + summary.injuries.length,
-    payload: { aggregate: { schemaVersion: MATCH_AGGREGATE_SCHEMA_VERSION, engineVersion, parametersVersion, ...summary } } };
+    payload: { aggregate: encodeMatchAggregate({ engineVersion, parametersVersion }, summary) } };
 }
 
 export function createDirectMatchBlockExecutor(cache = new MatchLineupCache(0)): MatchBlockExecutor {

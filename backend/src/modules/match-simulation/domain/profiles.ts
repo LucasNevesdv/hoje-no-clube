@@ -13,7 +13,7 @@ const attributes = {
 } as const;
 type Skill = keyof typeof attributes;
 export const MATCH_ATTRIBUTE_KEYS = [...new Set([
-  ...Object.values(attributes).flat(2), "gk_reposicao", "forca", "cabeceio"
+  ...Object.values(attributes).flat(2), "gk_reposicao", "forca", "cabeceio", "folego", "stamina"
 ])];
 
 export interface ActivePlayer {
@@ -51,7 +51,10 @@ export function activePlayer(player: MatchPlayer, slot: MatchSlot): ActivePlayer
   const get = (skill: Skill) => {
     const observed = attributes[skill].map(aliases => observedSkill(player, aliases))
       .filter(value => value !== undefined);
-    return observed.length ? observed.reduce((total, value) => total + value, 0) / observed.length / 100 * roleFactor : fallback;
+    const value = observed.length ? observed.reduce((total, value) => total + value, 0) / observed.length / 100 * roleFactor : fallback;
+    // Fatigue mediates movement and ball control; it does not scale every rating.
+    const fatigue = 1 - (player.health?.conditionBps ?? 10000) / 10000;
+    return value * (1 - fatigue * (skill === "movement" ? 0.22 : skill === "control" ? 0.10 : 0));
   };
   return { id: player.occurrenceId, slot, sector: positionSector(slot.position), skills: {
     pass: get("pass"), control: get("control"), screen: get("screen"), movement: get("movement"),

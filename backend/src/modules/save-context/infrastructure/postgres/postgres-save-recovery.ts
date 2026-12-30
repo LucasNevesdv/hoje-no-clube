@@ -3,6 +3,7 @@ import type { Pool, PoolClient } from "pg";
 import { diagnoseSnapshot, hasInvalidInitialRecoveryContractDates, loadSaveSnapshot, recoveryCareerOriginDate,
   upgradeRecoveryCopy, type RecoverySnapshot, type SnapshotRow } from "../../domain/recovery-snapshot.js";
 import { calendarRecoveryTables } from "../../domain/recovery-calendar.js";
+import { playerConsequenceRecoveryTables } from "../../domain/recovery-player-consequences.js";
 import { calendarCanonical } from "../../../competition-catalog/domain/calendar/revision-delta.js";
 import { hasInvalidExplicitContractDates } from "../../../tactics/domain/contract-dates.js";
 import { object } from "../../../tactics/domain/lineup.js";
@@ -144,6 +145,18 @@ export class PostgresSaveRecovery {
     if (await this.countInvalidCatalogContractDates(client, base, snapshot.save, snapshot.tables) > 0) {
       throw new Error("CONTRACT_DATES_INVALID");
     }
+    if (await this.countInvalidPlayerConsequences(client, base, snapshot.tables) > 0) throw new Error("PLAYER_CONSEQUENCE_CATALOG_REFERENCE_INVALID");
+  }
+
+  private async countInvalidPlayerConsequences(client: PoolClient, base: NonNullable<RecoverySnapshot["sharedWorldBase"]>, tables: RecoverySnapshot["tables"]): Promise<number> {
+    const health = tables.save_player_health ?? [], discipline = tables.save_player_discipline ?? [];
+    if (!health.length && !discipline.length) return 0;
+    const result = await client.query<{ invalid: number }>(`WITH identities AS MATERIALIZED (
+      SELECT occurrence_id,person_id::text FROM catalog_world_player_base WHERE source_sha256=$1 AND projection_version=$2)
+      SELECT ((SELECT count(*) FROM jsonb_array_elements($3::jsonb) h WHERE NOT EXISTS(SELECT 1 FROM identities p WHERE p.person_id=h->>'person_id'))+
+       (SELECT count(*) FROM jsonb_array_elements($4::jsonb) d WHERE NOT EXISTS(SELECT 1 FROM identities p WHERE p.occurrence_id=d->>'occurrence_id')))::integer AS invalid`,
+    [base.sourceSha256, base.projectionVersion, JSON.stringify(health), JSON.stringify(discipline)]);
+    return result.rows[0]!.invalid;
   }
 
   private async countInvalidCatalogContractDates(client: PoolClient,
@@ -186,7 +199,7 @@ export class PostgresSaveRecovery {
     const result = await client.query<{row:SnapshotRow;database:string}>(`SELECT to_jsonb(s)||jsonb_build_object('revision',s.revision::text) AS row,current_database() AS database FROM saves s WHERE id=$1`,[saveId]);
     const source=result.rows[0];if(!source)throw new Error("Save não encontrado neste banco.");
     const tables: Record<string,SnapshotRow[]>={};
-    for (const table of worldTables) {
+    for (const table of [...worldTables, ...playerConsequenceRecoveryTables]) {
       const override=table==="save_world_clubs"?"||jsonb_build_object('balance_cents',t.balance_cents::text)":table==="save_finance_openings"?"||jsonb_build_object('opening_balance_cents',t.opening_balance_cents::text)":table==="save_finance_transactions"?"||jsonb_build_object('amount_cents',t.amount_cents::text)":table==="save_finance_entries"?"||jsonb_build_object('amount_cents',t.amount_cents::text)":table==="save_finance_obligations"?"||jsonb_build_object('amount_cents',t.amount_cents::text)":table==="save_finance_ai_payroll_groups"?"||jsonb_build_object('expected_amount_cents',t.expected_amount_cents::text,'inserted_detail_amount_cents',t.inserted_detail_amount_cents::text)":table==="save_finance_ai_revenue_groups"?"||jsonb_build_object('expected_amount_cents',t.expected_amount_cents::text,'inserted_detail_amount_cents',t.inserted_detail_amount_cents::text)":table==="save_finance_ai_payroll_details"||table==="save_finance_ai_revenue_details"||table==="save_finance_ai_late_settlements"||table==="save_finance_ai_journal_entries"?"||jsonb_build_object('amount_cents',t.amount_cents::text)":table==="save_finance_ai_daily_postings"?"||jsonb_build_object('tv_cents',t.tv_cents::text,'sponsor_cents',t.sponsor_cents::text,'player_salary_cents',t.player_salary_cents::text,'staff_salary_cents',t.staff_salary_cents::text,'player_paid_override_cents',t.player_paid_override_cents::text,'staff_paid_override_cents',t.staff_paid_override_cents::text)":table==="save_finance_obligation_alerts"?"||jsonb_build_object('due_cents',t.due_cents::text,'cash_cents',t.cash_cents::text,'shortfall_cents',t.shortfall_cents::text)":table==="save_world_player_contracts"||table==="save_world_player_contract_overrides"||table==="save_finance_salary_terms"?"||jsonb_build_object('monthly_salary_cents',t.monthly_salary_cents::text)":table==="events"?"||jsonb_build_object('aggregate_revision',t.aggregate_revision::text)":table==="command_receipts"?"||jsonb_build_object('expected_revision',t.expected_revision::text)":"";
       const rowJson=table==="save_finance_ai_daily_postings" ? "(to_jsonb(t)-'paid_player_salary_cents'-'paid_staff_salary_cents'-'cash_delta_cents')" : table==="save_finance_ai_payroll_groups"||table==="save_finance_ai_revenue_groups"?"(to_jsonb(t)-'created_xid')":"to_jsonb(t)";
       // Pending payroll is a disposable projection. A recovery copy contains
@@ -195,7 +208,8 @@ export class PostgresSaveRecovery {
         table==="save_finance_ai_payroll_details"?` AND EXISTS (SELECT 1 FROM save_finance_ai_payroll_groups g
           WHERE g.account_id=t.account_id AND g.save_id=t.save_id
             AND g.group_obligation_id=t.group_obligation_id AND g.posting_state='posted')`:"";
-      const rows=await client.query<{row:SnapshotRow}>(`SELECT ${rowJson}${override} AS row FROM ${table} t WHERE account_id=$1 AND save_id=$2${visibility}`,[source.row.account_id,saveId]);tables[table]=rows.rows.map(row=>row.row);
+      const consequenceOverride = table === "save_player_effect_batches" ? "||jsonb_build_object('applied_revision',t.applied_revision::text)" : "";
+      const rows=await client.query<{row:SnapshotRow}>(`SELECT ${rowJson}${override}${consequenceOverride} AS row FROM ${table} t WHERE account_id=$1 AND save_id=$2${visibility}`,[source.row.account_id,saveId]);tables[table]=rows.rows.map(row=>row.row);
     }
     const world = tables.save_worlds?.[0];
     let sharedWorldBase: RecoverySnapshot["sharedWorldBase"];
@@ -236,6 +250,7 @@ export class PostgresSaveRecovery {
         invalidClubOverrides:Number(row.invalid_club_overrides)
       };
       if (sharedWorldBase) {
+        sharedWorldBase.invalidPlayerConsequences = await this.countInvalidPlayerConsequences(client, sharedWorldBase, tables);
         sharedWorldBase.invalidCatalogContractDates = await this.countInvalidCatalogContractDates(client, sharedWorldBase, source.row, tables);
         const referenced = await client.query<{ club_id: string }>(
           `SELECT DISTINCT catalog.id AS club_id

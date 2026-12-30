@@ -47,7 +47,12 @@ export function resolvePlayerState<T extends Record<string, unknown>>(
   override?: PlayerStateOverride | null
 ): T & Record<string, unknown> {
   const clubId = override?.clubOverridePresent ? override.clubId : originalClubId;
-  return { ...baseState, ...(override?.stateOverrides ?? {}), clubId };
+  const changes = override?.stateOverrides ?? {};
+  const initial = baseState.initialState;
+  const patch = changes.initialState;
+  const initialState = Object.hasOwn(changes, "initialState") && initial && patch && typeof initial === "object" && typeof patch === "object" && !Array.isArray(initial) && !Array.isArray(patch)
+    ? { ...initial, ...patch } : Object.hasOwn(changes, "initialState") ? patch : initial;
+  return { ...baseState, ...changes, ...(Object.hasOwn(baseState, "initialState") || Object.hasOwn(changes, "initialState") ? { initialState } : {}), clubId };
 }
 
 export function resolvePlayerContract(input: {
