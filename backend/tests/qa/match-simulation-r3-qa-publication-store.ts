@@ -9,15 +9,15 @@ import {
 import { assertMatchSeed } from "../../src/modules/match-simulation/domain/random.js";
 
 import {
-  MATCH_AGGREGATE_SCHEMA_VERSION, matchDayOutputFormat, type DayMatchAttempt, type MatchDayBlockResult, type MatchDayOutputFormat
+  copyDayMatchAttempt, MATCH_AGGREGATE_SCHEMA_VERSION, matchDayOutputFormat,
+  type DayMatchAttempt, type MatchDayBlockResult, type MatchDayOutputFormat
 } from "../../src/modules/match-simulation/application/match-day-execution.js";
 import type { MatchDayIdentity, PreparedMatchDay } from "../../src/modules/match-simulation/application/match-day-preparation.js";
 import { buildMatchTeams, createMatchEligibility, type MatchRosterSnapshot } from "../../src/modules/match-simulation/application/load-tactics-match-input.js";
 import { simulateSeededMatch, simulateSeededMatchAggregate, type MatchSimulationJob } from "../../src/modules/match-simulation/application/match-execution.js";
 import {
-  copyValidatedMatchWorkerBlock, deriveMatchRosterDigest
+  copyValidatedMatchWorkerBlock, deriveMatchRosterDigest, hasSubmittedMatchRoster
 } from "../../src/modules/match-simulation/infrastructure/match-worker-pool.js";
-import { deepFreeze } from "../fixtures/match-simulation-qa-fixture.js";
 import { aggregateFactCount, aggregatePacket, wireFacts } from "./match-simulation-r3-qa-publication-wire.js";
 export const schema = "qa_task029_day_v2";
 export const projectionSql = [
@@ -111,32 +111,76 @@ export interface PublicationReply {
 
 export type WriterMethod = "unnest" | "values";
 
-interface WorkerBinding {
-  day: MatchDayIdentity;
-  roster: MatchRosterSnapshot | null;
-  fixtures: ReadonlyMap<string, MatchFixture>;
-  attempts: ReadonlyMap<string, DayMatchAttempt>;
-  worldOutput?: "timeline";
+class WorkerBinding {
+  readonly #destination: Readonly<ProjectionAttempt>;
+
+  constructor(destination: Readonly<ProjectionAttempt>, readonly day: MatchDayIdentity,
+    readonly roster: MatchRosterSnapshot | null, readonly fixtures: ReadonlyMap<string, MatchFixture>,
+    readonly attempts: ReadonlyMap<string, DayMatchAttempt>, readonly worldOutput?: "timeline") {
+    this.#destination = destination;
+    Object.freeze(this);
+  }
+
+  get destination(): Readonly<ProjectionAttempt> { return this.#destination; }
+
+  static requireDestination(binding: WorkerBinding, attempt: ProjectionAttempt): Readonly<ProjectionAttempt> {
+    const destination = binding.#destination;
+    assert.deepEqual(publicationDestination(attempt), destination, "A captura pertence a outra tentativa de publicação");
+    return destination;
+  }
+}
+const capturedBindings = new WeakSet<WorkerBinding>();
+
+function publicationDestination({ account, save, request, revision, target, engine, params, packet }: ProjectionAttempt): ProjectionAttempt {
+  return { account, save, request, revision, target, engine, params, packet };
 }
 
-export function capturePublicationBinding(prepared: PreparedMatchDay, attempts: ReadonlyMap<string, DayMatchAttempt>,
+function freezeCapturedData(value: unknown) {
+  if (!value || typeof value !== "object" || Object.isFrozen(value)) return;
+  const prototype = Object.getPrototypeOf(value);
+  if (!Array.isArray(value) && prototype !== Object.prototype && prototype !== null) throw new Error("qa_capture_data_type");
+  Object.freeze(value);
+  for (const child of Object.values(value)) freezeCapturedData(child);
+}
+
+function capturedMap<K, V>(entries: readonly (readonly [K, V])[]): ReadonlyMap<K, V> {
+  const entriesByKey = new Map(entries);
+  const view: ReadonlyMap<K, V> = {
+    get size() { return entriesByKey.size; },
+    get: key => entriesByKey.get(key),
+    has: key => entriesByKey.has(key),
+    keys: () => entriesByKey.keys(),
+    values: () => entriesByKey.values(),
+    entries: () => entriesByKey.entries(),
+    [Symbol.iterator]: () => entriesByKey.entries(),
+    forEach(callback, thisArg) {
+      for (const [key, value] of entriesByKey) callback.call(thisArg, value, key, view);
+    }
+  };
+  return Object.freeze(view);
+}
+
+export function capturePublicationBinding(destination: ProjectionAttempt, prepared: PreparedMatchDay,
+  attempts: ReadonlyMap<string, DayMatchAttempt>,
   worldOutput?: "timeline"): WorkerBinding {
   const { scope, date, worldDate, catalogVersion, saveRevision, calendarRevision, managerClubId, roster } = prepared;
-  const freezeEntries = <T>(source: ReadonlyMap<string, T>): ReadonlyMap<string, T> =>
-    new Map([...source].map(([id, value]) => [id, deepFreeze(value)]));
-  return {
-    worldOutput,
-    day: { scope: { ...scope }, date, worldDate, catalogVersion, saveRevision, calendarRevision, managerClubId },
-    // The binding's maps stay with the consumer. Shared roster records are immutable before dispatch.
-    roster: roster ? { worldDate: roster.worldDate, origin: deepFreeze(roster.origin),
-      clubs: freezeEntries(roster.clubs), confirmed: freezeEntries(roster.confirmed) } : null,
-    fixtures: new Map(prepared.fixtures.map(fixture => [calendarMatchKey(fixture), deepFreeze(fixture)])),
-    attempts: new Map([...attempts].map(([match, { attemptId, seedHex, versions }]) => [match, {
-      attemptId, seedHex, ...(versions && { versions: {
-        engineVersion: versions.engineVersion, parametersVersion: versions.parametersVersion
-      } })
-    }]))
-  };
+  assert.equal(destination.target, date, "A data de destino diverge da preparação autorizada");
+  // Clone the whole graph at once, preserving shared values within the captured roster.
+  const snapshot = structuredClone({
+    destination: publicationDestination(destination),
+    day: { scope, date, worldDate, catalogVersion, saveRevision, calendarRevision, managerClubId },
+    roster: roster && { worldDate: roster.worldDate, origin: roster.origin,
+      clubs: [...roster.clubs], confirmed: [...roster.confirmed] },
+    fixtures: prepared.fixtures.map(fixture => [calendarMatchKey(fixture), fixture] as const),
+    attempts: [...attempts].map(([match, attempt]) => [match, copyDayMatchAttempt(attempt)] as const)
+  });
+  freezeCapturedData(snapshot);
+  const capturedRoster = snapshot.roster && Object.freeze({ ...snapshot.roster,
+    clubs: capturedMap(snapshot.roster.clubs), confirmed: capturedMap(snapshot.roster.confirmed) });
+  const binding = new WorkerBinding(snapshot.destination, snapshot.day, capturedRoster, capturedMap(snapshot.fixtures),
+    capturedMap(snapshot.attempts), worldOutput);
+  capturedBindings.add(binding);
+  return binding;
 }
 type SQLResult = readonly [match: string, homeGoals: number, awayGoals: number, events: number,
   format: MatchDayOutputFormat, packet: number, payload: Buffer];
@@ -257,6 +301,8 @@ export function projectionStore(pool: Pool) {
   async function stageBlock(attempt: ProjectionAttempt, block: MatchDayBlockResult, binding: WorkerBinding,
     method: WriterMethod, onValidated?: (matches: readonly string[]) => void) {
     const beginVerification = performance.now();
+    assert(capturedBindings.has(binding), "A captura de publicação não foi emitida pela fábrica");
+    const destination = WorkerBinding.requireDestination(binding, attempt);
     const proof = copyValidatedMatchWorkerBlock(block);
     const facts = wireFacts(block, binding.fixtures, proof);
     checkUnique(facts);
@@ -268,15 +314,15 @@ export function projectionStore(pool: Pool) {
       assert.equal(block.format, proof.format);
       assert.equal(proof.jobs.length, facts.length);
     }
-    assert.equal(attempt.target, binding.day.date);
+    assert.equal(destination.target, binding.day.date);
     const summaries = proof?.summaries ?? block.summaries;
     for (const [index, fact] of facts.entries()) {
       const expected = binding.attempts.get(fact.match);
       assert(expected && fact.fixture);
       assert.equal(summaries[index]!.attemptId, expected.attemptId);
-      checkVersions(attempt, fact);
-      assert.equal(fact.engine, expected.versions?.engineVersion ?? attempt.engine);
-      assert.equal(fact.params, expected.versions?.parametersVersion ?? attempt.params);
+      checkVersions(destination, fact);
+      assert.equal(fact.engine, expected.versions?.engineVersion ?? destination.engine);
+      assert.equal(fact.params, expected.versions?.parametersVersion ?? destination.params);
       if (proof) {
         const job = proof.jobs[index]!;
         assert.deepEqual(job.fixture, fact.fixture);
@@ -306,16 +352,22 @@ export function projectionStore(pool: Pool) {
         return [fact.match, { input, seedHex: expected.seedHex }] as const;
       }));
       const verificationMs = performance.now() - beginVerification;
-      const stored = await stageWire(attempt, facts, method, validated, replays);
-      return { ...stored, verificationMs, facts, path: "decoder" as const };
+      const stored = await stageWire(destination, facts, method, validated, replays);
+      return { ...stored, verificationMs, facts, path: "decoder" as const, rosterValidation: "replay" as const };
     }
-    const authorized = deriveMatchRosterDigest(roster, facts.map(fact => binding.fixtures.get(fact.match)!));
-    assert(authorized === proof.rosterDigest, "O bloco atestado diverge do elenco autorizado");
+    const fixtures = facts.map(fact => binding.fixtures.get(fact.match)!);
+    // The registered capture owns every value used in this provenance comparison.
+    const submitted = hasSubmittedMatchRoster(block, roster, fixtures);
+    if (!submitted) {
+      const authorized = deriveMatchRosterDigest(roster, fixtures);
+      assert(authorized === proof.rosterDigest, "O bloco atestado diverge do elenco autorizado");
+    }
     const verificationMs = performance.now() - beginVerification;
     const records: SQLResult[] = facts.map(({ match, homeGoals, awayGoals, events, format, packet, payload }) =>
       [match, homeGoals, awayGoals, events, format, packet, payload]);
     validated();
-    return { ...await writeRows(attempt, records, method), verificationMs, validationMs: 0, facts, path: "witness" as const };
+    return { ...await writeRows(destination, records, method), verificationMs, validationMs: 0, facts, path: "witness" as const,
+      rosterValidation: submitted ? "submitted" as const : "digest" as const };
   }
 
   async function writeRows(attempt: ProjectionAttempt, records: readonly SQLResult[], method: WriterMethod) {
