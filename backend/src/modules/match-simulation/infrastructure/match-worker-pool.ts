@@ -5,6 +5,7 @@ import { serialize } from "node:v8";
 import { DEFAULT_MATCH_BLOCK_BYTES, copyDayMatchAttempt, matchDayOutputFormat, type MatchBlockExecutor,
   type MatchDayBlockRequest, type MatchDayBlockResult, type MatchDayOutputFormat } from "../application/match-day-execution.js";
 import type { MatchDayIdentity } from "../application/match-day-preparation.js";
+import type { MatchRosterSnapshot } from "../application/load-tactics-match-input.js";
 import { MATCH_ENGINE_VERSION, MATCH_PARAMETERS_VERSION, MatchSimulationError, type MatchFixture, type MatchInput } from "../domain/model.js";
 import type { MatchWorkerReply, MatchWorkerRequest } from "./match-day-worker.js";
 
@@ -16,6 +17,7 @@ interface MatchWorkerPoolOptions {
   readonly cacheEntries?: number;
   readonly cacheBytes?: number;
   readonly reserveManagerWorker?: boolean;
+  readonly retainSubmittedRoster?: boolean;
   readonly affinity?: "dynamic" | "participants";
   readonly workerFactory?: (url: URL, options: WorkerOptions) => Worker;
 }
@@ -33,6 +35,7 @@ interface PendingBlock {
   readonly received: number;
   readonly lane?: number;
   readonly provenance?: WorkerProvenance;
+  readonly roster?: MatchRosterSnapshot;
   started?: number;
   cancel?: () => void;
   failures: number;
@@ -59,6 +62,23 @@ interface WorkerWitness extends WorkerProvenance {
 }
 
 const workerWitnesses = new WeakMap<MatchDayBlockResult, WorkerWitness>();
+const submittedRosters = new WeakMap<MatchDayBlockResult, MatchRosterSnapshot>();
+
+/** Identifies the actual references serialized for a validated worker reply.
+ * Only a consumer that owns an immutable capture may use this as a content check.
+ * Mutable records can retain their identity even when their fields change. */
+export function hasSubmittedMatchRoster(block: MatchDayBlockResult, expected: MatchRosterSnapshot,
+  fixtures: readonly MatchFixture[]): boolean {
+  const sent = submittedRosters.get(block);
+  if (!sent || sent.worldDate !== expected.worldDate || sent.origin !== expected.origin) return false;
+  for (const { homeClubId, awayClubId } of fixtures) {
+    for (const id of [homeClubId, awayClubId]) {
+      if (!sent.clubs.has(id) || sent.clubs.get(id) !== expected.clubs.get(id) ||
+          sent.confirmed.has(id) !== expected.confirmed.has(id) || sent.confirmed.get(id) !== expected.confirmed.get(id)) return false;
+    }
+  }
+  return true;
+}
 
 /** The caller consumes only the isolated byte copy and metadata verified by the trusted worker. */
 export function copyValidatedMatchWorkerBlock(block: MatchDayBlockResult):
@@ -150,9 +170,12 @@ export function createMatchWorkerPool(options: MatchWorkerPoolOptions): MatchBlo
           job.reject(new MatchSimulationError("match_day_worker_protocol", "O worker não atestou a validação do bloco."));
         } else {
           const delivered = { ...reply.result, metrics: { ...metrics, queueMs: job.started! - job.received, elapsedMs: ended - job.received } };
-          if (!workerFactory && job.provenance) workerWitnesses.set(delivered, { ...job.provenance, size: compact.byteLength,
-            digest: reply.validatedDigest!, rosterDigest: reply.rosterDigest!,
-            summaries: structuredClone(summaries), eventCount: metrics.eventCount });
+          if (!workerFactory && job.provenance) {
+            workerWitnesses.set(delivered, { ...job.provenance, size: compact.byteLength,
+              digest: reply.validatedDigest!, rosterDigest: reply.rosterDigest!,
+              summaries: structuredClone(summaries), eventCount: metrics.eventCount });
+            if (job.roster) submittedRosters.set(delivered, job.roster);
+          }
           job.resolve(delivered);
         }
       }
@@ -235,14 +258,19 @@ export function createMatchWorkerPool(options: MatchWorkerPoolOptions): MatchBlo
           lane = firstLane + ((hash >>> 0) % (workers - firstLane));
         }
         const received = performance.now();
-        const fixed = request.preload ? request : {
-          ...request, day: structuredClone(request.day), jobs: request.jobs.map(({ fixture, attempt }) =>
+        // Copy the maps before serialization. The witness retains only these
+        // private memberships and the values actually sent in the retry snapshot.
+        const retainRoster = options.retainSubmittedRoster && !request.preload && !workerFactory;
+        const roster = retainRoster ? { worldDate: request.roster.worldDate, origin: request.roster.origin,
+          clubs: new Map(request.roster.clubs), confirmed: new Map(request.roster.confirmed) } : request.roster;
+        const fixed = request.preload ? { ...request, roster } : {
+          ...request, roster, day: structuredClone(request.day), jobs: request.jobs.map(({ fixture, attempt }) =>
             ({ fixture: structuredClone(fixture), attempt: copyDayMatchAttempt(attempt) }))
         };
         const provenance = provenanceOf(fixed);
         // Capture the full input once. Queued work and retries carry the same serialized bytes.
         const snapshot = serialize(fixed);
-        const job: PendingBlock = { id: ++sequence, key, snapshot, manager: fixed.manager, format: matchDayOutputFormat(fixed), preload: Boolean(fixed.preload),
+        const job: PendingBlock = { id: ++sequence, key, snapshot, ...(retainRoster && { roster }), manager: fixed.manager, format: matchDayOutputFormat(fixed), preload: Boolean(fixed.preload),
           resolve, reject, signal, received, failures: 0, lane, provenance };
         if (signal) {
           job.cancel = () => {

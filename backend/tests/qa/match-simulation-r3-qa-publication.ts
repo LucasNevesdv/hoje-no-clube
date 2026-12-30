@@ -28,6 +28,7 @@ import {
 import { aggregateFactCount, aggregatePacket, syntheticDay, wireFacts, type AggregatePacket } from "./match-simulation-r3-qa-publication-wire.js";
 
 const [port, cluster, mode, target, samples, output, requestedBlockSize = "64", requestedWorldOutput = "aggregate"] = process.argv.slice(2);
+const startup = { importsFinishedMs: performance.now(), identityFinishedMs: 0, schemaFinishedMs: 0, firstReadyMs: 0 };
 assert(requestedWorldOutput === "aggregate" || requestedWorldOutput === "timeline");
 const benchmarkWorldOutput = requestedWorldOutput === "timeline" ? "timeline" : undefined;
 assert(["16", "32", "64"].includes(requestedBlockSize), "O tamanho do bloco de medição deve ser 16, 32 ou 64.");
@@ -233,7 +234,8 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
   }));
   const attempts = new Map(prepared.fixtures.map((fixture, index) =>
     [calendarMatchKey(fixture), qaBatchAttempt(start + index)]));
-  const binding = capturePublicationBinding(prepared, attempts, worldOutput);
+  const binding = capturePublicationBinding(attempt, prepared, attempts, worldOutput);
+  const bindingReadyMs = performance.now() - begin;
   await store.prepare(attempt, fixtures);
   const preparedMs = performance.now() - begin;
   const facts = new Map<string, WireFact>();
@@ -242,12 +244,13 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
   let managerReadyMs: number | null = null, firstBlockReadyMs: number | null = null, firstBlockDurableMs: number | null = null;
   let workerPrepMs = 0, workerSimMs = 0, workerPackMs = 0, workerValidationMs = 0, largestWorkerQueueMs = 0;
   let verificationMs = 0, witnessedBlocks = 0, fallbackBlocks = 0;
+  const rosterValidation = { submitted: 0, digest: 0, replay: 0 };
   let firstWriteMs: number | null = null, lastBlockReadyMs: number | null = null;
   const writerConcurrency = official ? 1 : Number(process.env.FUTEBAS_QA_MATCH_WRITERS ?? 1);
   assert(writerConcurrency === 1 || writerConcurrency === 2);
   const writes = new Set<Promise<void>>();
   try {
-    for await (const block of executeMatchDay(prepared, { attempts, blockSize, worldOutput }, executor)) {
+    for await (const block of executeMatchDay({ ...prepared, roster: binding.roster }, { attempts, blockSize, worldOutput }, executor)) {
       lastBlockReadyMs = performance.now() - begin;
       firstBlockReadyMs ??= lastBlockReadyMs;
 
@@ -279,6 +282,7 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
         stageCommitMs += stored.commitMs;
         validationMs += stored.validationMs;
         verificationMs += stored.verificationMs;
+        rosterValidation[stored.rosterValidation]++;
         if (stored.path === "witness") witnessedBlocks++;
         else fallbackBlocks++;
         stageMs += performance.now() - writeBegin;
@@ -314,9 +318,9 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
   const totalMs = performance.now() - begin;
   if (!keepProjection) await store.clear(attempt);
   return { size: actualSize, date: prepared.date, worldOutput: worldOutput ?? "aggregate", pending: prepared.pending.length, clubs: prepared.roster?.clubs.size ?? 0, method, blockSize,
-    blockCount, preparedMs, sourcePreparationMs, sourcePreparationQueries, sourceRevalidationMs, sourceRevalidationQueries,
+    blockCount, preparedMs, bindingReadyMs, sourcePreparationMs, sourcePreparationQueries, sourceRevalidationMs, sourceRevalidationQueries,
     managerReadyMs, firstBlockReadyMs, lastBlockReadyMs, firstWriteMs, firstBlockDurableMs,
-    writerConcurrency, stageMs, stageCommitMs, validationMs, verificationMs, witnessedBlocks, fallbackBlocks,
+    writerConcurrency, stageMs, stageCommitMs, validationMs, verificationMs, witnessedBlocks, fallbackBlocks, rosterValidation,
     workerPrepMs, workerSimMs, workerPackMs, workerValidationMs, largestWorkerQueueMs, recommendations,
     allDurableMs, publishMs, publishCommitMs: publication.commitMs, publicationPhases: publication.result.phases,
     durableMs, totalMs, walBytes: Number(wal.rows[0]!.bytes), transportBytes, peakRss, memoryBefore, ...reread };
@@ -343,7 +347,7 @@ async function cupWireSummary() {
   let index = 0;
   for (; index < 80 && !checked; index++) {
     const attempts = new Map([[key, { attemptId: "qa-cup", seedHex: qaBatchJob(79400 + index).seedHex }]]);
-    const candidateBinding = capturePublicationBinding(cupDay, attempts);
+    const candidateBinding = capturePublicationBinding(attempt, cupDay, attempts);
     for await (const block of executeMatchDay(cupDay, { attempts }, engine)) {
       if (block.summaries[0]?.extraTime && block.summaries[0]?.penalties) {
         checked = block;
@@ -424,7 +428,7 @@ async function mixedAggregateFaults() {
     assert(seedHex);
     attempts.set(key, { ...request, seedHex });
   }
-  const binding = capturePublicationBinding(day, attempts);
+  const binding = capturePublicationBinding(attempt, day, attempts);
   const fixtures: FixtureFact[] = day.fixtures.map(fixture => ({
     match: calendarMatchKey(fixture), edition: fixture.editionId, home: fixture.homeClubId, away: fixture.awayClubId,
     format: matchDayOutputFormat({ manager: fixture.awayClubId === day.managerClubId }), cash: "0"
@@ -512,7 +516,7 @@ async function workerFaults() {
     const job = qaBatchJob(76000 + index);
     return [calendarMatchKey(fixture), { attemptId: job.input.attemptId, seedHex: job.seedHex }];
   }));
-  const binding = capturePublicationBinding(day, identity, "timeline");
+  const binding = capturePublicationBinding(attempt, day, identity, "timeline");
   const baselinePool = createMatchWorkerPool({ workers: 2, reserveManagerWorker: false });
   const facts = new Map<string, Buffer>();
   try {
@@ -594,7 +598,7 @@ async function versionEnvelopeFaults() {
   const expected = qaBatchAttempt(79600);
   const versions = { engineVersion: MATCH_ENGINE_VERSION, parametersVersion: MATCH_PARAMETERS_VERSION } as const;
   const cleanAttempts = new Map([[match, { ...expected, versions }]]);
-  const clean = capturePublicationBinding(day, cleanAttempts, "timeline");
+  const clean = capturePublicationBinding(attempt, day, cleanAttempts, "timeline");
   const teams = buildMatchTeams(roster, fixture);
   const remap = (id: string) => "qa-version-IMPOSTOR-" + id;
   const impostorTeam = (team: MatchTeam): MatchTeam => ({
@@ -609,9 +613,9 @@ async function versionEnvelopeFaults() {
     changes: [{ minute: 10, side: "home", outOccurrenceId: fakeHome.starters[0]!.occurrenceId!, reason: "injected_removal" }]
   } satisfies Pick<MatchInput, "engineVersion" | "parametersVersion" | "home" | "away" | "changes">;
   const injectedAttempts = new Map([[match, { ...expected, versions: injectedVersions }]]);
-  const captured = capturePublicationBinding(day, injectedAttempts, "timeline");
+  const captured = capturePublicationBinding(attempt, day, injectedAttempts, "timeline");
   assert.deepEqual(captured.attempts.get(match)?.versions, versions);
-  const untrusted = { ...clean, attempts: injectedAttempts };
+
   const deliberatelyForged = simulateSeededMatch({
     input: { ...injectedVersions, attemptId: expected.attemptId, fixture }, seedHex: expected.seedHex
   });
@@ -629,6 +633,7 @@ async function versionEnvelopeFaults() {
 
   const fixtureFact = { match, edition: fixture.editionId, home: fixture.homeClubId, away: fixture.awayClubId, cash: "0" };
   const attacked = { ...attempt, request: randomUUID() };
+  const untrusted = capturePublicationBinding(attacked, day, injectedAttempts, "timeline");
   await store.prepare(attacked, [fixtureFact]);
   const denied = await store.stageBlock(attacked, forged, untrusted, "values")
     .then(() => false, (error: unknown) => {
@@ -679,16 +684,16 @@ async function frozenAuthorityFaults() {
   const fixture = day.fixtures[0]!;
   const match = calendarMatchKey(fixture);
   const expected = qaBatchAttempt(79600);
-  const binding = capturePublicationBinding(day, new Map([[match, expected]]), "timeline");
+  const binding = capturePublicationBinding(attempt, day, new Map([[match, expected]]), "timeline");
   const fixtureFact = { match, edition: fixture.editionId, home: fixture.homeClubId, away: fixture.awayClubId, cash: "0" };
   const worker = createMatchWorkerPool({ workers: 1, reserveManagerWorker: false });
   async function capture(prepared: PreparedMatchDay) {
     for await (const block of executeMatchDay(prepared, { attempts: binding.attempts, blockSize: 1, worldOutput: "timeline" }, worker)) return block;
     throw new Error("A prova de autoridade não produziu confronto");
   }
+  await store.prepare(attempt, [fixtureFact]);
   async function rejectBeforeWrite(block: MatchDayBlockResult, rules: typeof binding) {
-    const probe = { ...attempt, request: randomUUID() };
-    await store.prepare(probe, [fixtureFact]);
+    const probe = attempt;
     let rejected = false;
     try {
       await store.stageBlock(probe, block, rules, "values");
@@ -711,9 +716,8 @@ async function frozenAuthorityFaults() {
     const invented = { ...plain, compact: new TextEncoder().encode(JSON.stringify(envelope)).buffer,
       summaries: [{ ...plain.summaries[0]!, statistics: consolidateMatch(decodeMatchTimeline(envelope.timeline)).statistics }] };
     const intruder = await rejectBeforeWrite(invented, binding);
-    const wrongSeed = await rejectBeforeWrite(plain, {
-      ...binding, attempts: new Map([[match, { ...expected, seedHex: qaBatchAttempt(79731).seedHex }]])
-    });
+    const wrongSeed = await rejectBeforeWrite(plain, capturePublicationBinding(attempt, day,
+      new Map([[match, { ...expected, seedHex: qaBatchAttempt(79731).seedHex }]]), "timeline"));
 
     const otherDay = structuredClone(day);
     const otherRoster = otherDay.roster!;
@@ -726,15 +730,14 @@ async function frozenAuthorityFaults() {
     assert(copyValidatedMatchWorkerBlock(foreignRoster));
     assert(Buffer.from(foreignRoster.compact).includes("qa-intruso-"));
     const trustedIntruder = await rejectBeforeWrite(foreignRoster, binding);
-    const missingRoster = await rejectBeforeWrite(plain, { ...binding, roster: null });
-    const missingSeed = await rejectBeforeWrite(plain, {
-      ...binding, attempts: new Map([[match, { ...expected, seedHex: "" }]])
-    });
+    const missingRoster = await rejectBeforeWrite(plain, capturePublicationBinding(attempt, { ...day, roster: null },
+      binding.attempts, "timeline"));
+    const missingSeed = await rejectBeforeWrite(plain, capturePublicationBinding(attempt, day,
+      new Map([[match, { ...expected, seedHex: "" }]]), "timeline"));
     const cases = { intruder, wrongSeed, trustedIntruder, missingRoster, missingSeed };
     console.info("QA_ASTRA_AUTHORITY " + JSON.stringify(cases));
     for (const result of Object.values(cases)) assert.deepEqual(result, { rejected: true, staged: 0, published: 0 });
 
-    await store.prepare(attempt, [fixtureFact]);
     const staged = await store.stageBlock(attempt, plain, binding, "values");
     assert.equal(staged.path, "decoder");
     const published = await store.publish(attempt);
@@ -752,7 +755,7 @@ async function workerWitnessFaults() {
   const fixtures = day.fixtures.map(fixture => ({
     match: calendarMatchKey(fixture), edition: fixture.editionId, home: fixture.homeClubId, away: fixture.awayClubId, cash: "-10"
   }));
-  const binding = capturePublicationBinding(day, new Map(day.fixtures.map((fixture, index) =>
+  const binding = capturePublicationBinding(attempt, day, new Map(day.fixtures.map((fixture, index) =>
     [calendarMatchKey(fixture), qaBatchAttempt(79600 + index)] as const)), "timeline");
   const worker = createMatchWorkerPool({ workers: 2, reserveManagerWorker: false });
   const fresh = async () => {
@@ -789,13 +792,15 @@ async function workerWitnessFaults() {
 
     const [genuine, last] = await fresh();
     const wrongDay = { ...day, saveRevision: day.saveRevision + 1n, scope: { ...day.scope, accountId: randomUUID() } };
-    await assert.rejects(store.stageBlock(attempt, genuine!, { ...binding, day: wrongDay }, "values"), /outra revisão/);
+    await assert.rejects(store.stageBlock(attempt, genuine!,
+      capturePublicationBinding(attempt, wrongDay, binding.attempts, "timeline"), "values"), /outra revisão/);
 
     const wrongAttempts = new Map(binding.attempts);
     const firstMatch = calendarMatchKey(genuine!.summaries[0]!);
     const requested = wrongAttempts.get(firstMatch)!;
     wrongAttempts.set(firstMatch, { ...requested, seedHex: qaBatchJob(81100).seedHex });
-    await assert.rejects(store.stageBlock(attempt, genuine!, { ...binding, attempts: wrongAttempts }, "values"), /semente/);
+    await assert.rejects(store.stageBlock(attempt, genuine!,
+      capturePublicationBinding(attempt, day, wrongAttempts, "timeline"), "values"), /semente/);
 
     const cloned = corruptFirstTimeline(structuredClone(genuine!));
     const forged = { ...cloned, digest: createHash("sha256").update(Buffer.from(cloned.compact)).digest("hex") };
@@ -903,16 +908,19 @@ async function faults() {
 async function waitForClockClick() {
   assert(process.send);
   const command = once(process, "message", { signal: AbortSignal.timeout(90_000) });
-  process.send({ type: "ready" });
+  startup.firstReadyMs = performance.now();
+  process.send({ type: "ready", startup });
   const [received] = await command;
   assert.deepEqual(received, { type: "execute" });
 }
 
 function clockEvidence(result: Awaited<ReturnType<typeof pipeline>>, source: "official_read_only" | "synthetic_stress") {
   return { type: "done", method: result.method, source, date: result.date,
+    startup, bindingReadyMs: result.bindingReadyMs, manifestReadyMs: result.preparedMs,
     preparationMs: result.sourcePreparationMs, durableMs: result.durableMs, readyMs: result.totalMs,
     rereadMs: result.readMs, validationMs: result.validationMs, workerValidationMs: result.workerValidationMs,
     verificationMs: result.verificationMs, witnessedBlocks: result.witnessedBlocks, fallbackBlocks: result.fallbackBlocks,
+    rosterValidation: result.rosterValidation,
     preparationQueries: result.sourcePreparationQueries, revalidationMs: result.sourceRevalidationMs,
     revalidationQueries: result.sourceRevalidationQueries, games: result.size, clubs: result.clubs,
     pending: result.pending, events: result.events, bytes: result.bytes, timeline: result.timeline, aggregate: result.aggregate,
@@ -941,10 +949,11 @@ function validStress(matches: unknown, sample: unknown): asserts sample is numbe
 async function runSyntheticSession() {
   assert(process.send);
   const start = once(process, "message", { signal: AbortSignal.timeout(90_000) });
-  const engine = createMatchWorkerPool({ workers: 4, reserveManagerWorker: false });
+  const engine = createMatchWorkerPool({ workers: 4, reserveManagerWorker: false, retainSubmittedRoster: true });
   const usedSamples = new Set<number>();
   try {
-    process.send({ type: "ready" });
+    startup.firstReadyMs = performance.now();
+    process.send({ type: "ready", startup });
     let [received] = await start;
     while (received?.type === "execute") {
       const { matches, sample, targetDate } = received as { matches: number; sample: number; targetDate: string };
@@ -984,6 +993,7 @@ try {
     "current_setting('full_page_writes') AS full_page_writes,(SELECT count(*)::int FROM saves) AS saves, " +
     "(SELECT count(*)::int FROM accounts) AS accounts");
   assert.deepEqual(identity, { cluster, port, fsync: "on", synchronous_commit: "on", full_page_writes: "on", saves: 0, accounts: 0 });
+  startup.identityFinishedMs = performance.now();
   if (mode === "resume") {
     const supplied: ProjectionAttempt = JSON.parse(target!);
     console.info(JSON.stringify(await store.publish(supplied)));
@@ -999,6 +1009,7 @@ try {
     if (projection.compression !== compression) {
       await migrator.query("ALTER TABLE " + schema + ".result ALTER COLUMN payload SET COMPRESSION " + compression);
     }
+    startup.schemaFinishedMs = performance.now();
     const rows = [];
     const clock = mode === "official-clock";
     const syntheticClock = mode === "synthetic-clock";
@@ -1033,7 +1044,7 @@ try {
     if (integrated) {
       const sizes = (target ?? "0,10,100,500,1000,1663").split(",").map(Number);
       const count = Number(samples ?? 5);
-      const threads = createMatchWorkerPool({ workers: 4, reserveManagerWorker: false });
+      const threads = createMatchWorkerPool({ workers: 4, reserveManagerWorker: false, retainSubmittedRoster: true });
       try {
         for (const size of sizes) {
           assert(Number.isInteger(size) && size >= 0 && size <= 1663);
@@ -1057,7 +1068,7 @@ try {
       const matches = Number(target);
       const sample = Number(samples);
       validStress(matches, sample);
-      const engine = createMatchWorkerPool({ workers: 4, reserveManagerWorker: false });
+      const engine = createMatchWorkerPool({ workers: 4, reserveManagerWorker: false, retainSubmittedRoster: true });
       try {
         await waitForClockClick();
         const result = await pipeline(matches, 61000 + sample * 1700, "values", engine, false, benchmarkBlockSize, undefined, true);
@@ -1088,7 +1099,7 @@ try {
           }
         });
       });
-      const engine = createMatchWorkerPool({ workers: 2, reserveManagerWorker: false });
+      const engine = createMatchWorkerPool({ workers: 2, reserveManagerWorker: false, retainSubmittedRoster: true });
       try {
         await verifyDatabaseIdentity(readOnly, "test", "futebas_app");
         const { rows: [metadata] } = await readOnly.query("SELECT system_identifier::text AS cluster," +

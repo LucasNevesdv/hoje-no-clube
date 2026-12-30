@@ -129,7 +129,8 @@ test("TASK-029 · referência real do avanço normal", async ({ page, context })
   const outputPath = process.env.FUTEBAS_TASK029_CLOCK_OUTPUT;
   if (!manifestPath?.endsWith(".private.json") || !outputPath) throw new Error("Configure a fixture descartável do relógio");
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as {
-    start: string; catalogVersion: string; cases: { trial: number; login: string; password: string; saveId: string }[];
+    start: string; catalogVersion: string;
+    cases: { trial: number; login: string; password: string; saveId: string; projectionSeedIndex?: number }[];
     scenarios?: Scenario[];
   };
   const projectionManifest = process.env.FUTEBAS_TASK029_PROBE_MANIFEST;
@@ -147,7 +148,12 @@ test("TASK-029 · referência real do avanço normal", async ({ page, context })
   let syntheticRuns = 0;
   let seriesComplete = false;
   try {
-    for (const { trial, login, password, saveId } of manifest.cases) {
+    for (const { trial, login, password, saveId, projectionSeedIndex } of manifest.cases) {
+      if (projectionSeedIndex !== undefined) {
+        expect(Number.isSafeInteger(projectionSeedIndex)).toBeTruthy();
+        expect(projectionSeedIndex).toBeGreaterThanOrEqual(0);
+        expect(projectionSeedIndex).toBeLessThanOrEqual(100);
+      }
       await context.clearCookies();
       await page.goto("/");
       await page.getByLabel("Login").fill(login);
@@ -172,8 +178,11 @@ test("TASK-029 · referência real do avanço normal", async ({ page, context })
             games: scenario.nativeGames ?? 10, clubs: (scenario.nativeGames ?? 10) * 2 } : undefined;
         const isSynthetic = plan?.source === "synthetic_stress";
         const reusedProbe = Boolean(isSynthetic && syntheticProbe);
-        const projectionTrial = isSynthetic ? trial + scenarioIndex * manifest.cases.length
+        const defaultSeedIndex = isSynthetic ? trial + scenarioIndex * manifest.cases.length
           : scenario.kind === "finance" ? trial + manifest.cases.length : trial;
+        const projectionTrial = projectionSeedIndex === undefined ? defaultSeedIndex
+          : projectionSeedIndex + (isSynthetic ? scenarioIndex * 10 : 0);
+        if (isSynthetic) expect(projectionTrial).toBeLessThanOrEqual(100);
         let probe: ReturnType<typeof startProjection> | undefined;
         let initializationMs: number | null = null;
         let projection: ProjectionResult | undefined;
@@ -224,7 +233,8 @@ test("TASK-029 · referência real do avanço normal", async ({ page, context })
             status: acceptance.status(), jobId: response.job?.id ?? response.result?.job?.id ?? null,
             acceptedMs: marks.accepted === null ? null : marks.accepted - marks.click, usefulMs, fullMs, combinedMs, worldReadyMs,
             projection, initializationMs, startedProbeOnClick: Boolean(plan) && (isSynthetic ? !reusedProbe : trial === 1),
-            ...(plan && { projectionRuntime: process.env.FUTEBAS_QA_COMPILED_PROJECTION === "1" ? "compiled-node" : "tsx" }),
+            ...(plan && { projectionSeedIndex: projectionTrial,
+              projectionRuntime: process.env.FUTEBAS_QA_COMPILED_PROJECTION === "1" ? "compiled-node" : "tsx" }),
             ...(isSynthetic && { reusedProbe, syntheticRun: syntheticRuns }),
             marginTo1500Ms: 1500 - (combinedMs ?? advanceMs), exceeded: (combinedMs ?? advanceMs) > (plan ? 1500 : scenario.maxMs),
             exceededFinancialReference: scenario.kind === "finance" && advanceMs > scenario.maxMs, display });
