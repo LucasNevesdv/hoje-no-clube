@@ -1,0 +1,471 @@
+{
+  "mode": "reuse-stale",
+  "port": "55470",
+  "cluster": "7725070359439836900",
+  "officialVersion": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "experiments": [],
+  "identity": {
+    "cluster": "7725070359439836900",
+    "db": "gestor_futebol_test",
+    "accounts": 2,
+    "saves": 6,
+    "migrations": 88
+  },
+  "restored": {
+    "base": {
+      "projection_version": 1,
+      "player_count": 78405,
+      "club_count": 3326,
+      "match_count": 8232
+    },
+    "check": {
+      "mismatches": 0,
+      "clubs": 3326,
+      "nulls": 0,
+      "total_cents": "568541245000",
+      "members": "78348",
+      "digest": "2a48b1946df9879cbcd3e0074603f6d7"
+    }
+  },
+  "invalidatedReuse": {
+    "before": {
+      "base": {
+        "projection_version": 1,
+        "player_count": 78405,
+        "club_count": 3326,
+        "match_count": 8232
+      },
+      "check": {
+        "mismatches": 0,
+        "clubs": 3326,
+        "nulls": 0,
+        "total_cents": "568541245000",
+        "members": "78348",
+        "digest": "2a48b1946df9879cbcd3e0074603f6d7"
+      }
+    },
+    "updated": {
+      "base": {
+        "projection_version": 1,
+        "player_count": 78405,
+        "club_count": 3326,
+        "match_count": 8232
+      },
+      "check": {
+        "mismatches": 0,
+        "clubs": 3326,
+        "nulls": 0,
+        "total_cents": "568541245100",
+        "members": "78348",
+        "digest": "0c59468a9c2ec23fc4fab12d77539949"
+      }
+    },
+    "refreshMs": 396.0254,
+    "stale": {
+      "current": 0
+    },
+    "stalePlan": [
+      {
+        "Plan": {
+          "Node Type": "ModifyTable",
+          "Operation": "Insert",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Relation Name": "catalog_monthly_payroll_projection",
+          "Alias": "saved",
+          "Startup Cost": 12522.09,
+          "Total Cost": 13288.04,
+          "Plan Rows": 0,
+          "Plan Width": 0,
+          "Disabled": false,
+          "Conflict Resolution": "UPDATE",
+          "Conflict Arbiter Indexes": [
+            "catalog_monthly_payroll_projection_pkey"
+          ],
+          "Conflict Filter": "(saved.epoch <= excluded.epoch)",
+          "Plans": [
+            {
+              "Node Type": "Nested Loop",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Join Type": "Left",
+              "Startup Cost": 12522.09,
+              "Total Cost": 13288.04,
+              "Plan Rows": 3326,
+              "Plan Width": 138,
+              "Disabled": false,
+              "Inner Unique": true,
+              "Plans": [
+                {
+                  "Node Type": "Hash Join",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Join Type": "Left",
+                  "Startup Cost": 12521.94,
+                  "Total Cost": 13238.29,
+                  "Plan Rows": 3326,
+                  "Plan Width": 147,
+                  "Disabled": false,
+                  "Inner Unique": true,
+                  "Hash Cond": "(c.id = g.club_id)",
+                  "Plans": [
+                    {
+                      "Node Type": "Seq Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Relation Name": "catalog_clubs",
+                      "Alias": "c",
+                      "Startup Cost": 0,
+                      "Total Cost": 707.61,
+                      "Plan Rows": 3326,
+                      "Plan Width": 84,
+                      "Disabled": false,
+                      "Filter": "(source_sha256 = 'd57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987'::text)"
+                    },
+                    {
+                      "Node Type": "Hash",
+                      "Parent Relationship": "Inner",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Startup Cost": 12480.35,
+                      "Total Cost": 12480.35,
+                      "Plan Rows": 3327,
+                      "Plan Width": 63,
+                      "Disabled": false,
+                      "Plans": [
+                        {
+                          "Node Type": "Subquery Scan",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Alias": "g",
+                          "Startup Cost": 12372.22,
+                          "Total Cost": 12480.35,
+                          "Plan Rows": 3327,
+                          "Plan Width": 63,
+                          "Disabled": false,
+                          "Plans": [
+                            {
+                              "Node Type": "Aggregate",
+                              "Strategy": "Hashed",
+                              "Partial Mode": "Simple",
+                              "Parent Relationship": "Subquery",
+                              "Parallel Aware": false,
+                              "Async Capable": false,
+                              "Startup Cost": 12372.22,
+                              "Total Cost": 12447.08,
+                              "Plan Rows": 3327,
+                              "Plan Width": 63,
+                              "Disabled": false,
+                              "Group Key": [
+                                "b.original_club_id"
+                              ],
+                              "Planned Partitions": 0,
+                              "Plans": [
+                                {
+                                  "Node Type": "Hash Join",
+                                  "Parent Relationship": "Outer",
+                                  "Parallel Aware": false,
+                                  "Async Capable": false,
+                                  "Join Type": "Left",
+                                  "Startup Cost": 4316.21,
+                                  "Total Cost": 10805.06,
+                                  "Plan Rows": 78358,
+                                  "Plan Width": 46,
+                                  "Disabled": false,
+                                  "Inner Unique": true,
+                                  "Hash Cond": "(b.occurrence_id = p.occurrence_id)",
+                                  "Plans": [
+                                    {
+                                      "Node Type": "Seq Scan",
+                                      "Parent Relationship": "Outer",
+                                      "Parallel Aware": false,
+                                      "Async Capable": false,
+                                      "Relation Name": "catalog_world_player_base",
+                                      "Alias": "b",
+                                      "Startup Cost": 0,
+                                      "Total Cost": 2684.15,
+                                      "Plan Rows": 78358,
+                                      "Plan Width": 103,
+                                      "Disabled": false,
+                                      "Filter": "((original_club_id IS NOT NULL) AND (source_sha256 = 'd57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987'::text) AND (projection_version = '1'::smallint))"
+                                    },
+                                    {
+                                      "Node Type": "Hash",
+                                      "Parent Relationship": "Inner",
+                                      "Parallel Aware": false,
+                                      "Async Capable": false,
+                                      "Startup Cost": 2187.12,
+                                      "Total Cost": 2187.12,
+                                      "Plan Rows": 78407,
+                                      "Plan Width": 92,
+                                      "Disabled": false,
+                                      "Plans": [
+                                        {
+                                          "Node Type": "Seq Scan",
+                                          "Parent Relationship": "Outer",
+                                          "Parallel Aware": false,
+                                          "Async Capable": false,
+                                          "Relation Name": "catalog_initial_player_salary",
+                                          "Alias": "p",
+                                          "Startup Cost": 0,
+                                          "Total Cost": 2187.12,
+                                          "Plan Rows": 78407,
+                                          "Plan Width": 92,
+                                          "Disabled": false,
+                                          "Filter": "(source_sha256 = 'd57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987'::text)"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "Node Type": "Materialize",
+                  "Parent Relationship": "Inner",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 0.15,
+                  "Total Cost": 8.18,
+                  "Plan Rows": 1,
+                  "Plan Width": 40,
+                  "Disabled": false,
+                  "Plans": [
+                    {
+                      "Node Type": "Index Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Scan Direction": "Forward",
+                      "Index Name": "catalog_payroll_projection_epochs_pkey",
+                      "Relation Name": "catalog_payroll_projection_epochs",
+                      "Alias": "e",
+                      "Startup Cost": 0.15,
+                      "Total Cost": 8.17,
+                      "Plan Rows": 1,
+                      "Plan Width": 40,
+                      "Disabled": false,
+                      "Index Cond": "(source_sha256 = 'd57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987'::text)"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "updatedPlan": [
+      {
+        "Plan": {
+          "Node Type": "ModifyTable",
+          "Operation": "Insert",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Relation Name": "catalog_monthly_payroll_projection",
+          "Alias": "saved",
+          "Startup Cost": 12521.69,
+          "Total Cost": 13287.64,
+          "Plan Rows": 0,
+          "Plan Width": 0,
+          "Disabled": false,
+          "Conflict Resolution": "UPDATE",
+          "Conflict Arbiter Indexes": [
+            "catalog_monthly_payroll_projection_pkey"
+          ],
+          "Conflict Filter": "(saved.epoch <= excluded.epoch)",
+          "Plans": [
+            {
+              "Node Type": "Nested Loop",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Join Type": "Left",
+              "Startup Cost": 12521.69,
+              "Total Cost": 13287.64,
+              "Plan Rows": 3326,
+              "Plan Width": 138,
+              "Disabled": false,
+              "Inner Unique": true,
+              "Plans": [
+                {
+                  "Node Type": "Hash Join",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Join Type": "Left",
+                  "Startup Cost": 12521.53,
+                  "Total Cost": 13237.89,
+                  "Plan Rows": 3326,
+                  "Plan Width": 147,
+                  "Disabled": false,
+                  "Inner Unique": true,
+                  "Hash Cond": "(c.id = g.club_id)",
+                  "Plans": [
+                    {
+                      "Node Type": "Seq Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Relation Name": "catalog_clubs",
+                      "Alias": "c",
+                      "Startup Cost": 0,
+                      "Total Cost": 707.61,
+                      "Plan Rows": 3326,
+                      "Plan Width": 84,
+                      "Disabled": false,
+                      "Filter": "(source_sha256 = 'd57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987'::text)"
+                    },
+                    {
+                      "Node Type": "Hash",
+                      "Parent Relationship": "Inner",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Startup Cost": 12479.93,
+                      "Total Cost": 12479.93,
+                      "Plan Rows": 3328,
+                      "Plan Width": 63,
+                      "Disabled": false,
+                      "Plans": [
+                        {
+                          "Node Type": "Subquery Scan",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Alias": "g",
+                          "Startup Cost": 12371.77,
+                          "Total Cost": 12479.93,
+                          "Plan Rows": 3328,
+                          "Plan Width": 63,
+                          "Disabled": false,
+                          "Plans": [
+                            {
+                              "Node Type": "Aggregate",
+                              "Strategy": "Hashed",
+                              "Partial Mode": "Simple",
+                              "Parent Relationship": "Subquery",
+                              "Parallel Aware": false,
+                              "Async Capable": false,
+                              "Startup Cost": 12371.77,
+                              "Total Cost": 12446.65,
+                              "Plan Rows": 3328,
+                              "Plan Width": 63,
+                              "Disabled": false,
+                              "Group Key": [
+                                "b.original_club_id"
+                              ],
+                              "Planned Partitions": 0,
+                              "Plans": [
+                                {
+                                  "Node Type": "Hash Join",
+                                  "Parent Relationship": "Outer",
+                                  "Parallel Aware": false,
+                                  "Async Capable": false,
+                                  "Join Type": "Left",
+                                  "Startup Cost": 4316.12,
+                                  "Total Cost": 10804.93,
+                                  "Plan Rows": 78342,
+                                  "Plan Width": 46,
+                                  "Disabled": false,
+                                  "Inner Unique": true,
+                                  "Hash Cond": "(b.occurrence_id = p.occurrence_id)",
+                                  "Plans": [
+                                    {
+                                      "Node Type": "Seq Scan",
+                                      "Parent Relationship": "Outer",
+                                      "Parallel Aware": false,
+                                      "Async Capable": false,
+                                      "Relation Name": "catalog_world_player_base",
+                                      "Alias": "b",
+                                      "Startup Cost": 0,
+                                      "Total Cost": 2684.15,
+                                      "Plan Rows": 78342,
+                                      "Plan Width": 103,
+                                      "Disabled": false,
+                                      "Filter": "((original_club_id IS NOT NULL) AND (source_sha256 = 'd57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987'::text) AND (projection_version = '1'::smallint))"
+                                    },
+                                    {
+                                      "Node Type": "Hash",
+                                      "Parent Relationship": "Inner",
+                                      "Parallel Aware": false,
+                                      "Async Capable": false,
+                                      "Startup Cost": 2187.12,
+                                      "Total Cost": 2187.12,
+                                      "Plan Rows": 78400,
+                                      "Plan Width": 92,
+                                      "Disabled": false,
+                                      "Plans": [
+                                        {
+                                          "Node Type": "Seq Scan",
+                                          "Parent Relationship": "Outer",
+                                          "Parallel Aware": false,
+                                          "Async Capable": false,
+                                          "Relation Name": "catalog_initial_player_salary",
+                                          "Alias": "p",
+                                          "Startup Cost": 0,
+                                          "Total Cost": 2187.12,
+                                          "Plan Rows": 78400,
+                                          "Plan Width": 92,
+                                          "Disabled": false,
+                                          "Filter": "(source_sha256 = 'd57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987'::text)"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "Node Type": "Materialize",
+                  "Parent Relationship": "Inner",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 0.15,
+                  "Total Cost": 8.18,
+                  "Plan Rows": 1,
+                  "Plan Width": 40,
+                  "Disabled": false,
+                  "Plans": [
+                    {
+                      "Node Type": "Index Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Scan Direction": "Forward",
+                      "Index Name": "catalog_payroll_projection_epochs_pkey",
+                      "Relation Name": "catalog_payroll_projection_epochs",
+                      "Alias": "e",
+                      "Startup Cost": 0.15,
+                      "Total Cost": 8.17,
+                      "Plan Rows": 1,
+                      "Plan Width": 40,
+                      "Disabled": false,
+                      "Index Cond": "(source_sha256 = 'd57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987'::text)"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "reusesPreparedBase": true
+  }
+}

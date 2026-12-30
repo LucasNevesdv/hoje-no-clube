@@ -1,0 +1,201 @@
+import assert from 'node:assert/strict';
+import { writeFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
+
+const [mode, port, cluster, output] = process.argv.slice(2);
+assert(['baseline', 'baseline-resume', 'seed', 'upgrade-seed', 'verify', 'reuse-stale'].includes(mode));
+assert(['55467', '55470', '55471'].includes(port) && /^\d{19}$/.test(cluster));
+assert(output && !output.startsWith(process.cwd()));
+const load = (filename: string) => import(pathToFileURL(resolve(filename)).href);
+const config = await load('backend/src/shared/config/database-config.ts');
+const { createPostgresPool } = await load('backend/src/modules/save-context/infrastructure/postgres/database-pool.ts');
+const { verifyDatabaseIdentity } = await load('backend/src/modules/save-context/infrastructure/postgres/migration-runner.ts');
+const { prepareCrestTestCatalog, officialVersion } = await load('frontend/tests/manual/crest-test-catalog.ts');
+const { readCatalogJson } = await load('backend/src/modules/catalog/infrastructure/json/read-catalog-json.ts');
+const { validateCatalog } = await load('backend/src/modules/catalog/domain/validate-catalog.ts');
+const { ImportCatalog } = await load('backend/src/modules/catalog/application/use-cases/import-catalog.ts');
+const { PostgresCatalogStore } = await load('backend/src/modules/catalog/infrastructure/postgres/postgres-catalog-store.ts');
+const { PostgresIdentityReconciliationStore } = await load('backend/src/modules/identity-reconciliation/infrastructure/postgres/postgres-identity-reconciliation-store.ts');
+const { PostgresWorldBasePreparation } = await load('backend/src/modules/world-initialization/infrastructure/postgres/postgres-world-base-preparation.ts');
+const urls = config.readTestDatabaseSettings();
+for (const [url, role] of [[urls.migratorUrl, 'futebas_migrator'], [urls.runtimeUrl, 'futebas_app']]) {
+  const endpoint = new URL(url);
+  assert.deepEqual([endpoint.host, endpoint.pathname, endpoint.username], [`127.0.0.1:${port}`, '/gestor_futebol_test', role]);
+}
+const pool = createPostgresPool(urls.migratorUrl, 2);
+const statsTables = ['catalog_world_player_base', 'catalog_initial_player_salary', 'catalog_clubs'];
+const evidence: Record<string, unknown> = { mode, port, cluster, officialVersion, experiments: [] };
+const samples = evidence.experiments as Array<unknown>;
+let readyToProfile = false;
+await verifyDatabaseIdentity(pool, 'test', 'futebas_migrator');
+const { rows: [identity] } = await pool.query(`SELECT system_identifier::text AS cluster, current_database() AS db,
+  (SELECT count(*)::int FROM accounts) AS accounts,(SELECT count(*)::int FROM saves) AS saves,
+  (SELECT count(*)::int FROM schema_migrations) AS migrations FROM pg_control_system()`);
+assert.equal(identity?.cluster, cluster);
+assert.equal(identity?.db, 'gestor_futebol_test');
+if (mode !== 'verify' && mode !== 'reuse-stale') {
+  assert.equal(identity?.saves, 0);
+  assert.equal(identity?.accounts, 0);
+}
+evidence.identity = identity;
+
+async function stats(query: Function) {
+  return (await query(`SELECT pg_class.relname,reltuples::int AS estimated_rows,relpages AS pages,last_analyze,last_autoanalyze
+    FROM pg_class JOIN pg_stat_all_tables ON relid=pg_class.oid WHERE relnamespace='public'::regnamespace
+      AND pg_class.relname=ANY($1::text[]) ORDER BY pg_class.relname`, [statsTables])).rows;
+}
+
+async function verifyProjection() {
+  const { rows: [base] } = await pool.query(`SELECT projection_version,player_count,club_count,match_count FROM catalog_world_base_versions
+    WHERE source_sha256=$1 AND is_current`, [officialVersion]);
+  assert.deepEqual([base.player_count,base.club_count,base.match_count], [78405,3326,8232]);
+  const { rows: [check] } = await pool.query(`WITH grouped AS (
+    SELECT b.original_club_id AS club_id,count(*) FILTER (WHERE s.monthly_cents>0)::int AS member_count,
+      min(b.occurrence_id) FILTER (WHERE s.monthly_cents>0) AS first_occurrence,
+      CASE WHEN count(*)=count(s.monthly_cents) AND sum(s.monthly_cents)<=9223372036854775807 THEN sum(s.monthly_cents)::bigint END AS monthly_cents
+    FROM catalog_world_player_base b LEFT JOIN catalog_initial_player_salary s USING(source_sha256,occurrence_id)
+    WHERE b.source_sha256=$1 AND b.projection_version=$2 AND b.original_club_id IS NOT NULL GROUP BY b.original_club_id
+  ), expected AS (
+    SELECT c.id AS club_id, CASE WHEN g.club_id IS NULL THEN 0 ELSE g.monthly_cents END AS monthly_cents,
+      coalesce(g.member_count,0) AS member_count,g.first_occurrence FROM catalog_clubs c LEFT JOIN grouped g ON g.club_id=c.id WHERE c.source_sha256=$1
+  ), actual AS (
+    SELECT p.club_id,p.monthly_cents,p.member_count,p.first_occurrence FROM catalog_monthly_payroll_projection p
+    LEFT JOIN catalog_payroll_projection_epochs e USING(source_sha256)
+    WHERE p.source_sha256=$1 AND p.projection_version=$2 AND p.epoch=coalesce(e.epoch,0)
+  ), mismatches AS (
+    (SELECT * FROM expected EXCEPT SELECT * FROM actual) UNION ALL (SELECT * FROM actual EXCEPT SELECT * FROM expected)
+  ) SELECT (SELECT count(*)::int FROM mismatches) AS mismatches,count(*)::int AS clubs,
+    count(*) FILTER (WHERE monthly_cents IS NULL)::int AS nulls, sum(monthly_cents)::text AS total_cents,
+    sum(member_count)::text AS members, md5(jsonb_agg(to_jsonb(actual) ORDER BY club_id)::text) AS digest FROM actual`, [officialVersion,base.projection_version]);
+  assert.equal(check.mismatches, 0);
+  assert.equal(check.clubs, 3326);
+  return { base, check };
+}
+
+async function seedSmall() {
+  assert.equal((await pool.query('SELECT count(*)::int AS count FROM catalog_import_versions')).rows[0]?.count,0);
+  const sourceFile = 'backend/tests/fixtures/catalog/catalog-small-v1.json';
+  const fixture = await readCatalogJson(sourceFile);
+  const { document } = validateCatalog(fixture.document);
+  await new ImportCatalog(new PostgresCatalogStore(pool,pool,false)).execute({ sourceFile, sourceSha256: fixture.sourceSha256,
+    sourceBytes: fixture.sourceBytes, format: document.formato },document,false);
+  await new PostgresIdentityReconciliationStore(pool).initializeAssignments(fixture.sourceSha256);
+  const base = await new PostgresWorldBasePreparation(pool).prepare(fixture.sourceSha256);
+  assert(base.playerCount < 100);
+  const analyzed = identity.migrations === 84 ? statsTables.filter(t => t !== 'catalog_initial_player_salary') : statsTables;
+  for (const table of analyzed) await pool.query('ANALYZE '+table);
+  return { base, stats: await stats(pool.query.bind(pool)) };
+}
+
+async function verifyInvalidatedReuse() {
+  assert.equal(port,'55470');
+  const before=await verifyProjection();
+  const { rows:[player] }=await pool.query(`SELECT p.id,p.financial_data->'salario_mensal' AS original,s.monthly_cents::text AS cents
+    FROM catalog_players p JOIN catalog_initial_player_salary s ON (p.source_sha256,p.id)=(s.source_sha256,s.occurrence_id)
+    WHERE p.source_sha256=$1 AND NOT p.is_free AND s.monthly_cents>0 ORDER BY p.id LIMIT 1`,[officialVersion]);
+  assert(player);
+  const params=[officialVersion,player.id];
+  const preparation=new PostgresWorldBasePreparation(pool);
+  const { rows:[routine] }=await pool.query(`SELECT prosrc AS body FROM pg_proc
+    WHERE oid='public.refresh_catalog_monthly_payroll(text,smallint)'::regprocedure`);
+  const body=routine.body.slice(routine.body.indexOf('WITH groups AS'),routine.body.lastIndexOf('\nEND;'))
+    .replace(/\bp_source\b/g,'$1::text').replace(/\bp_projection\b/g,'$2::smallint');
+  assert(body.startsWith('WITH groups AS'));
+  const planForAggregation=async()=>(await pool.query('EXPLAIN (FORMAT JSON) '+body,
+    [officialVersion,before.base.projection_version])).rows[0]['QUERY PLAN'];
+  try {
+    const changed=await pool.query(`UPDATE catalog_players SET financial_data=jsonb_set(financial_data,'{salario_mensal}',to_jsonb(round($3::numeric/100,2)::text))
+      WHERE source_sha256=$1 AND id=$2`,[...params,String(BigInt(player.cents)+100n)]);
+    assert.equal(changed.rowCount,1);
+    const { rows:[stale] }=await pool.query(`SELECT count(*)::int AS current FROM catalog_monthly_payroll_projection p
+      JOIN catalog_payroll_projection_epochs e USING(source_sha256) WHERE p.source_sha256=$1 AND p.epoch=e.epoch`,[officialVersion]);
+    assert.equal(stale.current,0);
+    const stalePlan=await planForAggregation();
+    const start=performance.now();
+    const refreshed=await preparation.prepare(officialVersion);
+    const refreshMs=performance.now()-start;
+    assert(refreshed.reused);
+    const updated=await verifyProjection();
+    const updatedPlan=await planForAggregation();
+    assert.equal(BigInt(updated.check.total_cents)-BigInt(before.check.total_cents),100n);
+    return {before,updated,refreshMs,stale,stalePlan,updatedPlan,reusesPreparedBase:refreshed.reused};
+  } finally {
+    await pool.query(`UPDATE catalog_players SET financial_data=jsonb_set(financial_data,'{salario_mensal}',$3::jsonb)
+      WHERE source_sha256=$1 AND id=$2`,[...params,JSON.stringify(player.original)]);
+    await preparation.prepare(officialVersion);
+    const restored=await verifyProjection();
+    assert.deepEqual(restored,before);
+    evidence.restored=restored;
+  }
+}
+
+const wrapped = new WeakSet();
+pool.on('acquire', client => {
+  if (wrapped.has(client)) return;
+  wrapped.add(client);
+  const original = client.query.bind(client);
+  client.query = function (sql: unknown, params: unknown, ...rest: unknown[]) {
+    if (readyToProfile && typeof sql === 'string' && /^SELECT refresh_catalog_monthly_payroll\(/.test(sql) &&
+        Array.isArray(params) && params[0] === officialVersion) {
+      return (async () => {
+        const { rows: [routine] } = await original(`SELECT prosrc AS body FROM pg_proc WHERE oid='public.refresh_catalog_monthly_payroll(text,smallint)'::regprocedure`);
+        const raw = routine.body.replace(/\bp_source\b/g,'$1::text').replace(/\bp_projection\b/g,'$2::smallint');
+        const plan = async (actual = false) => (await original(`EXPLAIN (${actual ? 'ANALYZE,BUFFERS,WAL,' : ''} FORMAT JSON) `+raw,params)).rows[0]['QUERY PLAN'];
+        const stale = { stats: await stats(original), plan: await plan(), fixtureRows: (await original(`SELECT
+          (SELECT count(*)::int FROM catalog_world_player_base WHERE source_sha256=$1 AND projection_version=$2) AS players,
+          (SELECT count(*)::int FROM catalog_initial_player_salary WHERE source_sha256=$1) AS salary`,params)).rows[0] };
+        await original('SAVEPOINT cold_payroll');
+        await original("SET LOCAL statement_timeout='8000ms'");
+        const started = performance.now();
+        let outcome: string;
+        try { await original(sql,params); outcome='completed'; }
+        catch (error) { outcome=error.code; assert.equal(outcome,'57014'); }
+        const coldMs = performance.now()-started;
+        await original('ROLLBACK TO SAVEPOINT cold_payroll');
+        await original('RELEASE SAVEPOINT cold_payroll');
+        for (const table of statsTables) await original('ANALYZE '+table);
+        const current = { stats: await stats(original), plan: await plan() };
+        const timed = performance.now();
+        const result = await original(sql,params);
+        samples.push({ stale, outcome, coldMs, current, analyzedMs:performance.now()-timed });
+        return result;
+      })();
+    }
+    return original(sql, params, ...rest);
+  };
+});
+
+try {
+  if (mode !== 'verify' && mode !== 'reuse-stale') {
+    if (mode==='baseline-resume') {
+      const { rows:[recovery] }=await pool.query(`SELECT
+        (SELECT count(*)::int FROM catalog_players WHERE source_sha256=$1) AS players,
+        (SELECT count(*)::int FROM catalog_world_base_versions WHERE source_sha256=$1) AS bases`,[officialVersion]);
+      assert.deepEqual(recovery,{players:78405,bases:0});
+      evidence.small = { resumedAfterCanceledBaseline:true, stats:await stats(pool.query.bind(pool)) };
+    } else evidence.small = await seedSmall();
+    if (mode.startsWith('baseline')) {
+      for (const table of statsTables) await pool.query('ALTER TABLE '+table+' SET (autovacuum_enabled=false)');
+      readyToProfile = true;
+    }
+    if (mode==='upgrade-seed') {
+      for (const table of ['catalog_world_player_base','catalog_clubs']) await pool.query('ALTER TABLE '+table+' SET (autovacuum_enabled=false)');
+    }
+    if (mode !== 'seed') {
+      const started = performance.now();
+      await prepareCrestTestCatalog(pool);
+      evidence.elapsedMs = performance.now()-started;
+    }
+  }
+  if (mode.startsWith('baseline') || mode === 'verify') evidence.oracle = await verifyProjection();
+  if (mode === 'reuse-stale') evidence.invalidatedReuse=await verifyInvalidatedReuse();
+  if (mode.startsWith('baseline')) assert.equal(samples.length,1);
+  if (mode === 'upgrade-seed') {
+    assert.equal(identity.migrations,84);
+    evidence.official = (await pool.query('SELECT player_count,club_count,match_count,is_current FROM catalog_world_base_versions WHERE source_sha256=$1', [officialVersion])).rows;
+  }
+} finally {
+  await writeFile(output,JSON.stringify(evidence,null,2)+'\n',{flag:'wx'});
+  await pool.end();
+}

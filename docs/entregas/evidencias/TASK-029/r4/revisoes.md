@@ -1,5 +1,9 @@
 # TASK-029 R4 — engenharia, desenvolvimento, QA e Astra
 
+## Rodada b786833
+
+O GPT-6.3 Astra conferiu o SHA no remoto, o upgrade a partir da 0084, a recuperação de folha invalidada, a igualdade em centavos e a preservação das permissões. Na base QA, executou 17 chamadas em transação de leitura sobre projeções vigentes. Todas terminaram adquirindo apenas bloqueios de leitura nas relações. Também verificou a ordem de aplicação no migrador e o rollback quando a preparação das estatísticas falha. Após a série de cinco fechamentos com a folha reconstruída, o revisor **bloqueou a conclusão** pelo fechamento de 1.548,3 ms. [Reprodução, planos e avanço combinado](finance/0088-qa/README.md) · [CI do produto](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52748913392)
+
 ## Revisão da candidata f1452de6
 
 **Parecer final de GPT-6.3 Astra em 30/12/2026: sem bloqueio técnico.** O revisor confirmou que o SHA publicado `85d17f28` tinha o mesmo código de produto de `f1452de6` e verificou sua CI verde. Recalculou as oito séries de mínimo, mediana e máximo nos seis ciclos de criação e reabertura. Conferiu o hash do reprodutor, as seis criações HTTP 201, o estado durável das carreiras, as duas capturas do elenco e os 695 testes aprovados na repetição integral da base reutilizada. No segundo par, reabrir levou 72,3 ms a mais que na R3. No terceiro par, criar levou 140,9 ms a mais. Nos demais pares a candidata foi mais rápida. O parecer se aplica ao produto e aos cenários medidos no PC T. [Criação, reabertura e protocolo](finance/ciclo-carreira-reproducao/README.md) · [Suítes nos dois bancos](validacao-ordinaria.md) · [CI conferida pelo revisor](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52745340890)

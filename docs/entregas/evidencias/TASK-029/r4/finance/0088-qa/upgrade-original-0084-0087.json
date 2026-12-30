@@ -1,0 +1,114 @@
+{
+  "mode": "baseline",
+  "cluster": "7725070675565993220",
+  "port": 55471,
+  "identity": {
+    "cluster": "7725070675565993220",
+    "accounts": 0,
+    "saves": 0,
+    "migrations": 84,
+    "players": 78405
+  },
+  "upgradeStats": [
+    {
+      "relname": "catalog_clubs",
+      "estimated_rows": 3
+    },
+    {
+      "relname": "catalog_initial_player_salary",
+      "estimated_rows": -1
+    },
+    {
+      "relname": "catalog_world_player_base",
+      "estimated_rows": 5
+    }
+  ],
+  "joinPlan": [
+    {
+      "Plan": {
+        "Node Type": "Aggregate",
+        "Strategy": "Sorted",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 4.84,
+        "Total Cost": 18.43,
+        "Plan Rows": 1,
+        "Plan Width": 54,
+        "Disabled": false,
+        "Group Key": [
+          "b.original_club_id"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Nested Loop",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Join Type": "Left",
+            "Startup Cost": 4.84,
+            "Total Cost": 18.41,
+            "Plan Rows": 1,
+            "Plan Width": 30,
+            "Disabled": false,
+            "Inner Unique": true,
+            "Plans": [
+              {
+                "Node Type": "Index Only Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "catalog_world_player_base_club_idx",
+                "Relation Name": "catalog_world_player_base",
+                "Alias": "b",
+                "Startup Cost": 0.41,
+                "Total Cost": 6.18,
+                "Plan Rows": 1,
+                "Plan Width": 110,
+                "Disabled": false,
+                "Index Cond": "((source_sha256 = 'd57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987'::text) AND (projection_version = 1) AND (original_club_id IS NOT NULL))"
+              },
+              {
+                "Node Type": "Bitmap Heap Scan",
+                "Parent Relationship": "Inner",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "catalog_initial_player_salary",
+                "Alias": "s",
+                "Startup Cost": 4.43,
+                "Total Cost": 12.21,
+                "Plan Rows": 2,
+                "Plan Width": 72,
+                "Disabled": false,
+                "Recheck Cond": "((source_sha256 = 'd57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987'::text) AND (b.occurrence_id = occurrence_id))",
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Index Name": "catalog_initial_player_salary_pkey",
+                    "Startup Cost": 0,
+                    "Total Cost": 4.43,
+                    "Plan Rows": 2,
+                    "Plan Width": 0,
+                    "Disabled": false,
+                    "Index Cond": "((source_sha256 = 'd57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987'::text) AND (occurrence_id = b.occurrence_id))"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "migration0087Ms": 8020.898099999999,
+  "outcome": "57014",
+  "elapsedMs": 11215.0698,
+  "after": {
+    "migrations": 84,
+    "latest": "0084_indexed_calendar_club_agenda"
+  }
+}

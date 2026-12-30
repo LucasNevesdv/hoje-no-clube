@@ -1,0 +1,134 @@
+{
+  "head": "b786833d4a7ac9dd17b3f8c627edc5005d89776d",
+  "port": 55470,
+  "phases": [
+    {
+      "name": "fresh",
+      "wallMs": 104524.4,
+      "preparedMs": 6053,
+      "progress": [
+        {
+          "at": "2026-12-30T12:23:42.278Z",
+          "step": "crest-catalog:read-official-source",
+          "phase": "start"
+        },
+        {
+          "at": "2026-12-30T12:23:43.239Z",
+          "step": "crest-catalog:read-official-source",
+          "phase": "end",
+          "durationMs": 961
+        },
+        {
+          "at": "2026-12-30T12:23:43.636Z",
+          "step": "crest-catalog:import-official-catalog",
+          "phase": "start"
+        },
+        {
+          "at": "2026-12-30T12:24:03.499Z",
+          "step": "crest-catalog:import-official-catalog",
+          "phase": "end",
+          "durationMs": 19863
+        },
+        {
+          "at": "2026-12-30T12:24:03.499Z",
+          "step": "crest-catalog:initialize-identities",
+          "phase": "start"
+        },
+        {
+          "at": "2026-12-30T12:24:07.173Z",
+          "step": "crest-catalog:initialize-identities",
+          "phase": "end",
+          "durationMs": 3674
+        },
+        {
+          "at": "2026-12-30T12:24:07.173Z",
+          "step": "crest-catalog:load-alignment-bundle",
+          "phase": "start"
+        },
+        {
+          "at": "2026-12-30T12:24:07.232Z",
+          "step": "crest-catalog:load-alignment-bundle",
+          "phase": "end",
+          "durationMs": 59
+        },
+        {
+          "at": "2026-12-30T12:24:07.233Z",
+          "step": "crest-catalog:analyze-world-base-join-statistics",
+          "phase": "start"
+        },
+        {
+          "at": "2026-12-30T12:24:08.385Z",
+          "step": "crest-catalog:analyze-world-base-join-statistics",
+          "phase": "end",
+          "durationMs": 1152
+        },
+        {
+          "at": "2026-12-30T12:24:08.385Z",
+          "step": "crest-catalog:prepare-world-base",
+          "phase": "start"
+        },
+        {
+          "at": "2026-12-30T12:24:14.438Z",
+          "step": "crest-catalog:prepare-world-base",
+          "phase": "end",
+          "durationMs": 6053
+        }
+      ],
+      "passed": 1,
+      "http5xx": 0
+    },
+    {
+      "name": "reused",
+      "wallMs": 43872.1,
+      "preparedMs": 137,
+      "progress": [
+        {
+          "at": "2026-12-30T12:24:57.639Z",
+          "step": "crest-catalog:initialize-identities",
+          "phase": "start"
+        },
+        {
+          "at": "2026-12-30T12:24:58.468Z",
+          "step": "crest-catalog:initialize-identities",
+          "phase": "end",
+          "durationMs": 829
+        },
+        {
+          "at": "2026-12-30T12:24:58.468Z",
+          "step": "crest-catalog:load-alignment-bundle",
+          "phase": "start"
+        },
+        {
+          "at": "2026-12-30T12:24:58.504Z",
+          "step": "crest-catalog:load-alignment-bundle",
+          "phase": "end",
+          "durationMs": 35
+        },
+        {
+          "at": "2026-12-30T12:24:58.504Z",
+          "step": "crest-catalog:analyze-world-base-join-statistics",
+          "phase": "start"
+        },
+        {
+          "at": "2026-12-30T12:25:00.619Z",
+          "step": "crest-catalog:analyze-world-base-join-statistics",
+          "phase": "end",
+          "durationMs": 2116
+        },
+        {
+          "at": "2026-12-30T12:25:00.619Z",
+          "step": "crest-catalog:prepare-world-base",
+          "phase": "start"
+        },
+        {
+          "at": "2026-12-30T12:25:00.756Z",
+          "step": "crest-catalog:prepare-world-base",
+          "phase": "end",
+          "durationMs": 137
+        }
+      ],
+      "passed": 1,
+      "http5xx": 0
+    }
+  ]
+}

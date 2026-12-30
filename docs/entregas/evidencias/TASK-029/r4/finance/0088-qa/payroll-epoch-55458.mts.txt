@@ -1,0 +1,84 @@
+import assert from 'node:assert/strict';
+import { writeFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
+
+const [output] = process.argv.slice(2);
+assert(output && !output.startsWith(process.cwd()));
+const load=(file:string)=>import(pathToFileURL(resolve(file)).href);
+const {readTestDatabaseSettings}=await load('backend/src/shared/config/database-config.ts');
+const {createPostgresPool}=await load('backend/src/modules/save-context/infrastructure/postgres/database-pool.ts');
+const {verifyDatabaseIdentity}=await load('backend/src/modules/save-context/infrastructure/postgres/migration-runner.ts');
+const {officialVersion}=await load('frontend/tests/manual/crest-test-catalog.ts');
+const url=readTestDatabaseSettings().migratorUrl;
+const target=new URL(url);
+assert.deepEqual([target.host,target.pathname,target.username],['127.0.0.1:55458','/gestor_futebol_test','futebas_migrator']);
+const pool=createPostgresPool(url,2);
+await verifyDatabaseIdentity(pool,'test','futebas_migrator');
+const client=await pool.connect();
+const source=[officialVersion];
+const statsTables=['catalog_world_player_base','catalog_initial_player_salary','catalog_clubs'];
+const snapshot=async()=>(await client.query(`SELECT
+  (SELECT count(*)::int FROM accounts) AS accounts,
+  (SELECT count(*)::int FROM saves) AS saves,
+  (SELECT md5(string_agg(id::text||':'||revision::text||':'||world_date::text,',' ORDER BY id)) FROM saves) AS save_digest,
+  (SELECT count(*)::int FROM catalog_players WHERE source_sha256=$1) AS players,
+  (SELECT md5(jsonb_agg(to_jsonb(s) ORDER BY occurrence_id)::text) FROM catalog_initial_player_salary s WHERE source_sha256=$1) AS salary_digest,
+  (SELECT md5(jsonb_agg(to_jsonb(b) ORDER BY projection_version,occurrence_id)::text) FROM catalog_world_player_base b WHERE source_sha256=$1) AS roster_digest,
+  (SELECT md5(jsonb_agg(jsonb_build_array(id,financial_data) ORDER BY id)::text) FROM catalog_clubs WHERE source_sha256=$1) AS clubs_digest`,source)).rows[0];
+const payroll=async(projection:number)=>(await client.query(`SELECT
+  count(*)::int AS clubs, count(*) FILTER(WHERE p.epoch=COALESCE(e.epoch,0))::int AS current,
+  sum(p.monthly_cents)::text AS cents, sum(p.member_count)::text AS members,
+  min(p.epoch)::text AS epoch, md5(jsonb_agg(jsonb_build_array(p.club_id,p.monthly_cents,p.member_count,p.first_occurrence)
+    ORDER BY p.club_id)::text) AS digest
+  FROM catalog_monthly_payroll_projection p LEFT JOIN catalog_payroll_projection_epochs e USING(source_sha256)
+  WHERE p.source_sha256=$1 AND p.projection_version=$2`,[officialVersion,projection])).rows[0];
+const stats=async() => (await client.query(`SELECT relname, analyze_count, last_analyze FROM pg_stat_all_tables
+  WHERE schemaname='public' AND relname=ANY($1::text[]) ORDER BY relname`,[statsTables])).rows;
+const artifact:Record<string,unknown>={port:55458,catalog:officialVersion};
+try {
+  const {rows:[identity]}=await client.query(`SELECT system_identifier::text AS cluster,
+    (SELECT max(version) FROM schema_migrations) AS migration FROM pg_control_system()`);
+  assert.deepEqual(identity,{cluster:'7724723439810978440',migration:'0088_payroll_projection_planner_statistics'});
+  artifact.identity=identity;
+  const statsBefore=await stats();
+  await client.query('BEGIN');
+  await client.query('SET LOCAL lock_timeout=\'5s\'');
+  await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',source);
+  const {rows:[meta]}=await client.query(`SELECT projection_version,is_current FROM catalog_world_base_versions
+    WHERE source_sha256=$1 AND is_current`,source);
+  assert(meta?.is_current);
+  const before=await snapshot(), old=await payroll(meta.projection_version);
+  assert.deepEqual([before.players,old.clubs,old.cents,old.members],[78405,3326,'568541245000','78348']);
+  if(old.current===old.clubs) {
+    const bump=await client.query(`INSERT INTO catalog_payroll_projection_epochs AS prior (source_sha256,epoch) VALUES ($1,1)
+      ON CONFLICT (source_sha256) DO UPDATE SET epoch=prior.epoch+1`,source);
+    assert.equal(bump.rowCount,1);
+  }
+  const invalid=await payroll(meta.projection_version);
+  assert.equal(invalid.current,0);
+  const start=performance.now();
+  await client.query('SELECT refresh_catalog_monthly_payroll($1,$2::smallint)',[officialVersion,meta.projection_version]);
+  artifact.refreshMs=performance.now()-start;
+  const after=await snapshot(), rebuilt=await payroll(meta.projection_version);
+  assert.deepEqual(after,before);
+  assert.deepEqual([rebuilt.clubs,rebuilt.current,rebuilt.cents,rebuilt.members,rebuilt.digest],
+    [old.clubs,old.clubs,old.cents,old.members,old.digest]);
+  assert(BigInt(rebuilt.epoch)>BigInt(old.epoch));
+  await client.query('COMMIT');
+  artifact.before={inventory:before,payroll:old,stats:statsBefore};
+  artifact.invalid=invalid;
+  let statsAfter=await stats();
+  for(let retries=0;retries<15 && !statsAfter.every((row,i)=>BigInt(row.analyze_count)>BigInt(statsBefore[i].analyze_count));retries++) {
+    await new Promise(r=>setTimeout(r,200));
+    await client.query('SELECT pg_stat_clear_snapshot()');
+    statsAfter=await stats();
+  }
+  assert(statsAfter.every((row,i)=>BigInt(row.analyze_count)>BigInt(statsBefore[i].analyze_count)));
+  artifact.after={inventory:after,payroll:rebuilt,stats:statsAfter};
+  await writeFile(output,JSON.stringify(artifact,null,2)+'\n',{flag:'wx'});
+} finally {
+  await client.query('ROLLBACK');
+  client.release();
+  await pool.end();
+}

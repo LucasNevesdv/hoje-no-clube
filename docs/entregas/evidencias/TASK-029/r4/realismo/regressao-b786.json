@@ -1,0 +1,125 @@
+{
+  "product": "b786833d4a7ac9dd17b3f8c627edc5005d89776d",
+  "comparedWith": "f1452de6e777e53682280dba6c00bc701da1cd9a",
+  "engineVersion": 3,
+  "firstSeedIndex": 750000,
+  "matches": 3480,
+  "scenarios": [
+    {
+      "scenario": "65-80",
+      "identicalMatches": 120
+    },
+    {
+      "scenario": "70-70-away",
+      "identicalMatches": 120
+    },
+    {
+      "scenario": "70-70-home",
+      "identicalMatches": 120
+    },
+    {
+      "scenario": "70-70",
+      "identicalMatches": 120
+    },
+    {
+      "scenario": "75-70",
+      "identicalMatches": 120
+    },
+    {
+      "scenario": "80-65",
+      "identicalMatches": 120
+    },
+    {
+      "scenario": "85-35-counter",
+      "identicalMatches": 120
+    },
+    {
+      "scenario": "85-35",
+      "identicalMatches": 120
+    },
+    {
+      "scenario": "85-55",
+      "identicalMatches": 120
+    },
+    {
+      "scenario": "85-70",
+      "identicalMatches": 120
+    },
+    {
+      "scenario": "aligned-coach",
+      "identicalMatches": 120
+    },
+    {
+      "scenario": "attacking",
+      "identicalMatches": 120
+    },
+    {
+      "scenario": "bayern-mirassol-home",
+      "identicalMatches": 120
+    },
+    {
+      "scenario": "bayern-mirassol",
+      "identicalMatches": 120
+    },
+    {
+      "scenario": "creation",
+      "identicalMatches": 120
+    },
+    {
+      "scenario": "fast",
+      "identicalMatches": 120
+    },
+    {
+      "scenario": "finishing",
+      "identicalMatches": 120
+    },
+    {
+      "scenario": "formation",
+      "identicalMatches": 120
+    },
+    {
+      "scenario": "Guadalajara-Pachuca",
+      "identicalMatches": 120
+    },
+    {
+      "scenario": "Inter Miami CF-Seattle Sounders FC",
+      "identicalMatches": 120
+    },
+    {
+      "scenario": "keeper",
+      "identicalMatches": 120
+    },
+    {
+      "scenario": "knockout-first-leg",
+      "identicalMatches": 120
+    },
+    {
+      "scenario": "knockout-second-leg",
+      "identicalMatches": 120
+    },
+    {
+      "scenario": "knockout-single",
+      "identicalMatches": 120
+    },
+    {
+      "scenario": "Manchester City-Rotherham United",
+      "identicalMatches": 120
+    },
+    {
+      "scenario": "mirassol-bayern-home",
+      "identicalMatches": 120
+    },
+    {
+      "scenario": "Real Madrid-Real Madrid Castilla",
+      "identicalMatches": 120
+    },
+    {
+      "scenario": "screen",
+      "identicalMatches": 120
+    },
+    {
+      "scenario": "vertical",
+      "identicalMatches": 120
+    }
+  ]
+}

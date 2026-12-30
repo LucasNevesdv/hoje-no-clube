@@ -1,0 +1,89 @@
+{
+  "port": 55458,
+  "catalog": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "identity": {
+    "cluster": "7724723439810978440",
+    "migration": "0088_payroll_projection_planner_statistics"
+  },
+  "refreshMs": 255.93420000000003,
+  "before": {
+    "inventory": {
+      "accounts": 161,
+      "saves": 161,
+      "save_digest": "122857d381bd42a0b7fba8b3fb647cd7",
+      "players": 78405,
+      "salary_digest": "95a02e0785fad0e6f2ced366dacb774d",
+      "roster_digest": "551077c1447007fbafe7d4e26c9d1aad",
+      "clubs_digest": "e9de677272e15d142fd5665ffc9e32d0"
+    },
+    "payroll": {
+      "clubs": 3326,
+      "current": 3326,
+      "cents": "568541245000",
+      "members": "78348",
+      "epoch": "0",
+      "digest": "d702f18f6503fb317c72715fb0a86fa9"
+    },
+    "stats": [
+      {
+        "relname": "catalog_clubs",
+        "analyze_count": "0",
+        "last_analyze": null
+      },
+      {
+        "relname": "catalog_initial_player_salary",
+        "analyze_count": "0",
+        "last_analyze": null
+      },
+      {
+        "relname": "catalog_world_player_base",
+        "analyze_count": "0",
+        "last_analyze": null
+      }
+    ]
+  },
+  "invalid": {
+    "clubs": 3326,
+    "current": 0,
+    "cents": "568541245000",
+    "members": "78348",
+    "epoch": "0",
+    "digest": "d702f18f6503fb317c72715fb0a86fa9"
+  },
+  "after": {
+    "inventory": {
+      "accounts": 161,
+      "saves": 161,
+      "save_digest": "122857d381bd42a0b7fba8b3fb647cd7",
+      "players": 78405,
+      "salary_digest": "95a02e0785fad0e6f2ced366dacb774d",
+      "roster_digest": "551077c1447007fbafe7d4e26c9d1aad",
+      "clubs_digest": "e9de677272e15d142fd5665ffc9e32d0"
+    },
+    "payroll": {
+      "clubs": 3326,
+      "current": 3326,
+      "cents": "568541245000",
+      "members": "78348",
+      "epoch": "1",
+      "digest": "d702f18f6503fb317c72715fb0a86fa9"
+    },
+    "stats": [
+      {
+        "relname": "catalog_clubs",
+        "analyze_count": "1",
+        "last_analyze": "2026-12-30T12:41:25.590Z"
+      },
+      {
+        "relname": "catalog_initial_player_salary",
+        "analyze_count": "1",
+        "last_analyze": "2026-12-30T12:41:25.571Z"
+      },
+      {
+        "relname": "catalog_world_player_base",
+        "analyze_count": "1",
+        "last_analyze": "2026-12-30T12:41:25.537Z"
+      }
+    ]
+  }
+}

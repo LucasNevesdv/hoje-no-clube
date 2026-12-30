@@ -1,0 +1,30 @@
+{
+  "mode": "verify",
+  "port": "55471",
+  "cluster": "7725070675565993220",
+  "officialVersion": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "experiments": [],
+  "identity": {
+    "cluster": "7725070675565993220",
+    "db": "gestor_futebol_test",
+    "accounts": 0,
+    "saves": 0,
+    "migrations": 88
+  },
+  "oracle": {
+    "base": {
+      "projection_version": 1,
+      "player_count": 78405,
+      "club_count": 3326,
+      "match_count": 8232
+    },
+    "check": {
+      "mismatches": 0,
+      "clubs": 3326,
+      "nulls": 0,
+      "total_cents": "568541245000",
+      "members": "78348",
+      "digest": "2a48b1946df9879cbcd3e0074603f6d7"
+    }
+  }
+}

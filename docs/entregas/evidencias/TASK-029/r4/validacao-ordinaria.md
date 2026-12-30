@@ -1,5 +1,15 @@
 # Validação ordinária no PC T
 
+## Correção do primeiro preparo em b786833
+
+No checkout de `b786833d4a7ac9dd17b3f8c627edc5005d89776d`, lint, TypeScript, arquitetura e build concluíram com código zero. A comparação de regressão do motor V3 nesse SHA reproduziu os mesmos 3.480 placares da candidata anterior, na mesma ordem, com 120 partidas em cada um de 29 cenários. [Regressão no motor](realismo/regressao-b786.json)
+
+O Vitest passou em 93 arquivos e 695 testes por base. Na base nova da porta 55468, a suíte levou 294,84 s. Na reutilizada da porta 55456, levou 281,39 s. A base nova tinha zero contas, saves, versões de catálogo e bases de mundo no inventário inicial. As duas receberam incrementalmente a migration 0088. O teste de PostgreSQL confirmou que o bloqueio de manutenção permite a leitura de uma folha vigente e que uma folha invalidada volta a reconciliar quando o bloqueio é liberado.
+
+No GitHub Actions do SHA de produto, o primeiro preparo dos 78.405 atletas terminou em 4.903 ms. A CI passou pela suíte, pelos 53 testes do Chromium, pela limpeza do banco descartável e pelo build. O monitor registrou um HTTP 503 previsto e zero 5xx inesperados. [CI do produto b786833](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52748913392)
+
+O Chromium local passou em 53 testes na base nova da porta 55469 em 8,9 min e em outros 53 na reutilizada da porta 55455 em 8,4 min. Dois testes condicionais da TASK-024 ficaram pulados por execução. Cada suíte observou o HTTP 503 do teste de recuperação e zero HTTP 5xx inesperado. O navegador percorreu o cenário de escudos que havia expirado no GitHub.
+
 ## Candidata f1452de6
 
 O checkout de cada suíte apontou para `f1452de6e777e53682280dba6c00bc701da1cd9a`. As portas 55465 e 55466 começaram com zero contas, saves, versões de catálogo e bases preparadas. As portas de reutilização foram 55456 para o Vitest e 55455 para o Chromium. O runner verificou o papel, o dono, o marcador e a identidade do cluster antes das migrations incrementais até 0087. Cada suíte usou seu próprio banco. Os cronômetros publicados de desempenho usaram outra janela.
@@ -18,6 +28,10 @@ Em cada execução Chromium, o monitor distinguiu um HTTP 503 previsto no teste 
 Na primeira execução do Vitest com a base reutilizada, 694 de 695 testes passaram. A transição entre as 24 formações excedeu o timeout de 5.000 ms na janela com quatro suítes concorrentes. A repetição focal passou nos oito casos do arquivo, com 3.130 ms para as transições. Às 09h09 de 30/12, a repetição integral em janela exclusiva passou nos 695 testes com o mesmo timeout e código de saída zero. A única exclusão do Vitest nas duas bases foi a integração HTTP/worker especializada da TASK-024.
 
 O GitHub Actions executou a suíte, o Chromium e o build em `85d17f2`, que acrescentou evidências a `f1452de6`. [Execução completa](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52745340890)
+
+Na CI do próprio `f1452de6`, o Vitest passou nos 695 casos. No E2E de escudos, a importação oficial terminou em 12.604 ms e o preparo da base começou às 11h53min48s UTC. O teste atingiu 20 minutos. Ao encerrar o PostgreSQL, às 12h15min01s UTC, o servidor ainda executava `SELECT refresh_catalog_monthly_payroll($1,$2::smallint)`. O navegador encerrou com 49 casos aprovados, um timeout, três dependentes sem execução e dois condicionais pulados. Em `85d17f2`, o mesmo código preparou a base nova de 78.405 atletas em 4.032 ms. Os logs da primeira execução identificam a operação em andamento e não apresentam seu plano de execução. [Timeout no primeiro preparo](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52743601737) · [Primeiro preparo concluído](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52745340890)
+
+A CI de `2f44584` já tinha atingido os mesmos 20 minutos no teste de escudos. Nessa execução, o log do PostgreSQL também identificou a função de folha no encerramento. O ponto comum nas duas falhas foi o primeiro preparo do catálogo oficial, antes da criação da carreira desse teste. [Segunda ocorrência no GitHub](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52742372682)
 
 ## Validação anterior
 

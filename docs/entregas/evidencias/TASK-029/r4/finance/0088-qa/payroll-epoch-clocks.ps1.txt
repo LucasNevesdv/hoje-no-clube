@@ -1,0 +1,58 @@
+$ErrorActionPreference='Stop'
+$q='C:/w/t029r3-runs'
+$diagnostics='C:/w/t029r4-runs'
+$sink='C:/w/t029r3-qa55450'
+$tree='C:/w/r4pgb'
+$sha='b786833d4a7ac9dd17b3f8c627edc5005d89776d'
+$marker="$diagnostics/reserva-latencia"
+$label='r4-b786-julho-epoch'
+$manifest="$q/clock-$label.private.json"
+Set-Location -LiteralPath $tree
+if ((git rev-parse HEAD).Trim() -ne $sha -or (Test-Path '.env')) { throw 'Checkout incorreto para o relógio' }
+if(Test-Path -LiteralPath $manifest) { throw 'Coorte de época já existe' }
+[IO.File]::Open($marker,[IO.FileMode]::CreateNew).Dispose()
+try {
+ Start-Sleep -Seconds 3
+ . "$q/ctx.ps1" 55458
+ Confirm-Targets
+ $ErrorActionPreference='Continue'
+ node --import tsx "$diagnostics/payroll-epoch-55458.mts" "$diagnostics/b786-epoch-rebuild-55458.json" *> "$diagnostics/b786-epoch-rebuild-55458.log"
+ $epochExit=$LASTEXITCODE
+ $ErrorActionPreference='Stop'
+ if($epochExit) { throw 'A reconstrução na 0088 falhou em 55458' }
+ Write-Output 'Época atualizada com estatísticas verificadas e dados fonte equivalentes'
+ node --import tsx backend/tests/qa/match-simulation-r3-clock-fixture.ts 55458 7724723439810978440 $manifest 5 2027-07-29 crossed *> "$q/clock-$label-seed.log"
+ if($LASTEXITCODE) { throw 'Fixture com época validada falhou' }
+ $old=ConvertFrom-Json ([IO.File]::ReadAllText("$q/clock-r4-f145-julho.private.json"))
+ $body=ConvertFrom-Json ([IO.File]::ReadAllText($manifest))
+ $body | Add-Member -NotePropertyName scenarios -NotePropertyValue @($old.scenarios)
+ foreach($item in $body.cases) { $item | Add-Member -NotePropertyName projectionSeedIndex -NotePropertyValue $item.trial }
+ [IO.File]::WriteAllText($manifest,(($body | ConvertTo-Json -Depth 8 -Compress)+"`n"),[Text.UTF8Encoding]::new($false))
+ $oracle='backend/tests/qa/match-simulation-r4-finance-oracle.mjs'
+ node $oracle capture 55458 $manifest 2027-07-29 "$q/$label-before.json"
+ if($LASTEXITCODE) { throw 'Captura inicial falhou' }
+ node $oracle compare "$q/r4-f145-julho-before.json" "$q/$label-before.json"
+ if($LASTEXITCODE) { throw 'Estado inicial não é equivalente a f145' }
+ $env:FUTEBAS_QA_SINK_RUNTIME_PASSWORD=[IO.File]::ReadAllText("$sink/runtime-auth.local").Trim()
+ $env:FUTEBAS_QA_SINK_MIGRATOR_PASSWORD=[IO.File]::ReadAllText("$sink/migrator-auth.local").Trim()
+ $app=[Uri]::EscapeDataString($env:FUTEBAS_QA_SINK_RUNTIME_PASSWORD)
+ $mig=[Uri]::EscapeDataString($env:FUTEBAS_QA_SINK_MIGRATOR_PASSWORD)
+ $env:FUTEBAS_QA_SINK_RUNTIME_URL="postgresql://futebas_app:${app}@127.0.0.1:55450/gestor_futebol_test"
+ $env:FUTEBAS_QA_SINK_MIGRATOR_URL="postgresql://futebas_migrator:${mig}@127.0.0.1:55450/gestor_futebol_test"
+ $env:FUTEBAS_QA_MATCH_TOAST='lz4'
+ $env:FUTEBAS_QA_MATCH_WRITERS='2'
+ $env:FUTEBAS_QA_SOURCE_DATABASE_URL=$env:TEST_DATABASE_URL
+ $env:FUTEBAS_TASK029_PROBE_MANIFEST="$q/qa-l2-readonly.json"
+ & "$tree/backend/tests/qa/run-r4-finance-clock.ps1" -Tree $tree -ExpectedSha $sha -Port 55458 -Manifest $manifest -OutputDirectory $q -Label $label -CompiledProjection -FinancialOverlap
+ node backend/tests/qa/match-simulation-r4-finance-clock-summary.mjs $q $label $sha 55458 "$diagnostics/$label.json"
+ if($LASTEXITCODE) { throw 'Sanitização de relógio falhou' }
+ foreach($mode in 'capture','receipt-capture','opening-capture') {
+   $file="$q/$label-$mode-after.json"
+   node $oracle $mode 55458 $manifest 2027-08-01 $file
+   if($LASTEXITCODE) { throw "Captura incompleta $mode" }
+   node $oracle compare "$q/r4-f145-julho-$mode-after.json" $file
+   if($LASTEXITCODE) { throw "Oráculo estrito divergiu $mode" }
+ }
+} finally {
+ Remove-Item -LiteralPath $marker
+}
