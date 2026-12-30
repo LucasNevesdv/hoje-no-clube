@@ -15,6 +15,21 @@ const csvRow = (values: readonly (string | number | null)[]): string =>
   values.map(value => value === null ? '' : `"${String(value).replaceAll('"', '""')}"`)
     .join(',') + '\n';
 
+// JSON in a receipt rarely needs CSV quoting when the quote and delimiter
+// are ASCII control characters. JSON.stringify already escapes them.
+const receiptCsvDelimiter = '\x1f';
+const receiptCsvQuote = '\x1e';
+const receiptCsvRow = (values: readonly (string | number | null)[]): string =>
+  values.map(value => {
+    if (value === null) return '';
+    const text = String(value);
+    // Reject unpaired surrogates before the driver replaces them in UTF-8.
+    if (/[\uD800-\uDFFF]/u.test(text)) throw new Error('FINANCE_DAILY_RECEIPT_INVALID_UNICODE');
+    if (text && !text.includes(receiptCsvDelimiter) && !text.includes(receiptCsvQuote) &&
+        !text.includes('\r') && !text.includes('\n')) return text;
+    return receiptCsvQuote + text.replaceAll(receiptCsvQuote, receiptCsvQuote.repeat(2)) + receiptCsvQuote;
+  }).join(receiptCsvDelimiter) + '\n';
+
 /** Persists one planned civil date in the caller's transaction, in FK order. */
 export class PostgresDailyFinanceWriter {
   private queryMs = 0;
@@ -102,15 +117,16 @@ export class PostgresDailyFinanceWriter {
     mark('openingsMs');
     recordRows('receipts', plan.receipts.length, 5000);
     for (const batch of chunks(plan.receipts)) {
-      const result = await this.measuredQuery(
-        `INSERT INTO command_receipts(command_id,account_id,save_id,idempotency_key,command_type,
-           schema_version,expected_revision,payload_hash,result)
-         SELECT r."commandId"::uuid,$1,$2,r.key,r."commandType",1,
-           r."expectedRevision"::bigint,r."payloadHash",r.result
-         FROM jsonb_to_recordset($3::jsonb) AS r("commandId" text,key text,"commandType" text,
-           "expectedRevision" text,"payloadHash" text,result jsonb)`,
-        [context.accountId, context.saveId, serialize(batch)]);
-      if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_RECEIPT_WRITE_CONFLICT');
+      const started = performance.now();
+      const lines = batch.map(row => receiptCsvRow([row.commandId,context.accountId,context.saveId,row.key,row.commandType,
+        1,row.expectedRevision,row.payloadHash,row.result === null ? null : JSON.stringify(row.result)])).join('');
+      serializedSinceMark += performance.now() - started;
+      if (diagnosticCounts) diagnosticCounts['diagnostics.receipts.csvUtf8Bytes'] =
+        (diagnosticCounts['diagnostics.receipts.csvUtf8Bytes'] ?? 0) + Buffer.byteLength(lines, 'utf8');
+      const count = await this.measuredCopy(
+        "COPY command_receipts(command_id,account_id,save_id,idempotency_key,command_type,schema_version,expected_revision,payload_hash,result) FROM STDIN WITH (FORMAT csv, DELIMITER E'\\x1f', QUOTE E'\\x1e')",
+        lines);
+      if (count !== batch.length) throw new Error('FINANCE_DAILY_RECEIPT_WRITE_CONFLICT');
     }
     mark('receiptsMs');
     // These newly inserted receipt keys may be absent from planner statistics.
@@ -154,7 +170,7 @@ export class PostgresDailyFinanceWriter {
            r."playerSalaryCents"::bigint,r."staffSalaryCents"::bigint,
            r."playerPaidOverrideCents"::bigint,r."staffPaidOverrideCents"::bigint,
            r."tvCount",r."sponsorCount",r."playerSalaryCount",r."staffSalaryCount"
-         FROM jsonb_to_recordset($4::jsonb) AS r("clubId" text,competence text,
+         FROM json_to_recordset($4::json) AS r("clubId" text,competence text,
            "dueDate" text,"postedGameDate" text,"eventId" text,"tvCents" text,"sponsorCents" text,
            "playerSalaryCents" text,"staffSalaryCents" text,
            "playerPaidOverrideCents" text,"staffPaidOverrideCents" text,

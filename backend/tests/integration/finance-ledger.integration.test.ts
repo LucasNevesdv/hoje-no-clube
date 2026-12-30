@@ -13,6 +13,8 @@ import { createFinanceApplication } from "../../src/modules/finance/application/
 import { FinanceInputError, FinanceInsufficientFundsError, FinanceOriginConflictError } from "../../src/modules/finance/domain/ledger.js";
 import { FinanceObligationHasSettlementError } from "../../src/modules/finance/domain/obligations.js";
 import { PostgresFinanceStore } from "../../src/modules/finance/infrastructure/postgres/postgres-finance-store.js";
+import type { DailyFinancePlan } from "../../src/modules/finance/application/daily-finance-plan.js";
+import { PostgresDailyFinanceWriter } from "../../src/modules/finance/infrastructure/postgres/postgres-daily-finance-writer.js";
 import { createSaveLifecycleApplication } from "../../src/modules/save-context/application/use-cases/manage-saves.js";
 import { SaveRevisionConflictError } from "../../src/modules/save-context/application/errors.js";
 import { PostgresSaveRecovery } from "../../src/modules/save-context/infrastructure/postgres/postgres-save-recovery.js";
@@ -409,6 +411,48 @@ beforeAll(async () => {
 
   for (const slot of [1, 2, 3, 4, 5]) await newCareer(slot);
 }, 90_000);
+
+it("TASK-029 transports daily receipts losslessly and retains transactional rejection", async () => {
+  const context = await newIsolatedTask024Career("QA transporte de recibos");
+  const client = await runtimePool.connect();
+  try {
+    await client.query("BEGIN");
+    const career = (await new PostgresFinanceStore(client).getCareer(context))!;
+    const writer = new PostgresDailyFinanceWriter(new PostgresTransaction(client));
+    const key = "key-" + randomUUID() + '\u001e\u001f\r\n"\t\\\u{1f44d}\u00e7';
+    const commandType = 'finance.qa-"\u001f\u001e\r\n';
+    const payloadHash = nodePayloadHasher.hash([key, commandType]);
+    const result = { text: key, quoted: commandType, sequence: [null, false, ""] };
+    const receipt = { commandId: randomUUID(), key, commandType,
+      expectedRevision: career.revision.toString(), payloadHash, result };
+    const plan: DailyFinancePlan = { calculationStages: {}, receipts: [receipt], events: [], obligations: [],
+      aiPayrollGroups: [], aiRevenueGroups: [], preparedAiPayrollCompetence: null, settlements: [], overdue: [],
+      alerts: [], progress: [], finalRevision: career.revision.toString(), finalBalances: new Map() };
+    await writer.write(context, career, plan, new Map());
+    const facts = (await client.query("SELECT idempotency_key,command_type,schema_version,expected_revision::text,payload_hash,result " +
+      "FROM command_receipts WHERE account_id=$1 AND save_id=$2 AND command_id=$3",
+    [context.accountId,context.saveId,receipt.commandId])).rows[0];
+    expect(facts).toEqual({ idempotency_key: key, command_type: commandType, schema_version: 1,
+      expected_revision: receipt.expectedRevision, payload_hash: payloadHash, result });
+
+    const failures = [
+      { change: { key }, error: { code: "23505" } },
+      { change: { key: key + "-null", result: null }, error: { code: "23502" } },
+      { change: { key: key + "-surrogate-\uD800" }, error: { message: "FINANCE_DAILY_RECEIPT_INVALID_UNICODE" } }
+    ];
+    for (const { change, error } of failures) {
+      await client.query("SAVEPOINT receipt_boundary");
+      const commandId = randomUUID();
+      await expect(writer.write(context, career,
+        { ...plan, receipts: [{ ...receipt, ...change, commandId }] }, new Map())).rejects.toMatchObject(error);
+      await client.query("ROLLBACK TO SAVEPOINT receipt_boundary");
+      expect((await client.query("SELECT 1 FROM command_receipts WHERE command_id=$1", [commandId])).rowCount).toBe(0);
+      await client.query("RELEASE SAVEPOINT receipt_boundary");
+    }
+  } finally {
+    try { await client.query("ROLLBACK"); } finally { client.release(); }
+  }
+});
 
 it("TASK-024 0054: settlement novo e antigo mantêm conciliação; transação avulsa inválida é rejeitada", async () => {
   const { accountId: isolatedAccountId, saveId } = await newIsolatedTask024Career("Validação 0054");
