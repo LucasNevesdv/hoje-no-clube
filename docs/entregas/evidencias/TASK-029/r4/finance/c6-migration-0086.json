@@ -1,0 +1,12 @@
+{
+    "testedSha":  "ee1106cc71de28664aec8f69df63a5f17647b42b",
+    "registry":  "7724723439810978440|55458|68|68|0086_batch_ai_posting_event_and_control|8214702ffc8c6e8a6a2793ffe2219bfd4469461b5985023d7495d93a32797765",
+    "catalog":  "3326|78405|8232",
+    "cohortBeforeAfterExact":  [
+                                   "facts",
+                                   "receipts",
+                                   "openings"
+                               ],
+    "trials":  3,
+    "launchDiagnostic":  "PowerShell interrompeu a coleta ao receber aviso .env ausente em stderr. Registro confirmou 0086 já aplicada. CLI por Node confirmou todos os checksums."
+}

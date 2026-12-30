@@ -16,6 +16,8 @@ A referência foi registrada antes do patch. Cinco carreiras por braço, 3.326 c
 
 ## Pareceres intermediários do GPT-6.3 Astra
 
+No checkout independente e limpo de `2670bd6e49d4b20f0c0543700abc36df596da946`, Astra comparou 3.480 escolhas nas fronteiras do sorteio, três faixas de campo, conjuntos com seis a dez jogadores de linha e exclusão de cada possível passador. Todas mantiveram a escolha e consumiram um sorteio. Subtrair o peso do passador do total mudaria a soma em 39 exclusões, razão para manter a ordem original de adição. O replay completo de 768 partidas contra `ee1106c` coincidiu em 237.686 eventos, inclusive 19 prorrogações e oito disputas de pênaltis. O digest SHA-256 foi `a2c9e717b1c823bf384b0e14010ab09d0fa1912c34c583f260daea71b5e1816c`. [Experimento e tempos isolados](realismo/escolha-por-faixa.json)
+
 O revisor utilizou checkout próprio e registrou, antes das execuções, o compromisso da raiz independente de sementes `0ed2a32abb74ec81c57f43e696fefe921589e3a03b92bef814bcead7e3d2d533`.
 
 - No SHA `49c5f53`, executou 7.500 jogos em seis braços de 1.250. No 68 × 68 neutro obteve 483 vitórias de A, 327 empates e 440 vitórias de B. No 83 × 39 em campo neutro foram 1.125, 95 e 30. Baixar apenas a finalização do favorito de 83 a 30 alterou a contagem para 805, 315 e 130. Recalculou repetições adjacentes, margens de seis gols ou mais e concentração dos autores a partir dos fatos. O maior 10 × 0 inspecionado teve 16 contra 5 chutes, com goleiros presentes.

@@ -1,5 +1,7 @@
 # Controle QA da auditoria 757b3dc
 
+**TASK-029 R4, PC T, 30/12/2026.** A C6 excedeu o teto combinado de julho por 22,1 ms no executor compilado. Na série TSX com 1.663 jogos, três de cinco cliques excederam 1.500 ms. O fechamento com 500 jogos sintéticos passou nos cinco. [Amostras e decomposição](../../entregas/evidencias/TASK-029/r4/finance/medicoes-c6.md)
+
 **Revisão de referência:** 757b3dc4c6a4b82dca0ff29dfafd848982496a93 · 13/12/2026
 **Evidência recebida:** [auditoria independente](../../decisoes/auditoria-independente-757b3dc.md), [pacote QA](../../entregas/evidencias/QA-757b3dc/FUTEBAS_QA_PC2_757b3dc.zip) e [protocolo permanente](../../decisoes/2026-12-13-protocolo-qa-por-task-e-60-temporadas.md).
 **Registro:** os 43 achados originais permanecem rastreados. O status da evidência externa descreve a VM auditada; os 21 achados do primeiro lote foram corrigidos e validados no PC 2. Na revisão corretiva do PC 1, QA-05 foi rechecado e QA-44/QA-45 foram reproduzidos, corrigidos e validados. Os 22 achados originais ainda pendentes continuam nos lotes próprios. Nenhum achado é considerado resolvido só por estar registrado.

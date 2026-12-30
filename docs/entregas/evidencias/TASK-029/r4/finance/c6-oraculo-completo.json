@@ -1,0 +1,192 @@
+{
+    "sha":  "ee1106cc71de28664aec8f69df63a5f17647b42b",
+    "reference":  "3a6044e26d4b622648159bb9659f04cda7724375",
+    "originDatabase":  "QA 55457/55458 somente leitura",
+    "rows":  [
+                 {
+                     "label":  "julho-controle",
+                     "date":  "2027-08-01",
+                     "facts":  {
+                                   "date":  "2027-08-01",
+                                   "trials":  5,
+                                   "clubs":  16630,
+                                   "identical":  true,
+                                   "digest":  "fa291ab0aef704f19191b3ad94e17772826ab558b32b6ae0361a48d1460285e3"
+                               },
+                     "receipts":  {
+                                      "date":  "2027-08-01",
+                                      "trials":  5,
+                                      "receipts":  [
+                                                       637,
+                                                       637,
+                                                       637,
+                                                       637,
+                                                       637
+                                                   ],
+                                      "identical":  true,
+                                      "digest":  "8f17ed23ba3340f947b8f3d68ed4fb9d2450604966e2fb82d020d7e7e389b316"
+                                  },
+                     "openings":  {
+                                      "date":  "2027-08-01",
+                                      "trials":  5,
+                                      "openings":  [
+                                                       3326,
+                                                       3326,
+                                                       3326,
+                                                       3326,
+                                                       3326
+                                                   ],
+                                      "identical":  true,
+                                      "digest":  "91fe0408ba93f97539f0f4dbca3b30679d93a491f7b881e64349b8ae768dd33b"
+                                  }
+                 },
+                 {
+                     "label":  "julho-carga",
+                     "date":  "2027-08-01",
+                     "facts":  {
+                                   "date":  "2027-08-01",
+                                   "trials":  5,
+                                   "clubs":  16630,
+                                   "identical":  true,
+                                   "digest":  "fa291ab0aef704f19191b3ad94e17772826ab558b32b6ae0361a48d1460285e3"
+                               },
+                     "receipts":  {
+                                      "date":  "2027-08-01",
+                                      "trials":  5,
+                                      "receipts":  [
+                                                       637,
+                                                       637,
+                                                       637,
+                                                       637,
+                                                       637
+                                                   ],
+                                      "identical":  true,
+                                      "digest":  "8f17ed23ba3340f947b8f3d68ed4fb9d2450604966e2fb82d020d7e7e389b316"
+                                  },
+                     "openings":  {
+                                      "date":  "2027-08-01",
+                                      "trials":  5,
+                                      "openings":  [
+                                                       3326,
+                                                       3326,
+                                                       3326,
+                                                       3326,
+                                                       3326
+                                                   ],
+                                      "identical":  true,
+                                      "digest":  "91fe0408ba93f97539f0f4dbca3b30679d93a491f7b881e64349b8ae768dd33b"
+                                  }
+                 },
+                 {
+                     "label":  "julho-compilado",
+                     "date":  "2027-08-01",
+                     "facts":  {
+                                   "date":  "2027-08-01",
+                                   "trials":  5,
+                                   "clubs":  16630,
+                                   "identical":  true,
+                                   "digest":  "fa291ab0aef704f19191b3ad94e17772826ab558b32b6ae0361a48d1460285e3"
+                               },
+                     "receipts":  {
+                                      "date":  "2027-08-01",
+                                      "trials":  5,
+                                      "receipts":  [
+                                                       637,
+                                                       637,
+                                                       637,
+                                                       637,
+                                                       637
+                                                   ],
+                                      "identical":  true,
+                                      "digest":  "8f17ed23ba3340f947b8f3d68ed4fb9d2450604966e2fb82d020d7e7e389b316"
+                                  },
+                     "openings":  {
+                                      "date":  "2027-08-01",
+                                      "trials":  5,
+                                      "openings":  [
+                                                       3326,
+                                                       3326,
+                                                       3326,
+                                                       3326,
+                                                       3326
+                                                   ],
+                                      "identical":  true,
+                                      "digest":  "91fe0408ba93f97539f0f4dbca3b30679d93a491f7b881e64349b8ae768dd33b"
+                                  }
+                 },
+                 {
+                     "label":  "anual",
+                     "date":  "2027-02-01",
+                     "facts":  {
+                                   "date":  "2027-02-01",
+                                   "trials":  5,
+                                   "clubs":  16630,
+                                   "identical":  true,
+                                   "digest":  "784e2af8284d10f4076348f34bf1a8241902888cae5efdff5998f7c38d23222c"
+                               },
+                     "receipts":  {
+                                      "date":  "2027-02-01",
+                                      "trials":  5,
+                                      "receipts":  [
+                                                       637,
+                                                       637,
+                                                       637,
+                                                       637,
+                                                       637
+                                                   ],
+                                      "identical":  true,
+                                      "digest":  "16b4829a61fb47c2ec39332f7df468080d886c04e2015fb67a5331d16dd4de25"
+                                  },
+                     "openings":  {
+                                      "date":  "2027-02-01",
+                                      "trials":  5,
+                                      "openings":  [
+                                                       3326,
+                                                       3326,
+                                                       3326,
+                                                       3326,
+                                                       3326
+                                                   ],
+                                      "identical":  true,
+                                      "digest":  "ed5093e0829b67b552a13044d23d1c69c5e7da488903cd2d90f3a5e0d24e7bf2"
+                                  }
+                 },
+                 {
+                     "label":  "populoso",
+                     "date":  "2027-08-01",
+                     "facts":  {
+                                   "date":  "2027-08-01",
+                                   "trials":  5,
+                                   "clubs":  16630,
+                                   "identical":  true,
+                                   "digest":  "fa291ab0aef704f19191b3ad94e17772826ab558b32b6ae0361a48d1460285e3"
+                               },
+                     "receipts":  {
+                                      "date":  "2027-08-01",
+                                      "trials":  5,
+                                      "receipts":  [
+                                                       637,
+                                                       637,
+                                                       637,
+                                                       637,
+                                                       637
+                                                   ],
+                                      "identical":  true,
+                                      "digest":  "8f17ed23ba3340f947b8f3d68ed4fb9d2450604966e2fb82d020d7e7e389b316"
+                                  },
+                     "openings":  {
+                                      "date":  "2027-08-01",
+                                      "trials":  5,
+                                      "openings":  [
+                                                       3326,
+                                                       3326,
+                                                       3326,
+                                                       3326,
+                                                       3326
+                                                   ],
+                                      "identical":  true,
+                                      "digest":  "91fe0408ba93f97539f0f4dbca3b30679d93a491f7b881e64349b8ae768dd33b"
+                                  }
+                 }
+             ]
+}

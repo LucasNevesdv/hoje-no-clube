@@ -1,5 +1,7 @@
 # Estado do projeto
 
+**TASK-029 R4 em andamento no PC T, 30/12/2026.** Foram registrados 50 cliques no Chromium da C6. O fechamento de julho com dez jogos chegou a 1.522,1 ms no executor compilado. Na série de estresse, o máximo com 1.663 jogos foi 1.665,3 ms. [Medições, configuração e limites](../../entregas/evidencias/TASK-029/r4/finance/medicoes-c6.md)
+
 **TASK-024 pronta para revisão, 27/12/2026.** Os dois runners mediram 984 avanços, com zero violações nos 952 dias comuns e 32 fechamentos. O pior dia comum foi 736,4 ms e o pior fechamento foi 3.647,0 ms. O Sol aprovou tecnicamente o SHA de produto `8ad75bdf24780aa437b71824ab0571a5cbb161a8` para a passagem à TASK-025. O aceite pessoal de Lucas permanece aberto. [Relatório e capturas](../../entregas/TASK-024.md) · [Parecer independente](../../entregas/evidencias/TASK-024/revisao-sol/rodada-3/parecer.md)
 
 **TASK-026 — PC T, 28/12/2026.** Lucas aprovou pessoalmente o código R4 `4500e726691374be3a983007cd0a01c9b64acad3` e o fechamento `35d7d78`. GPT-6.2 Sol sem bloqueio, Actions #110 e #111 verdes e 122 testes esportivos passaram na retomada. Os três opcionais da TASK-024 ficaram pulados conforme a dispensa por escopo. [Aceite pessoal](../../decisoes/2026-12-28-aceite-task-026.md) · [Relatório](../../entregas/TASK-026.md)
