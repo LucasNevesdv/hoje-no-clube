@@ -1357,10 +1357,13 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
       await route.fulfill({response}); refreshedRoster = true;
     });
     await page.getByText("Voltar ao elenco",{exact:false}).click();
-    await page.getByLabel("Buscar jogador").fill("Morgan");
+    // Keep the URL unchanged while the pending response tries to restore the row focus.
+    await search.focus();
     finishRoster(); await expect.poll(() => refreshedRoster).toBe(true);
     await expect(page.locator(".squad-row")).toHaveCount(1);
-    await expect(page.getByLabel("Buscar jogador")).toBeFocused();
+    await expect(search).toBeFocused();
+    await page.keyboard.type("Morgan");
+    await expect(search).toHaveValue("Morgan");
     await page.unroute("**/world/roster?*");
     await page.locator(".squad-row").click(); await expect(page.locator(".player-hero h1")).toHaveText("Morgan Keeper");
     await page.getByText("Voltar ao elenco",{exact:false}).click(); await page.getByLabel("Buscar jogador").fill("inexistente");

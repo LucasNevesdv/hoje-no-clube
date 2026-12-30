@@ -72,6 +72,7 @@ export function SquadScreen({ save, occurrenceId, search }: { save: SaveView; oc
   const [error, setError] = useState(false); const [profileError, setProfileError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const lastPlayer = useRef<string | null>(null);
+  const filtersRef = useRef<HTMLDivElement>(null);
   const rosterLoading = useRef(true);
   const base = `/career/${save.id}/squad`;
   const query = new URLSearchParams(search); const name = query.get("name") ?? ""; const position = query.get("position") ?? "";
@@ -94,6 +95,8 @@ export function SquadScreen({ save, occurrenceId, search }: { save: SaveView; oc
   }, [save.id, occurrenceId, attempt]);
   useEffect(() => {
     if (occurrenceId || !players || rosterLoading.current) return;
+    // A player can resume typing before the returning roster request completes.
+    if (filtersRef.current?.contains(document.activeElement)) return;
     const state = window.history.state;
     const fromCurrentList = state?.squadPath === window.location.pathname + window.location.search;
     const returningTo = lastPlayer.current ?? (fromCurrentList ? state?.squadReturnPlayer : null);
@@ -138,7 +141,7 @@ export function SquadScreen({ save, occurrenceId, search }: { save: SaveView; oc
     {!occurrenceId ? <>
       <nav className="squad-tabs" aria-label="Elenco e táticas"><span aria-current="page">Elenco</span><a href={`${base}/lineup${search}`} onClick={navigateCareer}>Escalação</a></nav>
       <header className="squad-heading"><div className="club-identity"><ClubCrest catalogVersion={save.catalogVersion} clubId={save.club.id} name={save.club.name} size={56} /><div><p className="career-eyebrow">{save.club.name}</p><h1>Elenco profissional</h1></div></div><strong>{players ? `${players.length} profissionais` : "Consultando elenco"}</strong></header>
-      <div className="squad-filters" onFocusCapture={() => { lastPlayer.current = null; }}><label>Buscar jogador<input value={name} onChange={e => update("name",e.target.value)} type="search" /></label><label>Posição<select aria-label="Posição" value={position} onChange={e => update("position",e.target.value)}><option value="">Todas as posições</option>{Object.entries(positions).map(([code,label]) => <option key={code} value={code}>{label}</option>)}</select></label><label>Ordenar por<select aria-label="Ordenar por" value={sort} onChange={e => update("sort",e.target.value)}><option value="name">Nome</option><option value="age">Idade</option><option value="overall">Overall</option></select></label></div>
+      <div ref={filtersRef} className="squad-filters" onFocusCapture={() => { lastPlayer.current = null; }}><label>Buscar jogador<input value={name} onChange={e => update("name",e.target.value)} type="search" /></label><label>Posição<select aria-label="Posição" value={position} onChange={e => update("position",e.target.value)}><option value="">Todas as posições</option>{Object.entries(positions).map(([code,label]) => <option key={code} value={code}>{label}</option>)}</select></label><label>Ordenar por<select aria-label="Ordenar por" value={sort} onChange={e => update("sort",e.target.value)}><option value="name">Nome</option><option value="age">Idade</option><option value="overall">Overall</option></select></label></div>
       {error ? <div role="alert" className="panel-state"><p>Não foi possível consultar o elenco.</p>{retry}</div> : !players ? <p role="status" className="panel-state">Carregando elenco…</p> : <>
         <p className="squad-count" role="status">{filtered.length} de {players.length} atletas</p>
         {!players.length ? <p className="panel-state">Este clube ainda não tem profissionais registrados.</p> : !filtered.length ? <div className="panel-state"><p>Nenhum jogador corresponde aos filtros.</p><a href={base} onClick={navigateCareer}>Limpar filtros</a></div> : <div className="squad-table" role="list" aria-label="Jogadores do clube">{filtered.map(p => <div role="listitem" key={p.occurrenceId}><a id={`player-${p.occurrenceId}`} className="squad-row" href={`${base}/players/${encodeURIComponent(p.occurrenceId)}${search}`} onClick={event => openProfile(event, p.occurrenceId)}>
