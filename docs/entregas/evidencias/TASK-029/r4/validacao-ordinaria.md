@@ -1,5 +1,15 @@
 # Validação ordinária no PC T
 
+## Gravador 3ed9200
+
+O checkout de `3ed9200adbc0c3209fab4365c010afdfee93d9f6` passou no lint, na tipagem, na arquitetura e no build. O motor reproduziu os 3.480 placares de `f1452de6`, confrontados um a um nos mesmos índices de semente de 29 cenários. O GitHub Actions passou no Vitest, no Chromium e no build desse SHA. [CI do produto](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52753495995)
+
+No PC T, a suíte da base reutilizada passou nos 696 testes dos 93 arquivos em 277,63 s. Na primeira passagem da base nova da porta 55472, 695 passaram e o teste de persistência que confirma recibo, revisão, evento e outbox na mesma transação excedeu 5 s. A repetição focal desse arquivo passou nos dez casos em 802 ms. O limite e a cobertura foram preservados.
+
+Na repetição integral em janela exclusiva, o cluster 55474 começou com zero contas, saves, versões de catálogo e bases de mundo, e as 88 migrations aplicadas. Às 10h11min58s de 30/12, o Vitest iniciou no mesmo SHA e passou nos 696 testes dos 93 arquivos em 243,13 s, com código de saída zero.
+
+O Chromium passou em 53 testes na base nova da porta 55473 em 9,0 min e em outros 53 na base reutilizada da porta 55455 em 8,2 min. Em cada execução, os dois testes condicionais da TASK-024 ficaram pulados e o monitor registrou um HTTP 503 previsto, com zero HTTP 5xx inesperado. [Relatório dos testes de desempenho no mesmo SHA](finance/3ed-qa/README.md)
+
 ## Correção do primeiro preparo em b786833
 
 No checkout de `b786833d4a7ac9dd17b3f8c627edc5005d89776d`, lint, TypeScript, arquitetura e build concluíram com código zero. A comparação de regressão do motor V3 nesse SHA reproduziu os mesmos 3.480 placares da candidata anterior, na mesma ordem, com 120 partidas em cada um de 29 cenários. [Regressão no motor](realismo/regressao-b786.json)

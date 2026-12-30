@@ -1,6 +1,6 @@
 # Estado do projeto
 
-**TASK-029 R4 em correção no PC T.** A reconstrução da folha em `b786833` preservou os centavos dos 3.326 clubes. Após atualizar as estatísticas da base oficial, um dos cinco fechamentos com dez partidas levou 1.548,3 ms. O teto combinado é 1.500 ms. GPT-6.3 Astra bloqueou o fechamento até a correção e a nova medição. [Série pós-reconstrução](../../entregas/evidencias/TASK-029/r4/finance/0088-qa/README.md)
+**TASK-029 R4 pronta para revisão de Lucas em 30/12/2026.** GPT-6.3 Astra concluiu a revisão independente do produto `3ed9200` sem bloqueio técnico. Os 69 avanços respeitaram os tetos. O dia frio de 1.663 jogos usou 1.380,5 ms dos 1.500 ms disponíveis. O primeiro preparo oficial, a atualização a partir da 0084 e os saldos dos 3.326 clubes foram conferidos no PC T. [Relatório](../../entregas/TASK-029.md) · [Parecer final](../../entregas/evidencias/TASK-029/r4/revisoes.md)
 
 **TASK-029 R4, passagem de 30/12 no PC T.** O fechamento de julho com dez partidas levou 1.040,5 ms no primeiro clique da candidata `45cd915`. As contas e os lançamentos coincidiram com a R3 nos 3.326 clubes. No primeiro clique com 1.663 partidas em `8d36f59`, a central ficou disponível em 348,5 ms e a projeção confirmada e relida em 1.895,4 ms. O limite combinado é 1.500 ms. [Medições e oráculos](../../entregas/evidencias/TASK-029/r4/finance/benchmarks-c5-c8.md)
 
@@ -79,7 +79,7 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | TASK-026 | APROVADA | [Relatório](../../entregas/TASK-026.md) · [Parecer R4](../../entregas/evidencias/TASK-026/revisao-sol/sol-r4.md) · [Aceite de Lucas](../../decisoes/2026-12-28-aceite-task-026.md) | Aceite pessoal em 28/12/2026 para o código `4500e72` e o fechamento `35d7d78`, Actions #110 e #111 verdes. |
 | TASK-027 | APROVADA | [Relatório](../../entregas/TASK-027.md) · [Matriz R4](../../entregas/evidencias/TASK-027/r4/qa16.json) · [Parecer R4](../../entregas/evidencias/TASK-027/r4/sol-r4.md) | [Aceite pessoal de Lucas em 28/12/2026](../../decisoes/2026-12-28-aceite-task-027-r4.md) |
 | TASK-028 | APROVADA | [Relatório R3](../../entregas/evidencias/TASK-028/r3/validacao.md) · [Sol](../../entregas/evidencias/TASK-028/r3/parecer-sol-ci.md) · [Actions #130](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52510540570) | [Aceite pessoal de Lucas em 29/12/2026](../../decisoes/2026-12-29-aceite-task-028-r3.md). |
-| TASK-029 | EM_ANDAMENTO | [Relatório](../../entregas/TASK-029.md) | R4 em correção após uma amostra de fechamento exceder o teto em 48,3 ms na base reconstruída. |
+| TASK-029 | PRONTA_PARA_REVISAO | [Relatório](../../entregas/TASK-029.md) | R4 no PC T. Produto 3ed9200 com CI verde e parecer final de GPT-6.3 Astra. Aguarda aceite pessoal de Lucas. |
 | TASK-030 | NAO_INICIADA | — | — |
 | TASK-031 | NAO_INICIADA | — | — |
 | TASK-032 | NAO_INICIADA | — | — |

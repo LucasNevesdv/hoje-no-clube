@@ -1,5 +1,15 @@
 # TASK-029 R4 — engenharia, desenvolvimento, QA e Astra
 
+## Rodada 3ed9200
+
+**Parecer final em 30/12/2026.** GPT-6.3 Astra recomenda `PRONTA_PARA_REVISAO` para o SHA `3ed9200adbc0c3209fab4365c010afdfee93d9f6`, sem bloqueio técnico identificado. O revisor confirmou a CI, conferiu diretamente o log do Vitest em janela exclusiva e verificou o resultado das duas suítes Chromium. A ocorrência inicial de timeout e seus reensaios ficam registrados. [Suítes locais](validacao-ordinaria.md) · [CI do produto](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52753495995)
+
+**Desenvolvimento.** O PostgreSQL passou a ler o lote de lançamentos por `json_to_recordset`, e o gravador passou a transmitir os recibos por COPY. Nas sondas pareadas, os ganhos medianos foram de 15,0 e 9,1 ms, respectivamente. Um ensaio com arrays tipados e outro com varredura por índice forçada não demonstraram benefício consistente. O desenvolvimento conferiu 637 recibos e 3.325 lançamentos pelo conteúdo gravado. [Medições pareadas e reprodutor](finance/rodada-3ed/escrita.md)
+
+**Engenharia e QA.** A investigação localizou a maior diferença do pico anterior no SQL de inserção dos lançamentos. O checkpoint observado durante a passagem lenta também abrangeu quatro passagens mais rápidas. O QA reservou o PC T, conservou as estatísticas reconstruídas da base e mediu a escrita nova em cinco carreiras e dois processos independentes. Os 69 cliques do SHA passaram. Os 9 a 11 pedidos de estado do navegador por fechamento foram registrados para permitir novas comparações. [Medições e comparação de estados](finance/3ed-qa/README.md)
+
+**GPT-6.3 Astra.** Em checkout independente de `3ed9200adbc0c3209fab4365c010afdfee93d9f6`, o revisor capturou e decodificou 5.001 recibos, inclusive a divisão em lotes de 5.000 e um registro. Verificou caracteres de controle, Unicode suplementar, CR/LF, campos vazios, nulos e a maior revisão bigint. Injetou `23505` no segundo lote, confirmou a propagação e conferiu no código que a unidade transacional executa rollback antes de devolver a conexão. O teste do desenvolvimento verificou a rejeição e os efeitos no PostgreSQL real. Recalculou os 69 cliques a partir dos JSON, todos com HTTP 202. O dia frio de 1.663 jogos deixou a menor margem, 119,5 ms. O fechamento de agosto levou 15,1 ms a mais que o controle em um único par, dentro do teto financeiro de 5.000 ms.
+
 ## Rodada b786833
 
 O GPT-6.3 Astra conferiu o SHA no remoto, o upgrade a partir da 0084, a recuperação de folha invalidada, a igualdade em centavos e a preservação das permissões. Na base QA, executou 17 chamadas em transação de leitura sobre projeções vigentes. Todas terminaram adquirindo apenas bloqueios de leitura nas relações. Também verificou a ordem de aplicação no migrador e o rollback quando a preparação das estatísticas falha. Após a série de cinco fechamentos com a folha reconstruída, o revisor **bloqueou a conclusão** pelo fechamento de 1.548,3 ms. [Reprodução, planos e avanço combinado](finance/0088-qa/README.md) · [CI do produto](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52748913392)
