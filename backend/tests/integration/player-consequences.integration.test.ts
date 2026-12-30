@@ -1,6 +1,7 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { randomUUID } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Pool } from "pg";
 import { createPostgresPool } from "../../src/modules/save-context/infrastructure/postgres/database-pool.js";
@@ -266,6 +267,50 @@ describe.each([0, 1])("TASK030 persisted consequences storage model %i", modelIn
     await expect(transaction(async (_store, tx) => tx.query("DELETE FROM save_player_effect_batches WHERE account_id=$1 AND save_id=$2", [scope.accountId, scope.saveId])))
       .rejects.toMatchObject({ code: "42501" });
     expect(await counts(scope)).toEqual(before);
+  });
+  it("preserves the frozen 0090 health validator for boundary, malformed and persisted states", async () => {
+    const client = await runtime.connect();
+    try {
+      await client.query("BEGIN");
+      const migration = await readFile("backend/migrations/0090_strict_player_consequences.sql", "utf8");
+      const reference = migration.slice(migration.indexOf("CREATE FUNCTION valid_player_health_state"), migration.indexOf("CREATE FUNCTION valid_player_discipline_state"))
+        .replace("CREATE FUNCTION valid_player_health_state", "CREATE FUNCTION pg_temp.task030_health_reference");
+      await client.query(reference);
+      const good = { schemaVersion: 1, personId: randomUUID(), conditionBps: 10000, assessedOn: "2028-02-29", loadBuckets: [], injury: null, revision: 1 };
+      const injury = { injuryId: "injury", startedOn: "2028-02-28", diagnosis: "muscle_strain", severity: "moderate", forecastReturnOn: "2028-03-01", recoveryUnitsRemaining: 1, lastProgressOn: good.assessedOn };
+      const corpus: unknown[] = [null, [], "bad", {}, good, { ...good, injury }, { ...good, revision: 2147483647, conditionBps: 0 },
+        { ...good, loadBuckets: [{ date: good.assessedOn, load: 0 }, { date: "2028-02-28", load: 100000 }] },
+        { ...good, injury: { ...injury, recoveryUnitsRemaining: 3650000 } }];
+      const malformed: unknown[] = [null, [], {}, "1", true, -1, 0.5];
+      for (const key of Object.keys(good)) {
+        const missing: Record<string, unknown> = { ...good }; delete missing[key]; corpus.push(missing);
+        for (const value of malformed) corpus.push({ ...good, [key]: value });
+      }
+      for (const key of Object.keys(injury)) {
+        const missing: Record<string, unknown> = { ...injury }; delete missing[key]; corpus.push({ ...good, injury: missing });
+        for (const value of malformed) corpus.push({ ...good, injury: { ...injury, [key]: value } });
+      }
+      for (const value of [-1, 0, 0.1, 1, 10000, 10001, 2147483647, 2147483648, 1e100]) {
+        corpus.push({ ...good, conditionBps: value }, { ...good, revision: value }, { ...good, injury: { ...injury, recoveryUnitsRemaining: value } });
+      }
+      for (const date of ["0000-01-01", "1900-02-29", "2000-02-29", "2100-02-29", "9999-12-31", "9999-99-99", "2028-02-30", "2028-2-29", "infinity", "bad"])
+        corpus.push({ ...good, assessedOn: date }, { ...good, loadBuckets: [{ date, load: 1 }] }, { ...good, injury: { ...injury, forecastReturnOn: date } });
+      for (const load of [...malformed, 100000, 100001, 1e100]) corpus.push({ ...good, loadBuckets: [{ date: good.assessedOn, load }] });
+      corpus.push({ ...good, loadBuckets: [{ date: good.assessedOn, load: 1 }, { date: good.assessedOn, load: 2 }] },
+        { ...good, loadBuckets: [{ date: "2028-03-01", load: 1 }] });
+      const results = await client.query<{ old: boolean; next: boolean }>(`SELECT pg_temp.task030_health_reference(s) AS old,public.valid_player_health_state(s) AS next
+        FROM jsonb_array_elements($1::jsonb) s`, [JSON.stringify(corpus)]);
+      for (const [index, result] of results.rows.entries()) expect(result.next, JSON.stringify(corpus[index])).toBe(result.old);
+      expect(results.rows[4]!.next).toBe(true); expect(results.rows[5]!.next).toBe(true);
+      expect(results.rows[6]!.next).toBe(true); expect(results.rows[7]!.next).toBe(true); expect(results.rows[8]!.next).toBe(true);
+      const sqlNull = await client.query("SELECT pg_temp.task030_health_reference(NULL) AS old,public.valid_player_health_state(NULL) AS next");
+      expect(sqlNull.rows).toEqual([{ old: false, next: false }]);
+      const actual = await client.query(`SELECT count(*) FILTER(WHERE pg_temp.task030_health_reference(state) IS DISTINCT FROM public.valid_player_health_state(state))::int AS mismatches
+        FROM save_player_health WHERE account_id=$1 AND save_id=$2`, [scopes[modelIndex]!.accountId, scopes[modelIndex]!.saveId]);
+      expect(actual.rows[0]!.mismatches).toBe(0);
+      const config = await client.query("SELECT proconfig FROM pg_proc WHERE oid='public.valid_player_health_state(jsonb)'::regprocedure");
+      expect(config.rows[0]!.proconfig).toContain("search_path=pg_catalog");
+    } finally { await client.query("ROLLBACK"); client.release(); }
   });
   it("preserves legacy injury through a forecast and serves its legacy suspension outside the sheet", async () => {
     const { scope, batch } = await prepare("legacy-suspension-service");

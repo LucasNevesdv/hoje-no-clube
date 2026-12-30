@@ -1,0 +1,28 @@
+{
+  "contract": "JSON.parse creates owned data; recursive freeze and private WeakSet for every node; record/array use certified child refs, otherwise original validating clone fallback",
+  "results": [
+    {
+      "n": 500,
+      "stringifyMs": 56.37760000000003,
+      "cloneFreezeMs": 270.3314999999999,
+      "producerParseFreezeMs": 323.2828999999999,
+      "bindingReuseMs": 0.27359999999998763,
+      "newPathIncludingOfflineStringifyMs": 379.93409999999994,
+      "newPathExcludingOfflineStringifyMs": 323.5564999999999,
+      "exactEqual": true,
+      "fieldsHash": "a7b8422ec40654eabfc0c750ddf3a5cc70313ce0cee46e21599269462fbc2072"
+    },
+    {
+      "n": 1663,
+      "stringifyMs": 179.35519999999997,
+      "cloneFreezeMs": 1059.9163999999996,
+      "producerParseFreezeMs": 939.9782999999998,
+      "bindingReuseMs": 0.7516999999998006,
+      "newPathIncludingOfflineStringifyMs": 1120.0851999999995,
+      "newPathExcludingOfflineStringifyMs": 940.7299999999996,
+      "exactEqual": true,
+      "fieldsHash": "b6b9890d95c30a2cd1f235c5122d9259664f719329315e458c749d90577ee650"
+    }
+  ],
+  "notes": "One ordered pair per load, uncontrolled GC. SQL text transfer/server cost NOT measured. Offline stringify shown separately; not needed when SQL returns JSON text. Baseline is clone/freeze of already driver-parsed objects; JSON parse cost baseline excluded, so paths are not full driver end-to-end."
+}

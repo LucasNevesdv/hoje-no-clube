@@ -237,6 +237,7 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
   hasManager: boolean | "away" = false, blockSize = 64, official?: OfficialSource, keepProjection = false,
   worldOutput?: "timeline", syntheticTarget?: string, databaseGate?: Promise<void>) {
   const c20Case = c20Effects ? c20Effects.select((start - 61000) / 1700, syntheticTarget!) : undefined;
+  const attemptStart = c20Case ? 61000+(c20Case.seedSample??c20Case.sample)*1700 : start;
   if (c20Case) {
     assert(c20ReadOnly && c20Profile && !official);
     official = c20Source(c20ReadOnly, c20Profile, c20Case, size, () => c20SourceQueries);
@@ -272,7 +273,7 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
     cash: String(index % 5 === 0 ? 98 : -35)
   }));
   const attempts = new Map(prepared.fixtures.map((fixture, index) =>
-    [calendarMatchKey(fixture), qaBatchAttempt(start + index)]));
+    [calendarMatchKey(fixture), qaBatchAttempt(attemptStart + index)]));
   const binding = capturePublicationBinding(attempt, prepared, attempts, worldOutput);
   const bindingReadyMs = performance.now() - begin;
   // Workers read only the captured input. Join the concurrent manifest write
@@ -351,7 +352,8 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
   const sourceRevalidationQueries = (official?.queryCount() ?? 0) - beforeRevalidation;
   // QA target is deliberately a separate career. Its UOW, COMMIT and independent
   // reread all precede publication/worldReady and remain inside the click clock.
-  const playerConsequences = c20Case ? await c20Effects!.apply(c20Case, prepared, facts, attempts) : undefined;
+  const appliedConsequences = c20Case ? await c20Effects!.apply(c20Case, prepared, facts, attempts) : undefined;
+  const playerConsequences=appliedConsequences?.metrics,c20Audit=appliedConsequences?.audit;
   const publishBegin = performance.now();
   const publication = await store.publish(attempt);
   const publishMs = performance.now() - publishBegin;
@@ -362,7 +364,7 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
   const reread = await compareRound(attempt, fixtures, facts);
   const totalMs = performance.now() - begin;
   if (!keepProjection) await store.clear(attempt);
-  return { size: actualSize, date: prepared.date, playerConsequences, worldOutput: worldOutput ?? "aggregate", pending: prepared.pending.length, clubs: prepared.roster?.clubs.size ?? 0, method, blockSize,
+  return { size: actualSize, date: prepared.date, playerConsequences, c20Audit, worldOutput: worldOutput ?? "aggregate", pending: prepared.pending.length, clubs: prepared.roster?.clubs.size ?? 0, method, blockSize,
     blockCount, preparedMs, bindingReadyMs, sourcePreparationMs, sourcePreparationQueries, sourceRevalidationMs, sourceRevalidationQueries,
     managerReadyMs, firstBlockReadyMs, lastBlockReadyMs, firstWriteMs, firstBlockDurableMs,
     writerConcurrency, stageMs, stageCommitMs, validationMs, verificationMs, witnessedBlocks, fallbackBlocks, rosterValidation,
@@ -981,6 +983,7 @@ async function publishClockResult(result: Awaited<ReturnType<typeof pipeline>>, 
   if (clock) {
     const cleanup = once(process, "message", { signal: AbortSignal.timeout(90_000) });
     process.send!(evidence);
+    if(result.c20Audit){const audit=await result.c20Audit();process.send!({type:"audited",audit});assert.equal(audit.status,'passed');}
     const [received] = await cleanup;
     assert.deepEqual(received, { type: "finish" });
     process.disconnect?.();
@@ -1040,6 +1043,7 @@ async function runSyntheticSession(engine: ReturnType<typeof createMatchWorkerPo
     first = undefined;
     const release = once(process, "message", { signal: AbortSignal.timeout(90_000) });
     process.send(clockEvidence(result, "synthetic_stress"));
+    if(result.c20Audit){const audit=await result.c20Audit();process.send({type:"audited",audit});assert.equal(audit.status,'passed');}
     const [message] = await release;
     assert.deepEqual(message, { type: "release" });
     const scope = owned.at(-1);

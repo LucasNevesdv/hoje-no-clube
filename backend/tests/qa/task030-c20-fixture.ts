@@ -9,12 +9,14 @@ import { PostgresUnitOfWork } from "../../src/modules/save-context/infrastructur
 import { PostgresPlayerConsequenceStore } from "../../src/modules/player-health/infrastructure/postgres-player-consequences.js";
 import { createBackendComposition } from "../../src/shared/composition.js";
 import { readTestDatabaseSettings } from "../../src/shared/config/database-config.js";
-import { assertC20PrivatePath, assertCompatibleC20Snapshots, c20Digest, type C20Profile } from "./task030-c20-adapter.js";
+import { assertC20PrivatePath, assertCompatibleC20Snapshots, c20Digest, readC20Profile, type C20Profile } from "./task030-c20-adapter.js";
+import { c20SnapshotClubDigests } from "./task030-c20-profile-digest.js";
 
 const [planPath, output] = process.argv.slice(2);
 assert(planPath?.endsWith(".private.json") && output?.endsWith(".private.json")); assert(!existsSync(".env"));
 assertC20PrivatePath(planPath);assertC20PrivatePath(output);
-const plan = JSON.parse(readFileSync(planPath, "utf8")) as { entries: { sample: number; originDate: string; targetDate: string }[] };
+const plan = JSON.parse(readFileSync(planPath, "utf8")) as { entries: { sample: number; seedSample?:number; originDate: string; targetDate: string;
+  reuse?:{profilePath:string;sourceSample:number} }[] };
 assert(plan.entries.length > 0 && plan.entries.length <= 5);
 const settings = readTestDatabaseSettings();
 for (const url of [settings.runtimeUrl, settings.migratorUrl, process.env.DATABASE_ADMIN_URL!]) assert.equal(new URL(url).host, "127.0.0.1:55478");
@@ -39,7 +41,22 @@ try {
   for (const entry of plan.entries) {
     assert.match(entry.originDate, /^2027-07-\d{2}$/); assert.equal(new Date(Date.parse(entry.originDate+"T12:00:00Z")+86400000).toISOString().slice(0,10), entry.targetDate);
     const roles = [];
+    let reused:{profile:C20Profile;privateCase:{roles:Journal[]}}|undefined;
+    if(entry.reuse){
+      const base=readC20Profile(entry.reuse.profilePath);
+      const candidates=base.cases.filter(row=>row.sample===entry.reuse!.sourceSample&&row.targetDate===entry.targetDate);assert.equal(candidates.length,1);
+      assert.equal(entry.seedSample,candidates[0]!.seedSample??candidates[0]!.sample,"Replay must explicitly preserve baseline seedSample");
+      const raw=JSON.parse(readFileSync(entry.reuse.profilePath,"utf8")) as {privateCases:{sample:number;targetDate:string;roles:Journal[]}[]};
+      const privateCase=raw.privateCases.find(row=>row.sample===entry.reuse!.sourceSample&&row.targetDate===entry.targetDate);assert(privateCase);
+      reused={profile:base,privateCase};
+      profile.archivedScopes=[...new Map([...(profile.archivedScopes??[]),...(base.archivedScopes??[]),...base.cases.flatMap(row=>[row.source,row.finance,row.target])].map(scope=>[scope.saveId,scope])).values()];
+    }
     for (const role of ["source", "finance", "target"] as const) {
+      if(reused&&role!=="target"){
+        const existing=reused.privateCase.roles.find(row=>row.role===role);assert(existing);
+        const state=await app.worldAdvance.state(existing.scope);assert.equal(state.worldDate,entry.originDate);assert.equal(state.revision,existing.revision);
+        roles.push(existing);continue;
+      }
       const prior=journal.find(row=>row.sample===entry.sample&&row.targetDate===entry.targetDate&&row.role===role);
       if(prior){
         assert.equal(prior.originDate,entry.originDate);
@@ -70,7 +87,10 @@ try {
     const store=new PostgresPlayerConsequenceStore(migrator);
     const sourceState=await store.readMany(source.scope,{personIds:[],clubIds:clubs}),targetState=await store.readMany(target.scope,{personIds:[],clubIds:clubs});
     assertCompatibleC20Snapshots(sourceState,targetState);
-    profile.cases.push({sample:entry.sample,targetDate:entry.targetDate,source:source.scope,finance:finance.scope,target:target.scope,mappingDigest:c20Digest(a)});
+    const header=async(scope:typeof source.scope)=>(await migrator.query<{world_date:string;revision:string;calendar_revision:number}>("SELECT s.world_date::text,s.revision::text,COALESCE(p.revision,0) AS calendar_revision FROM saves s LEFT JOIN save_calendar_publications p ON (p.account_id,p.save_id)=(s.account_id,s.id) WHERE (s.account_id,s.id)=($1,$2)",[scope.accountId,scope.saveId])).rows[0]!;
+    const sourceHeader=await header(source.scope),targetHeader=await header(target.scope);assert.equal(sourceHeader.world_date,targetHeader.world_date);assert.equal(sourceHeader.world_date,entry.originDate);
+    profile.cases.push({sample:entry.sample,seedSample:entry.seedSample??entry.sample,targetDate:entry.targetDate,source:source.scope,finance:finance.scope,target:target.scope,mappingDigest:c20Digest(a),
+      preflight:{worldDate:entry.originDate,sourceRevision:sourceHeader.revision,targetRevision:targetHeader.revision,calendarRevision:sourceHeader.calendar_revision,sourceOrigin:sourceState.origin,targetOrigin:targetState.origin,clubDigests:c20SnapshotClubDigests(sourceState)}});
     privateCases.push({...entry,roles}); console.info(JSON.stringify({sample:entry.sample,date:entry.targetDate,players:a.length,mappingDigest:c20Digest(a)}));
   }
   writeFileSync(output,JSON.stringify({...profile,privateCases},null,2),{flag:"wx",mode:0o600});

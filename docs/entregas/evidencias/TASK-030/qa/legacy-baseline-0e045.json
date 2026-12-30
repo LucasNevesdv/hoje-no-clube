@@ -1,0 +1,18 @@
+{
+  "scope": "domain-only exact historical replay; no PostgreSQL",
+  "node": "v26.14.0",
+  "mode": "verify",
+  "sha": "0e045dd4a6d09d958a949e40c62be5563903a5a5",
+  "counts": {
+    "matches": 192,
+    "replay": 192,
+    "codecs": 192,
+    "aggregate": 192,
+    "batch": 192,
+    "extraTime": 12,
+    "penalties": 6,
+    "fieldChanges": 96
+  },
+  "elapsedMs": 778.6073000000001,
+  "outputsSha256": "885815ea59c7bafed52de0650121a4d82386e33ffd3380571834a9741bf1d6f2"
+}

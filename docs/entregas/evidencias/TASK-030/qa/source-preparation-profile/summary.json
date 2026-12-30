@@ -1,0 +1,46 @@
+[
+  {
+    "kind": "readonly source prepare/revalidate diagnostic; not acceptance clock",
+    "size": 500,
+    "stamp": {
+      "current_user": "futebas_app",
+      "current_database": "gestor_futebol_test",
+      "readonly": "on",
+      "port": 55478
+    },
+    "scope": {
+      "accountId": "8e1ad541-990b-4fe2-895b-128ee2cd8bf5",
+      "saveId": "90425ef4-35ff-51d8-904e-2ec5fd399090"
+    },
+    "worldDate": "2027-07-29",
+    "date": "2027-07-30",
+    "revision": "58",
+    "calendarRevision": 0,
+    "players": 23639,
+    "preparedMs": 984.3688999999999,
+    "revalidateMs": 3.3364999999998872,
+    "observerMs": 87.46189999999984
+  },
+  {
+    "kind": "readonly source prepare/revalidate diagnostic; not acceptance clock",
+    "size": 1663,
+    "stamp": {
+      "current_user": "futebas_app",
+      "current_database": "gestor_futebol_test",
+      "readonly": "on",
+      "port": 55478
+    },
+    "scope": {
+      "accountId": "8e1ad541-990b-4fe2-895b-128ee2cd8bf5",
+      "saveId": "90425ef4-35ff-51d8-904e-2ec5fd399090"
+    },
+    "worldDate": "2027-07-29",
+    "date": "2027-07-30",
+    "revision": "58",
+    "calendarRevision": 0,
+    "players": 78348,
+    "preparedMs": 2896.9791999999998,
+    "revalidateMs": 2.4828999999999724,
+    "observerMs": 328.3109000000002
+  }
+]

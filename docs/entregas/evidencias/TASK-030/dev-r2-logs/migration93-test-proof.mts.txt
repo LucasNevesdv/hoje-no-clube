@@ -1,0 +1,38 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { createPostgresPool } from 'file:///C:/w/t030-candidate/backend/src/modules/save-context/infrastructure/postgres/database-pool.ts';
+import { runMigrations, verifyDatabaseIdentity } from 'file:///C:/w/t030-candidate/backend/src/modules/save-context/infrastructure/postgres/migration-runner.ts';
+import { strict as assert } from 'node:assert';
+const pool=createPostgresPool(process.env.TEST_MIGRATOR_DATABASE_URL!,1);
+async function inventory(){
+ const fn=(await pool.query(`SELECT pg_get_functiondef(oid) AS definition,proowner::regrole::text AS owner,proacl::text AS acl,provolatile,proconfig,
+   has_function_privilege('futebas_app',oid,'EXECUTE') AS runtime_execute,prorettype::regtype::text AS return_type FROM pg_proc WHERE oid='public.valid_player_health_state(jsonb)'::regprocedure`)).rows[0];
+ const data=(await pool.query(`SELECT (SELECT count(*) FROM accounts)::text accounts,(SELECT count(*) FROM saves)::text saves,
+   (SELECT count(*) FROM catalog_import_versions)::text catalogs,(SELECT count(*) FROM catalog_players)::text players,
+   (SELECT md5(COALESCE(string_agg(state::text,'|' ORDER BY account_id,save_id,person_id),'')) FROM save_player_health) health_hash,
+   (SELECT md5(COALESCE(string_agg(state::text,'|' ORDER BY account_id,save_id,occurrence_id,competition_id,edition_id),'')) FROM save_player_discipline) discipline_hash,
+   (SELECT count(*) FROM schema_migrations)::text migrations`)).rows[0];
+ return {fn,data};
+}
+try{
+ await verifyDatabaseIdentity(pool,'test','futebas_migrator');
+ const before=await inventory(),applied=await runMigrations(pool,'test','backend/migrations'),after=await inventory(),repeated=await runMigrations(pool,'test','backend/migrations');
+ for(const key of ['owner','acl','provolatile','runtime_execute','return_type'])assert.deepEqual(before.fn[key],after.fn[key]);
+ for(const key of Object.keys(before.data))if(key!=='migrations')assert.equal(before.data[key],after.data[key]);
+ assert.deepEqual(after.fn.proconfig,['search_path=pg_catalog']);
+ await writeFile('C:/Pj/FUTEBAS/docs/entregas/evidencias/TASK-030/dev-r2-logs/migration93-inventory-recheck.json',JSON.stringify({before,applied,after,repeated},null,2));
+ const client=await pool.connect();let comparisons;
+ try{
+  await client.query('BEGIN');
+  const old=await readFile('backend/migrations/0090_strict_player_consequences.sql','utf8');
+  await client.query(old.slice(old.indexOf('CREATE FUNCTION valid_player_health_state'),old.indexOf('CREATE FUNCTION valid_player_discipline_state')).replace('CREATE FUNCTION valid_player_health_state','CREATE FUNCTION pg_temp.reference90'));
+  const corpus=JSON.parse(await readFile('C:/Pj/FUTEBAS/docs/entregas/evidencias/TASK-030/qa/strict-validator-profile/corpus.json','utf8'));
+  comparisons=[];
+  for(const test of corpus){
+   await client.query('SAVEPOINT test_case');
+   try { const r=(await client.query('SELECT pg_temp.reference90($1::jsonb) AS old,public.valid_player_health_state($1::jsonb) AS next',[test.sqlNull?null:test.raw])).rows[0]; assert.equal(r.old,r.next,test.id);comparisons.push({id:test.id,...r}); } catch(error) { await client.query('ROLLBACK TO SAVEPOINT test_case'); const outcomes=[]; for(const fn of ['pg_temp.reference90','public.valid_player_health_state']) { try { const r=await client.query('SELECT '+fn+'($1::jsonb) AS result',[test.sqlNull?null:test.raw]); outcomes.push({value:r.rows[0].result}); }catch(e){await client.query('ROLLBACK TO SAVEPOINT test_case');outcomes.push({error:e.code});} } assert.deepEqual(outcomes[0],outcomes[1],test.id);comparisons.push({id:test.id,outcomes}); }
+  }
+  await client.query('ROLLBACK');
+ }finally{client.release();}
+ await writeFile('C:/Pj/FUTEBAS/docs/entregas/evidencias/TASK-030/dev-r2-logs/migration93-before-after.json',JSON.stringify({before,applied,after,repeated,comparisons,changes:'Function body performance only plus pg_catalog search_path; table checks/FKs untouched'},null,2));
+ console.log(JSON.stringify({applied:applied.applied,repeated:repeated.applied,cases:comparisons.length,ownerAclVolatilityDataPreserved:true}));
+}finally{await pool.end();}

@@ -1,0 +1,20 @@
+{
+  "fn": {
+    "definition": "CREATE OR REPLACE FUNCTION public.valid_player_health_state(s jsonb)\n RETURNS boolean\n LANGUAGE plpgsql\n IMMUTABLE\nAS $function$\nDECLARE bucket jsonb; injury jsonb; seen text[] := ARRAY[]::text[];\nBEGIN\n  IF s IS NULL OR jsonb_typeof(s)<>'object' OR NOT(s ?& ARRAY['schemaVersion','personId','conditionBps','assessedOn','loadBuckets','injury','revision']) THEN RETURN false; END IF;\n  IF s->'schemaVersion'<>'1'::jsonb OR jsonb_typeof(s->'personId')<>'string' OR btrim(s->>'personId')='' OR\n     jsonb_typeof(s->'conditionBps')<>'number' OR (s->>'conditionBps')::numeric<>trunc((s->>'conditionBps')::numeric) OR\n     (s->>'conditionBps')::numeric NOT BETWEEN 0 AND 10000 OR\n     jsonb_typeof(s->'revision')<>'number' OR (s->>'revision')::numeric<>trunc((s->>'revision')::numeric) OR\n     (s->>'revision')::numeric NOT BETWEEN 1 AND 2147483647 OR jsonb_typeof(s->'assessedOn')<>'string' OR\n     to_char((s->>'assessedOn')::date,'YYYY-MM-DD')<>s->>'assessedOn' OR jsonb_typeof(s->'loadBuckets')<>'array' THEN RETURN false; END IF;\n  FOR bucket IN SELECT value FROM jsonb_array_elements(s->'loadBuckets') LOOP\n    IF jsonb_typeof(bucket)<>'object' OR NOT(bucket ?& ARRAY['date','load']) OR jsonb_typeof(bucket->'date')<>'string' OR\n       to_char((bucket->>'date')::date,'YYYY-MM-DD')<>bucket->>'date' OR bucket->>'date'>s->>'assessedOn' OR\n       bucket->>'date'=ANY(seen) OR jsonb_typeof(bucket->'load')<>'number' OR\n       (bucket->>'load')::numeric<>trunc((bucket->>'load')::numeric) OR (bucket->>'load')::numeric NOT BETWEEN 0 AND 100000 THEN RETURN false; END IF;\n    seen:=array_append(seen,bucket->>'date');\n  END LOOP;\n  injury:=s->'injury';\n  IF injury='null'::jsonb THEN RETURN true; END IF;\n  IF jsonb_typeof(injury)<>'object' OR NOT(injury ?& ARRAY['injuryId','startedOn','diagnosis','severity','forecastReturnOn','recoveryUnitsRemaining','lastProgressOn']) THEN RETURN false; END IF;\n  RETURN (jsonb_typeof(injury->'injuryId')='string' AND btrim(injury->>'injuryId')<>'' AND\n    injury->>'diagnosis' IN ('muscle_strain','joint_sprain','contusion') AND injury->>'severity' IN ('minor','moderate','severe') AND\n    jsonb_typeof(injury->'recoveryUnitsRemaining')='number' AND (injury->>'recoveryUnitsRemaining')::numeric=trunc((injury->>'recoveryUnitsRemaining')::numeric) AND\n    (injury->>'recoveryUnitsRemaining')::numeric BETWEEN 1 AND 3650000 AND\n    to_char((injury->>'startedOn')::date,'YYYY-MM-DD')=injury->>'startedOn' AND\n    to_char((injury->>'forecastReturnOn')::date,'YYYY-MM-DD')=injury->>'forecastReturnOn' AND\n    injury->>'lastProgressOn'=s->>'assessedOn' AND injury->>'startedOn'<=injury->>'lastProgressOn' AND\n    injury->>'forecastReturnOn'>=injury->>'startedOn') IS TRUE;\nEXCEPTION WHEN OTHERS THEN RETURN false;\nEND $function$\n",
+    "owner": "futebas_migrator",
+    "acl": null,
+    "provolatile": "i",
+    "proconfig": null,
+    "runtime_execute": true,
+    "return_type": "boolean"
+  },
+  "data": {
+    "accounts": "0",
+    "saves": "0",
+    "catalogs": "0",
+    "players": "0",
+    "health_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "discipline_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "migrations": "92"
+  }
+}

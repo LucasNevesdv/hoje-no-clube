@@ -1,0 +1,119 @@
+{
+  "provenance": {
+    "scope": {
+      "accountId": "8e1ad541-990b-4fe2-895b-128ee2cd8bf5",
+      "saveId": "90425ef4-35ff-51d8-904e-2ec5fd399090"
+    },
+    "date": "2027-07-30",
+    "worldDate": "2027-07-29",
+    "catalog": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+    "revision": "58",
+    "sha256": "5d21623b353906c1d66e50a5f25925e620e56a04aa8aef16285afdb65e4b8257",
+    "bytes": 104181359,
+    "note": "QA catalog material only; SELECT readonly prepare/revalidate, no simulation"
+  },
+  "oracles": [
+    {
+      "case": "aliases/cycles/nullproto/sparse/undefined/nan/minuszero/protokey",
+      "passed": true
+    },
+    {
+      "case": "getter",
+      "passed": true
+    },
+    {
+      "case": "nonenumerable",
+      "passed": true
+    },
+    {
+      "case": "symbol",
+      "passed": true
+    },
+    {
+      "case": "customproto",
+      "passed": true
+    },
+    {
+      "case": "proxy",
+      "passed": true
+    },
+    {
+      "case": "function",
+      "passed": true
+    },
+    {
+      "case": "symbolvalue",
+      "passed": true
+    }
+  ],
+  "getterCalls": 0,
+  "proxyCalls": 0,
+  "variant": "replace Reflect.ownKeys by getOwnPropertySymbols rejection plus getOwnPropertyNames; all descriptor/prototype/alias/cycle/freeze rules unchanged; synthetic-owned shortcut disabled for both",
+  "results": [
+    {
+      "fixtures": 500,
+      "label": "A",
+      "elapsedMs": 281.7983000000004,
+      "heapBefore": 392303528,
+      "heapAfter": 426619136,
+      "rssAfter": 791748608
+    },
+    {
+      "fixtures": 500,
+      "label": "B",
+      "elapsedMs": 276.59900000000016,
+      "heapBefore": 426620536,
+      "heapAfter": 451911832,
+      "rssAfter": 833282048
+    },
+    {
+      "fixtures": 500,
+      "label": "B",
+      "elapsedMs": 268.3281999999999,
+      "heapBefore": 451912352,
+      "heapAfter": 506529136,
+      "rssAfter": 874004480
+    },
+    {
+      "fixtures": 500,
+      "label": "A",
+      "elapsedMs": 322.1117999999997,
+      "heapBefore": 506529888,
+      "heapAfter": 547945680,
+      "rssAfter": 916213760
+    },
+    {
+      "fixtures": 1663,
+      "label": "A",
+      "elapsedMs": 1133.3441000000003,
+      "heapBefore": 540540880,
+      "heapAfter": 674813720,
+      "rssAfter": 1072406528
+    },
+    {
+      "fixtures": 1663,
+      "label": "B",
+      "elapsedMs": 909.6818000000003,
+      "heapBefore": 674814272,
+      "heapAfter": 834750392,
+      "rssAfter": 1219674112
+    },
+    {
+      "fixtures": 1663,
+      "label": "B",
+      "elapsedMs": 849.787699999999,
+      "heapBefore": 834750944,
+      "heapAfter": 967235240,
+      "rssAfter": 1369104384
+    },
+    {
+      "fixtures": 1663,
+      "label": "A",
+      "elapsedMs": 986.5478000000003,
+      "heapBefore": 967235792,
+      "heapAfter": 1134666720,
+      "rssAfter": 1516666880
+    }
+  ],
+  "note": "ABBA one series per load; GC uncontrolled and no forced collection; no acceptance clock or p99"
+}

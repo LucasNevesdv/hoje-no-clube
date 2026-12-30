@@ -1,0 +1,57 @@
+{
+  "provenance": {
+    "scope": {
+      "accountId": "8e1ad541-990b-4fe2-895b-128ee2cd8bf5",
+      "saveId": "90425ef4-35ff-51d8-904e-2ec5fd399090"
+    },
+    "date": "2027-07-30",
+    "worldDate": "2027-07-29",
+    "catalog": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+    "revision": "58",
+    "sha256": "5d21623b353906c1d66e50a5f25925e620e56a04aa8aef16285afdb65e4b8257",
+    "bytes": 104181359,
+    "note": "QA catalog material only; SELECT readonly prepare/revalidate, no simulation"
+  },
+  "players": 78348,
+  "projectionAndProofMs": 683.6847,
+  "teamProofMs": 2778.7879000000003,
+  "teamHashes": [
+    "44ae85de5b195c3d2b1abf10fbc75f1a33eb05127bb2a7c085c6f32501fb4f50",
+    "44ae85de5b195c3d2b1abf10fbc75f1a33eb05127bb2a7c085c6f32501fb4f50"
+  ],
+  "runs": [
+    {
+      "n": 500,
+      "label": "full",
+      "captureMs": 264.1984000000002,
+      "transportMs": 131.76000000000204,
+      "workerBytes": 28602181,
+      "wholeRosterBytes": 28601034
+    },
+    {
+      "n": 500,
+      "label": "match-keys-only",
+      "captureMs": 305.8766999999998,
+      "transportMs": 94.54490000000078,
+      "workerBytes": 24421554,
+      "wholeRosterBytes": 24373134
+    },
+    {
+      "n": 1663,
+      "label": "full",
+      "captureMs": 938.1945999999998,
+      "transportMs": 368.0820999999987,
+      "workerBytes": 94785585,
+      "wholeRosterBytes": 94781519
+    },
+    {
+      "n": 1663,
+      "label": "match-keys-only",
+      "captureMs": 964.4357,
+      "transportMs": 302.1407999999983,
+      "workerBytes": 80932277,
+      "wholeRosterBytes": 80771485
+    }
+  ],
+  "notes": "Purely offline. Projection changes attributes only; overallByPosition/other fields exact. Original and projected buildMatchTeams exact all1663. One ordered full/projected pass perload, GC uncontrolled; no DB SQL timing or cold-process acceptance proof."
+}

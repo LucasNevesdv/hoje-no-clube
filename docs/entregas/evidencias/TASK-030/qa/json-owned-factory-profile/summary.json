@@ -1,0 +1,32 @@
+{
+  "contract": "JSON.parse creates owned data; recursive freeze and private WeakSet for every node; record/array use certified child refs, otherwise original validating clone fallback",
+  "results": [
+    {
+      "n": 500,
+      "stringifyMs": 56.9126,
+      "baselineDriverParseMs": 79.25260000000003,
+      "baselineParsePlusCloneMs": 411.5801,
+      "cloneFreezeMs": 332.3275,
+      "producerParseFreezeMs": 283.68730000000005,
+      "bindingReuseMs": 0.2257999999999356,
+      "newPathIncludingOfflineStringifyMs": 340.8257,
+      "newPathExcludingOfflineStringifyMs": 283.9131,
+      "exactEqual": true,
+      "fieldsHash": "a7b8422ec40654eabfc0c750ddf3a5cc70313ce0cee46e21599269462fbc2072"
+    },
+    {
+      "n": 1663,
+      "stringifyMs": 257.1007000000002,
+      "baselineDriverParseMs": 272.7792000000004,
+      "baselineParsePlusCloneMs": 1198.0140000000001,
+      "cloneFreezeMs": 925.2347999999997,
+      "producerParseFreezeMs": 982.0857000000005,
+      "bindingReuseMs": 0.8023999999995794,
+      "newPathIncludingOfflineStringifyMs": 1239.9888000000003,
+      "newPathExcludingOfflineStringifyMs": 982.8881000000001,
+      "exactEqual": true,
+      "fieldsHash": "b6b9890d95c30a2cd1f235c5122d9259664f719329315e458c749d90577ee650"
+    }
+  ],
+  "notes": "One ordered pair per load, uncontrolled GC. SQL text transfer/server cost NOT measured. Offline stringify shown separately; not needed when SQL returns JSON text. Baseline includes equivalent JSON field parsing plus clone/freeze; SQL text transfer/server and node-pg row parsing overhead not measured."
+}

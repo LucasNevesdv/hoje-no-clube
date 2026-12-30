@@ -1,0 +1,1789 @@
+{
+  "real": {
+    "count": 11000,
+    "mismatches": 0,
+    "reference_true": 11000,
+    "candidate_true": 11000
+  },
+  "comparisons": [
+    {
+      "id": "sql-null",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "json_null",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "array",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "text",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "number",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "boolean",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "valid",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "valid_injury",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "missing-injury",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "null-injury",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "wrong-object-injury",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "missing-personId",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "null-personId",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "wrong-object-personId",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "missing-revision",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "null-revision",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "wrong-object-revision",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "missing-assessedOn",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "null-assessedOn",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "wrong-object-assessedOn",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "missing-loadBuckets",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "null-loadBuckets",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "wrong-object-loadBuckets",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "missing-conditionBps",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "null-conditionBps",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "wrong-object-conditionBps",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "missing-schemaVersion",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "null-schemaVersion",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "wrong-object-schemaVersion",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "schema-0",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "schema-2",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "schema-\"1\"",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "schema-null",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "person-\"\"",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "person-\"  \"",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "person-\" \"",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "person-1",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "person-[]",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "person-null",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "conditionBps--1",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "conditionBps-0",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "conditionBps-1",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "conditionBps-0.5",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "conditionBps-9999.5",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "conditionBps-10000",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "conditionBps-10001",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "conditionBps-2147483647",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "conditionBps-2147483648",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "conditionBps-1e+100",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "conditionBps-\"1\"",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "conditionBps-null",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "conditionBps-[]",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "revision--1",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "revision-0",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "revision-1",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "revision-0.5",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "revision-9999.5",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "revision-10000",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "revision-10001",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "revision-2147483647",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "revision-2147483648",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "revision-1e+100",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "revision-\"1\"",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "revision-null",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "revision-[]",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "assessed-2024-02-29",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "assessed-2000-02-29",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "assessed-1900-02-28",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "assessed-2023-02-29",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "assessed-1900-02-29",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "assessed-2027-04-31",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "assessed-2027-2-03",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "assessed-2027-02-3",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "assessed-0001-01-01",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "assessed-0000-01-01",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "assessed-9999-12-31",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "assessed-infinity",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "assessed--infinity",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "assessed-",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "assessed-2027-07-30T00:00:00Z",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "buckets-null",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "buckets-{}",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "buckets-0",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "buckets-\"[]\"",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "buckets-[null]",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "buckets-[[]]",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "buckets-[{}]",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "buckets-[{\"date\":\"2027-07-30\",\"load\":0}]",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "buckets-[{\"date\":\"2027-07-30\",\"load\":1},{\"date\":\"2027-07-30\",\"load\":2}]",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "buckets-[{\"date\":\"2027-08-01\",\"load\":1}]",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "buckets-[{\"date\":\"2027-02-30\",\"load\":1}]",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "buckets-[{\"date\":\"2024-02-29\",\"load\":1}]",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "load--1",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "load-0",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "load-1",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "load-100000",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "load-100001",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "load-0.5",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "load-1e+100",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "load-\"1\"",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "load-null",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "load-{}",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "load-[]",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "many-buckets-ascending",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "many-buckets-descending",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-null",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-{}",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-[]",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-1",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-\"bad\"",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-missing-injuryId",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-null-injuryId",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-missing-startedOn",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-null-startedOn",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-missing-diagnosis",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-null-diagnosis",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-missing-severity",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-null-severity",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-missing-forecastReturnOn",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-null-forecastReturnOn",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-missing-recoveryUnitsRemaining",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-null-recoveryUnitsRemaining",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-missing-lastProgressOn",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-null-lastProgressOn",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-diagnosis-\"\"",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-diagnosis-\"unknown\"",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-diagnosis-1",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-diagnosis-{}",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-diagnosis-[]",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-severity-\"\"",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-severity-\"unknown\"",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-severity-1",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-severity-{}",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-severity-[]",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-injuryId-\"\"",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-injuryId-\"unknown\"",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-injuryId-1",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-injuryId-{}",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-injuryId-[]",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "units--1",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "units-0",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "units-1",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "units-3650000",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "units-3650001",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "units-0.5",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "units-1e+100",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "units-\"1\"",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "units-null",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-date-startedOn-\"2027-02-30\"",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-date-startedOn-\"2027-07-29\"",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-date-startedOn-\"2027-07-31\"",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-date-startedOn-\"infinity\"",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-date-startedOn-0",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-date-startedOn-[]",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-date-startedOn-{}",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-date-forecastReturnOn-\"2027-02-30\"",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-date-forecastReturnOn-\"2027-07-29\"",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-date-forecastReturnOn-\"2027-07-31\"",
+      "reference": {
+        "kind": "true"
+      },
+      "candidate": {
+        "kind": "true"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-date-forecastReturnOn-\"infinity\"",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-date-forecastReturnOn-0",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-date-forecastReturnOn-[]",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-date-forecastReturnOn-{}",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-date-lastProgressOn-\"2027-02-30\"",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-date-lastProgressOn-\"2027-07-29\"",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-date-lastProgressOn-\"2027-07-31\"",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-date-lastProgressOn-\"infinity\"",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-date-lastProgressOn-0",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-date-lastProgressOn-[]",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "injury-date-lastProgressOn-{}",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "huge-condition",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "huge-revision",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "huge-load",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "huge-units",
+      "reference": {
+        "kind": "false"
+      },
+      "candidate": {
+        "kind": "false"
+      },
+      "equal": true
+    },
+    {
+      "id": "input-parse-173",
+      "reference": {
+        "kind": "exception",
+        "code": "22P02"
+      },
+      "candidate": {
+        "kind": "exception",
+        "code": "22P02"
+      },
+      "equal": true
+    },
+    {
+      "id": "input-parse-174",
+      "reference": {
+        "kind": "exception",
+        "code": "22P02"
+      },
+      "candidate": {
+        "kind": "exception",
+        "code": "22P02"
+      },
+      "equal": true
+    },
+    {
+      "id": "input-parse-175",
+      "reference": {
+        "kind": "exception",
+        "code": "22003"
+      },
+      "candidate": {
+        "kind": "exception",
+        "code": "22003"
+      },
+      "equal": true
+    },
+    {
+      "id": "input-parse-176",
+      "reference": {
+        "kind": "exception",
+        "code": "22P05"
+      },
+      "candidate": {
+        "kind": "exception",
+        "code": "22P05"
+      },
+      "equal": true
+    }
+  ],
+  "mismatches": []
+}

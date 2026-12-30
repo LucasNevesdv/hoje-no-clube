@@ -1,0 +1,23 @@
+{
+  "kind": "read-only canonical stored state reference",
+  "caseLabel": 2,
+  "seedSample": 2,
+  "scope": {
+    "accountId": "01b552e6-ff3c-4fd0-a0f0-b22266faae1c",
+    "saveId": "d209541b-2fa1-5eef-9fd4-8b531c6dda60"
+  },
+  "digests": {
+    "health": {
+      "count": 11000,
+      "sha256": "2f76fa0a201c4ee0af67157eed17eab63a987caffc07aa46b74b98487eaeea8c"
+    },
+    "discipline": {
+      "count": 1459,
+      "sha256": "7720c1093bb2fa7b1089091c70a10fc8e281f94894b6159381bdb768d1db47a4"
+    },
+    "batches": {
+      "count": 500,
+      "sha256": "8d302c97ddee00a59dd450bd293e293268cecac3b9c11119968ce445b0f775ff"
+    }
+  }
+}

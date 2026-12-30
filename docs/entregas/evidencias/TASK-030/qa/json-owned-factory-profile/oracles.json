@@ -1,0 +1,76 @@
+{
+  "kind": "offline factory adversarial contract, no timing",
+  "tests": [
+    {
+      "name": "json owns proto key without prototype mutation",
+      "passed": true
+    },
+    {
+      "name": "JSON every descendant frozen and certified",
+      "passed": true
+    },
+    {
+      "name": "external null prototype preserved",
+      "passed": true
+    },
+    {
+      "name": "external proto own property preserved",
+      "passed": true
+    },
+    {
+      "name": "aliases and cycles preserved",
+      "passed": true
+    },
+    {
+      "name": "undefined holes NaN minuszero preserved",
+      "passed": true
+    },
+    {
+      "name": "caller mutation cannot affect captured object",
+      "passed": true
+    },
+    {
+      "name": "certified descendants reuse exact owned references",
+      "passed": true
+    },
+    {
+      "name": "reject proxy",
+      "passed": true
+    },
+    {
+      "name": "reject getter",
+      "passed": true
+    },
+    {
+      "name": "reject array getter",
+      "passed": true
+    },
+    {
+      "name": "reject nonenumerable",
+      "passed": true
+    },
+    {
+      "name": "reject symbol key",
+      "passed": true
+    },
+    {
+      "name": "reject symbol value",
+      "passed": true
+    },
+    {
+      "name": "reject function value",
+      "passed": true
+    },
+    {
+      "name": "reject custom prototype",
+      "passed": true
+    },
+    {
+      "name": "reject typed array",
+      "passed": true
+    }
+  ],
+  "getterCalls": 0,
+  "proxyTrapCalls": 0,
+  "guard": "private registry only; no exported certify or boolean trust; ownership confers no save or fixture authority"
+}

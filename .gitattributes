@@ -14,3 +14,4 @@
 /backend/migrations/0090_strict_player_consequences.sql text eol=lf
 /backend/migrations/0091_preserve_player_effect_origins.sql text eol=lf
 /backend/migrations/0092_canonical_effective_initial_state.sql text eol=lf
+/backend/migrations/0093_fast_health_validator.sql text eol=lf

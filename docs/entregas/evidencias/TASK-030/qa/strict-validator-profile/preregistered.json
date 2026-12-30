@@ -1,0 +1,23 @@
+{
+  "hypothesis": "integer-index bucket traversal and one numeric/date extraction after guards, all predicates and EXCEPTION false retained",
+  "order": [
+    "A",
+    "B",
+    "B",
+    "A",
+    "A",
+    "B",
+    "B",
+    "A"
+  ],
+  "minimumExploratoryMedianReduction": 0.1,
+  "candidateSha256": "f08761cf0d59db94599c98625480faa7fa27f3135476d68eca3f1893136e87d1",
+  "source": {
+    "accountId": "01b552e6-ff3c-4fd0-a0f0-b22266faae1c",
+    "saveId": "d209541b-2fa1-5eef-9fd4-8b531c6dda60"
+  },
+  "node": "v26.14.0",
+  "status": "prepared",
+  "comparisons": [],
+  "plans": []
+}

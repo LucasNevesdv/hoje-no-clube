@@ -7,7 +7,7 @@ const profile=readC20Profile(profilePath);
 const url=new URL(process.env.TEST_MIGRATOR_DATABASE_URL!);assert.equal(url.host,"127.0.0.1:55478");
 const pool=createPostgresPool(url.toString(),1);
 try {
-  const scopes=new Map(profile.cases.flatMap(item=>[item.source,item.finance,item.target]).map(scope=>[scope.saveId,scope]));
+  const scopes=new Map([...profile.cases.flatMap(item=>[item.source,item.finance,item.target]),...(profile.archivedScopes??[])].map(scope=>[scope.saveId,scope]));
   const rows=[];
   for(const scope of scopes.values()) rows.push({scope,...(await pool.query(`SELECT world_date::text,revision::text,
     (SELECT count(*)::int FROM save_player_health WHERE account_id=$1 AND save_id=$2) AS health,

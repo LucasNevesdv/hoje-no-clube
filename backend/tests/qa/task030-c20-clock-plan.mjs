@@ -35,6 +35,11 @@ assert(source.includes('["55450", "futebas_t029r3qa55450", ...selection]'));
 assert(source.includes('["official-clock", probe.manifest, String(trial)]'));
 const content=source.replace('["55450", "futebas_t029r3qa55450", ...selection]','["55478", "futebas_t030qa55478", ...selection]')
   .replace('["official-clock", probe.manifest, String(trial)]','["task030-clock", probe.manifest, String(trial)]')
+  .replace('const ready = receive<unknown>("ready")','let auditDone: Promise<unknown> | undefined;\n  let currentResult: ProjectionResult | undefined;\n  const ready = receive<unknown>("ready")')
+  .replace('const result = receive<ProjectionResult>("done");','const result = receive<ProjectionResult>("done");\n      auditDone = receive<{audit:unknown}>("audited").then(message => { if(currentResult) Object.assign(currentResult,{audit:message.audit}); return message.audit; });\n      void auditDone.catch(() => undefined);')
+  .replace('return result;','currentResult = await result; return currentResult;')
+  .replace('async release() {','async release() {\n      await auditDone;')
+  .replace('async close() {','async close() {\n      await auditDone;')
   .replace('TASK-029 · referência real do avanço normal','TASK-030 · C20 projeção QA de saúde e disciplina');
 writeFileSync(manifestPath,JSON.stringify(manifest,null,2)+'\n',{flag:'wx',mode:0o600});
 writeFileSync(specPath,content,{flag:'wx'});

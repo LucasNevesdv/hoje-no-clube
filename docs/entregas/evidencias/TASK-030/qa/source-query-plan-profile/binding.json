@@ -1,0 +1,54 @@
+{
+  "captureMs": 311.7274,
+  "blocks": [
+    {
+      "fixtures": 64,
+      "bytes": 3668984,
+      "serializeMs": 16.176899999999932,
+      "hashMs": 2.0236999999999625
+    },
+    {
+      "fixtures": 64,
+      "bytes": 3661013,
+      "serializeMs": 15.596900000000005,
+      "hashMs": 1.750099999999975
+    },
+    {
+      "fixtures": 64,
+      "bytes": 3790921,
+      "serializeMs": 17.277900000000045,
+      "hashMs": 1.7343000000000757
+    },
+    {
+      "fixtures": 64,
+      "bytes": 3700211,
+      "serializeMs": 16.766900000000078,
+      "hashMs": 1.6717000000001008
+    },
+    {
+      "fixtures": 64,
+      "bytes": 3573986,
+      "serializeMs": 15.828200000000152,
+      "hashMs": 1.6270999999999276
+    },
+    {
+      "fixtures": 64,
+      "bytes": 3850694,
+      "serializeMs": 16.877899999999954,
+      "hashMs": 1.7468000000001211
+    },
+    {
+      "fixtures": 64,
+      "bytes": 3570302,
+      "serializeMs": 15.223700000000008,
+      "hashMs": 1.6222000000000207
+    },
+    {
+      "fixtures": 52,
+      "bytes": 2966730,
+      "serializeMs": 12.532799999999952,
+      "hashMs": 1.3483000000001084
+    }
+  ],
+  "note": "offline capture and representative worker serialize/hash only; no worker or simulation"
+}

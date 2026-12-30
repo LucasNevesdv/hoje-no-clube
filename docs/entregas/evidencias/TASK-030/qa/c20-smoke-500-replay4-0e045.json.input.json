@@ -1,0 +1,1195 @@
+{
+  "before": {
+    "sha": "0e045dd4a6d09d958a949e40c62be5563903a5a5",
+    "files": [
+      {
+        "path": "backend/migrations/0001_persistence_core.sql",
+        "sha256": "6737bfae34397efda6c8a6097c75d53b3c618c5531a400556dc2e8bebe590a24"
+      },
+      {
+        "path": "backend/migrations/0002_versioned_catalog.sql",
+        "sha256": "4fda18dfa11fb4e2e7d7e158a4620c48f51c86f92941d62b0186af3ca487f2e2"
+      },
+      {
+        "path": "backend/migrations/0003_preserve_season_types.sql",
+        "sha256": "d1af49238e2fd853909ce08d0701f0d4622089757f5b3a1b01f975be7857fcaf"
+      },
+      {
+        "path": "backend/migrations/0004_identity_reconciliation.sql",
+        "sha256": "029f405203673b1d33466adba5fee81421a854dd3f8e03db42395e6ef584fb65"
+      },
+      {
+        "path": "backend/migrations/0005_identity_reference_cascade.sql",
+        "sha256": "0131c1819e3a78d6927fd10b64c17cae2aa048e11fd3df14a1eed9b84fbf10e1"
+      },
+      {
+        "path": "backend/migrations/0006_identity_candidate_sources.sql",
+        "sha256": "f44f7051d36e939782054343f5e7e7e5d13c3ced1d4be33338b06d7a4bd14bb8"
+      },
+      {
+        "path": "backend/migrations/0007_server_authentication.sql",
+        "sha256": "c8a70ce0f27cb9836082f5cf47dad181d3cf94fac45a437bbc264d6e5819b2ed"
+      },
+      {
+        "path": "backend/migrations/0008_save_lifecycle.sql",
+        "sha256": "e2e55aa8c2ac329b3b25b21b15118c018a40c09e6ec88177babc28dcaf1caa2f"
+      },
+      {
+        "path": "backend/migrations/0009_world_initialization.sql",
+        "sha256": "6cc26e327abbb8bdcf743c85a619b2013b24b65836670aa7581d7182a5f65eed"
+      },
+      {
+        "path": "backend/migrations/0010_world_initialization_cascade.sql",
+        "sha256": "60444e45c4244ed82f3e6f9e17edc32ee613db2c65e5c21cb24d63cf5d3f9ac3"
+      },
+      {
+        "path": "backend/migrations/0011_world_player_contracts_club_idx.sql",
+        "sha256": "4e9dd0476fe36095dddb17ff99ff602c18c5a745ca8092b5609d55a89d067f90"
+      },
+      {
+        "path": "backend/migrations/0012_pre_entry_alignment.sql",
+        "sha256": "fd74aadd49277020f94fd9938dddfb34fddac9dc2a69e5bc850a447684c601f5"
+      },
+      {
+        "path": "backend/migrations/0013_save_format_recovery.sql",
+        "sha256": "19ce77d1fc3b02e624546dba43369600b71a534cf2d523ec1e46ecf035894d20"
+      },
+      {
+        "path": "backend/migrations/0014_manager_name.sql",
+        "sha256": "d4d3046e6dfdbdf3f09c4e982e2ba6ee081887d4b86c31a8c232bfb0264fe850"
+      },
+      {
+        "path": "backend/migrations/0015_prepared_world_base.sql",
+        "sha256": "9d47cf826bda1319ff3634cdb61949bb2f61253f16db81413332ae0d477107bc"
+      },
+      {
+        "path": "backend/migrations/0016_prepared_world_current_version.sql",
+        "sha256": "111f099fd6a949af39e3d086543e5470c22e27a9767c1d1e1e2a0b678c345b9e"
+      },
+      {
+        "path": "backend/migrations/0017_pre_entry_match_discipline.sql",
+        "sha256": "af1a10c162fdc8bb120f5fbff99f6b94df0cc7369d2fe980ff5046c18a91e4c6"
+      },
+      {
+        "path": "backend/migrations/0018_world_player_directory_indexes.sql",
+        "sha256": "520199b9c3cd63cadcb50b9d217ffe0aaf260890e8e5fb965d60013c4ab0e990"
+      },
+      {
+        "path": "backend/migrations/0019_confirmed_tactics.sql",
+        "sha256": "086823c5444f79953024cf984d345ae53944a8ccf4f2ce65aa1055d9263f17a8"
+      },
+      {
+        "path": "backend/migrations/0020_finance_ledger.sql",
+        "sha256": "3489300d2a667313f6656bd654a75ac7deba887dcb0d1cac6785f3540da08ddb"
+      },
+      {
+        "path": "backend/migrations/0021_tactics_choices_and_order.sql",
+        "sha256": "1502d16e040e4ffe5c693e277722edb8ffbb2495c49b57c621210e3b76daf65c"
+      },
+      {
+        "path": "backend/migrations/0022_world_base_statement_invalidation.sql",
+        "sha256": "57fc26d53f110bed473d4623ef5421f03c3cab5dc8f9b881ce4e394178bd4db8"
+      },
+      {
+        "path": "backend/migrations/0023_finance_obligations.sql",
+        "sha256": "7b5d7b94f910b76f449ea67edd801b4a27dbc4dec3a363100335744a3b825aab"
+      },
+      {
+        "path": "backend/migrations/0024_validate_interclub_obligations.sql",
+        "sha256": "9168412e3885617f5fe2d79bceac971775f5558e86abe772504e9ec6bd759ae7"
+      },
+      {
+        "path": "backend/migrations/0025_recurring_contract_terms.sql",
+        "sha256": "ace12d8254f65213d6213828630e8229a6843496fa010db530955bafa9b98f11"
+      },
+      {
+        "path": "backend/migrations/0026_salary_term_overlap_guard.sql",
+        "sha256": "93420f264376868d321c7b1bd982495f661e1111bee68ba7058d7c11c217fd31"
+      },
+      {
+        "path": "backend/migrations/0027_recurring_schedule_progress.sql",
+        "sha256": "aa37b411b30327b72e97836ebfef6f2b9747805c8bd1d70cf6a7b6b606484ea5"
+      },
+      {
+        "path": "backend/migrations/0028_world_advance.sql",
+        "sha256": "5b577b9f77ff41a98201a3715b45f7d9c9f9de6915ad9ae3fea238664272001a"
+      },
+      {
+        "path": "backend/migrations/0029_finance_cascade_indexes.sql",
+        "sha256": "09b8c4c345e229297f406c62560c60fb9a6dc0a76c522f4c56177f39c1977f05"
+      },
+      {
+        "path": "backend/migrations/0030_world_time_lookup_indexes.sql",
+        "sha256": "c5fcdcda180711ab644f9d570a1b036641c6a5daeab70a317f02b88af1cf31ed"
+      },
+      {
+        "path": "backend/migrations/0031_validate_finance_event_payload.sql",
+        "sha256": "ab628f5c5f794ba8e217f38a3066f2dad39d92265693ce549a2ec49d2f580c4e"
+      },
+      {
+        "path": "backend/migrations/0032_finance_ledger_append_only.sql",
+        "sha256": "2de7ad6a5fffa865c6a8c252bbeec7dbdeee61f7b326cf3eda3d71b1f44bf54c"
+      },
+      {
+        "path": "backend/migrations/0033_finance_read_indexes_and_fk_cleanup.sql",
+        "sha256": "2d86212447e64181bf612ce7ef9b31c005e3dc00e783880a043f9450c81ec8fd"
+      },
+      {
+        "path": "backend/migrations/0034_finance_validation_batch.sql",
+        "sha256": "b2a88c3d1bcdcbabdb4e5703f93d90df11dcaa319974a597dde3ffe2de43e118"
+      },
+      {
+        "path": "backend/migrations/0035_restore_obligation_save_cascade.sql",
+        "sha256": "849dd9ba133903763ae19e938e126b45094982e0684470e4abe7dddff467c069"
+      },
+      {
+        "path": "backend/migrations/0036_finance_validation_efficiency.sql",
+        "sha256": "94d768bc4e0a7fc02643c862325d86cd1bbb8d4ab58c30720186b8daacfdf590"
+      },
+      {
+        "path": "backend/migrations/0037_restore_obligation_creation_revalidation.sql",
+        "sha256": "fe764cc0ada75273cee7c4134ff2f6de8660dc68906c89b923c1854482db210d"
+      },
+      {
+        "path": "backend/migrations/0038_finance_validation_direct_queue.sql",
+        "sha256": "076b37fa4df8acdef97c05661b75d95d78e4293806a7de602a4d7550109a7ae9"
+      },
+      {
+        "path": "backend/migrations/0039_finance_validation_set_based_tx_coverage.sql",
+        "sha256": "2295b3f9a473ef012e84c24485a0e8c9ba7e8084a2fc87041288844477034147"
+      },
+      {
+        "path": "backend/migrations/0040_finance_validation_set_difference.sql",
+        "sha256": "b65c1ef71eece5eb38f121a2d7bf59781853a4a1762c3445933ba90ee1a5a516"
+      },
+      {
+        "path": "backend/migrations/0041_ai_payroll_groups.sql",
+        "sha256": "35d2222bc846451a7f27e19087654a8fbddf6e8b9770c8658bef59a9d2255291"
+      },
+      {
+        "path": "backend/migrations/0042_ai_payroll_header_lookup.sql",
+        "sha256": "9b022783ed6037dae3495183031759846cafc85ac7c89a499e27dff2bd538507"
+      },
+      {
+        "path": "backend/migrations/0043_ai_catalog_revenue_groups.sql",
+        "sha256": "39fc4bbb681d7fc888e69d5ea2706877e500a2981feaa3e4a03690941f1793bf"
+      },
+      {
+        "path": "backend/migrations/0044_guard_ai_payroll_detail_cardinality.sql",
+        "sha256": "9ab26224df8c3040ef1363679d3909950f4c9c1fc552ad9db91b840f909f8689"
+      },
+      {
+        "path": "backend/migrations/0045_ai_revenue_header_lookup.sql",
+        "sha256": "9f9613d63a051ba7648c9fd3d63e8c16c5dbcdba299bfa49e25571ec55f87614"
+      },
+      {
+        "path": "backend/migrations/0046_ai_payroll_detail_integrity_without_fk.sql",
+        "sha256": "af39050a2ee9ab3070affd35177f53d9c9683215c4de60a447e3f4f20cd882a8"
+      },
+      {
+        "path": "backend/migrations/0047_batch_ai_group_integrity.sql",
+        "sha256": "134b88273b72b563a1e79f467c37e76bc5794bacc880a597bff7fba1d9f1ae36"
+      },
+      {
+        "path": "backend/migrations/0048_finance_cash_balance_lookup.sql",
+        "sha256": "2226b62e179e656f9b855d241ef7c1a6c8bdd6526c22a530b27abbcf12485c9f"
+      },
+      {
+        "path": "backend/migrations/0049_ai_group_validation_set_aggregate.sql",
+        "sha256": "839b1a67de768cfcb206bc4de96cff533ec5f99180b7929f108d5e186b018f53"
+      },
+      {
+        "path": "backend/migrations/0050_ai_payroll_aggregate_details.sql",
+        "sha256": "8d8ba6cd5a798cd83372cff63e797d79a1a68dc0a010e6aeb874f4b327feb107"
+      },
+      {
+        "path": "backend/migrations/0051_controlled_club_history.sql",
+        "sha256": "8aaabb61fdbbc9afa9060e3497dc6583ac80f260e85846064239c34227e888c1"
+      },
+      {
+        "path": "backend/migrations/0052_recovery_chunked_snapshot.sql",
+        "sha256": "b57818c9333fb5cb493241f7be34bfc67918e6df27c463702caefd9008423066"
+      },
+      {
+        "path": "backend/migrations/0053_recovery_chunk_limit.sql",
+        "sha256": "6e5a2056cc323f8d341075dcfdd81cd866ba96a71f4254e94ed14bc8abdace04"
+      },
+      {
+        "path": "backend/migrations/0054_finance_validation_insert_settlement_coverage.sql",
+        "sha256": "bdb621ab39e34ad2481572e33cba8d13c7c407d4c11eb33f77ea1b88ac373954"
+      },
+      {
+        "path": "backend/migrations/0055_ai_revenue_group_detail_totals.sql",
+        "sha256": "19dd01a936cf8eab46eab636a3323631417bc3354b99934830a793d9ababf5d1"
+      },
+      {
+        "path": "backend/migrations/0056_ai_revenue_detail_group_guard.sql",
+        "sha256": "51243592101397d930c72d606ccabb5e9d7f21f8a90cee8bd829b15f2972dfde"
+      },
+      {
+        "path": "backend/migrations/0057_ai_payroll_group_detail_totals.sql",
+        "sha256": "95a9ba00e0f21ed2805e163091191fce8acbaf7b5c25d2e2b3b6b64d80d1eb78"
+      },
+      {
+        "path": "backend/migrations/0058_ai_payroll_counter_and_legacy_guard.sql",
+        "sha256": "a3800d984220f482dfd291428ec734479bd241789e0b119c74a58f058e0c0934"
+      },
+      {
+        "path": "backend/migrations/0059_ai_payroll_pending_projection.sql",
+        "sha256": "1b9d79386ec46574d90a7ed0aede37ae4b74bd33b9c83eb5e53efcc0857937dc"
+      },
+      {
+        "path": "backend/migrations/0060_ai_payroll_pending_delete_guard.sql",
+        "sha256": "9a1c4d99b4ee37b45cb01b81fae4b611ae79cc3e1747bc623cd8492a53e5ad07"
+      },
+      {
+        "path": "backend/migrations/0061_ai_payroll_input_epoch.sql",
+        "sha256": "fbdb3c3fb8ef3db385cfece18c21f431dc7569286b254307c05debb765e11a5d"
+      },
+      {
+        "path": "backend/migrations/0062_ai_payroll_pending_activation.sql",
+        "sha256": "ea39be9f413f5d1922d9f5859bb41b14c3f611b098fe7bb3e4da2cd6ed3d9117"
+      },
+      {
+        "path": "backend/migrations/0063_ai_payroll_aggregate_from_assumption.sql",
+        "sha256": "4c4995034f851a9333c8c05e9f8da6359fdf554ea38d70b724deede3e2769f92"
+      },
+      {
+        "path": "backend/migrations/0064_ai_revenue_aggregate_without_details.sql",
+        "sha256": "21de1d1c7d3c7ca238b1ba8995a72f874e75a69d431e87dd4a51da93d3bc782d"
+      },
+      {
+        "path": "backend/migrations/0065_ai_revenue_individual_guard_alias.sql",
+        "sha256": "e1f6309141cc94144a9c3a1d2d5ffb94578eec80654701f0d18ad7ed70fe6932"
+      },
+      {
+        "path": "backend/migrations/0066_ai_aggregate_takeover_origin_guard.sql",
+        "sha256": "ad71ed8870469130849272a86cb13fabd321dc4cf284310561b06d515a295058"
+      },
+      {
+        "path": "backend/migrations/0067_outbox_set_based_event_integrity.sql",
+        "sha256": "53491846fc38bf2a0d8d5b4864671342426cc9bf1dede5d9c3876574b1497e04"
+      },
+      {
+        "path": "backend/migrations/0068_ai_daily_finance_aggregate.sql",
+        "sha256": "073eb0e4135cbf80ab2c418b86fa2d66581811b97a4b3ad719ad0b98bff3903b"
+      },
+      {
+        "path": "backend/migrations/0069_ai_late_settlement_batch_sum.sql",
+        "sha256": "64aa5095e24c620767b287f54cf98bc59756f830551d879f4f174ded2ed45568"
+      },
+      {
+        "path": "backend/migrations/0070_ai_late_settlement_guard_alias.sql",
+        "sha256": "75408b4e41b849dc3551bee057034037f76db7c90964aec5b4298dbc81d6df97"
+      },
+      {
+        "path": "backend/migrations/0071_ai_posted_game_date.sql",
+        "sha256": "96f5598098285026514f9ef55eb9c3d6d1e72c52c1f3cc54d37cd4a1592fb840"
+      },
+      {
+        "path": "backend/migrations/0072_ai_historical_control_guard.sql",
+        "sha256": "d0220e375b4cdc68b709e708c320888ba2164462ac94f996b5c39ed9c8d3cf26"
+      },
+      {
+        "path": "backend/migrations/0073_historical_individual_origin_guard.sql",
+        "sha256": "3f12e417482747c26084ab654ba8f76b2110ce7c84693d44dcf2b7d7b96943d3"
+      },
+      {
+        "path": "backend/migrations/0074_outbox_concurrent_identity_guard.sql",
+        "sha256": "0a5e01548354e7b3949e6cc3ed05f0eaa81ffbbf398d022dbf64c8c59620288f"
+      },
+      {
+        "path": "backend/migrations/0075_ai_aggregate_journal_entries.sql",
+        "sha256": "33349ca5b4eb7d45f3c83264cd0b4d2dbe6cd785f5b2e08ee0e32957deda1096"
+      },
+      {
+        "path": "backend/migrations/0076_ai_journal_catchup_date.sql",
+        "sha256": "763460bca6c081a7c62fca8029b60f5c8ee6a8d3f7e7f2126d0a32195b5d1650"
+      },
+      {
+        "path": "backend/migrations/0077_ai_journal_legacy_insert_guard.sql",
+        "sha256": "85211b5b3545e65ccca10fd9ef534d7ea87caccc5cc95832027320fd7f2e0e72"
+      },
+      {
+        "path": "backend/migrations/0078_ai_compact_payroll_settlements.sql",
+        "sha256": "7e7bbf4263e66e913ddf8c2530d2ae8976e1193b05667bb044fb1dcef765b20e"
+      },
+      {
+        "path": "backend/migrations/0079_ai_inline_journal.sql",
+        "sha256": "b92a081f04cd92775203738425db541bd3c7edc116afd1987391b165248b4f97"
+      },
+      {
+        "path": "backend/migrations/0080_ai_daily_virtual_paid_and_cash.sql",
+        "sha256": "0cd09abe5c1afd37be4c8170341203d891f6c5affa515da3afa7ccc49b9d1816"
+      },
+      {
+        "path": "backend/migrations/0081_ai_daily_posting_catalog_identity.sql",
+        "sha256": "1886e13fc2c3d8b4a435d18485d9d54cb21249657b705c399b38b38ba595d987"
+      },
+      {
+        "path": "backend/migrations/0082_durable_competition_calendar.sql",
+        "sha256": "93840cd1b933e4951cc39ba1b9a9bd6add67c5cb1cb2a3b1c2074bd08845ccbc"
+      },
+      {
+        "path": "backend/migrations/0083_indexed_world_calendar_dates.sql",
+        "sha256": "61375c6d45f84c64ca1f240b2b23e6995e5b0333eecd1f2d2349bad3e4656833"
+      },
+      {
+        "path": "backend/migrations/0084_indexed_calendar_club_agenda.sql",
+        "sha256": "5e5ba219f85f3222a3dd009f8f25664a55325d2b98e463a0032c4697ae4b358d"
+      },
+      {
+        "path": "backend/migrations/0085_catalog_initial_player_salary.sql",
+        "sha256": "2cd3f473aba3de25eba5c107cc982b537dff9a83ee402a095913af3c6de2d881"
+      },
+      {
+        "path": "backend/migrations/0086_batch_ai_posting_event_and_control.sql",
+        "sha256": "8214702ffc8c6e8a6a2793ffe2219bfd4469461b5985023d7495d93a32797765"
+      },
+      {
+        "path": "backend/migrations/0087_catalog_monthly_payroll_projection.sql",
+        "sha256": "dea232647b2eb75b3727f85fa18cbc886509fca54d9f94aa61297da140b84f01"
+      },
+      {
+        "path": "backend/migrations/0088_payroll_projection_planner_statistics.sql",
+        "sha256": "23dc92c63e64d29b6e9b21999b392a57519b508173c6bd2b4f616b2fbc2a86b0"
+      },
+      {
+        "path": "backend/migrations/0089_player_health_and_discipline.sql",
+        "sha256": "92b893323b540e00f17f8621ce2e8d8b1553a705407cd60a49fc2bf6253dc940"
+      },
+      {
+        "path": "backend/migrations/0090_strict_player_consequences.sql",
+        "sha256": "5c66eddd00dec2e7db0f8d0370e7a0cee9f73eb1c39918aad6583496a66586d5"
+      },
+      {
+        "path": "backend/migrations/0091_preserve_player_effect_origins.sql",
+        "sha256": "62839566889315d8b9f34a8ebf1a0258f31e8c9b20c54baae8bcc69543166b80"
+      },
+      {
+        "path": "backend/migrations/0092_canonical_effective_initial_state.sql",
+        "sha256": "28a8b0b2dbf0cccd9420cf7fc72989b2533dbbebf60801073b3fec1aa6afb931"
+      },
+      {
+        "path": "backend/src/main.ts",
+        "sha256": "0368ca0e01d073edf385de0d604aa5bd626ea864ed56f21a2c3a098b76fb05bd"
+      },
+      {
+        "path": "backend/src/modules/auth/application/errors.ts",
+        "sha256": "9796faf8f0426b47d04fe2f5aff6d3ddef87ab099f1fc647fd5a73ce999dd8d9"
+      },
+      {
+        "path": "backend/src/modules/auth/application/index.ts",
+        "sha256": "f518c0ba9e41b83c3c6c2d573230012d818ce22a64b7787a5947b288ea5b8790"
+      },
+      {
+        "path": "backend/src/modules/auth/application/ports.ts",
+        "sha256": "213deabb32361fb287c3a3cf8c8b527887b2791d903f1986a6a80477ab5b0856"
+      },
+      {
+        "path": "backend/src/modules/auth/domain/model.ts",
+        "sha256": "25414b0514ef9c01aa4fb285997ba7b6fae0e1b31045c091bc03a167dd0c4851"
+      },
+      {
+        "path": "backend/src/modules/auth/infrastructure/node-auth-crypto.ts",
+        "sha256": "2b9c3b64d5f09236ea038c2e8663d2da803f437e05bb817fcc64abeed1ac42e7"
+      },
+      {
+        "path": "backend/src/modules/auth/infrastructure/postgres/postgres-auth-store.ts",
+        "sha256": "59a754e57a49f40f0212382b94b528fbe2b98cebb811a9b83c2d352b271b4b45"
+      },
+      {
+        "path": "backend/src/modules/catalog/application/index.ts",
+        "sha256": "b6d28d8371ef1d64b47c739d30624f630119659a0fbcd6f3e0623ff240924529"
+      },
+      {
+        "path": "backend/src/modules/catalog/application/ports.ts",
+        "sha256": "7f89b9ab92fe787f30189e9b57b6d0c9cf5beeb5bc83d4c1f18e7a25ccd7a5de"
+      },
+      {
+        "path": "backend/src/modules/catalog/application/use-cases/import-catalog.ts",
+        "sha256": "3037fc9f8b1387196d8d52d082639fce4c80dbf626b118999086feef62028d0d"
+      },
+      {
+        "path": "backend/src/modules/catalog/application/use-cases/query-catalog.ts",
+        "sha256": "2e496e0142066d0295bcb8fc0bd0b42d2d4d8d51362c8ce7c8fe60e0bd9c5ccd"
+      },
+      {
+        "path": "backend/src/modules/catalog/domain/calendar-season.ts",
+        "sha256": "28ddd08fae92f2270e4e9b90cfe78cdb6281b4c936fc68b4419c53100e3318f5"
+      },
+      {
+        "path": "backend/src/modules/catalog/domain/display-names.ts",
+        "sha256": "1601f675eb1ac7f9a7059d4fdaa45a07f6c4dc9fbc60da23ac869cd344a5fec7"
+      },
+      {
+        "path": "backend/src/modules/catalog/domain/model.ts",
+        "sha256": "5dcc053b8f32e6a3584a54f4b80c89c0a6756b739decee1ebdf709246782282d"
+      },
+      {
+        "path": "backend/src/modules/catalog/domain/validate-catalog.ts",
+        "sha256": "eb2d9caa5e6da68dcd96534275e540d6b2202f3fa7a7073a0452e7aac9574c58"
+      },
+      {
+        "path": "backend/src/modules/catalog/infrastructure/json/read-catalog-json.ts",
+        "sha256": "b604f2640b79aafb2450136a88e85326988416e18d37c65fba7ed30a7e7736ca"
+      },
+      {
+        "path": "backend/src/modules/catalog/infrastructure/postgres/postgres-catalog-store.ts",
+        "sha256": "c345275e1127ac177be643929769e6cfe05ff1d8e4252999a014d013ddb7fca0"
+      },
+      {
+        "path": "backend/src/modules/competition-catalog/application/build-coverage-inventory.ts",
+        "sha256": "c73f16c04a44efded00aeab1586ad6aac4c7221fcb6624ef6696fe00ebd4f26e"
+      },
+      {
+        "path": "backend/src/modules/competition-catalog/application/calendar-sources.ts",
+        "sha256": "4a6015a7a8b3c76799c46dfdf837151e43c1a1d7753a6c1ae231aea2f9a7d32d"
+      },
+      {
+        "path": "backend/src/modules/competition-catalog/application/competition-calendar.ts",
+        "sha256": "4b509124f98c92c3d16227fd2b661b00bba05fca7c5d84aa9a4262234d58d0d3"
+      },
+      {
+        "path": "backend/src/modules/competition-catalog/application/index.ts",
+        "sha256": "f03d354dd1e2b596c6029a669fca09a7bbc6e5d061647c82a9cc81ad5814a9ef"
+      },
+      {
+        "path": "backend/src/modules/competition-catalog/application/ports.ts",
+        "sha256": "a6ac7032e0817f1b94a74c0d15c6507f7dfa725268edc162096de786992c87f1"
+      },
+      {
+        "path": "backend/src/modules/competition-catalog/application/sports-reader.ts",
+        "sha256": "421340021a12b1270557d500502c563e54a64f3af0e985cdcac31d451fa129a1"
+      },
+      {
+        "path": "backend/src/modules/competition-catalog/domain/calendar/constraints.ts",
+        "sha256": "904781d112a7d81e1e2787cdab29952111ba51aad68207724cb5e9fd6a575e98"
+      },
+      {
+        "path": "backend/src/modules/competition-catalog/domain/calendar/model.ts",
+        "sha256": "0514e63276f4ce2dd9f1d66cdd782297c7822c487d6697def2652d124e0a66fe"
+      },
+      {
+        "path": "backend/src/modules/competition-catalog/domain/calendar/planner.ts",
+        "sha256": "5a23699e44f5ba2f54b87a8091c967df74ff6ed6decb754cd8589b6b24cb2aa1"
+      },
+      {
+        "path": "backend/src/modules/competition-catalog/domain/calendar/revision-delta.ts",
+        "sha256": "17e4f48e1b3836d7c03c3b45ff91963f4e05ae17e6cb73c23babd404ccced74c"
+      },
+      {
+        "path": "backend/src/modules/competition-catalog/domain/calendar/search.ts",
+        "sha256": "a38b1b538eede994380750f1d9ae9e19e6f1e04fae0d90646dd97478b9fd79b0"
+      },
+      {
+        "path": "backend/src/modules/competition-catalog/domain/calendar/views.ts",
+        "sha256": "0b413bcc2142b3962ca937899d4732ee9c64fbd676f8460a318e5dceecba20b5"
+      },
+      {
+        "path": "backend/src/modules/competition-catalog/domain/cup/bracket.ts",
+        "sha256": "7cfc55b0d4dc994e74585acc868fa624806f1fdb1379fa2ca467e82e9b23773d"
+      },
+      {
+        "path": "backend/src/modules/competition-catalog/domain/cup/competition-engine.ts",
+        "sha256": "3eded7cdeaf00dde829a400436c9f57bed708b18675c8eaa8222e0c04e67489a"
+      },
+      {
+        "path": "backend/src/modules/competition-catalog/domain/cup/cup-engine.ts",
+        "sha256": "3777454ed83d0450f85a65b83cf2756e6ee32b57f7321c65c830cd7604bcdf3f"
+      },
+      {
+        "path": "backend/src/modules/competition-catalog/domain/cup/participants.ts",
+        "sha256": "fa29d386fd43cb6c8295fc6353892815b7b137c3f5d781c3beee6d6c4754ef20"
+      },
+      {
+        "path": "backend/src/modules/competition-catalog/domain/cup/tie-resolution.ts",
+        "sha256": "52b37eed8ec211e5d70db972c0c9d9291de97d88e14317d671b29dd25d6f7e87"
+      },
+      {
+        "path": "backend/src/modules/competition-catalog/domain/index.ts",
+        "sha256": "170eabf1f4db5b35c579ad9046ec6b05cd839caaa4c08cae92229cda067f2469"
+      },
+      {
+        "path": "backend/src/modules/competition-catalog/domain/league/fixtures.ts",
+        "sha256": "89c2e6d17d6ce02e80c4e767593c020bd35984b8965194dfabcd56ee508c8044"
+      },
+      {
+        "path": "backend/src/modules/competition-catalog/domain/league/league-engine.ts",
+        "sha256": "bfd66e4e57efcec872ec6e51b94a24b7b8c8b1a38887ecc20f26938d8e14ece4"
+      },
+      {
+        "path": "backend/src/modules/competition-catalog/domain/league/standings.ts",
+        "sha256": "80c2f181fb99ac1bf55612d707b03fff5542e6d56ff1a621689ebbe825985b92"
+      },
+      {
+        "path": "backend/src/modules/competition-catalog/domain/model.ts",
+        "sha256": "390c7811849525dabfebdef676b07d56c51487584b77435dbfae6316b50fe96d"
+      },
+      {
+        "path": "backend/src/modules/competition-catalog/domain/validate.ts",
+        "sha256": "d3eb007b4956583810157b7969469b9a7fb37619542978ac39132f584833b52f"
+      },
+      {
+        "path": "backend/src/modules/competition-catalog/infrastructure/postgres/postgres-calendar-store.ts",
+        "sha256": "426dd0ddf98e49c36483b3195b6e347e43b31834bb47b1aa50f06c4b18b6718b"
+      },
+      {
+        "path": "backend/src/modules/competition-catalog/infrastructure/postgres/postgres-catalog-coverage-reader.ts",
+        "sha256": "f7a81ce8b954b000b3c5792281dcbe34cf4354d2403451938be10ebbc82105e9"
+      },
+      {
+        "path": "backend/src/modules/competition-catalog/infrastructure/postgres/postgres-sports-matches.ts",
+        "sha256": "9755b6b2dd107f70e35cf8c22a29c1665ed17d679ed0f04452a8cb6fa3595e0b"
+      },
+      {
+        "path": "backend/src/modules/competition-catalog/infrastructure/postgres/postgres-sports-reader.ts",
+        "sha256": "97b50cd2217abf331d62256ef12ad11ecf3bf5739a76bb68c8b0e09b3f58bd96"
+      },
+      {
+        "path": "backend/src/modules/competition-catalog/infrastructure/postgres/sports-ties.ts",
+        "sha256": "3d3a46f947a1ca51ec4038f3efd13e8566eb263cf5ad57888c5f32ab83f95a03"
+      },
+      {
+        "path": "backend/src/modules/discipline/application/ports.ts",
+        "sha256": "e0bb86aa9ead49657614e016dfdb5a4535b8644de3e84ec6a6f79c2e60d1549f"
+      },
+      {
+        "path": "backend/src/modules/discipline/domain/edition-context.ts",
+        "sha256": "e2c43ad020311df24730bda54d0ee181b5d3400bae688d862fad6c210aa824e7"
+      },
+      {
+        "path": "backend/src/modules/discipline/domain/model.ts",
+        "sha256": "417218ef755360769a462e86d62318632864a684f0756a5de07dc21a00203bdc"
+      },
+      {
+        "path": "backend/src/modules/discipline/infrastructure/discipline-record.ts",
+        "sha256": "548553da1e6c52b8b394e87fc89da7d4f7ea58f77cfcd29a8b9ea69e8183efcf"
+      },
+      {
+        "path": "backend/src/modules/discipline/infrastructure/postgres-edition-contexts.ts",
+        "sha256": "98b007a8ce4cf2fe7f4afb37a15e9d638ad115012cc57ddf2a33442b28b31b41"
+      },
+      {
+        "path": "backend/src/modules/finance/application/compact-ai-finance-plan.ts",
+        "sha256": "ccf52769fafb5a18405aa8d3db262d2ed463cfecfb01a64c8b74d1db97433349"
+      },
+      {
+        "path": "backend/src/modules/finance/application/daily-finance-plan.ts",
+        "sha256": "40516ffc1be9c08f4d469da4ec6cd67030ad6f546a36e43acb0bbded842cc4b4"
+      },
+      {
+        "path": "backend/src/modules/finance/application/daily-recurring-plan.ts",
+        "sha256": "8a6a1be5b0d036fc3b311cd60948d3275fbd3f50054075310f3a86ec8f3dc3ce"
+      },
+      {
+        "path": "backend/src/modules/finance/application/finance-application.ts",
+        "sha256": "0f64ea1ab9034ab9fa66a4e6b1f94706702511761dd14d3ea189f3556131b5c0"
+      },
+      {
+        "path": "backend/src/modules/finance/application/finance-obligations-application.ts",
+        "sha256": "6a7e9cf7c83031c5ce5fa91cf93785add33dd510d5aac5b3fbd9a0d4f64e634a"
+      },
+      {
+        "path": "backend/src/modules/finance/application/finance-recurring-worker.ts",
+        "sha256": "e51531ca8868bc6589bcf9f89f460b50852a8455a69a1a3f23982e380fe6fcdb"
+      },
+      {
+        "path": "backend/src/modules/finance/application/index.ts",
+        "sha256": "56247238d95e7342acf3d9e7fc4001b19cdac7a3e10f7fef163e5f06aaea6ed1"
+      },
+      {
+        "path": "backend/src/modules/finance/application/ports.ts",
+        "sha256": "17ecb946bafde3f63669b967f631f74de7f6582108af82d718a4d2875f482ce0"
+      },
+      {
+        "path": "backend/src/modules/finance/application/query-finance-overview.ts",
+        "sha256": "120be36c895f2f00336f9ed07edab831d7e7af28e2403269a9737e938c55013e"
+      },
+      {
+        "path": "backend/src/modules/finance/application/recurring-inputs.ts",
+        "sha256": "28bf4c78775fcb3e70e630a205dc7f93a76526c7024a26e0a7a026f18b7f7e67"
+      },
+      {
+        "path": "backend/src/modules/finance/application/transaction.ts",
+        "sha256": "4254c12fd384ed56916a9f33e811026cdd0e934ca7472b62f2311ec1ca8b98eb"
+      },
+      {
+        "path": "backend/src/modules/finance/domain/daily-due-alert-plan.ts",
+        "sha256": "d1a52a42d7330e3de43c314ef369307844c14aa751000bdaaccac0c77faa8511"
+      },
+      {
+        "path": "backend/src/modules/finance/domain/daily-due-plan.ts",
+        "sha256": "9246b1407fba807ff7688ff12e5cb417125d156a76428b73691838f5e571b90c"
+      },
+      {
+        "path": "backend/src/modules/finance/domain/impact.ts",
+        "sha256": "9b3051b181b31af4db17e5de67f1b3414a473dc6dde5ff5f50bd84b4f4feab93"
+      },
+      {
+        "path": "backend/src/modules/finance/domain/ledger.ts",
+        "sha256": "f0edb2d02a97f35bcc5aad02bdb87c8e0685c5f86878378dc76789485e1faddb"
+      },
+      {
+        "path": "backend/src/modules/finance/domain/obligations.ts",
+        "sha256": "acdd9c6622533a66c27042a12ca90ecad2b053753fd725428a709d4f69c0634d"
+      },
+      {
+        "path": "backend/src/modules/finance/domain/overview.ts",
+        "sha256": "ddb6ac533febe3fa6559adb3c81322082e88dd0dc75664b628d87bdd1b352e40"
+      },
+      {
+        "path": "backend/src/modules/finance/domain/recurring-contracts.ts",
+        "sha256": "0b218288156e37b164ea434b3f410411aaa9b99665a8cf1fc057e8c8b40a7e9a"
+      },
+      {
+        "path": "backend/src/modules/finance/infrastructure/postgres/postgres-ai-payroll-preparer.ts",
+        "sha256": "5600f2e4b01cdb798c0bd966af40f235986e388fd9e2f4caee33820c0d7888a7"
+      },
+      {
+        "path": "backend/src/modules/finance/infrastructure/postgres/postgres-catalog-daily-payroll.ts",
+        "sha256": "f2756aa49f7a50c89e9de32cc965a8e0f6966afe476e34c561cd7a17a6a3ec25"
+      },
+      {
+        "path": "backend/src/modules/finance/infrastructure/postgres/postgres-daily-finance-loader.ts",
+        "sha256": "d56bfda2988113814539603987ccc6b33abaee3293818ee4a0d879826e5e5b2f"
+      },
+      {
+        "path": "backend/src/modules/finance/infrastructure/postgres/postgres-daily-finance-processor.ts",
+        "sha256": "9342299861a7f419ed9d9b8a5a06476aac83b6de25d0f05af467e5a625c144b0"
+      },
+      {
+        "path": "backend/src/modules/finance/infrastructure/postgres/postgres-daily-finance-writer.ts",
+        "sha256": "56d577cafa5c705be382506bc06ddd32af25ac3456a8611e3ab826953a655dc6"
+      },
+      {
+        "path": "backend/src/modules/finance/infrastructure/postgres/postgres-finance-store.ts",
+        "sha256": "983a7d2e2c1392abbe55181032e3f0ea6a79e7f3b1292fa45536817dea4817a1"
+      },
+      {
+        "path": "backend/src/modules/finance/infrastructure/postgres/postgres-recurring-contracts.ts",
+        "sha256": "e18e8b9d6e49bd56e230ffe8bb029721279b6310b2fdce3807e9c449f738aaca"
+      },
+      {
+        "path": "backend/src/modules/identity-reconciliation/application/index.ts",
+        "sha256": "97d55ea79ce8d4a7f7d04287dde7ad99fd16f15d62356164589b6ef810475de2"
+      },
+      {
+        "path": "backend/src/modules/identity-reconciliation/application/ports.ts",
+        "sha256": "f677d3b55a081cf8b8c76553f5f3a4e655ad6bc280c6798809ee4fe193b88ab3"
+      },
+      {
+        "path": "backend/src/modules/identity-reconciliation/application/use-cases/detect-candidates.ts",
+        "sha256": "5206a7ff77b3c166da5164f52b6546ea31a9bcb224bd6ca3f9a8f0624821d8f9"
+      },
+      {
+        "path": "backend/src/modules/identity-reconciliation/application/use-cases/manage-reconciliation.ts",
+        "sha256": "c55457d4b5e8842e7251335c4e66d6aee8dca0c823c9ad8335e2813186e4a34f"
+      },
+      {
+        "path": "backend/src/modules/identity-reconciliation/domain/model.ts",
+        "sha256": "4e7c7cca28342baa4b12bb386cc622d124061c4035b30ec3026149dba9b68c0a"
+      },
+      {
+        "path": "backend/src/modules/identity-reconciliation/infrastructure/postgres/postgres-identity-reconciliation-store.ts",
+        "sha256": "13e209351d92e3b6255e9ce33c3c8867096dc28ed19a857c7232ff55a5342429"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/application/index.ts",
+        "sha256": "ac01187849c805db9946c0f5ff07b27eeec2ad2a67cb8443c5dd55374b19dba0"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/application/load-tactics-match-input.ts",
+        "sha256": "8cc372f371d000da4cc11e47a2c540d650e251cf17a10ee17fa7d8a726e13816"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/application/match-attempts.ts",
+        "sha256": "4872a872e3580e327bd5139db49e14bd2881a753377d17a33ab61a5371b8dc30"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/application/match-day-execution.ts",
+        "sha256": "6fac8c1bb8255f0164a7db808337ce3a77c65ff1ef8ca4e38edad1db089c8272"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/application/match-day-preparation.ts",
+        "sha256": "a6d9bcc924e3dc27a494a6f4d34503308541ccadf07c1494c5d245a287605545"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/application/match-execution.ts",
+        "sha256": "fe3e01efff2473e6a59facf53e48cd71b04ff00cef2c227ac9a471702aeb92f9"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/application/match-lineup-cache.ts",
+        "sha256": "9be94c94a6cae116e9e07bb8cfabd8617758b25bff5ea7da1e94f6937f63592d"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/domain/aggregate-codec.ts",
+        "sha256": "76ca7e1b3cb2f1fd143f1ac610ce827ce3b38641ff63ba3b71ae9a3dd6c45df4"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/domain/aggregate-integrity.ts",
+        "sha256": "200bb6a73a36da8cbddfea3f0ac2bb354d818b9c3d0311a5271b931c87dfe118"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/domain/index.ts",
+        "sha256": "94c50e2c0a5f631e17c859ab2145281151819803b983282420cba2efa66f5cdf"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/domain/model.ts",
+        "sha256": "93ce8e141e85683b5a03f55a78be1e7b315b18748e5589d74874bbd75b29a963"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/domain/parameters.ts",
+        "sha256": "3689c4b7b726db76806cfb1b31d7c6e0beb0037b950ee9bc0d02a694c471e82b"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/domain/physical-effects.ts",
+        "sha256": "307f9cce02518696fcf4438f8aed129762a2f575f36564e506f4ac8d64590d36"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/domain/physical-match.ts",
+        "sha256": "ba9a232929813cda661f8b564050ef9f0989e5d3fc5d68b492954fcda3b9fe00"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/domain/possessions.ts",
+        "sha256": "d3ee6498ca177da77e788219e256fa090a6575151430baf49f9dc6fa2502baa9"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/domain/profiles.ts",
+        "sha256": "37eff2ffd0be24b5722df3698237bcc432342c4de1f3d44273371d4f179639aa"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/domain/random.ts",
+        "sha256": "cf6f538af7e3c02994c638a128d2da47b3ddabb6e7046c6a49673f6515268f79"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/domain/resolve-sport.ts",
+        "sha256": "982b533d9861a64f575fad7da163b6f90efce6aa5bce8bc1224c4b4d9cde3c29"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/domain/simulate-match.ts",
+        "sha256": "42c47c44e240ac0bfeee8d671c4079a2d9ff7f77426ae2237e9bc8b9f5931959"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/domain/statistics.ts",
+        "sha256": "52a2d69e2889fce83d16ec29d8b6eea56fee17cb9d44ccb6e6c28c6a511f66b6"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/domain/timeline-codec.ts",
+        "sha256": "130547f5e69cab3c83520de7d3fccd9670ca87900ccbe420a6bbc06cde4d6b8f"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/domain/timeline-integrity.ts",
+        "sha256": "4c59920b2d2b0727eedb5a70163544790b12273a8f08d085244e6ea9f1003ba1"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/domain/timeline-participants.ts",
+        "sha256": "7889fbe6ce0f27747a19b2df14652c564328b335caa86d00a0699a417efff209"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/domain/validate-input.ts",
+        "sha256": "a5b3b201e197ce11b10c651b5b72d7dcf37b06998cf13e3b14fd47e4c807d156"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/infrastructure/match-day-worker.ts",
+        "sha256": "b0a78e2aeb4e38939497eb2b60db4c02b01e71cb26a107ae50c773a4a12fe408"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/infrastructure/match-roster-digest.ts",
+        "sha256": "2ca2b1f192d7dd5e40457bc3cfd84214ffef0f51ee4e9f4712e75c9628ef0eec"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/infrastructure/match-worker-pool.ts",
+        "sha256": "f02830cf69a80eb04fd94b87ab46d19ee767b5ad512f7c5a10d3a9977c88a22f"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/infrastructure/postgres-match-attempts.ts",
+        "sha256": "6608bdfe4284dbe1d364ce43a6daec877c8b55843f2f1f8f9865906b453c1af4"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/infrastructure/postgres-match-day-preparation.ts",
+        "sha256": "ed40a23b2e593772ab8c2e08348761f9a02158c13e8fd6e838e808974278372f"
+      },
+      {
+        "path": "backend/src/modules/match-simulation/infrastructure/postgres-match-inputs.ts",
+        "sha256": "42497872e06cffa42afe6a8dc88cbe74dcb4821c59e5497811d3faad369bb246"
+      },
+      {
+        "path": "backend/src/modules/player-health/application/consequence-snapshot.ts",
+        "sha256": "a2571c724f7d66333f86c8e6c726a15068b3eba248dca203838ac5dbb523ca89"
+      },
+      {
+        "path": "backend/src/modules/player-health/application/player-consequences.ts",
+        "sha256": "606d820319f674ef73d635cd878d731bb2721a3f71baa340eb8345c666cd2c47"
+      },
+      {
+        "path": "backend/src/modules/player-health/domain/legacy-health.ts",
+        "sha256": "75a613515c33e3fc86e1eb410ce409c2553692698e7ff29e99f13c946f2721be"
+      },
+      {
+        "path": "backend/src/modules/player-health/domain/model.ts",
+        "sha256": "527cad6a53ebc53d95701c6021cc06bcb89d3d0ddb837690353d2aee122b21c2"
+      },
+      {
+        "path": "backend/src/modules/player-health/infrastructure/postgres-player-consequences.ts",
+        "sha256": "5a5e8683195c41530f817f0c4bf79947bebb307e5c437edef49a6c55aec0f62f"
+      },
+      {
+        "path": "backend/src/modules/save-context/application/canonical-json.ts",
+        "sha256": "e632d280cac3f79dc5459b20bf97431a31ff1d631559641b88175a9a9c713841"
+      },
+      {
+        "path": "backend/src/modules/save-context/application/errors.ts",
+        "sha256": "85039f85129bcae44057e3e67f09c0e1079fb5bbb9583522a074ee3b76749868"
+      },
+      {
+        "path": "backend/src/modules/save-context/application/index.ts",
+        "sha256": "e4e8948683c7a37f84e12b9c86ba89f626ab63449461d454507a686b769e19a4"
+      },
+      {
+        "path": "backend/src/modules/save-context/application/ports.ts",
+        "sha256": "84a4c6680ae7b18241939f60a22a69a89140de514b80f6ea02ec37cd32685d6c"
+      },
+      {
+        "path": "backend/src/modules/save-context/application/use-cases/advance-save-revision.ts",
+        "sha256": "ade01e4b5f72068efb271208c507a2cf621c90d8d2b3304ee643ec91c0bfe5fa"
+      },
+      {
+        "path": "backend/src/modules/save-context/application/use-cases/execute-idempotent-command.ts",
+        "sha256": "4a50a1b3e2b19cf331e59ca9d3824075725d910994f33b5de9ed14eaf392f7d4"
+      },
+      {
+        "path": "backend/src/modules/save-context/application/use-cases/manage-saves.ts",
+        "sha256": "b8a5fd2b28f6c4f03e711b88c1f05ff7dae6b10240ce0f65bac081ed1ab31290"
+      },
+      {
+        "path": "backend/src/modules/save-context/domain/index.ts",
+        "sha256": "fe3198a5ceab9d94f08b2ae993277c186436ef89bbefb4c37dd365ac841fda8b"
+      },
+      {
+        "path": "backend/src/modules/save-context/domain/model.ts",
+        "sha256": "7d1bcc43491afdd9d5e233e3acf827467073989023bd21446cae4f5272c3e60e"
+      },
+      {
+        "path": "backend/src/modules/save-context/domain/recovery-calendar.ts",
+        "sha256": "7d3183b68c1db2bc8c7e26357f1dab01e26dace817d9cf02d78583c64c6b9b96"
+      },
+      {
+        "path": "backend/src/modules/save-context/domain/recovery-player-consequences.ts",
+        "sha256": "83438311debce650776775ef3b81c7d4b3ad5c41064ad35d03dc00bc96e5cf7f"
+      },
+      {
+        "path": "backend/src/modules/save-context/domain/recovery-snapshot.ts",
+        "sha256": "4de5ff8b846f008e7c2a24e5ff8173f76b205bf801e46fc405660d67a0d32e61"
+      },
+      {
+        "path": "backend/src/modules/save-context/infrastructure/postgres/database-identity-error.ts",
+        "sha256": "6ba0f036038e07b3bd10af04087a8688c10f41b877c51ef5aa8f2916776597bc"
+      },
+      {
+        "path": "backend/src/modules/save-context/infrastructure/postgres/database-pool.ts",
+        "sha256": "2f6eb8677c176504ea8255bbcf967eed0b708f4a30ba3600e19427b5fd25f3c3"
+      },
+      {
+        "path": "backend/src/modules/save-context/infrastructure/postgres/database-provisioner.ts",
+        "sha256": "9c21ed92273238f61e7a269fca6d5da41e4510528a41ceaa4f327df1ae130778"
+      },
+      {
+        "path": "backend/src/modules/save-context/infrastructure/postgres/migration-runner.ts",
+        "sha256": "74f5a2e09bf3e758eb142ca60c395ae9f1ce30069f6b2034d13aaa95e5a3705a"
+      },
+      {
+        "path": "backend/src/modules/save-context/infrastructure/postgres/node-runtime-services.ts",
+        "sha256": "20217e7942b891587764aa95bdfaa5be046a89a37575b778dd6f1bfc7c417e23"
+      },
+      {
+        "path": "backend/src/modules/save-context/infrastructure/postgres/postgres-save-recovery.ts",
+        "sha256": "01c0d6b354a773f919f4d42016055dcfb4ef15160e731d19ae1ecc2f98096902"
+      },
+      {
+        "path": "backend/src/modules/save-context/infrastructure/postgres/postgres-transaction.ts",
+        "sha256": "4d166c57b87bef519ddba0f27fa77eaa0dcef4e7e8c59807fc53279d5baaffa0"
+      },
+      {
+        "path": "backend/src/modules/save-context/infrastructure/postgres/postgres-unit-of-work.ts",
+        "sha256": "8412b1ab1773a83a798e23853bba0be2f4d864899676b8c93bbedcda1a76c6ee"
+      },
+      {
+        "path": "backend/src/modules/save-context/infrastructure/postgres/repositories/postgres-catalog-save-reference-store.ts",
+        "sha256": "da78bd2beefc0de36ba148d2d636c5968df766e6119b469691a75e9141eacde6"
+      },
+      {
+        "path": "backend/src/modules/save-context/infrastructure/postgres/repositories/postgres-command-receipt-store.ts",
+        "sha256": "1ac29694f585dcc29ab26d4dead2e5ba8da93892479f8f1f36adb95644060b36"
+      },
+      {
+        "path": "backend/src/modules/save-context/infrastructure/postgres/repositories/postgres-event-store.ts",
+        "sha256": "68a858b1bfa32314b02cf182f6393fe1a2f292f3b73e5e0e2368efe88f143563"
+      },
+      {
+        "path": "backend/src/modules/save-context/infrastructure/postgres/repositories/postgres-save-lifecycle-store.ts",
+        "sha256": "e11b6436446e4007d7d7b5397dfde6b87f9253f1d7e12b1af418cee9e960d7b5"
+      },
+      {
+        "path": "backend/src/modules/save-context/infrastructure/postgres/repositories/postgres-save-slot-store.ts",
+        "sha256": "29788e658a6436d1623ff4d7a38d7db3c6cac0f1b124a640f224838e39c7e565"
+      },
+      {
+        "path": "backend/src/modules/save-context/infrastructure/postgres/repositories/postgres-save-store.ts",
+        "sha256": "8aca96062a4cf8ece66dde2a65fb808d214710f1e57055215c278cc77b7325b0"
+      },
+      {
+        "path": "backend/src/modules/tactics/application/manage-tactics.ts",
+        "sha256": "4a5fc34178ad718e61aa5114fed263ace9ce54f4fef718d9a1c4ffa8ecfe22b0"
+      },
+      {
+        "path": "backend/src/modules/tactics/application/ports.ts",
+        "sha256": "d76b4d5a98af7651718dad42b0829f39b40a286f0190aebc06c7cb93251a6cd6"
+      },
+      {
+        "path": "backend/src/modules/tactics/domain/coach-selection.ts",
+        "sha256": "2f77a26c717b415eab41b1c79efc9ab075dd87c15c5895082c067e7a57516f64"
+      },
+      {
+        "path": "backend/src/modules/tactics/domain/contract-dates.ts",
+        "sha256": "3ded014706301fc898102d032fdc462d00c444ec34501a4a00f9796b48580797"
+      },
+      {
+        "path": "backend/src/modules/tactics/domain/lineup.ts",
+        "sha256": "b238f38b0658526c746681d1047fda645838d3d571f1103bef7fbc226d105dad"
+      },
+      {
+        "path": "backend/src/modules/tactics/domain/player-assessment.ts",
+        "sha256": "cc5b20f8b1f555572cc6f1636385d970dc75727c65cbae30e324b55d0e294568"
+      },
+      {
+        "path": "backend/src/modules/tactics/infrastructure/postgres-tactics-store.ts",
+        "sha256": "dd0f93ab720661a809e40804123d282c97c947ee4b3326b1898dfea08be5d793"
+      },
+      {
+        "path": "backend/src/modules/world-initialization/application/ports.ts",
+        "sha256": "4aaa45358b37a1307cf0b76fd6d3c32aab72b23207185678667842bcf2d82a9a"
+      },
+      {
+        "path": "backend/src/modules/world-initialization/application/run-world-initialization-step.ts",
+        "sha256": "cea77705ddfa915bfe08ab9c76c08610ac2de2d8b9c9eca0755768fcb7e1f3be"
+      },
+      {
+        "path": "backend/src/modules/world-initialization/application/world-state-reader.ts",
+        "sha256": "becf80339dbbe9c87f9cc5cc64509b6b9f0aeb07814e3b9b1a3f75a62694a4db"
+      },
+      {
+        "path": "backend/src/modules/world-initialization/domain/errors.ts",
+        "sha256": "1201a3e8f60d060432ac6c095cb28408995487260c171b2b45fba26e425a220b"
+      },
+      {
+        "path": "backend/src/modules/world-initialization/domain/initial-contracts.ts",
+        "sha256": "ec4bba9fd84cf4b71eeffbe56484e59d385e3dd298971a1f796fa0a4714a43c2"
+      },
+      {
+        "path": "backend/src/modules/world-initialization/domain/player-age.ts",
+        "sha256": "aa1d99b83fade1e6b0b82e8cb5de1039ee012b17fce2f8d92764963c894d08cb"
+      },
+      {
+        "path": "backend/src/modules/world-initialization/domain/pre-entry-sport.ts",
+        "sha256": "12585490a5a5ef03362f80443d4f02bf08de0d9b874cc30ded7028cb5d639e09"
+      },
+      {
+        "path": "backend/src/modules/world-initialization/domain/world-calendar.ts",
+        "sha256": "18684811af02116b0b60c92dfbe85fee07f996c2e6afbd4d1d77626e0bbe4948"
+      },
+      {
+        "path": "backend/src/modules/world-initialization/domain/world-state-resolution.ts",
+        "sha256": "cfc094834948dac47072a881beb420816e5d5f4e905af1d3529a14e3cfe91d2c"
+      },
+      {
+        "path": "backend/src/modules/world-initialization/infrastructure/postgres/postgres-world-base-preparation.ts",
+        "sha256": "32f3cf3a7986511ea438b2a03d61af7c9dd0c475dc24519bbe3e14df6d7ffd77"
+      },
+      {
+        "path": "backend/src/modules/world-initialization/infrastructure/postgres/postgres-world-initialization-store.ts",
+        "sha256": "6c2409820f5b3c717bde9bf3083690d7c2bdde83f2e1ff3b46c17b935cf1e332"
+      },
+      {
+        "path": "backend/src/modules/world-initialization/infrastructure/postgres/postgres-world-state-reader.ts",
+        "sha256": "c2baf5cddac07bd74d76f598adcb418bfcae13a5efa9a2df319cec9a91fb3d3c"
+      },
+      {
+        "path": "backend/src/modules/world-initialization/infrastructure/postgres/pre-entry-alignment-store.ts",
+        "sha256": "a9a72774f4efe4e039ba97c38f5636d62079a2a5283554d09cba988685bac5b5"
+      },
+      {
+        "path": "backend/src/modules/world-time/application/failure-classification.ts",
+        "sha256": "3cd6088029791ea26041509805410b874355fcf12db217f691a2532ea0dd31cb"
+      },
+      {
+        "path": "backend/src/modules/world-time/application/ports.ts",
+        "sha256": "498ba7ca38ace60c49615a60aa910747bd271d3ca1b459b57f544bde6de43757"
+      },
+      {
+        "path": "backend/src/modules/world-time/application/world-advance.ts",
+        "sha256": "b288daa927881379fb503436df5da686a0a9b8033f26b272095cfcb28182019f"
+      },
+      {
+        "path": "backend/src/modules/world-time/domain/calendar.ts",
+        "sha256": "1b076af58958f26a35bd74501ef818b2a895fc54781600526aef0b68e06ff92c"
+      },
+      {
+        "path": "backend/src/modules/world-time/infrastructure/postgres/postgres-world-time-store.ts",
+        "sha256": "8432978abef71ce03e5bc6d41f7bb7820c31157d04dd46b4d5b4f50327e7def7"
+      },
+      {
+        "path": "backend/src/modules/world-time/infrastructure/postgres/world-advance-notifications.ts",
+        "sha256": "a5f139abccc7e87928642f9da43033c310f8504c740283083b893f40b8ad4650"
+      },
+      {
+        "path": "backend/src/presentation/http/api-config.ts",
+        "sha256": "578430761831e6705483c70afa4cd708450abf5928b1dc3ea46be73c9ace4aec"
+      },
+      {
+        "path": "backend/src/presentation/http/auth-routes.ts",
+        "sha256": "77d7a666518eafa4e2a84ffc0156a8a7f53c16b2b00669ef450c2e101d59757e"
+      },
+      {
+        "path": "backend/src/presentation/http/catalog-selection-routes.ts",
+        "sha256": "6e666f7933b06a82e9e5866c3cce0d4b6ab136d28fee6c3fd98ebe874edacd10"
+      },
+      {
+        "path": "backend/src/presentation/http/finance-routes.ts",
+        "sha256": "48fb570f5cda1ee74f497b4c574c088b9a002480b761f08674af713d33cb362d"
+      },
+      {
+        "path": "backend/src/presentation/http/save-routes.ts",
+        "sha256": "a45a5d34fdbd452fb6538c97c5bf46f27049396aa42cb4180687dc7c91d499ef"
+      },
+      {
+        "path": "backend/src/presentation/http/server.ts",
+        "sha256": "5616caa4525f7a0fe681ad922b9efadeafad23d5c828a578d49547ebb277e7c6"
+      },
+      {
+        "path": "backend/src/presentation/http/sports-routes.ts",
+        "sha256": "d6e89361ed188cb1bbb6961fc98680ab4b5753a3dd357a6c896dc9d6da0cefaa"
+      },
+      {
+        "path": "backend/src/presentation/http/tactics-routes.ts",
+        "sha256": "11c684447c54473b1d4a64ac2c73411ba382c70eed6caf9559e03e6037bbec8c"
+      },
+      {
+        "path": "backend/src/presentation/http/world-advance-routes.ts",
+        "sha256": "c92339dacc0085d23cd3c2e3932079288a044aea897787f7995edc8fc31b29d8"
+      },
+      {
+        "path": "backend/src/presentation/http/world-state-routes.ts",
+        "sha256": "e4cd87c11bc81252c74823588c4adfabf2d13f24f4a131ef3ef3ce1f76e81874"
+      },
+      {
+        "path": "backend/src/shared/composition.ts",
+        "sha256": "19e5c5400e805e87d576fa0a58702136aebe04de9a20a1c386977c8e8a7d923c"
+      },
+      {
+        "path": "backend/src/shared/config/database-config.ts",
+        "sha256": "231737c1ca2f634dbd7a123ac3adf298f8b0b8854e2647a97158dfc064df4a60"
+      },
+      {
+        "path": "backend/src/shared/perf-profile.ts",
+        "sha256": "be9fca6be895067f5b3bb32a8bcf578ca2f25f7f71a352ea9fdaf2a7c30d337d"
+      },
+      {
+        "path": "backend/src/workers/main.ts",
+        "sha256": "04b68d906117573e5b8eaccc645d986765bd9de77b266f4d9790ebef19c18fc4"
+      },
+      {
+        "path": "backend/src/workers/scheduler/competition-calendar.ts",
+        "sha256": "02f04a2048f8067a521a94bcf4ecb05102eb9ad3414e591b804dac850d8d7ee5"
+      },
+      {
+        "path": "backend/tests/fixtures/match-simulation-qa-batch.ts",
+        "sha256": "24ea25a7acf6a273b9831c56820bb9d9d190ad5fee24690719c91f497a10fc46"
+      },
+      {
+        "path": "backend/tests/fixtures/match-simulation-qa-fixture.ts",
+        "sha256": "7300a47794a5bedca00eda4fe3cf94540c92e6452109653f80479416555eb262"
+      },
+      {
+        "path": "backend/tests/qa/match-simulation-r3-qa-publication-store.ts",
+        "sha256": "866b7dce5bcced6e06b06baa526d4740e39e91f4ec988c64ecf3ca81b3a8a3a3"
+      },
+      {
+        "path": "backend/tests/qa/match-simulation-r3-qa-publication-wire.ts",
+        "sha256": "e10c6d325711f6603e87404ea7235e12db7956a601dab57958c30ab7dc5c3dd7"
+      },
+      {
+        "path": "backend/tests/qa/match-simulation-r3-qa-publication.ts",
+        "sha256": "b80f6f24b26898ddeef1bf88f705289cb7ed9f7da39cadc6e4ff4cc12332dac4"
+      },
+      {
+        "path": "backend/tests/qa/task030-c20-adapter.ts",
+        "sha256": "b077e6fc0f629db5d0878b4d0da3230f36fab3957093571a39d7bb018f81c2e2"
+      },
+      {
+        "path": "backend/tests/qa/task030-c20-clock-plan.mjs",
+        "sha256": "46f1202bcd3677c5d2b93f501f0f6f89097491ef6b9e62852a8461e267fba19e"
+      },
+      {
+        "path": "backend/tests/qa/task030-c20-digests.ts",
+        "sha256": "0d450ed0beb54e66a198f5818b11dea9908c7f6584e8330a53ea697f5fe96606"
+      },
+      {
+        "path": "backend/tests/qa/task030-c20-fixture.ts",
+        "sha256": "77eae196ad59f4410575af404fc8f8ac7003c0fdfcf44bb45a09334299057b32"
+      },
+      {
+        "path": "backend/tests/qa/task030-c20-import.ts",
+        "sha256": "e213746f107f91516453a0845172143ce8a8e95b23871e0c1955aa872972b5b9"
+      },
+      {
+        "path": "backend/tests/qa/task030-c20-inspect.ts",
+        "sha256": "98d46c70ee644c42467df7f7284d55c5c92b6a50b35a4fe2b0d33bc753a72504"
+      },
+      {
+        "path": "backend/tests/qa/task030-c20-profile-digest.ts",
+        "sha256": "7693afd45ec2f6a56b70e6449eea6b7b2f518c00fe3cd68ef8351d807c7a7d37"
+      },
+      {
+        "path": "backend/tests/qa/task030-c20-register.ts",
+        "sha256": "e134ae2dc28ca2ceedcdb7593d77538c86d956a9388b23d962a591a7e86ae2b4"
+      },
+      {
+        "path": "backend/tests/qa/task030-c20-smoke.ts",
+        "sha256": "d61bf5648846dec01c7d9e6aff760f39a3570421ed19760457c547167b049c32"
+      },
+      {
+        "path": "backend/tests/qa/task030-c20-source.ts",
+        "sha256": "22f58877359145c8c4adf5c69cf0858b029e8c946cfd1cc415172e06d91f4dc6"
+      }
+    ],
+    "digest": "0ff080a2652e1e19bd62b7915d199da1abcab0cb87c8eb2561b535a0d3642073",
+    "diffSha256": "f6c8fa8ab64cf27e3a79caa05f0108daab5ac9a809abc613ce90cbc85569b0e3"
+  },
+  "matches": 500,
+  "sample": 4,
+  "targetDate": "2027-07-30",
+  "scopes": {
+    "source": {
+      "accountId": "8e1ad541-990b-4fe2-895b-128ee2cd8bf5",
+      "saveId": "90425ef4-35ff-51d8-904e-2ec5fd399090"
+    },
+    "finance": {
+      "accountId": "0d0648d3-f8f9-48e4-b280-ebf153c13e25",
+      "saveId": "eb9f4b42-eb1c-525b-9e01-3a0beb59dc96"
+    },
+    "target": {
+      "accountId": "b3e4df63-0c23-4133-b96f-a4e9b30f1cc4",
+      "saveId": "edd9820a-44e1-5236-bb3a-ad0c826104f6"
+    }
+  },
+  "seedPolicy": {
+    "formula": "qaBatchAttempt(61000 + seedSample * 1700 + index), index 0..matches-1",
+    "seedSample": 2,
+    "caseLabel": 4,
+    "start": 64400,
+    "reseeded": 0,
+    "discarded": 0
+  },
+  "adapterMode": "canonical prepared roster with registered preflight"
+}

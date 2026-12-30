@@ -21,13 +21,14 @@ export function c20Source(pool: Pool, profile: C20Profile, item: C20Case, size: 
       const state = (await pool.query<{world_date:string; revision:string; calendar_revision:number; catalog:string}>(
         "SELECT s.world_date::text,s.revision::text,COALESCE(p.revision,0) AS calendar_revision,s.catalog_version_sha256 AS catalog FROM saves s LEFT JOIN save_calendar_publications p ON (p.account_id,p.save_id)=(s.account_id,s.id) WHERE (s.account_id,s.id)=($1,$2)",[item.source.accountId,item.source.saveId])).rows[0]!;
       assert.equal(state.world_date,originDate); assert.equal(state.catalog,profile.catalog);
+      if(item.preflight){assert.equal(state.revision,item.preflight.sourceRevision);assert.equal(state.calendar_revision,item.preflight.calendarRevision);assert.equal(state.world_date,item.preflight.worldDate);}
       original = await guard.prepare({scope:item.source,date,expectedSaveRevision:BigInt(state.revision),expectedCalendarRevision:state.calendar_revision});
       if(size===0)return original;
       const clubs = (await pool.query<{id:string}>("SELECT id FROM catalog_clubs WHERE source_sha256=$1 ORDER BY id",[profile.catalog])).rows;
       assert.equal(clubs.length,3326);
       const template = qaBatchJob(0).input.fixture;
       const fixtures = Array.from({length:size},(_,index)=>({...template,date,competitionId:"qa-task030-c20",editionId:"qa-task030-c20-2027",
-        matchId:`qa-c20-${item.sample}-${index}`,homeClubId:clubs[index*2]!.id,awayClubId:clubs[index*2+1]!.id}));
+        matchId:`qa-c20-${item.seedSample??item.sample}-${index}`,homeClubId:clubs[index*2]!.id,awayClubId:clubs[index*2+1]!.id}));
       const roster=await new PostgresUnitOfWork(pool).execute(async tx=>{
         const world=new PostgresWorldStateReader(tx),tactics=new PostgresTacticsStore(tx);
         return readMatchRosterSnapshot({getMatchPreparationData:world.getMatchPreparationData.bind(world),readMany:tactics.readMany.bind(tactics)},item.source,fixtures);

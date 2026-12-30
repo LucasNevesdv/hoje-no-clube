@@ -1,0 +1,887 @@
+[
+  {
+    "id": "sql-null",
+    "raw": null,
+    "sqlNull": true
+  },
+  {
+    "id": "json_null",
+    "raw": "null",
+    "sqlNull": false
+  },
+  {
+    "id": "array",
+    "raw": "[]",
+    "sqlNull": false
+  },
+  {
+    "id": "text",
+    "raw": "\"bad\"",
+    "sqlNull": false
+  },
+  {
+    "id": "number",
+    "raw": "0",
+    "sqlNull": false
+  },
+  {
+    "id": "boolean",
+    "raw": "true",
+    "sqlNull": false
+  },
+  {
+    "id": "valid",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "valid_injury",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "missing-injury",
+    "raw": "{\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "null-injury",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "wrong-object-injury",
+    "raw": "{\"injury\":{},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "missing-personId",
+    "raw": "{\"injury\":null,\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "null-personId",
+    "raw": "{\"injury\":null,\"personId\":null,\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "wrong-object-personId",
+    "raw": "{\"injury\":null,\"personId\":{},\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "missing-revision",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "null-revision",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":null,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "wrong-object-revision",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":{},\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "missing-assessedOn",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "null-assessedOn",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":null,\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "wrong-object-assessedOn",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":{},\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "missing-loadBuckets",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "null-loadBuckets",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":null,\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "wrong-object-loadBuckets",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":{},\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "missing-conditionBps",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "null-conditionBps",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":null,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "wrong-object-conditionBps",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":{},\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "missing-schemaVersion",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000}",
+    "sqlNull": false
+  },
+  {
+    "id": "null-schemaVersion",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":null}",
+    "sqlNull": false
+  },
+  {
+    "id": "wrong-object-schemaVersion",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":{}}",
+    "sqlNull": false
+  },
+  {
+    "id": "schema-0",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":0}",
+    "sqlNull": false
+  },
+  {
+    "id": "schema-2",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":2}",
+    "sqlNull": false
+  },
+  {
+    "id": "schema-\"1\"",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":\"1\"}",
+    "sqlNull": false
+  },
+  {
+    "id": "schema-null",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":null}",
+    "sqlNull": false
+  },
+  {
+    "id": "person-\"\"",
+    "raw": "{\"injury\":null,\"personId\":\"\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "person-\"  \"",
+    "raw": "{\"injury\":null,\"personId\":\"  \",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "person-\" \"",
+    "raw": "{\"injury\":null,\"personId\":\" \",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "person-1",
+    "raw": "{\"injury\":null,\"personId\":1,\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "person-[]",
+    "raw": "{\"injury\":null,\"personId\":[],\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "person-null",
+    "raw": "{\"injury\":null,\"personId\":null,\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "conditionBps--1",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":-1,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "conditionBps-0",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":0,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "conditionBps-1",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":1,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "conditionBps-0.5",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":0.5,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "conditionBps-9999.5",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":9999.5,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "conditionBps-10000",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":10000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "conditionBps-10001",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":10001,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "conditionBps-2147483647",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":2147483647,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "conditionBps-2147483648",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":2147483648,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "conditionBps-1e+100",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":1e+100,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "conditionBps-\"1\"",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":\"1\",\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "conditionBps-null",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":null,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "conditionBps-[]",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":[],\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "revision--1",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":-1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "revision-0",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":0,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "revision-1",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "revision-0.5",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":0.5,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "revision-9999.5",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":9999.5,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "revision-10000",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":10000,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "revision-10001",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":10001,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "revision-2147483647",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":2147483647,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "revision-2147483648",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":2147483648,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "revision-1e+100",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1e+100,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "revision-\"1\"",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":\"1\",\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "revision-null",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":null,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "revision-[]",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":[],\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "assessed-2024-02-29",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2024-02-29\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "assessed-2000-02-29",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2000-02-29\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "assessed-1900-02-28",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"1900-02-28\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "assessed-2023-02-29",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2023-02-29\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "assessed-1900-02-29",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"1900-02-29\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "assessed-2027-04-31",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-04-31\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "assessed-2027-2-03",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-2-03\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "assessed-2027-02-3",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-02-3\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "assessed-0001-01-01",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"0001-01-01\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "assessed-0000-01-01",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"0000-01-01\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "assessed-9999-12-31",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"9999-12-31\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "assessed-infinity",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"infinity\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "assessed--infinity",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"-infinity\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "assessed-",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "assessed-2027-07-30T00:00:00Z",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30T00:00:00Z\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "buckets-null",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":null,\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "buckets-{}",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":{},\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "buckets-0",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":0,\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "buckets-\"[]\"",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":\"[]\",\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "buckets-[null]",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[null],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "buckets-[[]]",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[[]],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "buckets-[{}]",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[{}],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "buckets-[{\"date\":\"2027-07-30\",\"load\":0}]",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[{\"date\":\"2027-07-30\",\"load\":0}],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "buckets-[{\"date\":\"2027-07-30\",\"load\":1},{\"date\":\"2027-07-30\",\"load\":2}]",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[{\"date\":\"2027-07-30\",\"load\":1},{\"date\":\"2027-07-30\",\"load\":2}],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "buckets-[{\"date\":\"2027-08-01\",\"load\":1}]",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[{\"date\":\"2027-08-01\",\"load\":1}],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "buckets-[{\"date\":\"2027-02-30\",\"load\":1}]",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[{\"date\":\"2027-02-30\",\"load\":1}],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "buckets-[{\"date\":\"2024-02-29\",\"load\":1}]",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[{\"date\":\"2024-02-29\",\"load\":1}],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "load--1",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[{\"date\":\"2027-07-30\",\"load\":-1}],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "load-0",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[{\"date\":\"2027-07-30\",\"load\":0}],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "load-1",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[{\"date\":\"2027-07-30\",\"load\":1}],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "load-100000",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[{\"date\":\"2027-07-30\",\"load\":100000}],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "load-100001",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[{\"date\":\"2027-07-30\",\"load\":100001}],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "load-0.5",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[{\"date\":\"2027-07-30\",\"load\":0.5}],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "load-1e+100",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[{\"date\":\"2027-07-30\",\"load\":1e+100}],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "load-\"1\"",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[{\"date\":\"2027-07-30\",\"load\":\"1\"}],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "load-null",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[{\"date\":\"2027-07-30\",\"load\":null}],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "load-{}",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[{\"date\":\"2027-07-30\",\"load\":{}}],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "load-[]",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[{\"date\":\"2027-07-30\",\"load\":[]}],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "many-buckets-ascending",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[{\"date\":\"2020-01-01\",\"load\":0},{\"date\":\"2020-01-02\",\"load\":1},{\"date\":\"2020-01-03\",\"load\":2},{\"date\":\"2020-01-04\",\"load\":3},{\"date\":\"2020-01-05\",\"load\":4},{\"date\":\"2020-01-06\",\"load\":5},{\"date\":\"2020-01-07\",\"load\":6},{\"date\":\"2020-01-08\",\"load\":7},{\"date\":\"2020-01-09\",\"load\":8},{\"date\":\"2020-01-10\",\"load\":9},{\"date\":\"2020-01-11\",\"load\":10},{\"date\":\"2020-01-12\",\"load\":11},{\"date\":\"2020-01-13\",\"load\":12},{\"date\":\"2020-01-14\",\"load\":13},{\"date\":\"2020-01-15\",\"load\":14},{\"date\":\"2020-01-16\",\"load\":15},{\"date\":\"2020-01-17\",\"load\":16},{\"date\":\"2020-01-18\",\"load\":17},{\"date\":\"2020-01-19\",\"load\":18},{\"date\":\"2020-01-20\",\"load\":19},{\"date\":\"2020-01-21\",\"load\":20},{\"date\":\"2020-01-22\",\"load\":21},{\"date\":\"2020-01-23\",\"load\":22},{\"date\":\"2020-01-24\",\"load\":23},{\"date\":\"2020-01-25\",\"load\":24},{\"date\":\"2020-01-26\",\"load\":25},{\"date\":\"2020-01-27\",\"load\":26},{\"date\":\"2020-01-28\",\"load\":27},{\"date\":\"2020-01-29\",\"load\":28},{\"date\":\"2020-01-30\",\"load\":29},{\"date\":\"2020-01-31\",\"load\":30},{\"date\":\"2020-02-01\",\"load\":31},{\"date\":\"2020-02-02\",\"load\":32},{\"date\":\"2020-02-03\",\"load\":33},{\"date\":\"2020-02-04\",\"load\":34},{\"date\":\"2020-02-05\",\"load\":35},{\"date\":\"2020-02-06\",\"load\":36},{\"date\":\"2020-02-07\",\"load\":37},{\"date\":\"2020-02-08\",\"load\":38},{\"date\":\"2020-02-09\",\"load\":39},{\"date\":\"2020-02-10\",\"load\":40},{\"date\":\"2020-02-11\",\"load\":41},{\"date\":\"2020-02-12\",\"load\":42},{\"date\":\"2020-02-13\",\"load\":43},{\"date\":\"2020-02-14\",\"load\":44},{\"date\":\"2020-02-15\",\"load\":45},{\"date\":\"2020-02-16\",\"load\":46},{\"date\":\"2020-02-17\",\"load\":47},{\"date\":\"2020-02-18\",\"load\":48},{\"date\":\"2020-02-19\",\"load\":49},{\"date\":\"2020-02-20\",\"load\":50},{\"date\":\"2020-02-21\",\"load\":51},{\"date\":\"2020-02-22\",\"load\":52},{\"date\":\"2020-02-23\",\"load\":53},{\"date\":\"2020-02-24\",\"load\":54},{\"date\":\"2020-02-25\",\"load\":55},{\"date\":\"2020-02-26\",\"load\":56},{\"date\":\"2020-02-27\",\"load\":57},{\"date\":\"2020-02-28\",\"load\":58},{\"date\":\"2020-02-29\",\"load\":59},{\"date\":\"2020-03-01\",\"load\":60},{\"date\":\"2020-03-02\",\"load\":61},{\"date\":\"2020-03-03\",\"load\":62},{\"date\":\"2020-03-04\",\"load\":63}],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "many-buckets-descending",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[{\"date\":\"2020-03-04\",\"load\":63},{\"date\":\"2020-03-03\",\"load\":62},{\"date\":\"2020-03-02\",\"load\":61},{\"date\":\"2020-03-01\",\"load\":60},{\"date\":\"2020-02-29\",\"load\":59},{\"date\":\"2020-02-28\",\"load\":58},{\"date\":\"2020-02-27\",\"load\":57},{\"date\":\"2020-02-26\",\"load\":56},{\"date\":\"2020-02-25\",\"load\":55},{\"date\":\"2020-02-24\",\"load\":54},{\"date\":\"2020-02-23\",\"load\":53},{\"date\":\"2020-02-22\",\"load\":52},{\"date\":\"2020-02-21\",\"load\":51},{\"date\":\"2020-02-20\",\"load\":50},{\"date\":\"2020-02-19\",\"load\":49},{\"date\":\"2020-02-18\",\"load\":48},{\"date\":\"2020-02-17\",\"load\":47},{\"date\":\"2020-02-16\",\"load\":46},{\"date\":\"2020-02-15\",\"load\":45},{\"date\":\"2020-02-14\",\"load\":44},{\"date\":\"2020-02-13\",\"load\":43},{\"date\":\"2020-02-12\",\"load\":42},{\"date\":\"2020-02-11\",\"load\":41},{\"date\":\"2020-02-10\",\"load\":40},{\"date\":\"2020-02-09\",\"load\":39},{\"date\":\"2020-02-08\",\"load\":38},{\"date\":\"2020-02-07\",\"load\":37},{\"date\":\"2020-02-06\",\"load\":36},{\"date\":\"2020-02-05\",\"load\":35},{\"date\":\"2020-02-04\",\"load\":34},{\"date\":\"2020-02-03\",\"load\":33},{\"date\":\"2020-02-02\",\"load\":32},{\"date\":\"2020-02-01\",\"load\":31},{\"date\":\"2020-01-31\",\"load\":30},{\"date\":\"2020-01-30\",\"load\":29},{\"date\":\"2020-01-29\",\"load\":28},{\"date\":\"2020-01-28\",\"load\":27},{\"date\":\"2020-01-27\",\"load\":26},{\"date\":\"2020-01-26\",\"load\":25},{\"date\":\"2020-01-25\",\"load\":24},{\"date\":\"2020-01-24\",\"load\":23},{\"date\":\"2020-01-23\",\"load\":22},{\"date\":\"2020-01-22\",\"load\":21},{\"date\":\"2020-01-21\",\"load\":20},{\"date\":\"2020-01-20\",\"load\":19},{\"date\":\"2020-01-19\",\"load\":18},{\"date\":\"2020-01-18\",\"load\":17},{\"date\":\"2020-01-17\",\"load\":16},{\"date\":\"2020-01-16\",\"load\":15},{\"date\":\"2020-01-15\",\"load\":14},{\"date\":\"2020-01-14\",\"load\":13},{\"date\":\"2020-01-13\",\"load\":12},{\"date\":\"2020-01-12\",\"load\":11},{\"date\":\"2020-01-11\",\"load\":10},{\"date\":\"2020-01-10\",\"load\":9},{\"date\":\"2020-01-09\",\"load\":8},{\"date\":\"2020-01-08\",\"load\":7},{\"date\":\"2020-01-07\",\"load\":6},{\"date\":\"2020-01-06\",\"load\":5},{\"date\":\"2020-01-05\",\"load\":4},{\"date\":\"2020-01-04\",\"load\":3},{\"date\":\"2020-01-03\",\"load\":2},{\"date\":\"2020-01-02\",\"load\":1},{\"date\":\"2020-01-01\",\"load\":0}],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-null",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-{}",
+    "raw": "{\"injury\":{},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-[]",
+    "raw": "{\"injury\":[],\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-1",
+    "raw": "{\"injury\":1,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-\"bad\"",
+    "raw": "{\"injury\":\"bad\",\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-missing-injuryId",
+    "raw": "{\"injury\":{\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-null-injuryId",
+    "raw": "{\"injury\":{\"injuryId\":null,\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-missing-startedOn",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-null-startedOn",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":null,\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-missing-diagnosis",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-null-diagnosis",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":null,\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-missing-severity",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-null-severity",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":null,\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-missing-forecastReturnOn",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-null-forecastReturnOn",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":null,\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-missing-recoveryUnitsRemaining",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-null-recoveryUnitsRemaining",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":null,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-missing-lastProgressOn",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-null-lastProgressOn",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":null},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-diagnosis-\"\"",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-diagnosis-\"unknown\"",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"unknown\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-diagnosis-1",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":1,\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-diagnosis-{}",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":{},\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-diagnosis-[]",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":[],\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-severity-\"\"",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-severity-\"unknown\"",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"unknown\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-severity-1",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":1,\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-severity-{}",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":{},\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-severity-[]",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":[],\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-injuryId-\"\"",
+    "raw": "{\"injury\":{\"injuryId\":\"\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-injuryId-\"unknown\"",
+    "raw": "{\"injury\":{\"injuryId\":\"unknown\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-injuryId-1",
+    "raw": "{\"injury\":{\"injuryId\":1,\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-injuryId-{}",
+    "raw": "{\"injury\":{\"injuryId\":{},\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-injuryId-[]",
+    "raw": "{\"injury\":{\"injuryId\":[],\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "units--1",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":-1,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "units-0",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":0,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "units-1",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "units-3650000",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":3650000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "units-3650001",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":3650001,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "units-0.5",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":0.5,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "units-1e+100",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1e+100,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "units-\"1\"",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":\"1\",\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "units-null",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":null,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-date-startedOn-\"2027-02-30\"",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-02-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-date-startedOn-\"2027-07-29\"",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-29\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-date-startedOn-\"2027-07-31\"",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-31\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-date-startedOn-\"infinity\"",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"infinity\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-date-startedOn-0",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":0,\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-date-startedOn-[]",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":[],\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-date-startedOn-{}",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":{},\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-date-forecastReturnOn-\"2027-02-30\"",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-02-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-date-forecastReturnOn-\"2027-07-29\"",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-29\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-date-forecastReturnOn-\"2027-07-31\"",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-31\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-date-forecastReturnOn-\"infinity\"",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"infinity\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-date-forecastReturnOn-0",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":0,\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-date-forecastReturnOn-[]",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":[],\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-date-forecastReturnOn-{}",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":{},\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-date-lastProgressOn-\"2027-02-30\"",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-02-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-date-lastProgressOn-\"2027-07-29\"",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-29\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-date-lastProgressOn-\"2027-07-31\"",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"2027-07-31\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-date-lastProgressOn-\"infinity\"",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":\"infinity\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-date-lastProgressOn-0",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":0},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-date-lastProgressOn-[]",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":[]},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "injury-date-lastProgressOn-{}",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1000,\"lastProgressOn\":{}},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "huge-condition",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":1e1000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "huge-revision",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1e1000,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "huge-load",
+    "raw": "{\"injury\":null,\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[{\"date\":\"2027-07-30\",\"load\":1e1000}],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "huge-units",
+    "raw": "{\"injury\":{\"injuryId\":\"qa-micro-injury\",\"startedOn\":\"2027-07-30\",\"diagnosis\":\"contusion\",\"severity\":\"minor\",\"forecastReturnOn\":\"2027-07-30\",\"recoveryUnitsRemaining\":1e1000,\"lastProgressOn\":\"2027-07-30\"},\"personId\":\"qa-micro-person\",\"revision\":1,\"assessedOn\":\"2027-07-30\",\"loadBuckets\":[],\"conditionBps\":8000,\"schemaVersion\":1}",
+    "sqlNull": false
+  },
+  {
+    "id": "input-parse-173",
+    "raw": "{",
+    "sqlNull": false
+  },
+  {
+    "id": "input-parse-174",
+    "raw": "not-json",
+    "sqlNull": false
+  },
+  {
+    "id": "input-parse-175",
+    "raw": "{\"conditionBps\":1e1000000}",
+    "sqlNull": false
+  },
+  {
+    "id": "input-parse-176",
+    "raw": "{\"personId\":\"\\u0000\"}",
+    "sqlNull": false
+  }
+]

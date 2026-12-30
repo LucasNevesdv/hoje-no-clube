@@ -1,0 +1,67 @@
+{
+  "port": 55478,
+  "target": "gestor_futebol_test",
+  "readOnly": true,
+  "settings": [
+    {
+      "name": "checkpoint_timeout",
+      "setting": "300",
+      "unit": "s",
+      "source": "default"
+    },
+    {
+      "name": "effective_cache_size",
+      "setting": "524288",
+      "unit": "8kB",
+      "source": "default"
+    },
+    {
+      "name": "max_connections",
+      "setting": "100",
+      "unit": null,
+      "source": "configuration file"
+    },
+    {
+      "name": "max_wal_size",
+      "setting": "1024",
+      "unit": "MB",
+      "source": "configuration file"
+    },
+    {
+      "name": "server_version",
+      "setting": "18.7",
+      "unit": null,
+      "source": "default"
+    },
+    {
+      "name": "shared_buffers",
+      "setting": "16384",
+      "unit": "8kB",
+      "source": "configuration file"
+    },
+    {
+      "name": "synchronous_commit",
+      "setting": "on",
+      "unit": null,
+      "source": "default"
+    },
+    {
+      "name": "track_functions",
+      "setting": "none",
+      "unit": null,
+      "source": "default"
+    },
+    {
+      "name": "wal_compression",
+      "setting": "off",
+      "unit": null,
+      "source": "default"
+    },
+    {
+      "name": "work_mem",
+      "setting": "4096",
+      "unit": "kB",
+      "source": "default"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "variant": "one internal factory: deserialize isolated bytes, descriptor/prototype validation, freeze in-place, privately certify root; ABBA one series each load",
+  "oracles": [
+    "getter",
+    "proxy",
+    "symbol",
+    "nonenumerable",
+    "customprototype",
+    "function"
+  ],
+  "getters": 0,
+  "traps": 0,
+  "validGraph": "nullprototype/protokey/undefined/holes/aliases/cycles/NaN/minuszero exact against original clone",
+  "v8NullPrototypePreserved": false,
+  "results": [
+    {
+      "n": 500,
+      "method": "clone-freeze",
+      "rawBytes": 28580880,
+      "deserializeMs": 123.1196000000001,
+      "freezeMs": 251.6085999999998,
+      "totalMs": 374.73120000000006,
+      "hash": "d12ddd63668f1f3a4b7cc3d70f543b31a11faf5409b6b66a5a81633704ea0947",
+      "rss": 599920640
+    },
+    {
+      "n": 500,
+      "method": "owned-inplace",
+      "rawBytes": 28580880,
+      "deserializeMs": 117.72780000000012,
+      "freezeMs": 275.5718999999999,
+      "totalMs": 393.30269999999996,
+      "hash": "d12ddd63668f1f3a4b7cc3d70f543b31a11faf5409b6b66a5a81633704ea0947",
+      "rss": 704782336
+    },
+    {
+      "n": 500,
+      "method": "owned-inplace",
+      "rawBytes": 28580880,
+      "deserializeMs": 159.2761999999998,
+      "freezeMs": 189.22379999999976,
+      "totalMs": 348.52639999999974,
+      "hash": "d12ddd63668f1f3a4b7cc3d70f543b31a11faf5409b6b66a5a81633704ea0947",
+      "rss": 726233088
+    },
+    {
+      "n": 500,
+      "method": "clone-freeze",
+      "rawBytes": 28580880,
+      "deserializeMs": 198.7840000000001,
+      "freezeMs": 308.55160000000024,
+      "totalMs": 507.3760000000002,
+      "hash": "d12ddd63668f1f3a4b7cc3d70f543b31a11faf5409b6b66a5a81633704ea0947",
+      "rss": 676270080
+    },
+    {
+      "n": 1663,
+      "method": "clone-freeze",
+      "rawBytes": 94714845,
+      "deserializeMs": 489.18719999999985,
+      "freezeMs": 1139.1771999999996,
+      "totalMs": 1628.3850000000002,
+      "hash": "ff01247da3147040e3f8a8a86effec2ad5c4a841222fe4336b6ec55f09f7516d",
+      "rss": 1012084736
+    },
+    {
+      "n": 1663,
+      "method": "owned-inplace",
+      "rawBytes": 94714845,
+      "deserializeMs": 562.4393,
+      "freezeMs": 674.5702999999994,
+      "totalMs": 1237.0317999999997,
+      "hash": "ff01247da3147040e3f8a8a86effec2ad5c4a841222fe4336b6ec55f09f7516d",
+      "rss": 1090867200
+    },
+    {
+      "n": 1663,
+      "method": "owned-inplace",
+      "rawBytes": 94714845,
+      "deserializeMs": 506.03030000000035,
+      "freezeMs": 703.7670999999991,
+      "totalMs": 1209.8231000000005,
+      "hash": "ff01247da3147040e3f8a8a86effec2ad5c4a841222fe4336b6ec55f09f7516d",
+      "rss": 1087516672
+    },
+    {
+      "n": 1663,
+      "method": "clone-freeze",
+      "rawBytes": 94714845,
+      "deserializeMs": 554.6518000000015,
+      "freezeMs": 990.4267999999993,
+      "totalMs": 1545.1059000000005,
+      "hash": "ff01247da3147040e3f8a8a86effec2ad5c4a841222fe4336b6ec55f09f7516d",
+      "rss": 1263558656
+    }
+  ],
+  "limitations": "raw serialization before factory not timed; factory deserialize+validate/freeze are timed. Existing Postgres API has no privileged ownership contract. Direct caller roots must still clone. Native V8 null-prototype semantics reported separately; no approval for arbitrary byte formats. No forced GC."
+}

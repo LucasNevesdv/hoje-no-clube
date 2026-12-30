@@ -1,0 +1,8 @@
+{
+  "scope": "read-only SQL syntax and stored lineage check, no clock or simulation",
+  "health": 11000,
+  "sha256": "2f76fa0a201c4ee0af67157eed17eab63a987caffc07aa46b74b98487eaeea8c",
+  "events": 500,
+  "outbox": 500,
+  "receipts": 1
+}

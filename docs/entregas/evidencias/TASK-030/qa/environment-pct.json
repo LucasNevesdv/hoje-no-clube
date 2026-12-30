@@ -1,0 +1,30 @@
+{
+    "machineReference":  "PC T (mínimo provisório definido por Lucas)",
+    "capturedUtc":  "2026-12-30T17:48:15.1510087Z",
+    "cpu":  {
+                "Name":  "AMD Ryzen 5 5600GT with Radeon Graphics        ",
+                "NumberOfCores":  6,
+                "NumberOfLogicalProcessors":  12,
+                "MaxClockSpeed":  3600
+            },
+    "ramBytes":  16508129280,
+    "osVersion":  "10.0.26300",
+    "osCaption":  "Microsoft Windows 11 Pro",
+    "disks":  [
+                  {
+                      "FriendlyName":  "Lexar 256GB SSD",
+                      "MediaType":  "SSD",
+                      "BusType":  "SATA",
+                      "Size":  256060514304
+                  },
+                  {
+                      "FriendlyName":  "Lexar SSD NM610 PRO 500GB",
+                      "MediaType":  "SSD",
+                      "BusType":  "NVMe",
+                      "Size":  500107862016
+                  }
+              ],
+    "node":  "v26.14.0",
+    "npm":  "11.21.3",
+    "limitations":  "Metadados observados; sem benchmark de disco, serial, nome da máquina ou domínio."
+}

@@ -1,0 +1,156 @@
+{
+  "kind": "readonly source prepare/revalidate diagnostic; not acceptance clock",
+  "size": 500,
+  "stamp": {
+    "current_user": "futebas_app",
+    "current_database": "gestor_futebol_test",
+    "readonly": "on",
+    "port": 55478
+  },
+  "scope": {
+    "accountId": "8e1ad541-990b-4fe2-895b-128ee2cd8bf5",
+    "saveId": "90425ef4-35ff-51d8-904e-2ec5fd399090"
+  },
+  "worldDate": "2027-07-29",
+  "date": "2027-07-30",
+  "revision": "58",
+  "calendarRevision": 0,
+  "players": 23639,
+  "preparedMs": 984.3688999999999,
+  "revalidateMs": 3.3364999999998872,
+  "observerMs": 87.46189999999984,
+  "queries": [
+    {
+      "sql": "SELECT s.world_date::text,s.revision::text,COALESCE(p.revision,0) AS calendar_revision,s.catalog_version_sha256 AS catalog FROM saves s LEFT JOIN save_calendar_publications p ON (p.account_id,p.save_id)=(s.account_id,s.id) WHERE (s.account_id,s.id)=($1,$2)",
+      "elapsedMs": 5.807000000000016,
+      "rows": 1,
+      "responseBytes": 144
+    },
+    {
+      "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY",
+      "elapsedMs": 0.25159999999999627,
+      "rows": 0,
+      "responseBytes": 2
+    },
+    {
+      "sql": "SELECT s.revision::text AS save_revision, COALESCE(p.revision,0) AS calendar_revision,w.selected_club_id AS club_id,w.world_date::text, p.format_version,p.plan->'scope' AS plan_scope,p.plan->>'catalogVersion' AS plan_catalog, p.plan->>'worldDate' AS plan_date,s.catalog_version_sha256 AS catalog_version FROM saves s JOIN save_worlds w ON w.account_id=s.account_id AND w.save_id=s.id LEFT JOIN save_calendar_publications p ON p.account_id=s.account_id AND p.save_id=s.id WHERE s.account_id=$1 AND s.i",
+      "elapsedMs": 2.4710000000000036,
+      "rows": 1,
+      "responseBytes": 265
+    },
+    {
+      "sql": "SELECT EXISTS(SELECT 1 FROM save_world_advance_jobs WHERE account_id=$1 AND save_id=$2 AND processing_date IS NOT NULL AND status IN ('accepted','running','recoverable','diagnostic')) AS active",
+      "elapsedMs": 2.5334000000000287,
+      "rows": 1,
+      "responseBytes": 18
+    },
+    {
+      "sql": "SELECT v.edition_id AS \"editionId\",v.match_id AS \"matchId\",v.competition_id AS \"competitionId\", v.home_club_id AS \"homeClubId\",v.away_club_id AS \"awayClubId\",m.phase_id AS \"nativePhase\",m.group_id AS \"nativeGroup\", m.round_number AS \"nativeRound\",m.match_date::text AS \"nativeDate\" FROM save_world_calendar_matches v LEFT JOIN save_world_matches m USING(account_id,save_id,edition_id,match_id) WHERE v.account_id=$1 AND v.save_id=$2 AND v.state='scheduled' AND v.match_date=$3::date ORDER BY v.editio",
+      "elapsedMs": 7.316100000000006,
+      "rows": 0,
+      "responseBytes": 2
+    },
+    {
+      "sql": "COMMIT",
+      "elapsedMs": 0.209699999999998,
+      "rows": 0,
+      "responseBytes": 2
+    },
+    {
+      "sql": "SELECT id FROM catalog_clubs WHERE source_sha256=$1 ORDER BY id",
+      "elapsedMs": 7.328700000000026,
+      "rows": 3326,
+      "responseBytes": 93129
+    },
+    {
+      "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY",
+      "elapsedMs": 0.2769999999999868,
+      "rows": 0,
+      "responseBytes": 2
+    },
+    {
+      "sql": "SELECT w.source_sha256,w.selected_club_id,w.world_date::text,w.random_seed,w.storage_model,w.world_base_version,w.rules_version, s.catalog_version_sha256 AS save_source_sha256,s.random_seed AS save_random_seed, s.world_base_version AS save_world_base_version,s.rules_version AS save_rules_version FROM saves s JOIN save_worlds w ON w.account_id=s.account_id AND w.save_id=s.id WHERE s.account_id=$1 AND s.id=$2 AND s.lifecycle_state='ready' AND w.status='ready'",
+      "elapsedMs": 0.9784000000000219,
+      "rows": 1,
+      "responseBytes": 645
+    },
+    {
+      "sql": "SELECT event_id,event_type,effective_game_date::text,payload,aggregate_revision::text FROM events WHERE account_id=$1 AND save_id=$2 AND event_type IN ('save.initialization-requested','save.initialization-completed') ORDER BY aggregate_revision,event_index",
+      "elapsedMs": 3.382199999999955,
+      "rows": 2,
+      "responseBytes": 650
+    },
+    {
+      "sql": "SELECT command_id,command_type,expected_revision::text,result FROM command_receipts WHERE account_id=$1 AND save_id=$2 AND command_type IN ('save.create','save.initialization-completed') ORDER BY expected_revision,recorded_at",
+      "elapsedMs": 1.9750999999999976,
+      "rows": 2,
+      "responseBytes": 1547
+    },
+    {
+      "sql": "SELECT club.id,club.name,coach.name AS coach_name,coach.preferred_style AS coach_style,coach.preferred_formation AS coach_formation FROM catalog_clubs club JOIN catalog_countries country ON country.source_sha256=club.source_sha256 AND country.id=club.country_id JOIN catalog_divisions division ON division.source_sha256=club.source_sha256 AND division.id=club.division_id LEFT JOIN catalog_coaches coach ON coach.source_sha256=club.source_sha256 AND coach.club_id=club.id WHERE club.source_sha256=$1 ",
+      "elapsedMs": 13.036900000000003,
+      "rows": 1000,
+      "responseBytes": 139320
+    },
+    {
+      "sql": "SELECT occurrence_id FROM catalog_world_player_base WHERE source_sha256=$1 AND projection_version=$2 AND original_club_id=$3 ORDER BY occurrence_id",
+      "elapsedMs": 1.9352999999999838,
+      "rows": 37,
+      "responseBytes": 1444
+    },
+    {
+      "sql": "WITH roster_candidates AS MATERIALIZED ( SELECT occurrence_id FROM catalog_world_player_base WHERE source_sha256=$3 AND projection_version=$4 AND original_club_id=ANY($5::text[]) UNION SELECT occurrence_id FROM save_world_player_overrides WHERE account_id=$1 AND save_id=$2 AND club_override_present AND club_id=ANY($5::text[]) ) SELECT base.occurrence_id,base.person_id::text,base.original_club_id,p.name, CASE WHEN COALESCE(o.club_override_present,false) THEN o.club_id ELSE base.original_club_id E",
+      "elapsedMs": 454.38689999999997,
+      "rows": 23639,
+      "responseBytes": 29246150
+    },
+    {
+      "sql": "SELECT p.occurrence_id,h.state AS health, COALESCE(jsonb_agg(d.state) FILTER(WHERE d.occurrence_id IS NOT NULL),'[]'::jsonb) AS discipline FROM jsonb_to_recordset($3::jsonb) AS p(occurrence_id text,person_id uuid) LEFT JOIN save_player_health h ON h.account_id=$1 AND h.save_id=$2 AND h.person_id=p.person_id LEFT JOIN save_player_discipline d ON d.account_id=$1 AND d.save_id=$2 AND d.occurrence_id=p.occurrence_id GROUP BY p.occurrence_id,h.state",
+      "elapsedMs": 79.51159999999993,
+      "rows": 23639,
+      "responseBytes": 1631092
+    },
+    {
+      "sql": "SELECT club_id,confirmed FROM save_tactics WHERE account_id=$1 AND save_id=$2 AND club_id=ANY($3::text[])",
+      "elapsedMs": 10.726599999999962,
+      "rows": 0,
+      "responseBytes": 2
+    },
+    {
+      "sql": "COMMIT",
+      "elapsedMs": 0.3845000000001164,
+      "rows": 0,
+      "responseBytes": 2
+    },
+    {
+      "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY",
+      "elapsedMs": 0.12339999999994689,
+      "rows": 0,
+      "responseBytes": 2
+    },
+    {
+      "sql": "SELECT s.revision::text AS save_revision, COALESCE(p.revision,0) AS calendar_revision,w.selected_club_id AS club_id,w.world_date::text, p.format_version,p.plan->'scope' AS plan_scope,p.plan->>'catalogVersion' AS plan_catalog, p.plan->>'worldDate' AS plan_date,s.catalog_version_sha256 AS catalog_version FROM saves s JOIN save_worlds w ON w.account_id=s.account_id AND w.save_id=s.id LEFT JOIN save_calendar_publications p ON p.account_id=s.account_id AND p.save_id=s.id WHERE s.account_id=$1 AND s.i",
+      "elapsedMs": 0.6328000000000884,
+      "rows": 1,
+      "responseBytes": 265
+    },
+    {
+      "sql": "SELECT EXISTS(SELECT 1 FROM save_world_advance_jobs WHERE account_id=$1 AND save_id=$2 AND processing_date IS NOT NULL AND status IN ('accepted','running','recoverable','diagnostic')) AS active",
+      "elapsedMs": 0.3064999999999145,
+      "rows": 1,
+      "responseBytes": 18
+    },
+    {
+      "sql": "SELECT v.edition_id AS \"editionId\",v.match_id AS \"matchId\",v.competition_id AS \"competitionId\", v.home_club_id AS \"homeClubId\",v.away_club_id AS \"awayClubId\",m.phase_id AS \"nativePhase\",m.group_id AS \"nativeGroup\", m.round_number AS \"nativeRound\",m.match_date::text AS \"nativeDate\" FROM save_world_calendar_matches v LEFT JOIN save_world_matches m USING(account_id,save_id,edition_id,match_id) WHERE v.account_id=$1 AND v.save_id=$2 AND v.state='scheduled' AND v.match_date=$3::date ORDER BY v.editio",
+      "elapsedMs": 1.0558999999998377,
+      "rows": 0,
+      "responseBytes": 2
+    },
+    {
+      "sql": "COMMIT",
+      "elapsedMs": 0.1530999999999949,
+      "rows": 0,
+      "responseBytes": 2
+    }
+  ]
+}

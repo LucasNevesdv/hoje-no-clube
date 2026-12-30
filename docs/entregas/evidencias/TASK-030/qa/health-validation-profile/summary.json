@@ -1,0 +1,73 @@
+{
+  "identity": {
+    "system_id": "7725132425213907052",
+    "directory": "C:/w/t030-runs/pg55478/data",
+    "port": 55478,
+    "cluster": "futebas_t030qa55478"
+  },
+  "scope": {
+    "accountId": "01b552e6-ff3c-4fd0-a0f0-b22266faae1c",
+    "saveId": "d209541b-2fa1-5eef-9fd4-8b531c6dda60"
+  },
+  "connection": {
+    "current_user": "futebas_app",
+    "current_database": "gestor_futebol_test",
+    "read_only": "on"
+  },
+  "migrations": [
+    {
+      "version": "0091_preserve_player_effect_origins"
+    }
+  ],
+  "groups": [
+    {
+      "load_buckets": 1,
+      "injury_null": false,
+      "rows": 318
+    },
+    {
+      "load_buckets": 1,
+      "injury_null": true,
+      "rows": 10682
+    }
+  ],
+  "plans": [
+    {
+      "name": "count",
+      "pass": 1,
+      "planningMs": 1.236,
+      "executionMs": 1.541
+    },
+    {
+      "name": "state_touch",
+      "pass": 1,
+      "planningMs": 0.151,
+      "executionMs": 4.025
+    },
+    {
+      "name": "validate",
+      "pass": 1,
+      "planningMs": 0.053,
+      "executionMs": 147.014
+    },
+    {
+      "name": "count",
+      "pass": 2,
+      "planningMs": 0.07,
+      "executionMs": 1.189
+    },
+    {
+      "name": "state_touch",
+      "pass": 2,
+      "planningMs": 0.047,
+      "executionMs": 2.565
+    },
+    {
+      "name": "validate",
+      "pass": 2,
+      "planningMs": 0.064,
+      "executionMs": 154.246
+    }
+  ],
+  "note": "SELECT only; no cache flush; INSERT/FK/WAL/client transfer not measured. Initial runtime migration-table permission denial was corrected using migrator READ ONLY."
+}

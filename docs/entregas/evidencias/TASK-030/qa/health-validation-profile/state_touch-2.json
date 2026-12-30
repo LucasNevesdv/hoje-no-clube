@@ -1,0 +1,86 @@
+{
+  "name": "state_touch",
+  "pass": 2,
+  "cacheLabel": "repeated warm; no cache flush",
+  "sql": "SELECT sum((state IS NOT NULL)::integer) FROM save_player_health WHERE account_id=$1::uuid AND save_id=$2::uuid",
+  "scope": {
+    "accountId": "01b552e6-ff3c-4fd0-a0f0-b22266faae1c",
+    "saveId": "d209541b-2fa1-5eef-9fd4-8b531c6dda60"
+  },
+  "plan": [
+    {
+      "Plan": {
+        "Node Type": "Aggregate",
+        "Strategy": "Plain",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 1301.49,
+        "Total Cost": 1301.5,
+        "Plan Rows": 1,
+        "Plan Width": 8,
+        "Actual Startup Time": 2.552,
+        "Actual Total Time": 2.552,
+        "Actual Rows": 1,
+        "Actual Loops": 1,
+        "Disabled": false,
+        "Shared Hit Blocks": 944,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "save_player_health",
+            "Alias": "save_player_health",
+            "Startup Cost": 0,
+            "Total Cost": 1273.99,
+            "Plan Rows": 5500,
+            "Plan Width": 266,
+            "Actual Startup Time": 0.842,
+            "Actual Total Time": 1.911,
+            "Actual Rows": 11000,
+            "Actual Loops": 1,
+            "Disabled": false,
+            "Filter": "((account_id = '01b552e6-ff3c-4fd0-a0f0-b22266faae1c'::uuid) AND (save_id = 'd209541b-2fa1-5eef-9fd4-8b531c6dda60'::uuid))",
+            "Rows Removed by Filter": 10999,
+            "Shared Hit Blocks": 944,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      },
+      "Planning": {
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "Planning Time": 0.047,
+      "Triggers": [],
+      "Execution Time": 2.565
+    }
+  ]
+}

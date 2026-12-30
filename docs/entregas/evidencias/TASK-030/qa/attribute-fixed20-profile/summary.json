@@ -1,0 +1,108 @@
+{
+  "scope": {
+    "accountId": "8e1ad541-990b-4fe2-895b-128ee2cd8bf5",
+    "saveId": "90425ef4-35ff-51d8-904e-2ec5fd399090"
+  },
+  "coverage": {
+    "rows": 23639,
+    "covered": 23639
+  },
+  "primary": [
+    "passe_curto",
+    "passe_longo",
+    "visao",
+    "controle_bola",
+    "drible",
+    "marcacao",
+    "desarme",
+    "interceptacao",
+    "posicionamento_ataque",
+    "velocidade",
+    "aceleracao",
+    "finalizacao",
+    "gk_reflexos",
+    "gk_elasticidade",
+    "gk_manejo",
+    "gk_posicionamento",
+    "gk_reposicao",
+    "forca",
+    "cabeceio",
+    "folego"
+  ],
+  "aliases": [
+    "short_pass",
+    "long_pass",
+    "vision",
+    "ball_control",
+    "dribbling",
+    "marking",
+    "tackling",
+    "interceptions",
+    "attacking_positioning",
+    "pace",
+    "acceleration",
+    "finishing",
+    "gk_reflexes",
+    "gk_diving",
+    "gk_handling",
+    "gk_positioning",
+    "stamina"
+  ],
+  "runs": [
+    {
+      "label": "A",
+      "index": 0,
+      "queryMs": 432.9316,
+      "decodeMs": 0.0013999999999896318,
+      "totalMs": 432.933,
+      "rows": 23639,
+      "materialHash": "4dd6b9ad2a7b42b646c4ca7d8d8063d20c26c7000df41ea62e1367824c8e7d60",
+      "adaptationHash": "41e916fe691f45452517b80d3800ba01764ce200e13ee5bb69f07d70853be8de",
+      "serverMs": 176.96
+    },
+    {
+      "label": "B",
+      "index": 1,
+      "queryMs": 1058.9511,
+      "decodeMs": 34.23050000000012,
+      "totalMs": 1093.1816000000001,
+      "rows": 23639,
+      "materialHash": "4dd6b9ad2a7b42b646c4ca7d8d8063d20c26c7000df41ea62e1367824c8e7d60",
+      "adaptationHash": "41e916fe691f45452517b80d3800ba01764ce200e13ee5bb69f07d70853be8de",
+      "serverMs": 811.079
+    },
+    {
+      "label": "B",
+      "index": 2,
+      "queryMs": 1140.219,
+      "decodeMs": 50.323999999999614,
+      "totalMs": 1190.5429999999997,
+      "rows": 23639,
+      "materialHash": "4dd6b9ad2a7b42b646c4ca7d8d8063d20c26c7000df41ea62e1367824c8e7d60",
+      "adaptationHash": "41e916fe691f45452517b80d3800ba01764ce200e13ee5bb69f07d70853be8de",
+      "serverMs": 939.776
+    },
+    {
+      "label": "A",
+      "index": 3,
+      "queryMs": 418.28759999999966,
+      "decodeMs": 0.00030000000060681487,
+      "totalMs": 418.28790000000026,
+      "rows": 23639,
+      "materialHash": "4dd6b9ad2a7b42b646c4ca7d8d8063d20c26c7000df41ea62e1367824c8e7d60",
+      "adaptationHash": "41e916fe691f45452517b80d3800ba01764ce200e13ee5bb69f07d70853be8de",
+      "serverMs": 231.883
+    }
+  ],
+  "measureBytes": [
+    {
+      "label": "A",
+      "responseBytes": 29955320
+    },
+    {
+      "label": "B",
+      "responseBytes": 18776019
+    }
+  ],
+  "notes": "ABBA sequential single series; no cache/GC controls; plans after each sample; exact consumed37-key and adaptationMaterial hashes; no full MatchInput or end-to-end acceptance claim"
+}
