@@ -12,6 +12,12 @@ describe("TASK030 legacy compatibility", () => {
     expect(() => legacyHealth("person", null, "2027-01-01")).toThrow("health_legacy_state_unknown");
     expect(() => legacyHealth("person", { lesionado: null }, "2027-01-01")).toThrow("health_injury_unknown");
   });
+  it("does not expose a neutral motor baseline as an observed condition in an absent legacy DTO", () => {
+    const legacy = {};
+    expect(legacyHealth("person", legacy, "2027-01-01").conditionBps).toBe(10000);
+    expect(projectPhysicalState(legacy, undefined, "2027-01-01")).toEqual({});
+    expect(legacy).toEqual({});
+  });
   it("merges partial legacy overrides without removing an unrelated injury", () => {
     const state = resolvePlayerState({ initialState: { lesionado: true, injuryUntil: "2027-01-10", condicao_fisica: 70 } }, "club",
       { clubOverridePresent: false, clubId: "club", stateOverrides: { initialState: { condicao_fisica: 90 } } });

@@ -97,6 +97,8 @@ describe.each([0, 1])("TASK030 persisted consequences storage model %i", modelIn
     expect(after.events).toBe(before.events + 1); expect(after.outbox).toBe(before.outbox + 1);
     expect(after.finance).toBe(before.finance); expect(after.world_date).toBe(before.world_date);
     const next = await prepare("later-match"); await transaction(store => store.applyBatch(scope, next.batch));
+    const projected = (await composition.worldStateReader.getRoster(scope, tacticsClub)).players.find(player => player.personId === batch.health[0]!.state.personId)!;
+    expect(projected.initialState).toMatchObject({ healthSource: "persisted", condicao_fisica: next.batch.health[0]!.state.conditionBps / 100 });
     expect((await transaction(store => store.applyBatch(scope, batch))).revision).toBe(batch.expectedSaveRevision + 1n);
     const stable = await counts(scope);
     await expect(transaction(store => store.applyBatch(scope, { ...batch, attemptId: "divergent" }))).rejects.toMatchObject({ code: "player_effects_idempotency_conflict" });

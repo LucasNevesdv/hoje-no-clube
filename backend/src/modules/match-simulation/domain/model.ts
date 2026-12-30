@@ -43,6 +43,8 @@ export interface MatchPlayer {
   readonly occurrenceId: string;
   readonly personId?: string;
   readonly health?: import("../../player-health/domain/model.js").HealthState;
+  /** Provenance of the frozen condition; a neutral migration baseline is not an observed UI value. */
+  readonly healthSource?: "persisted" | "legacy_condition" | "estimated_neutral";
   readonly clubId: string;
   readonly name?: string;
   readonly overall: number;

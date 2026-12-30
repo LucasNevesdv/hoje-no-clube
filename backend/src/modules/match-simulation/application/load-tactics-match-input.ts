@@ -36,6 +36,8 @@ function playerProfile(player: WorldMatchRosterPlayer, eligible: boolean, date: 
     personId: player.personId,
     health: Object.hasOwn(object(player.initialState), "health")
       ? recoverHealth(object(player.initialState).health as HealthState, date) : legacyHealth(player.personId, player.initialState, date),
+    healthSource: Object.hasOwn(object(player.initialState), "health") && object(player.initialState).healthSource === "persisted" ? "persisted" :
+      Object.hasOwn(object(player.initialState), "condicao_fisica") ? "legacy_condition" : "estimated_neutral",
     clubId: player.clubId,
     name: player.name,
     overall: player.overall,

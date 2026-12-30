@@ -222,12 +222,13 @@ export class PostgresWorldStateReader implements WorldStateReader {
       let health = stored?.health ?? undefined;
       const raw = player.initialState && typeof player.initialState === "object" && !Array.isArray(player.initialState) ? player.initialState as Record<string, unknown> : {};
       if (player.initialState === null || (player.initialState !== undefined && (typeof player.initialState !== "object" || Array.isArray(player.initialState)))) return player;
-      const knownCondition = raw.condicao_fisica === undefined || typeof raw.condicao_fisica === "number" && Number.isFinite(raw.condicao_fisica) && raw.condicao_fisica >= 0 && raw.condicao_fisica <= 100;
+      const knownCondition = typeof raw.condicao_fisica === "number" && Number.isFinite(raw.condicao_fisica) && raw.condicao_fisica >= 0 && raw.condicao_fisica <= 100;
       const knownInjury = raw.lesionado === undefined || typeof raw.lesionado === "boolean";
       if (!health && knownCondition && knownInjury) {
         health = recoverHealth(legacyHealth(player.personId, player.initialState, origin?.date ?? on), on);
       }
       const initialState = projectPhysicalState(player.initialState, health, on);
+      if (health) initialState.healthSource = stored?.health ? "persisted" : "legacy_condition";
       const relevantContexts = new Map((Array.isArray(raw.suspensions) ? raw.suspensions : []).concat(stored?.discipline ?? []).flatMap(item => {
         if (!item || typeof item !== "object") return [];
         const state = item as Record<string, unknown>;

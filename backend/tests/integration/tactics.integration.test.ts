@@ -137,9 +137,10 @@ it("resolves injuries, suspension edition and effective club independently witho
     const rawBefore=await admin.query(rawStateSql,[account,id,tacticPlayer(5)]);
     const roster=await api(`/saves/${id}/world/roster?clubId=${tacticsClub}`).then(r=>r.json());
     const projected=roster.players.find((p:{occurrenceId:string})=>p.occurrenceId===tacticPlayer(5));
-    expect(projected.initialState).toEqual({...model===2?{moral:70}:{},...state,condicao_fisica:100,legacyLesionado:false,
-      health:{schemaVersion:1,personId:projected.personId,assessedOn:roster.worldDate,conditionBps:10000,injury:null,loadBuckets:[],revision:0},
+    expect(projected.initialState).toEqual({...model===2?{moral:70,condicao_fisica:100,legacyLesionado:false,healthSource:"legacy_condition",
+      health:{schemaVersion:1,personId:projected.personId,assessedOn:roster.worldDate,conditionBps:10000,injury:null,loadBuckets:[],revision:0}}:{},...state,
       disciplineEditionContexts:[{competitionId:"league",editionId:"league-2027",status:"active"}]});
+    if(model===1){expect(projected.initialState).not.toHaveProperty("condicao_fisica");expect(projected.initialState).not.toHaveProperty("health");}
     expect((await admin.query(rawStateSql,[account,id,tacticPlayer(5)])).rows).toEqual(rawBefore.rows);
     expect(rawBefore.rows[0].state).toEqual(state);
     expect((await admin.query("SELECT revision::text FROM saves WHERE account_id=$1 AND id=$2",[account,id])).rows[0].revision).toBe(saved.revision);

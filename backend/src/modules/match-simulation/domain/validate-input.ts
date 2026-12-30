@@ -83,6 +83,7 @@ function validatePlayer(player: MatchPlayer, team: MatchTeam): void {
     try { validateHealth(player.health); } catch { reject("match_player_health_invalid", "Estado físico inválido."); }
     if (player.health.personId !== player.personId || player.health.injury) reject("match_player_health_invalid", "Identidade física inválida ou atleta lesionado.");
   }
+  if (player.healthSource !== undefined && !["persisted", "legacy_condition", "estimated_neutral"].includes(player.healthSource)) reject("match_player_health_invalid", "Origem da avaliação física inválida.");
   if (!isRating(player.overall) || !validPosition(player.primaryPosition) || !Array.isArray(player.secondaryPositions) ||
       !player.secondaryPositions.every(validPosition) || !isRecord(player.attributes) ||
       !Object.values(player.attributes).every(value => value === null || isRating(value)) ||

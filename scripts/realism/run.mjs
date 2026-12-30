@@ -12,8 +12,8 @@ import { qaSeed } from "../../backend/tests/fixtures/match-simulation-qa-fixture
 import { MATCH_ENGINE_VERSION } from "../../backend/src/modules/match-simulation/domain/model.ts";
 import { generateSeededMatchEvents, simulateSeededMatchAggregate } from "../../backend/src/modules/match-simulation/application/match-execution.ts";
 import { scenarios } from "./scenarios.mjs";
-import { distribution } from "./statistics.mjs";
 import { observations, observe, finishObservation } from "./observe.mjs";
+import { simulateAttempt, completedDistribution, completedSegments } from "./attempts.mjs";
 
 const {values:opts}=parseArgs({options:{profile:{type:"string",default:"quick"},out:{type:"string",default:"test-results/realism"},
   corpus:{type:"string"},version:{type:"string"},start:{type:"string"},n:{type:"string"}}});
@@ -32,10 +32,17 @@ const cases=scenarios(opts.corpus,version,training||confirm);
 const selected=ref?cases.filter(c=>["70-70","70-70-home","80-65","85-35"].includes(c.name)):cases;
 mkdirSync(opts.out,{recursive:true});
 const failures=[], rows=[];
+const diagnosticScenarios=[];
+const saveManifest = (status, extra={}) => writeFileSync(join(opts.out,"manifest.json"),JSON.stringify({
+  ...manifest,rows,failures,...(version>=4 && {status,diagnosticScenarios}),...extra
+},null,2)+"\n");
+saveManifest("running");
 writeFileSync(join(opts.out,"controles.json"), JSON.stringify({...runSanityControls(),replay:checkReplay(version)},null,2)+"\n");
 const comparisons = new Map();
 for (const {name,input} of selected) {
-  const scores=[], o=observations(), extremeSeeds=[], blocks=[];
+  const scores=[], indices=[], attempts=[], diagnostics=[], o=observations(), extremeSeeds=[], blocks=[];
+  const saveAttempts = () => writeFileSync(join(opts.out,name+"-attempts.json"),JSON.stringify({name,version,start,requested:n,
+    attempted:attempts.length,completed:indices.length,diagnostics:diagnostics.length,attempts})+"\n");
   let greatest=-1, peak;
   for (let index=0; index<n; index++) {
     if (index%500===0 && process.env.FUTEBAS_QA_REALISM_PAUSE_FILE) {
@@ -43,34 +50,59 @@ for (const {name,input} of selected) {
     }
     const seed=qaSeed(start+index), job={input,seedHex:seed};
     const aggregateOnly=training||ref;
-    const match=aggregateOnly ? simulateSeededMatchAggregate(job) : generateSeededMatchEvents(job);
+    let match;
+    try {
+      const result=simulateAttempt(job,aggregateOnly ? simulateSeededMatchAggregate : generateSeededMatchEvents);
+      if(result.status==="diagnostic") {
+        const entry={index:start+index,seed,status:"diagnostic",...result.diagnostic};
+        attempts.push(entry);diagnostics.push(entry);continue;
+      }
+      match=result.match;
+      if(!aggregateOnly)observe(o,input,match,seed,index,index%100===0?simulateSeededMatchAggregate(job):undefined);
+    } catch(error) {
+      attempts.push({index:start+index,seed,status:"failed",code:error instanceof Error && "code" in error?error.code:null,
+        message:error instanceof Error?error.message:String(error)});
+      saveAttempts();
+      failures.push("Erro não classificado ou invariante violada: "+name+" seed "+seed);
+      saveManifest("failed",{fatalScenario:name,fatalIndex:start+index,fatalSeed:seed});
+      throw error;
+    }
     const {homeGoals,awayGoals}=match.regulation;
     const margin=Math.abs(homeGoals-awayGoals);
-    if(!aggregateOnly)observe(o,input,match,seed,index,index%100===0?simulateSeededMatchAggregate(job):undefined);
     scores.push(homeGoals+"x"+awayGoals);
+    indices.push(index);attempts.push({index:start+index,seed,status:"completed",score:homeGoals+"x"+awayGoals});
     if(margin>=8) extremeSeeds.push(index);
     if(margin>greatest) { greatest=margin; peak=index; }
   }
-  const outcomes=distribution(scores);
+  saveAttempts();
+  const incomplete=diagnostics.length>0;
+  if(incomplete) {
+    diagnosticScenarios.push({name,attempted:attempts.length,completed:scores.length,diagnostics:diagnostics.length});
+    failures.push("Amostra incompleta: "+name+" tem "+diagnostics.length+" diagnósticos de mínimo de atletas; investigar seeds registradas, sem placar imputado.");
+  }
+  const outcomes=completedDistribution(scores,incomplete);
   for (let i=0;i<4;i++) {
     const from=Math.floor(i*n/4),to=Math.floor((i+1)*n/4);
     const counts=[0,0,0];
-    for(const s of scores.slice(from,to)){const [a,b]=s.split("x").map(Number);counts[1-Math.sign(a-b)]++;}
-    blocks.push({from:start+from,toExclusive:start+to,counts});
+    const entries=attempts.slice(from,to);
+    for(const entry of entries)if(entry.status==="completed"){const [a,b]=entry.score.split("x").map(Number);counts[1-Math.sign(a-b)]++;}
+    blocks.push({from:start+from,toExclusive:start+to,counts,...(version>=4 && {attempted:to-from,completed:counts.reduce((sum,value)=>sum+value,0),diagnostics:entries.filter(entry=>entry.status==="diagnostic").length})});
   }
-  const extreme=generateSeededMatchEvents({input,seedHex:qaSeed(start+peak)},{diagnostics:true});
-  const critical={ index:start+peak,score:extreme.regulation, starterRatings:[input.home,input.away].map(t=>t.starters.map(s=>t.players.find(p=>p.occurrenceId===s.occurrenceId).overall)),
+  const extreme=peak===undefined?null:generateSeededMatchEvents({input,seedHex:qaSeed(start+peak)},{diagnostics:true});
+  const critical=extreme===null?null:{ index:start+peak,score:extreme.regulation, starterRatings:[input.home,input.away].map(t=>t.starters.map(s=>t.players.find(p=>p.occurrenceId===s.occurrenceId).overall)),
     stages:["home","away"].map(side=>{const values=extreme.diagnostics.filter(d=>d.side===side);
       return Object.fromEntries(["progressionProbability","chanceProbability","shotProbability","onTargetProbability","goalOnTargetProbability"].map(k=>{
         const probs=values.map(d=>d[k]).filter(v=>v!==null);return [k,{n:probs.length,mean:probs.length?probs.reduce((a,b)=>a+b,0)/probs.length:null}];
       }));}), goals:extreme.events.filter(e=>e.type==="shot" && e.outcome==="goal").map(e=>[e.minute,e.side,e.playerId]) };
   const signed=scores.map(s=>{const [a,b]=s.split("x").map(Number);return Math.sign(a-b)});
-  if(["70-70","85-35"].includes(name)) comparisons.set(name,signed);
+  if(["70-70","85-35"].includes(name)) comparisons.set(name,incomplete?null:signed);
   const base=name.startsWith("85-")?"85-35":"70-70";
-  const paired=comparisons.has(base) && base!==name ? {against:base,perspective:name==="70-70-away"?"original A away":"home",...pairedWins(comparisons.get(base),name==="70-70-away"?signed.map(margin=>-margin):signed,selected.length)} : null;
-  const series=sequenceSanity(scores,{permutations:profile==="quick"||training?99:1999});
+  const paired=comparisons.has(base) && base!==name ? incomplete||comparisons.get(base)===null
+    ? {against:base,status:"incomplete",qualified:false,reason:"Diagnostic gaps prevent the original paired comparison."}
+    : {against:base,perspective:name==="70-70-away"?"original A away":"home",...pairedWins(comparisons.get(base),name==="70-70-away"?signed.map(margin=>-margin):signed,selected.length)} : null;
+  const series=incomplete?null:sequenceSanity(scores,{permutations:profile==="quick"||training?99:1999});
   // Confirm two predeclared sequence families; other configurations are exploratory.
-  const ordered=Object.entries(series.comparison).sort((a,b)=>a[1].pTwoSided-b[1].pTwoSided);
+  const ordered=Object.entries(series?.comparison??{}).sort((a,b)=>a[1].pTwoSided-b[1].pTwoSided);
   let previousAdjusted=0;
   const sequenceFlags=[];
   for (const [index,[metric,result]] of ordered.entries()) {
@@ -80,15 +112,20 @@ for (const {name,input} of selected) {
   }
   if ((profile==="full"||confirm) && ["70-70","85-35"].includes(name) && sequenceFlags.length)
     failures.push("Série requer investigação independente: "+name+" "+sequenceFlags.join(","));
-  const report={manifest,name,blocks,series,sequenceFlags,regulationScores:scores.join(","),...outcomes,paired,extremeSeeds,critical,observations:training||ref?null:finishObservation(o)};
+  const report={manifest,name,blocks,series,sequenceFlags,regulationScores:scores.join(","),...(outcomes??{n:scores.length,outcomes:null}),paired,extremeSeeds,critical,observations:training||ref?null:finishObservation(o),
+    ...(version>=4 && {status:incomplete?"incomplete":"completed",attempted:attempts.length,completed:scores.length,diagnostics,maxMargin:peak===undefined?null:greatest,
+      conditioning:"Marginal distributions and exposure use completed matches only; no result or exposure is imputed for diagnostics.",
+      sequenceQualification:{qualified:!incomplete,status:incomplete?"incomplete":"complete",segments:completedSegments(indices,start)}})};
   writeFileSync(join(opts.out,name+".json"),JSON.stringify(report)+"\n");
-  const row={name,n,outcomes:outcomes.outcomes.map(s=>s.count),maxMargin:greatest,distinct:outcomes.distinct};
+  const row={name,n,outcomes:outcomes?.outcomes.map(s=>s.count)??null,maxMargin:peak===undefined?null:greatest,distinct:outcomes?.distinct??null,
+    ...(version>=4 && {attempted:attempts.length,completed:scores.length,diagnostics:diagnostics.length,status:incomplete?"incomplete":"completed"})};
   rows.push(row);process.stdout.write(JSON.stringify(row)+"\n");
-  if((confirm||profile==="full") && name==="85-35") {
+  saveManifest(diagnosticScenarios.length?"incomplete":"running");
+  if(!incomplete && outcomes && (confirm||profile==="full") && name==="85-35") {
     const [strong,,weak]=outcomes.outcomes;
     if (strong.low <= weak.high) failures.push("vantagem de força não demonstrada");
     if (weak.count === 0) failures.push("zebra não observada; ampliar amostra e investigar a cadeia dos lances");
   }
 }
-writeFileSync(join(opts.out,"manifest.json"),JSON.stringify({...manifest,rows,failures},null,2)+"\n");
+saveManifest(diagnosticScenarios.length?"incomplete":failures.length?"failed":"completed");
 if(failures.length) {process.stderr.write(failures.join("\n")+"\n");process.exitCode=1;}
