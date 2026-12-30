@@ -2,7 +2,7 @@ import type { CupScore } from "../../competition-catalog/domain/cup/tie-resoluti
 import type { EventDetail, MatchFixture, MatchTeam, PossessionDiagnostic, PossessionSource, Side, Zone } from "./model.js";
 import { opposite } from "./model.js";
 import { clamp, effectiveAttack, probability, styles, tempos } from "./parameters.js";
-import { laneFit, type ActivePlayer, type TeamProfile } from "./profiles.js";
+import type { DrawWeights, TeamProfile } from "./profiles.js";
 import { draw, type MatchRandom } from "./random.js";
 
 export interface PossessionFlow {
@@ -20,7 +20,6 @@ interface PossessionContext {
   readonly profiles: Readonly<Record<Side, TeamProfile>>;
   readonly random: MatchRandom;
   readonly score: CupScore;
-  readonly playerWeights: Float64Array;
   readonly minute: number;
   readonly second: number;
   readonly duration: number;
@@ -28,32 +27,23 @@ interface PossessionContext {
   readonly diagnostics?: PossessionDiagnostic[];
 }
 
-function pickPlayer(
-  players: readonly ActivePlayer[],
-  weight: (player: ActivePlayer) => number,
-  random: MatchRandom,
-  weights: Float64Array,
-  excludedOccurrenceId?: string
-): ActivePlayer {
-  let count = 0;
-  let lastEligible: ActivePlayer | undefined;
-  for (const player of players) {
-    if (player.id === excludedOccurrenceId) continue;
-    weights[count++] = weight(player);
-    lastEligible = player;
-  }
+function pickPlayer(weights: DrawWeights, random: MatchRandom, excluded = -1): number {
   const point = draw(random);
-  // Preserve the order of the additions and the draw used by existing attempts.
-  let total = 0;
-  for (let index = 0; index < count; index++) total += weights[index]!;
-  let cursor = point * total;
-  let index = 0;
-  for (const player of players) {
-    if (player.id === excludedOccurrenceId) continue;
-    cursor -= weights[index++]!;
-    if (cursor < 0) return player;
+  let total = weights.total;
+  if (excluded >= 0) {
+    // Subtracting from the full total would round differently on historical replays.
+    total = 0;
+    for (let i = 0; i < weights.values.length; i++) if (i !== excluded) total += weights.values[i]!;
   }
-  return lastEligible!;
+  let cursor = point * total;
+  let last = -1;
+  for (let i = 0; i < weights.values.length; i++) {
+    if (i === excluded) continue;
+    last = i;
+    cursor -= weights.values[i]!;
+    if (cursor < 0) return i;
+  }
+  return last;
 }
 
 function possessionOwner(context: PossessionContext, flow: PossessionFlow): {
@@ -74,7 +64,7 @@ function possessionOwner(context: PossessionContext, flow: PossessionFlow): {
 
 
 export function playPossession(context: PossessionContext, flow: PossessionFlow): PossessionFlow {
-  const { fixture, teams, profiles, random, score, minute, second, duration, append, legacy, playerWeights } = context;
+  const { fixture, teams, profiles, random, score, minute, second, duration, append, legacy } = context;
   const { side, source, homeProbability, unclippedPossession } = possessionOwner(context, flow);
   const edge = context.edge;
   const opponent = opposite(side);
@@ -93,14 +83,11 @@ export function playPossession(context: PossessionContext, flow: PossessionFlow)
   const flank = clamp(style.flank + 0.55 * (profile.attackWidth - 0.12), 0.14, 0.82);
   const zone: Zone = phaseZone < flank / 2 ? "left" : phaseZone > 1 - flank / 2 ? "right" : "center";
 
-  const passer = pickPlayer(profile.outfield, p =>
-    laneFit(p, zone) * (p.sector === "midfield" ? 3.6 : p.sector === "defence" ? 1.3 : 0.65) *
-    (0.4 + p.skills.pass), random, playerWeights);
-  const receiver = pickPlayer(profile.outfield, p =>
-    laneFit(p, zone) * (0.35 + p.skills.movement) * (0.3 + p.slot.y * 2.3) *
-    (p.sector === "attack" ? 2.15 : 1), random, playerWeights, passer.id);
-  const marker = pickPlayer(defence.outfield, p =>
-    laneFit(p, zone, true) * (1.1 - p.slot.y * 0.65) * (0.4 + p.skills.screen), random, playerWeights);
+  const lane = profile.lanes[zone];
+  const passerIndex = pickPlayer(lane.pass, random);
+  const passer = profile.outfield[passerIndex]!;
+  const receiver = profile.outfield[pickPlayer(lane.receive, random, passerIndex)]!;
+  const marker = defence.outfield[pickPlayer(defence.lanes[zone].mark, random)]!;
   const buildup = 0.56 * passer.skills.pass + 0.25 * receiver.skills.control + 0.19 * profile.control;
   const pressure = 0.56 * marker.skills.screen + 0.44 * defence.coverage;
   const buildupEdge = edge(buildup - pressure);

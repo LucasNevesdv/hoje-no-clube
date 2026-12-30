@@ -1,0 +1,56 @@
+{
+    "reference":  "ee1106cc71de28664aec8f69df63a5f17647b42b",
+    "candidate":  "dd5f45a1b730a1342aaa9d7c4e3fff28adb70e5d",
+    "changes":  [
+                    "M backend/src/modules/match-simulation/domain/possessions.ts",
+                    " M backend/src/modules/match-simulation/domain/profiles.ts",
+                    " M backend/src/modules/match-simulation/domain/simulate-match.ts"
+                ],
+    "jobs":  768,
+    "events":  237686,
+    "extraTime":  19,
+    "penalties":  8,
+    "sha256":  "a2c9e717b1c823bf384b0e14010ab09d0fa1912c34c583f260daea71b5e1816c",
+    "samples":  [
+                    {
+                        "pair":  1,
+                        "oldMs":  500.2053000000001,
+                        "candidateMs":  292.1247000000003
+                    },
+                    {
+                        "pair":  2,
+                        "oldMs":  443.7026000000001,
+                        "candidateMs":  284.5858000000003
+                    },
+                    {
+                        "pair":  3,
+                        "oldMs":  401.1426999999999,
+                        "candidateMs":  271.2008999999998
+                    },
+                    {
+                        "pair":  4,
+                        "oldMs":  387.60570000000007,
+                        "candidateMs":  254.45160000000033
+                    },
+                    {
+                        "pair":  5,
+                        "oldMs":  378.9907000000003,
+                        "candidateMs":  246.13490000000002
+                    },
+                    {
+                        "pair":  6,
+                        "oldMs":  380.95820000000003,
+                        "candidateMs":  245.27720000000045
+                    },
+                    {
+                        "pair":  7,
+                        "oldMs":  385.83560000000034,
+                        "candidateMs":  245.10329999999976
+                    },
+                    {
+                        "pair":  8,
+                        "oldMs":  600.9143000000004,
+                        "candidateMs":  264.79219999999987
+                    }
+                ]
+}

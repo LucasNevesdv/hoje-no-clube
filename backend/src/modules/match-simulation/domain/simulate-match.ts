@@ -31,7 +31,6 @@ function playMatch(input: MatchInput, random: MatchRandom, emit: EmitMatchFact, 
   };
   const tempo = (tempos[input.home.tactic.tempo] + tempos[input.away.tactic.tempo]) / 2;
   const changes = chronologicalChanges(input.changes ?? []);
-  const playerWeights = new Float64Array(Math.max(input.home.starters.length, input.away.starters.length));
   let changeIndex = 0;
   let minute = 0;
   let period: Period = "first_half";
@@ -78,7 +77,7 @@ function playMatch(input: MatchInput, random: MatchRandom, emit: EmitMatchFact, 
 
       const split = draw(random) < 0.38 + 0.16 * tempo ? 22 + Math.floor(draw(random) * 17) : 60;
       const play = (second: number, duration: number) => playPossession({
-        legacy, edge, fixture: input.fixture, teams, profiles, random, score, minute, second, duration, append, diagnostics, playerWeights
+        legacy, edge, fixture: input.fixture, teams, profiles, random, score, minute, second, duration, append, diagnostics
       }, flow);
       flow = play(0, split);
       if (split < 60) flow = play(split, 60 - split);

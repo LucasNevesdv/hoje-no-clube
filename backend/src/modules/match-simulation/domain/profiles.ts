@@ -77,6 +77,7 @@ export function penaltyOrder(players: Iterable<ActivePlayer>): ActivePlayer[] {
 export interface TeamProfile {
   readonly count: number;
   readonly outfield: readonly ActivePlayer[];
+  readonly lanes: Readonly<Record<Zone, LaneWeights>>;
   readonly keeper: ActivePlayer | undefined;
   readonly control: number;
   readonly coverage: number;
@@ -118,6 +119,7 @@ export function teamProfile(players: Iterable<ActivePlayer>, team: MatchTeam): T
   };
   return {
     count: active.length, outfield, keeper, control, coverage, attackWidth, coachAlignment: alignment,
+    lanes: { left: laneWeights(outfield, "left"), center: laneWeights(outfield, "center"), right: laneWeights(outfield, "right") },
     coachExecution: alignment === "aligned" ? 0.045 * toolByStyle[team.tactic.style] : 0
   };
 }
@@ -131,4 +133,30 @@ const zoneX: Record<Zone, number> = { left: 0.2, center: 0.5, right: 0.8 };
 export function laneFit(player: ActivePlayer, zone: Zone, defending = false): number {
   const x = defending ? 1 - player.slot.x : player.slot.x;
   return 1 - 0.75 * Math.abs(x - zoneX[zone]);
+}
+
+export interface DrawWeights {
+  readonly values: readonly number[];
+  readonly total: number;
+}
+interface LaneWeights {
+  readonly pass: DrawWeights;
+  readonly receive: DrawWeights;
+  readonly mark: DrawWeights;
+}
+
+function drawWeights(players: readonly ActivePlayer[], weight: (player: ActivePlayer) => number): DrawWeights {
+  const values = players.map(weight);
+  return { values, total: values.reduce((sum, value) => sum + value, 0) };
+}
+
+// Positions and abilities change only when teamProfile rebuilds the active lineup.
+function laneWeights(players: readonly ActivePlayer[], zone: Zone): LaneWeights {
+  return {
+    pass: drawWeights(players, p => laneFit(p, zone) *
+      (p.sector === "midfield" ? 3.6 : p.sector === "defence" ? 1.3 : 0.65) * (0.4 + p.skills.pass)),
+    receive: drawWeights(players, p => laneFit(p, zone) * (0.35 + p.skills.movement) *
+      (0.3 + p.slot.y * 2.3) * (p.sector === "attack" ? 2.15 : 1)),
+    mark: drawWeights(players, p => laneFit(p, zone, true) * (1.1 - p.slot.y * 0.65) * (0.4 + p.skills.screen))
+  };
 }
