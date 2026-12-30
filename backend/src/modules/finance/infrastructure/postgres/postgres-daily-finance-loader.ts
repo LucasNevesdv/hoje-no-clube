@@ -146,9 +146,13 @@ export class PostgresDailyFinanceLoader {
           [context.accountId,context.saveId,dueCompetence]));
       }
     }
-    const clubs = await measure('catalogClubsMs', () => this.db.query<RecurringClub & Record<string, unknown>>(
-      `SELECT id,name,financial_data FROM catalog_clubs WHERE source_sha256=$1
-         ORDER BY id COLLATE "C"`, [career.catalogVersion]));
+    const clubs: RecurringClub[] = await measure('catalogClubsMs', async () => {
+      const result = await this.db.query<{ id: string; name: string; tv: unknown; sponsors: unknown }>(
+        `SELECT id,name,financial_data->'televisao' AS tv,financial_data->'patrocinios_iniciais' AS sponsors
+           FROM catalog_clubs WHERE source_sha256=$1 ORDER BY id COLLATE "C"`, [career.catalogVersion]);
+      return result.rows.map(row => ({ id: row.id, name: row.name,
+        financial_data: { televisao: row.tv, patrocinios_iniciais: row.sponsors } }));
+    });
     const firstCompetence = origin.date.slice(0, 7), lastCompetence = gameDate.slice(0, 7);
     const reportContracts = process.env.FUTEBAS_PERF_PROFILE_FILE
       ? (name: string, elapsedMs: number) => { readStages[`contracts.${name}Ms`] = elapsedMs; }
@@ -166,15 +170,15 @@ export class PostgresDailyFinanceLoader {
     const catalogPayroll = individualOrigins && this.hasher === nodePayloadHasher && nextDueCompetence === dueCompetence &&
         (!recurringProgress.due?.cursorClubId || recurringProgress.due.completed)
       ? await measure('catalogSalarySummaryMs', () => readCatalogDailyPayroll(this.db, context, dateCareer, origin,
-        clubs.rows, dueCompetence, controlledClub(monthBounds(lastCompetence).dueDate), individualOrigins))
+        clubs, dueCompetence, controlledClub(monthBounds(lastCompetence).dueDate), individualOrigins))
       : undefined;
     const originContracts = await measure('recurringContractsMs', () => this.finance.loadRecurringContracts(
       context, dateCareer, origin, preparedAiPayrollCompetence ?
-        clubs.rows.filter(club => club.id === career.selectedClubId) : catalogPayroll ?
-          clubs.rows.filter(club => !catalogPayroll.groupedClubs.has(club.id)) : clubs.rows, firstCompetence, lastCompetence,
+        clubs.filter(club => club.id === career.selectedClubId) : catalogPayroll ?
+          clubs.filter(club => !catalogPayroll.groupedClubs.has(club.id)) : clubs, firstCompetence, lastCompetence,
       includeSalaryTerms, reportContracts, preparedAiPayrollCompetence ? undefined :
         { exceptionClubsOnly: Boolean(catalogPayroll?.groupedClubs.size) }));
-    if (preparedAiPayrollCompetence || catalogPayroll) originContracts.clubs = clubs.rows;
+    if (preparedAiPayrollCompetence || catalogPayroll) originContracts.clubs = clubs;
     const reportCandidate = process.env.FUTEBAS_PERF_PROFILE_FILE
       ? (name: string, elapsedMs: number) => { readStages[`candidate.${name}Ms`] = elapsedMs; }
       : undefined;
@@ -235,7 +239,7 @@ export class PostgresDailyFinanceLoader {
       expectedRevision: row.expected_revision, payloadHash: row.payload_hash, result: row.result
     }]));
     const { balances, pendingOpenings } = await measure('balancesMs', () =>
-      this.loadBalances(context, career, clubs.rows.map(club => club.id)));
+      this.loadBalances(context, career, clubs.map(club => club.id)));
     const openRows = await measure('openAlertsMs', () => this.db.query<{
       club_id: string; game_date: string; due_cents: string; cash_cents: string;
       shortfall_cents: string; state: 'open';
