@@ -21,6 +21,12 @@ O engenheiro mapeou os contratos e propôs o estado canônico. O QA prepara orá
 
 ## Validação pendente
 
+**Incidente operacional registrado.** Um filtro Vitest do coordenador carregou uma integração no banco de teste preservado da porta 5432. A execução aplicou migrations e criou suas fixtures. O inventário posterior tinha zero contas e saves. O coordenador informou o usuário, congelou a 0089 já aplicada e passou a exigir checkout QA sem `.env`, URLs explícitos e identidade verificada para os testes. A ausência de um inventário anterior impede afirmar preservação integral dessa base. [Registro completo e contenção](evidencias/TASK-030/incidente5432/registro.md)
+
+O QA independente de domínio encontrou overflow ao incrementar a revisão disciplinar máxima. O desenvolvimento corrigiu o limite e a reexecução passou nos 37 oráculos. Os casos não substituem as provas de persistência ou de geração natural. [Falha preservada](evidencias/TASK-030/qa/domain-checkpoint-before.json) · [Reexecução](evidencias/TASK-030/qa/domain-after.json)
+
+A CI do primeiro checkpoint `e39182a` falhou no lint do script de baseline por referências a globals do Node sem declaração no módulo JavaScript. O lint dirigido detectou o mesmo problema nos dois novos scripts de QA ainda locais. A correção usa imports explícitos e preserva os oráculos e as saídas congeladas. [Execução do checkpoint](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52765124973)
+
 Antes do patch, o QA executou 192 partidas nas versões 1, 2 e 3, com quatro cenários e dezesseis sementes independentes por cenário e versão. Conferiu 192 replays, 192 passagens pelo codec, 192 comparações agregado/detalhado e 192 partidas em lote. Houve doze prorrogações e seis decisões por pênaltis. Todas as comparações passaram em 753 ms de execução de domínio. Os resultados completos ficaram congelados no SHA `07dd706`, em checkout independente. [Manifesto e sementes](evidencias/TASK-030/qa/baseline/manifest.json)
 
 As provas C01–C22, a bateria estatística, o PostgreSQL real, o navegador e a comparação de desempenho serão registrados com os resultados efetivamente executados. As medições anteriores da TASK-029 são a referência, com teto de 1.500 ms para os cenários combinados e 5.000 ms para fechamento financeiro excepcional.

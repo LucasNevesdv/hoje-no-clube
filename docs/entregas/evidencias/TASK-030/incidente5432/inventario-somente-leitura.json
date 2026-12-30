@@ -1,0 +1,218 @@
+{
+  "recordedAt": "2026-12-30T14:24:34.764Z",
+  "scope": "Read-only investigation after coordinator test runner used protected test5432; no further writes or cleanup authorized",
+  "env": [
+    {
+      "db": "gestor_futebol_test",
+      "current_user": "futebas_migrator",
+      "port": 5432,
+      "owner": "futebas_migrator",
+      "marker": "futebas:task-004:test"
+    }
+  ],
+  "migrations": [
+    {
+      "version": "0051_controlled_club_history",
+      "checksum": "8aaabb61fdbbc9afa9060e3497dc6583ac80f260e85846064239c34227e888c1",
+      "applied_at": "2026-12-30T14:07:23.208Z"
+    },
+    {
+      "version": "0052_recovery_chunked_snapshot",
+      "checksum": "b57818c9333fb5cb493241f7be34bfc67918e6df27c463702caefd9008423066",
+      "applied_at": "2026-12-30T14:07:23.219Z"
+    },
+    {
+      "version": "0053_recovery_chunk_limit",
+      "checksum": "6e5a2056cc323f8d341075dcfdd81cd866ba96a71f4254e94ed14bc8abdace04",
+      "applied_at": "2026-12-30T14:07:23.221Z"
+    },
+    {
+      "version": "0054_finance_validation_insert_settlement_coverage",
+      "checksum": "bdb621ab39e34ad2481572e33cba8d13c7c407d4c11eb33f77ea1b88ac373954",
+      "applied_at": "2026-12-30T14:07:23.239Z"
+    },
+    {
+      "version": "0055_ai_revenue_group_detail_totals",
+      "checksum": "55b05b046cd092e8accf551bb4df40321a84f8ae44c58801babfb7073f9ded37",
+      "applied_at": "2026-12-30T14:07:23.243Z"
+    },
+    {
+      "version": "0056_ai_revenue_detail_group_guard",
+      "checksum": "146e10b91da799f3d9bf684cc0812e3d8c02b6b05cc113c502d7c075d5ae48d1",
+      "applied_at": "2026-12-30T14:07:23.244Z"
+    },
+    {
+      "version": "0057_ai_payroll_group_detail_totals",
+      "checksum": "69de6cd6a3e091396b40cab784b62a4767ac916a9180bba433023ee4fb8e5a8c",
+      "applied_at": "2026-12-30T14:07:23.246Z"
+    },
+    {
+      "version": "0058_ai_payroll_counter_and_legacy_guard",
+      "checksum": "c9502d28370e9e2435f9f14062f1a3e9a05894e5415f7cb7fd767ef5d1cf5b77",
+      "applied_at": "2026-12-30T14:07:23.246Z"
+    },
+    {
+      "version": "0059_ai_payroll_pending_projection",
+      "checksum": "02eb76f2968be27968f71782bb79b2c236e01dad97094b45ef234a8363854f77",
+      "applied_at": "2026-12-30T14:07:23.260Z"
+    },
+    {
+      "version": "0060_ai_payroll_pending_delete_guard",
+      "checksum": "be95a23b27b4c4c008973c849a371635b5cd7d2155976168d35ad341f3280314",
+      "applied_at": "2026-12-30T14:07:23.261Z"
+    },
+    {
+      "version": "0061_ai_payroll_input_epoch",
+      "checksum": "7133e39b13fa014968c78605b5e49e7b917938e7ee979d794287d38ad8d0f2a6",
+      "applied_at": "2026-12-30T14:07:23.265Z"
+    },
+    {
+      "version": "0062_ai_payroll_pending_activation",
+      "checksum": "5107ce849add35f33c76dc1cdf197e9febf0fc5f4eadd642ad621519b65534c7",
+      "applied_at": "2026-12-30T14:07:23.268Z"
+    },
+    {
+      "version": "0063_ai_payroll_aggregate_from_assumption",
+      "checksum": "86db15f97cd97c7745bf86671d450f15749428eedc8024bfcccd4e3711082eab",
+      "applied_at": "2026-12-30T14:07:23.271Z"
+    },
+    {
+      "version": "0064_ai_revenue_aggregate_without_details",
+      "checksum": "2fe0ea0e7e0f76c33fa5ce0d1ec6489a7090135dfa5817938e2c7e4b50a5285f",
+      "applied_at": "2026-12-30T14:07:23.273Z"
+    },
+    {
+      "version": "0065_ai_revenue_individual_guard_alias",
+      "checksum": "f81cd138f20c321c6e7587475b665baaa6327a24729dd132e6809b36686c96b2",
+      "applied_at": "2026-12-30T14:07:23.274Z"
+    },
+    {
+      "version": "0066_ai_aggregate_takeover_origin_guard",
+      "checksum": "6c299de57a9e6bdcddeeeb1105944fe8f2b0dcb132f9fc9944353823c52b553e",
+      "applied_at": "2026-12-30T14:07:23.275Z"
+    },
+    {
+      "version": "0067_outbox_set_based_event_integrity",
+      "checksum": "1fbfbe402465a7fba2069c09d09fd85e179464d4ed6481c14269ffe3c8261680",
+      "applied_at": "2026-12-30T14:07:23.292Z"
+    },
+    {
+      "version": "0068_ai_daily_finance_aggregate",
+      "checksum": "939b5c2352728140672b204e9ee2fe41b71eb3a547b1669c0c2f0fab9980e2c3",
+      "applied_at": "2026-12-30T14:07:23.307Z"
+    },
+    {
+      "version": "0069_ai_late_settlement_batch_sum",
+      "checksum": "736c30e04bda787a99b0ba83b88e8b5979303ded0160335ca14d07c88e08d254",
+      "applied_at": "2026-12-30T14:07:23.309Z"
+    },
+    {
+      "version": "0070_ai_late_settlement_guard_alias",
+      "checksum": "2e9eabea570adebacde3571dfbfd61e2abe182550f8773af59cf56384167de10",
+      "applied_at": "2026-12-30T14:07:23.309Z"
+    },
+    {
+      "version": "0071_ai_posted_game_date",
+      "checksum": "9b734e3824d1a12120eef2a59b8cd53ac68a9b14932a01d5d78f6db8c71a15e9",
+      "applied_at": "2026-12-30T14:07:23.313Z"
+    },
+    {
+      "version": "0072_ai_historical_control_guard",
+      "checksum": "dd89e45bd2c1fb0b5148334431ee1836ee15633a19cdeef9bd86cfd107caa85a",
+      "applied_at": "2026-12-30T14:07:23.314Z"
+    },
+    {
+      "version": "0073_historical_individual_origin_guard",
+      "checksum": "325339370ffb21e7f0156dcc184d4807116aa136fe437b494405c7d02b74f81e",
+      "applied_at": "2026-12-30T14:07:23.315Z"
+    },
+    {
+      "version": "0074_outbox_concurrent_identity_guard",
+      "checksum": "ec7637c2492e70c9ca6ba7da6f5b6cb9837ddd9a81a6df6425f0bb6344354951",
+      "applied_at": "2026-12-30T14:07:23.332Z"
+    },
+    {
+      "version": "0075_ai_aggregate_journal_entries",
+      "checksum": "9ac8bdd89e2b51033c1afddfc14b9bb73b8b75550d75268eb0fa1c5ba26ddcac",
+      "applied_at": "2026-12-30T14:07:23.348Z"
+    },
+    {
+      "version": "0076_ai_journal_catchup_date",
+      "checksum": "d5fd5a69679580e80a62bd52efdfd9febbe06225a398e11f630ab0a5e42b2fc7",
+      "applied_at": "2026-12-30T14:07:23.354Z"
+    },
+    {
+      "version": "0077_ai_journal_legacy_insert_guard",
+      "checksum": "f24aec3137f828902bc00b357dd3b18d8b369b72078d23d844a64ae47b0da6e9",
+      "applied_at": "2026-12-30T14:07:23.355Z"
+    },
+    {
+      "version": "0078_ai_compact_payroll_settlements",
+      "checksum": "ed6bcc0820ed5eaeba25b9c847fc6121d3b6bddf6401f64d1cc1481f88331ab8",
+      "applied_at": "2026-12-30T14:07:23.389Z"
+    },
+    {
+      "version": "0079_ai_inline_journal",
+      "checksum": "93c46371e8821843522bcf144852c4a3c4d3ea6e3b074f03f71d4048fa771831",
+      "applied_at": "2026-12-30T14:07:23.394Z"
+    },
+    {
+      "version": "0080_ai_daily_virtual_paid_and_cash",
+      "checksum": "892d410d67092679539eae1c3c7eadac9d5cdd7f9c62ed806a4a8e00b4181677",
+      "applied_at": "2026-12-30T14:07:23.430Z"
+    },
+    {
+      "version": "0081_ai_daily_posting_catalog_identity",
+      "checksum": "4b4e47cb17ca1f06588bdb86841d1a8e1b21e7350628a8c96e5c076b1c92b69d",
+      "applied_at": "2026-12-30T14:07:23.440Z"
+    },
+    {
+      "version": "0082_durable_competition_calendar",
+      "checksum": "93840cd1b933e4951cc39ba1b9a9bd6add67c5cb1cb2a3b1c2074bd08845ccbc",
+      "applied_at": "2026-12-30T14:07:23.461Z"
+    },
+    {
+      "version": "0083_indexed_world_calendar_dates",
+      "checksum": "61375c6d45f84c64ca1f240b2b23e6995e5b0333eecd1f2d2349bad3e4656833",
+      "applied_at": "2026-12-30T14:07:23.463Z"
+    },
+    {
+      "version": "0084_indexed_calendar_club_agenda",
+      "checksum": "5e5ba219f85f3222a3dd009f8f25664a55325d2b98e463a0032c4697ae4b358d",
+      "applied_at": "2026-12-30T14:07:23.469Z"
+    },
+    {
+      "version": "0085_catalog_initial_player_salary",
+      "checksum": "2cd3f473aba3de25eba5c107cc982b537dff9a83ee402a095913af3c6de2d881",
+      "applied_at": "2026-12-30T14:07:23.499Z"
+    },
+    {
+      "version": "0086_batch_ai_posting_event_and_control",
+      "checksum": "8214702ffc8c6e8a6a2793ffe2219bfd4469461b5985023d7495d93a32797765",
+      "applied_at": "2026-12-30T14:07:23.500Z"
+    },
+    {
+      "version": "0087_catalog_monthly_payroll_projection",
+      "checksum": "dea232647b2eb75b3727f85fa18cbc886509fca54d9f94aa61297da140b84f01",
+      "applied_at": "2026-12-30T14:07:23.564Z"
+    },
+    {
+      "version": "0088_payroll_projection_planner_statistics",
+      "checksum": "23dc92c63e64d29b6e9b21999b392a57519b508173c6bd2b4f616b2fbc2a86b0",
+      "applied_at": "2026-12-30T14:07:23.565Z"
+    },
+    {
+      "version": "0089_player_health_and_discipline",
+      "checksum": "92b893323b540e00f17f8621ce2e8d8b1553a705407cd60a49fc2bf6253dc940",
+      "applied_at": "2026-12-30T14:23:25.106Z"
+    }
+  ],
+  "inventory": [
+    {
+      "accounts": 0,
+      "saves": 0,
+      "catalogs": 11,
+      "migrations": 89
+    }
+  ]
+}
