@@ -1,0 +1,5167 @@
+{
+  "schemaVersion": "futebas-sports-catalog-v1",
+  "sourceCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "confederations": [
+    {
+      "id": "afc",
+      "name": "AFC",
+      "evidence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://tickets.fifa.com/en/associations/AUS/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ],
+  "associations": [
+    {
+      "id": "football-australia",
+      "name": "Football Australia",
+      "confederationId": {
+        "status": "confirmed",
+        "value": "afc",
+        "sources": [
+          {
+            "url": "https://tickets.fifa.com/en/associations/AUS/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      },
+      "memberCountryIds": {
+        "status": "confirmed",
+        "value": [
+          "p_82a5f7f147098e8d"
+        ],
+        "sources": [
+          {
+            "url": "https://tickets.fifa.com/en/associations/AUS/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://tickets.fifa.com/en/associations/AUS/snapshot",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        }
+      ]
+    }
+  ],
+  "countryAssociationMappings": [
+    {
+      "countryId": "p_82a5f7f147098e8d",
+      "associationId": {
+        "status": "confirmed",
+        "value": "football-australia",
+        "sources": [
+          {
+            "url": "https://tickets.fifa.com/en/associations/AUS/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ],
+  "competitions": [
+    {
+      "id": "au-aleague",
+      "name": "A-League Men — Premiership e Finals Series",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_82a5f7f147098e8d",
+      "associationId": {
+        "status": "confirmed",
+        "value": "football-australia",
+        "sources": [
+          {
+            "url": "https://tickets.fifa.com/en/associations/AUS/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "afc",
+        "sources": [
+          {
+            "url": "https://tickets.fifa.com/en/associations/AUS/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://aleagues.com.au/more/official-documents/",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "au-championship",
+      "name": "Australian Championship",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_82a5f7f147098e8d",
+      "associationId": {
+        "status": "confirmed",
+        "value": "football-australia",
+        "sources": [
+          {
+            "url": "https://tickets.fifa.com/en/associations/AUS/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "afc",
+        "sources": [
+          {
+            "url": "https://tickets.fifa.com/en/associations/AUS/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://footballaustralia.com.au/news/australian-championship-groups-confirmed-2026",
+            "edition": "2026",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "au-cup",
+      "name": "Australia Cup",
+      "kind": "national_cup",
+      "scope": "national",
+      "countryId": "p_82a5f7f147098e8d",
+      "associationId": {
+        "status": "confirmed",
+        "value": "football-australia",
+        "sources": [
+          {
+            "url": "https://tickets.fifa.com/en/associations/AUS/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "afc",
+        "sources": [
+          {
+            "url": "https://tickets.fifa.com/en/associations/AUS/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://australiacup.com.au/about-competition",
+            "edition": "2026",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "au-supercup",
+      "name": "Australian Super Cup",
+      "kind": "super_cup",
+      "scope": "national",
+      "countryId": "p_82a5f7f147098e8d",
+      "associationId": {
+        "status": "confirmed",
+        "value": "football-australia",
+        "sources": [
+          {
+            "url": "https://tickets.fifa.com/en/associations/AUS/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "afc",
+        "sources": [
+          {
+            "url": "https://tickets.fifa.com/en/associations/AUS/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "adapted",
+        "value": "approved_game_adaptation",
+        "decisionRef": "DAT-015-Lucas-2026-12-30",
+        "rationale": "Supercopa nacional universal aprovada por Lucas"
+      }
+    },
+    {
+      "id": "au-aleague-finals",
+      "name": "A-League Men Championship (troféu dos playoffs)",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_82a5f7f147098e8d",
+      "associationId": {
+        "status": "confirmed",
+        "value": "football-australia",
+        "sources": [
+          {
+            "url": "https://tickets.fifa.com/en/associations/AUS/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "afc",
+        "sources": [
+          {
+            "url": "https://tickets.fifa.com/en/associations/AUS/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://footballaustralia.com.au/aleague-men-honours-board",
+            "edition": "2005/06–2025/26",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "au-nsl",
+      "name": "National Soccer League Championship",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_82a5f7f147098e8d",
+      "associationId": {
+        "status": "confirmed",
+        "value": "football-australia",
+        "sources": [
+          {
+            "url": "https://tickets.fifa.com/en/associations/AUS/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "afc",
+        "sources": [
+          {
+            "url": "https://tickets.fifa.com/en/associations/AUS/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://aleagues.com.au/wp-content/uploads/sites/17/2025/10/Isuzu_UTE_A-League_2025-26_Season_Guide.pdf#page=427",
+            "edition": "1977–2024/25",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "au-nsl-premiers",
+      "name": "NSL Premiers (tabela regular, quando distinta do título geral)",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_82a5f7f147098e8d",
+      "associationId": {
+        "status": "confirmed",
+        "value": "football-australia",
+        "sources": [
+          {
+            "url": "https://tickets.fifa.com/en/associations/AUS/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "afc",
+        "sources": [
+          {
+            "url": "https://tickets.fifa.com/en/associations/AUS/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://aleagues.com.au/wp-content/uploads/sites/17/2025/10/Isuzu_UTE_A-League_2025-26_Season_Guide.pdf#page=427",
+            "edition": "1977–2024/25",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "au-nsl-cup",
+      "name": "National Soccer League Cup",
+      "kind": "national_cup",
+      "scope": "national",
+      "countryId": "p_82a5f7f147098e8d",
+      "associationId": {
+        "status": "confirmed",
+        "value": "football-australia",
+        "sources": [
+          {
+            "url": "https://tickets.fifa.com/en/associations/AUS/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "afc",
+        "sources": [
+          {
+            "url": "https://tickets.fifa.com/en/associations/AUS/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/auscuphist.html",
+            "edition": "1977–1997",
+            "consultedAt": "2026-12-30",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "au-australia-cup-1962",
+      "name": "Australia Cup histórica 1962–1968",
+      "kind": "national_cup",
+      "scope": "national",
+      "countryId": "p_82a5f7f147098e8d",
+      "associationId": {
+        "status": "confirmed",
+        "value": "football-australia",
+        "sources": [
+          {
+            "url": "https://tickets.fifa.com/en/associations/AUS/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "afc",
+        "sources": [
+          {
+            "url": "https://tickets.fifa.com/en/associations/AUS/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://australiacup.com.au/ffa-cup-winners",
+            "edition": "1962–2026",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "au-preseason-cup",
+      "name": "A-League Pre-Season Challenge Cup",
+      "kind": "league_cup",
+      "scope": "national",
+      "countryId": "p_82a5f7f147098e8d",
+      "associationId": {
+        "status": "confirmed",
+        "value": "football-australia",
+        "sources": [
+          {
+            "url": "https://tickets.fifa.com/en/associations/AUS/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "afc",
+        "sources": [
+          {
+            "url": "https://tickets.fifa.com/en/associations/AUS/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://aleagues.com.au/wp-content/uploads/sites/17/2025/10/Isuzu_UTE_A-League_2025-26_Season_Guide.pdf#page=427",
+            "edition": "1977–2024/25",
+            "consultedAt": "2026-12-30",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ],
+  "editions": [
+    {
+      "id": "au-aleague-2026",
+      "competitionId": "au-aleague",
+      "seasonLabel": "2026/27",
+      "calendar": {
+        "kind": "cross_year",
+        "startYear": 2026,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "adapted",
+          "value": "2027-01-01",
+          "decisionRef": "DAT-015-Lucas-2026-12-30",
+          "rationale": "Estreia integral janeiro–junho autorizada; edições seguintes outubro–junho, janelas operacionais não oficiais."
+        },
+        "officialEnd": {
+          "status": "adapted",
+          "value": "2027-06-06",
+          "decisionRef": "DAT-015-Lucas-2026-12-30",
+          "rationale": "Estreia integral janeiro–junho autorizada; edições seguintes outubro–junho, janelas operacionais não oficiais."
+        },
+        "transferWindows": {
+          "status": "confirmed",
+          "value": [
+            {
+              "name": "Principal 2026",
+              "startDate": "2026-06-24",
+              "endDate": "2026-09-15"
+            },
+            {
+              "name": "Intermediária 2027",
+              "startDate": "2027-01-12",
+              "endDate": "2027-02-08"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://footballaustralia.com.au/sites/default/files/2026-07/260526%20-%20DMC%2026-27%20-%20For%20Public%20Release.pdf",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-30",
+              "confidence": "high"
+            },
+            {
+              "url": "https://tickets.fifa.com/en/associations/AUS/snapshot",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-30",
+              "confidence": "high"
+            }
+          ]
+        },
+        "phasePeriods": {
+          "status": "adapted",
+          "value": [
+            {
+              "phaseId": "regular",
+              "period": {
+                "startDate": "2027-01-01",
+                "endDate": "2027-05-09"
+              }
+            },
+            {
+              "phaseId": "elim",
+              "period": {
+                "startDate": "2027-05-10",
+                "endDate": "2027-05-16"
+              }
+            },
+            {
+              "phaseId": "sf",
+              "period": {
+                "startDate": "2027-05-17",
+                "endDate": "2027-05-30"
+              }
+            },
+            {
+              "phaseId": "final",
+              "period": {
+                "startDate": "2027-06-01",
+                "endDate": "2027-06-06"
+              }
+            }
+          ],
+          "decisionRef": "DAT-015-Lucas-2026-12-30",
+          "rationale": "Estreia integral janeiro–junho autorizada; edições seguintes outubro–junho, janelas operacionais não oficiais."
+        }
+      },
+      "participantRoutes": [
+        {
+          "id": "division-entry",
+          "slots": 12,
+          "source": {
+            "kind": "catalog_division",
+            "sourceDivisionRecordId": "d_bdc0487d78e814eb"
+          }
+        }
+      ],
+      "format": "mixed",
+      "phases": [
+        {
+          "id": "regular",
+          "name": "Premiership",
+          "format": "round_robin",
+          "groups": [
+            {
+              "id": "table",
+              "name": "Tabela",
+              "sourceDivisionRecordIds": [
+                "d_bdc0487d78e814eb"
+              ]
+            }
+          ],
+          "roundRobin": {
+            "legsPerPairing": 2,
+            "pointsForWin": 3,
+            "pointsForDraw": 1,
+            "pointsForLoss": 0,
+            "tiebreakers": [
+              "goal_difference",
+              "goals_for",
+              "wins",
+              "head_to_head_points",
+              "head_to_head_goal_difference",
+              "fair_play",
+              "away_goals",
+              "other_configured",
+              "draw_lots"
+            ],
+            "returnHomePolicy": "reverse",
+            "headToHeadPolicy": "all_tied_clubs",
+            "incompleteHeadToHead": "continue_other_tiebreakers"
+          }
+        },
+        {
+          "id": "elim",
+          "name": "Elimination Finals",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "elim-g",
+              "name": "Elimination Finals"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://aleagues.com.au/more/official-documents/",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://aleagues.com.au/more/official-documents/",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://aleagues.com.au/more/official-documents/",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "sf",
+          "name": "Semi Finals",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "sf-g",
+              "name": "Semi Finals"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 2,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://aleagues.com.au/more/official-documents/",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://aleagues.com.au/more/official-documents/",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://aleagues.com.au/more/official-documents/",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "final",
+          "name": "Grand Final",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "final-g",
+              "name": "Grand Final"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://aleagues.com.au/more/official-documents/",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://aleagues.com.au/more/official-documents/",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://aleagues.com.au/more/official-documents/",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "fromPhaseId": "regular",
+          "toPhaseId": "elim",
+          "advancingEntrants": 4,
+          "selection": {
+            "kind": "table_positions",
+            "positions": [
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "fromPhaseId": "elim",
+          "toPhaseId": "sf",
+          "advancingEntrants": 2,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "sf",
+          "toPhaseId": "final",
+          "advancingEntrants": 2,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        }
+      ],
+      "qualifications": [],
+      "promotionRelegation": [
+        {
+          "direction": "relegation",
+          "to": {
+            "countryId": "p_82a5f7f147098e8d",
+            "pyramidLevel": 2,
+            "sourceDivisionRecordIds": [
+              "d_cfa1d1fbf835cef4"
+            ]
+          },
+          "count": 4,
+          "selector": {
+            "kind": "regular_table_places",
+            "places": [
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          "evidence": {
+            "status": "approved_closed_interface_adaptation",
+            "decisionRef": "D03",
+            "closedInterface": true
+          },
+          "from": {
+            "countryId": "p_82a5f7f147098e8d",
+            "pyramidLevel": 1,
+            "sourceDivisionRecordIds": [
+              "d_bdc0487d78e814eb"
+            ]
+          }
+        }
+      ],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "adapted",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 1,
+          "extraTimeWindow": true
+        },
+        "decisionRef": "DAT-015-Lucas-2026-12-30",
+        "rationale": "Regra de substituição geral e precedente APL para prorrogação; lista de relacionados do jogo prevalece."
+      },
+      "sources": [
+        {
+          "url": "https://aleagues.com.au/more/official-documents/",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        },
+        {
+          "url": "https://aleagues.com.au/news/aleague-men-2026-2027-fixture-list-revealed-key-dates-fixture-information/",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        },
+        {
+          "url": "https://footballaustralia.com.au/sites/default/files/2026-07/260526%20-%20DMC%2026-27%20-%20For%20Public%20Release.pdf",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        },
+        {
+          "url": "https://tickets.fifa.com/en/associations/AUS/snapshot",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        },
+        {
+          "url": "https://assets.the-afc.com/downloads/tournament-regulations/AFC-Club-Comps-2027-28-Slot-Allocation.pdf",
+          "edition": "2027/28",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        }
+      ],
+      "divisionLevel": {
+        "countryId": "p_82a5f7f147098e8d",
+        "pyramidLevel": 1,
+        "sourceDivisionRecordIds": [
+          "d_bdc0487d78e814eb"
+        ]
+      },
+      "leagueAwards": {
+        "paymentTiming": "edition_end",
+        "byFinalPosition": {
+          "status": "confirmed",
+          "value": [
+            {
+              "position": 1,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 431160000
+              }
+            },
+            {
+              "position": 2,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 411010000
+              }
+            },
+            {
+              "position": 3,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 390020000
+              }
+            },
+            {
+              "position": 4,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 368060000
+              }
+            },
+            {
+              "position": 5,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 344980000
+              }
+            },
+            {
+              "position": 6,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 320550000
+              }
+            },
+            {
+              "position": 7,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 294490000
+              }
+            },
+            {
+              "position": 8,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 266390000
+              }
+            },
+            {
+              "position": 9,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 235630000
+              }
+            },
+            {
+              "position": 10,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 201140000
+              }
+            },
+            {
+              "position": 11,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 160940000
+              }
+            },
+            {
+              "position": 12,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 109920000
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/d7637f4de7174a63ac0f3e44da7d9a0778b096ae/data/source/futebas_base_completa.json.gz",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-30",
+              "confidence": "high"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "au-championship-2027-inaugural",
+      "competitionId": "au-championship",
+      "seasonLabel": "2027-inaugural",
+      "calendar": {
+        "kind": "annual",
+        "startYear": 2027,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "adapted",
+          "value": "2027-01-01",
+          "decisionRef": "DAT-015-Lucas-2026-12-30",
+          "rationale": "Jan–jun na estreia; outubro–dezembro nas próximas; publicar calendário definitivo antes da integração."
+        },
+        "officialEnd": {
+          "status": "adapted",
+          "value": "2027-05-30",
+          "decisionRef": "DAT-015-Lucas-2026-12-30",
+          "rationale": "Jan–jun na estreia; outubro–dezembro nas próximas; publicar calendário definitivo antes da integração."
+        },
+        "transferWindows": {
+          "status": "adapted",
+          "value": [
+            {
+              "name": "Estreia",
+              "startDate": "2027-01-12",
+              "endDate": "2027-02-08"
+            }
+          ],
+          "decisionRef": "DAT-015-Lucas-2026-12-30",
+          "rationale": "Janela de janeiro na estreia adaptada"
+        },
+        "phasePeriods": {
+          "status": "adapted",
+          "value": [
+            {
+              "phaseId": "groups",
+              "period": {
+                "startDate": "2027-01-01",
+                "endDate": "2027-05-02"
+              }
+            },
+            {
+              "phaseId": "qf",
+              "period": {
+                "startDate": "2027-05-03",
+                "endDate": "2027-05-09"
+              }
+            },
+            {
+              "phaseId": "sf",
+              "period": {
+                "startDate": "2027-05-10",
+                "endDate": "2027-05-16"
+              }
+            },
+            {
+              "phaseId": "final",
+              "period": {
+                "startDate": "2027-05-17",
+                "endDate": "2027-05-30"
+              }
+            }
+          ],
+          "decisionRef": "DAT-015-Lucas-2026-12-30",
+          "rationale": "Jan–jun na estreia; outubro–dezembro nas próximas; publicar calendário definitivo antes da integração."
+        }
+      },
+      "participantRoutes": [
+        {
+          "id": "division-entry",
+          "slots": 16,
+          "source": {
+            "kind": "catalog_division",
+            "sourceDivisionRecordId": "d_cfa1d1fbf835cef4"
+          }
+        }
+      ],
+      "format": "mixed",
+      "phases": [
+        {
+          "id": "groups",
+          "name": "Grupos",
+          "format": "round_robin",
+          "groups": [
+            {
+              "id": "A",
+              "name": "Grupo A",
+              "participantClubIds": [
+                "c_1f622f9967554d01",
+                "c_6ebada335af87069",
+                "c_c0a69d17ec4f20b6",
+                "c_5f9288f2e80ad1a8"
+              ]
+            },
+            {
+              "id": "B",
+              "name": "Grupo B",
+              "participantClubIds": [
+                "c_73a184f8478fe947",
+                "c_349d9322d012a884",
+                "c_45c7af3de21d1d46",
+                "c_2072e7cd67564773"
+              ]
+            },
+            {
+              "id": "C",
+              "name": "Grupo C",
+              "participantClubIds": [
+                "c_d2d833dd29711ba4",
+                "c_06dd253d03f40a0a",
+                "c_51f9a6f62732b3bc",
+                "c_9a463ae1903a14f2"
+              ]
+            },
+            {
+              "id": "D",
+              "name": "Grupo D",
+              "participantClubIds": [
+                "c_4a223f05cedb76cf",
+                "c_a4ed003ab1f66c9c",
+                "c_7b4148a26b573e35",
+                "c_0b6a086c7cd5f1da"
+              ]
+            }
+          ],
+          "roundRobin": {
+            "legsPerPairing": 2,
+            "pointsForWin": 3,
+            "pointsForDraw": 1,
+            "pointsForLoss": 0,
+            "tiebreakers": [
+              "goal_difference",
+              "goals_for",
+              "wins",
+              "head_to_head_points",
+              "head_to_head_goal_difference",
+              "red_cards",
+              "yellow_cards",
+              "draw_lots"
+            ],
+            "returnHomePolicy": "reverse",
+            "headToHeadPolicy": "all_tied_clubs",
+            "incompleteHeadToHead": "continue_other_tiebreakers"
+          }
+        },
+        {
+          "id": "qf",
+          "name": "Quartas de final",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "qf-g",
+              "name": "Quartas de final"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://footballaustralia.com.au/news/penalty-shootout-bonus-point-model-2026-australian-championship?page=1",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://footballaustralia.com.au/news/penalty-shootout-bonus-point-model-2026-australian-championship?page=1",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://footballaustralia.com.au/news/penalty-shootout-bonus-point-model-2026-australian-championship?page=1",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "sf",
+          "name": "Semifinais",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "sf-g",
+              "name": "Semifinais"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://footballaustralia.com.au/news/penalty-shootout-bonus-point-model-2026-australian-championship?page=1",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://footballaustralia.com.au/news/penalty-shootout-bonus-point-model-2026-australian-championship?page=1",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://footballaustralia.com.au/news/penalty-shootout-bonus-point-model-2026-australian-championship?page=1",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "final",
+          "name": "Final",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "final-g",
+              "name": "Final"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://footballaustralia.com.au/news/penalty-shootout-bonus-point-model-2026-australian-championship?page=1",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://footballaustralia.com.au/news/penalty-shootout-bonus-point-model-2026-australian-championship?page=1",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://footballaustralia.com.au/news/penalty-shootout-bonus-point-model-2026-australian-championship?page=1",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "fromPhaseId": "groups",
+          "toPhaseId": "qf",
+          "advancingEntrants": 8,
+          "selection": {
+            "kind": "group_winners",
+            "includeRunnersUp": true
+          }
+        },
+        {
+          "fromPhaseId": "qf",
+          "toPhaseId": "sf",
+          "advancingEntrants": 4,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "sf",
+          "toPhaseId": "final",
+          "advancingEntrants": 2,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        }
+      ],
+      "qualifications": [],
+      "promotionRelegation": [
+        {
+          "direction": "promotion",
+          "to": {
+            "countryId": "p_82a5f7f147098e8d",
+            "pyramidLevel": 1,
+            "sourceDivisionRecordIds": [
+              "d_bdc0487d78e814eb"
+            ]
+          },
+          "count": 4,
+          "selector": {
+            "kind": "semifinalists",
+            "phaseId": "sf"
+          },
+          "evidence": {
+            "status": "approved_closed_interface_adaptation",
+            "decisionRef": "D03",
+            "closedInterface": true
+          },
+          "from": {
+            "countryId": "p_82a5f7f147098e8d",
+            "pyramidLevel": 2,
+            "sourceDivisionRecordIds": [
+              "d_cfa1d1fbf835cef4"
+            ]
+          }
+        }
+      ],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "adapted",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 1,
+          "extraTimeWindow": true
+        },
+        "decisionRef": "DAT-015-Lucas-2026-12-30",
+        "rationale": "Regra de substituição geral e precedente APL para prorrogação; lista de relacionados do jogo prevalece."
+      },
+      "sources": [
+        {
+          "url": "https://footballaustralia.com.au/news/australian-championship-groups-confirmed-2026",
+          "edition": "2026",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        },
+        {
+          "url": "https://footballaustralia.com.au/news/penalty-shootout-bonus-point-model-2026-australian-championship?page=1",
+          "edition": "2026",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.adelaidecityfc.com.au/post/what-you-need-to-know-about-the-australian-championship",
+          "edition": "2026",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        },
+        {
+          "url": "https://footballaustralia.com.au/sites/default/files/2026-07/260526%20-%20DMC%2026-27%20-%20For%20Public%20Release.pdf",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        }
+      ],
+      "divisionLevel": {
+        "countryId": "p_82a5f7f147098e8d",
+        "pyramidLevel": 2,
+        "sourceDivisionRecordIds": [
+          "d_cfa1d1fbf835cef4"
+        ]
+      },
+      "leagueAwards": {
+        "paymentTiming": "edition_end",
+        "byFinalPosition": {
+          "status": "confirmed",
+          "value": [
+            {
+              "position": 1,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 79070000
+              }
+            },
+            {
+              "position": 2,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 76310000
+              }
+            },
+            {
+              "position": 3,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 73470000
+              }
+            },
+            {
+              "position": 4,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 70540000
+              }
+            },
+            {
+              "position": 5,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 67500000
+              }
+            },
+            {
+              "position": 6,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 64350000
+              }
+            },
+            {
+              "position": 7,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 61060000
+              }
+            },
+            {
+              "position": 8,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 57620000
+              }
+            },
+            {
+              "position": 9,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 54010000
+              }
+            },
+            {
+              "position": 10,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 50180000
+              }
+            },
+            {
+              "position": 11,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 46100000
+              }
+            },
+            {
+              "position": 12,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 41700000
+              }
+            },
+            {
+              "position": 13,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 36890000
+              }
+            },
+            {
+              "position": 14,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 31490000
+              }
+            },
+            {
+              "position": 15,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 25200000
+              }
+            },
+            {
+              "position": 16,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 17210000
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/d7637f4de7174a63ac0f3e44da7d9a0778b096ae/data/source/futebas_base_completa.json.gz",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-30",
+              "confidence": "high"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "au-aleague-2027",
+      "competitionId": "au-aleague",
+      "seasonLabel": "2027/28",
+      "calendar": {
+        "kind": "cross_year",
+        "startYear": 2027,
+        "endYear": 2028,
+        "officialStart": {
+          "status": "adapted",
+          "value": "2027-10-16",
+          "decisionRef": "DAT-015-Lucas-2026-12-30",
+          "rationale": "Estreia integral janeiro–junho autorizada; edições seguintes outubro–junho, janelas operacionais não oficiais."
+        },
+        "officialEnd": {
+          "status": "adapted",
+          "value": "2028-06-06",
+          "decisionRef": "DAT-015-Lucas-2026-12-30",
+          "rationale": "Estreia integral janeiro–junho autorizada; edições seguintes outubro–junho, janelas operacionais não oficiais."
+        },
+        "transferWindows": {
+          "status": "adapted",
+          "value": [
+            {
+              "name": "Principal (precedente 2026)",
+              "startDate": "2027-06-24",
+              "endDate": "2027-09-15"
+            },
+            {
+              "name": "Intermediária (precedente 2027)",
+              "startDate": "2028-01-12",
+              "endDate": "2028-02-08"
+            }
+          ],
+          "decisionRef": "DAT-015-Lucas-2026-12-30",
+          "rationale": "Precedente FIFA/DMC; substituir por datas oficiais quando publicadas."
+        },
+        "phasePeriods": {
+          "status": "adapted",
+          "value": [
+            {
+              "phaseId": "regular",
+              "period": {
+                "startDate": "2027-10-16",
+                "endDate": "2028-05-09"
+              }
+            },
+            {
+              "phaseId": "elim",
+              "period": {
+                "startDate": "2028-05-10",
+                "endDate": "2028-05-16"
+              }
+            },
+            {
+              "phaseId": "sf",
+              "period": {
+                "startDate": "2028-05-17",
+                "endDate": "2028-05-30"
+              }
+            },
+            {
+              "phaseId": "final",
+              "period": {
+                "startDate": "2028-06-01",
+                "endDate": "2028-06-06"
+              }
+            }
+          ],
+          "decisionRef": "DAT-015-Lucas-2026-12-30",
+          "rationale": "Estreia integral janeiro–junho autorizada; edições seguintes outubro–junho, janelas operacionais não oficiais."
+        }
+      },
+      "participantRoutes": [
+        {
+          "id": "division-entry",
+          "slots": 12,
+          "source": {
+            "kind": "catalog_division",
+            "sourceDivisionRecordId": "d_bdc0487d78e814eb"
+          }
+        }
+      ],
+      "format": "mixed",
+      "phases": [
+        {
+          "id": "regular",
+          "name": "Premiership",
+          "format": "round_robin",
+          "groups": [
+            {
+              "id": "table",
+              "name": "Tabela",
+              "sourceDivisionRecordIds": [
+                "d_bdc0487d78e814eb"
+              ]
+            }
+          ],
+          "roundRobin": {
+            "legsPerPairing": 2,
+            "pointsForWin": 3,
+            "pointsForDraw": 1,
+            "pointsForLoss": 0,
+            "tiebreakers": [
+              "goal_difference",
+              "goals_for",
+              "wins",
+              "head_to_head_points",
+              "head_to_head_goal_difference",
+              "fair_play",
+              "away_goals",
+              "other_configured",
+              "draw_lots"
+            ],
+            "returnHomePolicy": "reverse",
+            "headToHeadPolicy": "all_tied_clubs",
+            "incompleteHeadToHead": "continue_other_tiebreakers"
+          }
+        },
+        {
+          "id": "elim",
+          "name": "Elimination Finals",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "elim-g",
+              "name": "Elimination Finals"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://aleagues.com.au/more/official-documents/",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://aleagues.com.au/more/official-documents/",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://aleagues.com.au/more/official-documents/",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "sf",
+          "name": "Semi Finals",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "sf-g",
+              "name": "Semi Finals"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 2,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://aleagues.com.au/more/official-documents/",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://aleagues.com.au/more/official-documents/",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://aleagues.com.au/more/official-documents/",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "final",
+          "name": "Grand Final",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "final-g",
+              "name": "Grand Final"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://aleagues.com.au/more/official-documents/",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://aleagues.com.au/more/official-documents/",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://aleagues.com.au/more/official-documents/",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "fromPhaseId": "regular",
+          "toPhaseId": "elim",
+          "advancingEntrants": 4,
+          "selection": {
+            "kind": "table_positions",
+            "positions": [
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "fromPhaseId": "elim",
+          "toPhaseId": "sf",
+          "advancingEntrants": 2,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "sf",
+          "toPhaseId": "final",
+          "advancingEntrants": 2,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        }
+      ],
+      "qualifications": [],
+      "promotionRelegation": [
+        {
+          "direction": "relegation",
+          "to": {
+            "countryId": "p_82a5f7f147098e8d",
+            "pyramidLevel": 2,
+            "sourceDivisionRecordIds": [
+              "d_cfa1d1fbf835cef4"
+            ]
+          },
+          "count": 4,
+          "selector": {
+            "kind": "regular_table_places",
+            "places": [
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          "evidence": {
+            "status": "approved_closed_interface_adaptation",
+            "decisionRef": "D03",
+            "closedInterface": true
+          },
+          "from": {
+            "countryId": "p_82a5f7f147098e8d",
+            "pyramidLevel": 1,
+            "sourceDivisionRecordIds": [
+              "d_bdc0487d78e814eb"
+            ]
+          }
+        }
+      ],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "adapted",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 1,
+          "extraTimeWindow": true
+        },
+        "decisionRef": "DAT-015-Lucas-2026-12-30",
+        "rationale": "Regra de substituição geral e precedente APL para prorrogação; lista de relacionados do jogo prevalece."
+      },
+      "sources": [
+        {
+          "url": "https://aleagues.com.au/more/official-documents/",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        },
+        {
+          "url": "https://aleagues.com.au/news/aleague-men-2026-2027-fixture-list-revealed-key-dates-fixture-information/",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        },
+        {
+          "url": "https://footballaustralia.com.au/sites/default/files/2026-07/260526%20-%20DMC%2026-27%20-%20For%20Public%20Release.pdf",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        },
+        {
+          "url": "https://tickets.fifa.com/en/associations/AUS/snapshot",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        },
+        {
+          "url": "https://assets.the-afc.com/downloads/tournament-regulations/AFC-Club-Comps-2027-28-Slot-Allocation.pdf",
+          "edition": "2027/28",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        }
+      ],
+      "divisionLevel": {
+        "countryId": "p_82a5f7f147098e8d",
+        "pyramidLevel": 1,
+        "sourceDivisionRecordIds": [
+          "d_bdc0487d78e814eb"
+        ]
+      },
+      "leagueAwards": {
+        "paymentTiming": "edition_end",
+        "byFinalPosition": {
+          "status": "confirmed",
+          "value": [
+            {
+              "position": 1,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 431160000
+              }
+            },
+            {
+              "position": 2,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 411010000
+              }
+            },
+            {
+              "position": 3,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 390020000
+              }
+            },
+            {
+              "position": 4,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 368060000
+              }
+            },
+            {
+              "position": 5,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 344980000
+              }
+            },
+            {
+              "position": 6,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 320550000
+              }
+            },
+            {
+              "position": 7,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 294490000
+              }
+            },
+            {
+              "position": 8,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 266390000
+              }
+            },
+            {
+              "position": 9,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 235630000
+              }
+            },
+            {
+              "position": 10,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 201140000
+              }
+            },
+            {
+              "position": 11,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 160940000
+              }
+            },
+            {
+              "position": 12,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 109920000
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/d7637f4de7174a63ac0f3e44da7d9a0778b096ae/data/source/futebas_base_completa.json.gz",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-30",
+              "confidence": "high"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "au-championship-2027",
+      "competitionId": "au-championship",
+      "seasonLabel": "2027/28",
+      "calendar": {
+        "kind": "cross_year",
+        "startYear": 2027,
+        "endYear": 2028,
+        "officialStart": {
+          "status": "adapted",
+          "value": "2027-10-16",
+          "decisionRef": "DAT-015-Lucas-2026-12-30",
+          "rationale": "Calendário operacional adaptado à decisão de Lucas: início em outubro na campanha 2027/28; sem resultados reais."
+        },
+        "officialEnd": {
+          "status": "adapted",
+          "value": "2028-05-30",
+          "decisionRef": "DAT-015-Lucas-2026-12-30",
+          "rationale": "Conclusão até maio para definir os quatro promovidos antes do fim da A-League em junho; datas de jogo são operacionais, não fixtures oficiais."
+        },
+        "transferWindows": {
+          "status": "adapted",
+          "value": [
+            {
+              "name": "Inscrições Australian Championship 2027/28",
+              "startDate": "2027-09-09",
+              "endDate": "2027-09-15"
+            }
+          ],
+          "decisionRef": "DAT-015-Lucas-2026-12-30",
+          "rationale": "Janela operacional estimada a partir do precedente de 2026; não representa anúncio oficial de datas futuras."
+        },
+        "phasePeriods": {
+          "status": "adapted",
+          "value": [
+            {
+              "phaseId": "groups",
+              "period": {
+                "startDate": "2027-10-16",
+                "endDate": "2028-04-20"
+              }
+            },
+            {
+              "phaseId": "qf",
+              "period": {
+                "startDate": "2028-04-21",
+                "endDate": "2028-04-28"
+              }
+            },
+            {
+              "phaseId": "sf",
+              "period": {
+                "startDate": "2028-05-01",
+                "endDate": "2028-05-15"
+              }
+            },
+            {
+              "phaseId": "final",
+              "period": {
+                "startDate": "2028-05-22",
+                "endDate": "2028-05-30"
+              }
+            }
+          ],
+          "decisionRef": "DAT-015-Lucas-2026-12-30",
+          "rationale": "Janelas operacionais adaptadas para outubro–maio; calendário individual de partidas será distribuído pelo motor antes da temporada e termina antes da elite em junho."
+        }
+      },
+      "participantRoutes": [
+        {
+          "id": "division-entry",
+          "slots": 16,
+          "source": {
+            "kind": "catalog_division",
+            "sourceDivisionRecordId": "d_cfa1d1fbf835cef4"
+          }
+        }
+      ],
+      "format": "mixed",
+      "phases": [
+        {
+          "id": "groups",
+          "name": "Grupos",
+          "format": "round_robin",
+          "groups": [
+            {
+              "id": "A",
+              "name": "Grupo A"
+            },
+            {
+              "id": "B",
+              "name": "Grupo B"
+            },
+            {
+              "id": "C",
+              "name": "Grupo C"
+            },
+            {
+              "id": "D",
+              "name": "Grupo D"
+            }
+          ],
+          "roundRobin": {
+            "legsPerPairing": 2,
+            "pointsForWin": 3,
+            "pointsForDraw": 1,
+            "pointsForLoss": 0,
+            "tiebreakers": [
+              "goal_difference",
+              "goals_for",
+              "wins",
+              "head_to_head_points",
+              "head_to_head_goal_difference",
+              "red_cards",
+              "yellow_cards",
+              "draw_lots"
+            ],
+            "returnHomePolicy": "reverse",
+            "headToHeadPolicy": "all_tied_clubs",
+            "incompleteHeadToHead": "continue_other_tiebreakers"
+          }
+        },
+        {
+          "id": "qf",
+          "name": "Quartas de final",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "qf-g",
+              "name": "Quartas de final"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://footballaustralia.com.au/news/penalty-shootout-bonus-point-model-2026-australian-championship?page=1",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://footballaustralia.com.au/news/penalty-shootout-bonus-point-model-2026-australian-championship?page=1",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://footballaustralia.com.au/news/penalty-shootout-bonus-point-model-2026-australian-championship?page=1",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "sf",
+          "name": "Semifinais",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "sf-g",
+              "name": "Semifinais"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://footballaustralia.com.au/news/penalty-shootout-bonus-point-model-2026-australian-championship?page=1",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://footballaustralia.com.au/news/penalty-shootout-bonus-point-model-2026-australian-championship?page=1",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://footballaustralia.com.au/news/penalty-shootout-bonus-point-model-2026-australian-championship?page=1",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "final",
+          "name": "Final",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "final-g",
+              "name": "Final"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://footballaustralia.com.au/news/penalty-shootout-bonus-point-model-2026-australian-championship?page=1",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://footballaustralia.com.au/news/penalty-shootout-bonus-point-model-2026-australian-championship?page=1",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://footballaustralia.com.au/news/penalty-shootout-bonus-point-model-2026-australian-championship?page=1",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "fromPhaseId": "groups",
+          "toPhaseId": "qf",
+          "advancingEntrants": 8,
+          "selection": {
+            "kind": "group_winners",
+            "includeRunnersUp": true
+          }
+        },
+        {
+          "fromPhaseId": "qf",
+          "toPhaseId": "sf",
+          "advancingEntrants": 4,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "sf",
+          "toPhaseId": "final",
+          "advancingEntrants": 2,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        }
+      ],
+      "qualifications": [],
+      "promotionRelegation": [
+        {
+          "direction": "promotion",
+          "to": {
+            "countryId": "p_82a5f7f147098e8d",
+            "pyramidLevel": 1,
+            "sourceDivisionRecordIds": [
+              "d_bdc0487d78e814eb"
+            ]
+          },
+          "count": 4,
+          "selector": {
+            "kind": "semifinalists",
+            "phaseId": "sf"
+          },
+          "evidence": {
+            "status": "approved_closed_interface_adaptation",
+            "decisionRef": "D03",
+            "closedInterface": true
+          },
+          "from": {
+            "countryId": "p_82a5f7f147098e8d",
+            "pyramidLevel": 2,
+            "sourceDivisionRecordIds": [
+              "d_cfa1d1fbf835cef4"
+            ]
+          }
+        }
+      ],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "adapted",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 1,
+          "extraTimeWindow": true
+        },
+        "decisionRef": "DAT-015-Lucas-2026-12-30",
+        "rationale": "Regra de substituição geral e precedente APL para prorrogação; lista de relacionados do jogo prevalece."
+      },
+      "sources": [
+        {
+          "url": "https://footballaustralia.com.au/news/australian-championship-groups-confirmed-2026",
+          "edition": "2026",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        },
+        {
+          "url": "https://footballaustralia.com.au/news/penalty-shootout-bonus-point-model-2026-australian-championship?page=1",
+          "edition": "2026",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.adelaidecityfc.com.au/post/what-you-need-to-know-about-the-australian-championship",
+          "edition": "2026",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        },
+        {
+          "url": "https://footballaustralia.com.au/sites/default/files/2026-07/260526%20-%20DMC%2026-27%20-%20For%20Public%20Release.pdf",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        }
+      ],
+      "divisionLevel": {
+        "countryId": "p_82a5f7f147098e8d",
+        "pyramidLevel": 2,
+        "sourceDivisionRecordIds": [
+          "d_cfa1d1fbf835cef4"
+        ]
+      },
+      "leagueAwards": {
+        "paymentTiming": "edition_end",
+        "byFinalPosition": {
+          "status": "confirmed",
+          "value": [
+            {
+              "position": 1,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 79070000
+              }
+            },
+            {
+              "position": 2,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 76310000
+              }
+            },
+            {
+              "position": 3,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 73470000
+              }
+            },
+            {
+              "position": 4,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 70540000
+              }
+            },
+            {
+              "position": 5,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 67500000
+              }
+            },
+            {
+              "position": 6,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 64350000
+              }
+            },
+            {
+              "position": 7,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 61060000
+              }
+            },
+            {
+              "position": 8,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 57620000
+              }
+            },
+            {
+              "position": 9,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 54010000
+              }
+            },
+            {
+              "position": 10,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 50180000
+              }
+            },
+            {
+              "position": 11,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 46100000
+              }
+            },
+            {
+              "position": 12,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 41700000
+              }
+            },
+            {
+              "position": 13,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 36890000
+              }
+            },
+            {
+              "position": 14,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 31490000
+              }
+            },
+            {
+              "position": 15,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 25200000
+              }
+            },
+            {
+              "position": 16,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 17210000
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/d7637f4de7174a63ac0f3e44da7d9a0778b096ae/data/source/futebas_base_completa.json.gz",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-30",
+              "confidence": "high"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "au-cup-2027",
+      "competitionId": "au-cup",
+      "seasonLabel": "2027",
+      "calendar": {
+        "kind": "annual",
+        "startYear": 2027,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "adapted",
+          "value": "2027-06-15",
+          "decisionRef": "DAT-015-Lucas-2026-12-30",
+          "rationale": "Precedente 2026, calendário 2027 não publicado; preliminar e janelas operacionais do jogo."
+        },
+        "officialEnd": {
+          "status": "adapted",
+          "value": "2027-10-10",
+          "decisionRef": "DAT-015-Lucas-2026-12-30",
+          "rationale": "Precedente 2026, calendário 2027 não publicado; preliminar e janelas operacionais do jogo."
+        },
+        "transferWindows": {
+          "status": "unknown",
+          "reason": "Janelas de inscrição vinculadas à divisão de origem; consultar nationalRules."
+        },
+        "phasePeriods": {
+          "status": "adapted",
+          "value": [
+            {
+              "phaseId": "pre",
+              "period": {
+                "startDate": "2027-06-15",
+                "endDate": "2027-07-10"
+              }
+            },
+            {
+              "phaseId": "r32",
+              "period": {
+                "startDate": "2027-07-14",
+                "endDate": "2027-07-30"
+              }
+            },
+            {
+              "phaseId": "r16",
+              "period": {
+                "startDate": "2027-08-08",
+                "endDate": "2027-08-12"
+              }
+            },
+            {
+              "phaseId": "qf",
+              "period": {
+                "startDate": "2027-08-18",
+                "endDate": "2027-08-23"
+              }
+            },
+            {
+              "phaseId": "sf",
+              "period": {
+                "startDate": "2027-09-08",
+                "endDate": "2027-09-20"
+              }
+            },
+            {
+              "phaseId": "final",
+              "period": {
+                "startDate": "2027-10-01",
+                "endDate": "2027-10-10"
+              }
+            }
+          ],
+          "decisionRef": "DAT-015-Lucas-2026-12-30",
+          "rationale": "Precedente 2026, calendário 2027 não publicado; preliminar e janelas operacionais do jogo."
+        }
+      },
+      "participantRoutes": [
+        {
+          "id": "all-australia",
+          "slots": "all",
+          "source": {
+            "kind": "all_country_catalog_clubs",
+            "countryId": "p_82a5f7f147098e8d",
+            "approvalRef": "official-scope-19.1"
+          }
+        }
+      ],
+      "format": "knockout",
+      "phases": [
+        {
+          "id": "pre",
+          "name": "Preliminar",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "pre-g",
+              "name": "Preliminar"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "r32",
+          "name": "Fase de 32 clubes",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "r32-g",
+              "name": "Fase de 32 clubes"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "r16",
+          "name": "Oitavas",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "r16-g",
+              "name": "Oitavas"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "qf",
+          "name": "Quartas",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "qf-g",
+              "name": "Quartas"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "sf",
+          "name": "Semifinais",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "sf-g",
+              "name": "Semifinais"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "final",
+          "name": "Final",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "final-g",
+              "name": "Final"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "fromPhaseId": "pre",
+          "toPhaseId": "r32",
+          "advancingEntrants": 11,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "r32",
+          "toPhaseId": "r16",
+          "advancingEntrants": 16,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "r16",
+          "toPhaseId": "qf",
+          "advancingEntrants": 8,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "qf",
+          "toPhaseId": "sf",
+          "advancingEntrants": 4,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "sf",
+          "toPhaseId": "final",
+          "advancingEntrants": 2,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        }
+      ],
+      "qualifications": [],
+      "promotionRelegation": [],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "adapted",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 1,
+          "extraTimeWindow": true
+        },
+        "decisionRef": "DAT-015-Lucas-2026-12-30",
+        "rationale": "Regra de substituição geral e precedente APL para prorrogação; lista de relacionados do jogo prevalece."
+      },
+      "sources": [
+        {
+          "url": "https://australiacup.com.au/about-competition",
+          "edition": "2026",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        },
+        {
+          "url": "https://footballaustralia.com.au/news/hahn-australia-cup-2026-round-32-entrants-and-draw-details-confirmed?page=102",
+          "edition": "2026",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        }
+      ],
+      "cupAwards": {
+        "perWin": {
+          "status": "unknown",
+          "reason": "Aplicar gameAwards por divisão."
+        },
+        "byPhaseAdvance": {
+          "status": "unknown",
+          "reason": "Aplicar gameAwards por divisão; sem duplicação."
+        }
+      }
+    },
+    {
+      "id": "au-supercup-2027",
+      "competitionId": "au-supercup",
+      "seasonLabel": "2027",
+      "calendar": {
+        "kind": "annual",
+        "startYear": 2027,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "adapted",
+          "value": "2027-01-01",
+          "decisionRef": "DAT-015-Lucas-2026-12-30",
+          "rationale": "Supercopa adaptada; primeira data livre em janeiro."
+        },
+        "officialEnd": {
+          "status": "adapted",
+          "value": "2027-01-10",
+          "decisionRef": "DAT-015-Lucas-2026-12-30",
+          "rationale": "Supercopa adaptada; primeira data livre em janeiro."
+        },
+        "transferWindows": {
+          "status": "unknown",
+          "reason": "Inscrição conforme clube de origem."
+        },
+        "phasePeriods": {
+          "status": "adapted",
+          "value": [
+            {
+              "phaseId": "final",
+              "period": {
+                "startDate": "2027-01-01",
+                "endDate": "2027-01-10"
+              }
+            }
+          ],
+          "decisionRef": "DAT-015-Lucas-2026-12-30",
+          "rationale": "Supercopa adaptada; primeira data livre em janeiro."
+        }
+      },
+      "participantRoutes": [
+        {
+          "id": "inaugural",
+          "slots": 2,
+          "source": {
+            "kind": "club_ids",
+            "clubIds": [
+              "c_358643febf7f3e9b",
+              "c_1f622f9967554d01"
+            ]
+          }
+        }
+      ],
+      "format": "knockout",
+      "phases": [
+        {
+          "id": "final",
+          "name": "Final",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "final-g",
+              "name": "Final"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://aleagues.com.au/more/official-documents/",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://aleagues.com.au/more/official-documents/",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://aleagues.com.au/more/official-documents/",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "transitions": [],
+      "qualifications": [],
+      "promotionRelegation": [],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "adapted",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 1,
+          "extraTimeWindow": true
+        },
+        "decisionRef": "DAT-015-Lucas-2026-12-30",
+        "rationale": "Regra de substituição geral e precedente APL para prorrogação; lista de relacionados do jogo prevalece."
+      },
+      "sources": [
+        {
+          "url": "https://footballaustralia.com.au/aleague-men-honours-board",
+          "edition": "2005/06–2025/26",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        },
+        {
+          "url": "https://australiacup.com.au/ffa-cup-winners",
+          "edition": "1962–2026",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        }
+      ],
+      "cupAwards": {
+        "perWin": {
+          "status": "unknown",
+          "reason": "Rubricas específicas de participação e título em nationalRules.gameAwards; não pagar vitória e avanço adicional."
+        },
+        "byPhaseAdvance": {
+          "status": "unknown",
+          "reason": "Supercopa paga participação e título, sem avanço adicional."
+        }
+      }
+    },
+    {
+      "id": "au-cup-2028",
+      "competitionId": "au-cup",
+      "seasonLabel": "2028",
+      "calendar": {
+        "kind": "annual",
+        "startYear": 2028,
+        "endYear": 2028,
+        "officialStart": {
+          "status": "adapted",
+          "value": "2028-06-15",
+          "decisionRef": "DAT-015-Lucas-2026-12-30",
+          "rationale": "Precedente 2026, calendário 2027 não publicado; preliminar e janelas operacionais do jogo."
+        },
+        "officialEnd": {
+          "status": "adapted",
+          "value": "2028-10-10",
+          "decisionRef": "DAT-015-Lucas-2026-12-30",
+          "rationale": "Precedente 2026, calendário 2027 não publicado; preliminar e janelas operacionais do jogo."
+        },
+        "transferWindows": {
+          "status": "unknown",
+          "reason": "Janelas de inscrição vinculadas à divisão de origem; consultar nationalRules."
+        },
+        "phasePeriods": {
+          "status": "adapted",
+          "value": [
+            {
+              "phaseId": "pre",
+              "period": {
+                "startDate": "2028-06-15",
+                "endDate": "2028-07-10"
+              }
+            },
+            {
+              "phaseId": "r32",
+              "period": {
+                "startDate": "2028-07-14",
+                "endDate": "2028-07-30"
+              }
+            },
+            {
+              "phaseId": "r16",
+              "period": {
+                "startDate": "2028-08-08",
+                "endDate": "2028-08-12"
+              }
+            },
+            {
+              "phaseId": "qf",
+              "period": {
+                "startDate": "2028-08-18",
+                "endDate": "2028-08-23"
+              }
+            },
+            {
+              "phaseId": "sf",
+              "period": {
+                "startDate": "2028-09-08",
+                "endDate": "2028-09-20"
+              }
+            },
+            {
+              "phaseId": "final",
+              "period": {
+                "startDate": "2028-10-01",
+                "endDate": "2028-10-10"
+              }
+            }
+          ],
+          "decisionRef": "DAT-015-Lucas-2026-12-30",
+          "rationale": "Precedente 2026, calendário 2027 não publicado; preliminar e janelas operacionais do jogo."
+        }
+      },
+      "participantRoutes": [
+        {
+          "id": "all-australia",
+          "slots": "all",
+          "source": {
+            "kind": "all_country_catalog_clubs",
+            "countryId": "p_82a5f7f147098e8d",
+            "approvalRef": "official-scope-19.1"
+          }
+        }
+      ],
+      "format": "knockout",
+      "phases": [
+        {
+          "id": "pre",
+          "name": "Preliminar",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "pre-g",
+              "name": "Preliminar"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "r32",
+          "name": "Fase de 32 clubes",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "r32-g",
+              "name": "Fase de 32 clubes"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "r16",
+          "name": "Oitavas",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "r16-g",
+              "name": "Oitavas"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "qf",
+          "name": "Quartas",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "qf-g",
+              "name": "Quartas"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "sf",
+          "name": "Semifinais",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "sf-g",
+              "name": "Semifinais"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "final",
+          "name": "Final",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "final-g",
+              "name": "Final"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://australiacup.com.au/about-competition",
+                  "edition": "2026",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "fromPhaseId": "pre",
+          "toPhaseId": "r32",
+          "advancingEntrants": 11,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "r32",
+          "toPhaseId": "r16",
+          "advancingEntrants": 16,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "r16",
+          "toPhaseId": "qf",
+          "advancingEntrants": 8,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "qf",
+          "toPhaseId": "sf",
+          "advancingEntrants": 4,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "sf",
+          "toPhaseId": "final",
+          "advancingEntrants": 2,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        }
+      ],
+      "qualifications": [],
+      "promotionRelegation": [],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "adapted",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 1,
+          "extraTimeWindow": true
+        },
+        "decisionRef": "DAT-015-Lucas-2026-12-30",
+        "rationale": "Regra de substituição geral e precedente APL para prorrogação; lista de relacionados do jogo prevalece."
+      },
+      "sources": [
+        {
+          "url": "https://australiacup.com.au/about-competition",
+          "edition": "2026",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        },
+        {
+          "url": "https://footballaustralia.com.au/news/hahn-australia-cup-2026-round-32-entrants-and-draw-details-confirmed?page=102",
+          "edition": "2026",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        }
+      ],
+      "cupAwards": {
+        "perWin": {
+          "status": "unknown",
+          "reason": "Aplicar gameAwards por divisão."
+        },
+        "byPhaseAdvance": {
+          "status": "unknown",
+          "reason": "Aplicar gameAwards por divisão; sem duplicação."
+        }
+      }
+    },
+    {
+      "id": "au-supercup-2028",
+      "competitionId": "au-supercup",
+      "seasonLabel": "2028",
+      "calendar": {
+        "kind": "annual",
+        "startYear": 2028,
+        "endYear": 2028,
+        "officialStart": {
+          "status": "adapted",
+          "value": "2028-01-01",
+          "decisionRef": "DAT-015-Lucas-2026-12-30",
+          "rationale": "Supercopa adaptada; primeira data livre em janeiro."
+        },
+        "officialEnd": {
+          "status": "adapted",
+          "value": "2028-01-10",
+          "decisionRef": "DAT-015-Lucas-2026-12-30",
+          "rationale": "Supercopa adaptada; primeira data livre em janeiro."
+        },
+        "transferWindows": {
+          "status": "unknown",
+          "reason": "Inscrição conforme clube de origem."
+        },
+        "phasePeriods": {
+          "status": "adapted",
+          "value": [
+            {
+              "phaseId": "final",
+              "period": {
+                "startDate": "2028-01-01",
+                "endDate": "2028-01-10"
+              }
+            }
+          ],
+          "decisionRef": "DAT-015-Lucas-2026-12-30",
+          "rationale": "Supercopa adaptada; primeira data livre em janeiro."
+        }
+      },
+      "participantRoutes": [
+        {
+          "id": "premier",
+          "slots": 1,
+          "source": {
+            "kind": "league_positions",
+            "sourceCompetitionId": "au-aleague",
+            "sourceEditionId": "au-aleague-2026",
+            "sourcePhaseId": "regular",
+            "positions": [
+              1
+            ]
+          }
+        },
+        {
+          "id": "cup-winner",
+          "slots": 1,
+          "source": {
+            "kind": "competition_winner",
+            "sourceCompetitionId": "au-cup",
+            "sourceEditionId": "au-cup-2027"
+          }
+        }
+      ],
+      "format": "knockout",
+      "phases": [
+        {
+          "id": "final",
+          "name": "Final",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "final-g",
+              "name": "Final"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://aleagues.com.au/more/official-documents/",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://aleagues.com.au/more/official-documents/",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://aleagues.com.au/more/official-documents/",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-30",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "transitions": [],
+      "qualifications": [],
+      "promotionRelegation": [],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "adapted",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 1,
+          "extraTimeWindow": true
+        },
+        "decisionRef": "DAT-015-Lucas-2026-12-30",
+        "rationale": "Regra de substituição geral e precedente APL para prorrogação; lista de relacionados do jogo prevalece."
+      },
+      "sources": [
+        {
+          "url": "https://footballaustralia.com.au/aleague-men-honours-board",
+          "edition": "2005/06–2025/26",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        },
+        {
+          "url": "https://australiacup.com.au/ffa-cup-winners",
+          "edition": "1962–2026",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        }
+      ],
+      "cupAwards": {
+        "perWin": {
+          "status": "unknown",
+          "reason": "Rubricas específicas de participação e título em nationalRules.gameAwards; não pagar vitória e avanço adicional."
+        },
+        "byPhaseAdvance": {
+          "status": "unknown",
+          "reason": "Supercopa paga participação e título, sem avanço adicional."
+        }
+      }
+    }
+  ],
+  "history": [],
+  "nationalRules": {
+    "task": "DAT-015",
+    "status": "PRONTA_PARA_REVISAO",
+    "countryId": "p_82a5f7f147098e8d",
+    "consultedAt": "2026-12-30",
+    "fixedDivisionSizes": [
+      12,
+      16
+    ],
+    "binding": "Complemento obrigatório do contrato v1; nenhuma simulação, resultado real da edição em curso ou fixture anterior à entrada foi importado. Regras especiais exigem integração futura com o motor.",
+    "officialReference": {
+      "aleague": {
+        "start": "2026-10-16",
+        "end": "2027-06-06",
+        "rounds": 26,
+        "matchweeks": 28,
+        "regularMatches": 156,
+        "source": {
+          "url": "https://aleagues.com.au/news/aleague-men-2026-2027-fixture-list-revealed-key-dates-fixture-information/",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        }
+      },
+      "championship": {
+        "start": "2026-10-16",
+        "end": "2026-12-11",
+        "bonusPenaltyPoints": [
+          2,
+          1
+        ],
+        "source": {
+          "url": "https://footballaustralia.com.au/news/penalty-shootout-bonus-point-model-2026-australian-championship?page=1",
+          "edition": "2026",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        }
+      },
+      "cup": {
+        "entries": 32,
+        "source": {
+          "url": "https://footballaustralia.com.au/news/hahn-australia-cup-2026-round-32-entrants-and-draw-details-confirmed?page=102",
+          "edition": "2026",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        }
+      }
+    },
+    "firstSeasonPolicy": {
+      "approvedBy": "Lucas",
+      "australiaStart": "2027-01-01",
+      "noRealResults": true,
+      "initialAllAustralianTablesZero": true,
+      "regularAndFinalsFull": true,
+      "globalCrossYearInterpretation": "Lucas 30/12/2026: liga escolhida inicia zerada no início normal da sua temporada (anual janeiro; cruzada mês normal informado). As demais seguem a edição ativa conforme data mundial, jogos anteriores simulados pelo motor apenas no save, nunca placares reais. Austrália tem exceção inicial explícita jan–jun de 2027, com edição completa zerada. Não reescrever DATs anteriores nesta task."
+    },
+    "aleague": {
+      "roundRobinBaseMatches": 22,
+      "additionalThirdMeetingsPerClub": 4,
+      "totalMatchesPerClub": 26,
+      "home": 13,
+      "away": 13,
+      "regularMatches": 156,
+      "extraPairings": "Na estreia preservar os 156 pares e mandos do fixture arquivado. A partir da próxima edição, gerar 4 adversários adicionais distintos por clube, 2 mandos e 2 visitas, sem decidir confronto ou resultado nesta DAT.",
+      "finals": {
+        "elimination": [
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "host": "3º e 4º",
+        "semi": "1º × vencedor pior colocado; 2º × melhor; ida e volta, 1º/2º escolhem ordem de mando; sem gol fora",
+        "final": "mando do melhor classificado",
+        "matches": 7,
+        "championTrophyCompetitionId": "au-aleague-finals",
+        "cardsContinueAcrossPhases": true
+      },
+      "tiebreakersDetailed": [
+        "pontos",
+        "saldo",
+        "gols",
+        "vitórias",
+        "pontos confronto direto",
+        "saldo confronto direto",
+        "fair play (menos pontos)",
+        "saldo fora",
+        "gols fora por jogo",
+        "saldo em casa",
+        "gols em casa por jogo",
+        "sorteio sem jogo extra"
+      ],
+      "award": "Pagar tabela uma vez ao final da regular; vencedor dos playoffs recebe somente bônus de título de copa nacional da divisão elite.",
+      "referenceFixtures": {
+        "source": {
+          "url": "https://www.aleaguefixtures.com/calendar",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-30",
+          "confidence": "medium"
+        },
+        "officialFormatSource": "https://aleagues.com.au/news/aleague-men-2026-2027-fixture-list-revealed-key-dates-fixture-information/",
+        "policy": "156 pares/mandos reais usados apenas como referência estrutural da estreia. Todas as datas são redistribuídas no calendário operacional janeiro–maio; zero placares e zero jogos anteriores à abertura. Matchweek de origem não é rodada operacional, pois há jogos reagendados. Próximas edições usam os clubes atuais e 4 adversários adicionais distintos com equilíbrio de mandos.",
+        "fixtures": [
+          {
+            "referenceMatchweek": 1,
+            "homeClubId": "c_7efb9348d4cd27a0",
+            "awayClubId": "c_deecdd2864cb939b"
+          },
+          {
+            "referenceMatchweek": 1,
+            "homeClubId": "c_8f3fcc6c7aa97ae1",
+            "awayClubId": "c_e40a020768e7a48b"
+          },
+          {
+            "referenceMatchweek": 1,
+            "homeClubId": "c_96e488ba9a282ca8",
+            "awayClubId": "c_450303e6e40901a7"
+          },
+          {
+            "referenceMatchweek": 1,
+            "homeClubId": "c_b3a57fe4caec260c",
+            "awayClubId": "c_358643febf7f3e9b"
+          },
+          {
+            "referenceMatchweek": 1,
+            "homeClubId": "c_bd8b30e82ebcfeb1",
+            "awayClubId": "c_1c22b7acd179359b"
+          },
+          {
+            "referenceMatchweek": 2,
+            "homeClubId": "c_54eb6479bb9705d2",
+            "awayClubId": "c_450303e6e40901a7"
+          },
+          {
+            "referenceMatchweek": 2,
+            "homeClubId": "c_358643febf7f3e9b",
+            "awayClubId": "c_96e488ba9a282ca8"
+          },
+          {
+            "referenceMatchweek": 2,
+            "homeClubId": "c_deecdd2864cb939b",
+            "awayClubId": "c_8f3fcc6c7aa97ae1"
+          },
+          {
+            "referenceMatchweek": 2,
+            "homeClubId": "c_1c22b7acd179359b",
+            "awayClubId": "c_e40a020768e7a48b"
+          },
+          {
+            "referenceMatchweek": 2,
+            "homeClubId": "c_bd8b30e82ebcfeb1",
+            "awayClubId": "c_b3a57fe4caec260c"
+          },
+          {
+            "referenceMatchweek": 2,
+            "homeClubId": "c_7efb9348d4cd27a0",
+            "awayClubId": "c_e4b82c83ab4ede4b"
+          },
+          {
+            "referenceMatchweek": 3,
+            "homeClubId": "c_54eb6479bb9705d2",
+            "awayClubId": "c_8f3fcc6c7aa97ae1"
+          },
+          {
+            "referenceMatchweek": 3,
+            "homeClubId": "c_358643febf7f3e9b",
+            "awayClubId": "c_bd8b30e82ebcfeb1"
+          },
+          {
+            "referenceMatchweek": 3,
+            "homeClubId": "c_e40a020768e7a48b",
+            "awayClubId": "c_7efb9348d4cd27a0"
+          },
+          {
+            "referenceMatchweek": 3,
+            "homeClubId": "c_96e488ba9a282ca8",
+            "awayClubId": "c_deecdd2864cb939b"
+          },
+          {
+            "referenceMatchweek": 3,
+            "homeClubId": "c_1c22b7acd179359b",
+            "awayClubId": "c_b3a57fe4caec260c"
+          },
+          {
+            "referenceMatchweek": 3,
+            "homeClubId": "c_450303e6e40901a7",
+            "awayClubId": "c_e4b82c83ab4ede4b"
+          },
+          {
+            "referenceMatchweek": 4,
+            "homeClubId": "c_7efb9348d4cd27a0",
+            "awayClubId": "c_b3a57fe4caec260c"
+          },
+          {
+            "referenceMatchweek": 4,
+            "homeClubId": "c_8f3fcc6c7aa97ae1",
+            "awayClubId": "c_bd8b30e82ebcfeb1"
+          },
+          {
+            "referenceMatchweek": 4,
+            "homeClubId": "c_e40a020768e7a48b",
+            "awayClubId": "c_deecdd2864cb939b"
+          },
+          {
+            "referenceMatchweek": 4,
+            "homeClubId": "c_450303e6e40901a7",
+            "awayClubId": "c_358643febf7f3e9b"
+          },
+          {
+            "referenceMatchweek": 4,
+            "homeClubId": "c_96e488ba9a282ca8",
+            "awayClubId": "c_54eb6479bb9705d2"
+          },
+          {
+            "referenceMatchweek": 4,
+            "homeClubId": "c_e4b82c83ab4ede4b",
+            "awayClubId": "c_1c22b7acd179359b"
+          },
+          {
+            "referenceMatchweek": 5,
+            "homeClubId": "c_deecdd2864cb939b",
+            "awayClubId": "c_e4b82c83ab4ede4b"
+          },
+          {
+            "referenceMatchweek": 5,
+            "homeClubId": "c_8f3fcc6c7aa97ae1",
+            "awayClubId": "c_1c22b7acd179359b"
+          },
+          {
+            "referenceMatchweek": 5,
+            "homeClubId": "c_b3a57fe4caec260c",
+            "awayClubId": "c_450303e6e40901a7"
+          },
+          {
+            "referenceMatchweek": 5,
+            "homeClubId": "c_54eb6479bb9705d2",
+            "awayClubId": "c_7efb9348d4cd27a0"
+          },
+          {
+            "referenceMatchweek": 5,
+            "homeClubId": "c_bd8b30e82ebcfeb1",
+            "awayClubId": "c_96e488ba9a282ca8"
+          },
+          {
+            "referenceMatchweek": 6,
+            "homeClubId": "c_96e488ba9a282ca8",
+            "awayClubId": "c_e40a020768e7a48b"
+          },
+          {
+            "referenceMatchweek": 6,
+            "homeClubId": "c_b3a57fe4caec260c",
+            "awayClubId": "c_8f3fcc6c7aa97ae1"
+          },
+          {
+            "referenceMatchweek": 7,
+            "homeClubId": "c_deecdd2864cb939b",
+            "awayClubId": "c_450303e6e40901a7"
+          },
+          {
+            "referenceMatchweek": 7,
+            "homeClubId": "c_bd8b30e82ebcfeb1",
+            "awayClubId": "c_e4b82c83ab4ede4b"
+          },
+          {
+            "referenceMatchweek": 7,
+            "homeClubId": "c_7efb9348d4cd27a0",
+            "awayClubId": "c_1c22b7acd179359b"
+          },
+          {
+            "referenceMatchweek": 8,
+            "homeClubId": "c_e4b82c83ab4ede4b",
+            "awayClubId": "c_96e488ba9a282ca8"
+          },
+          {
+            "referenceMatchweek": 8,
+            "homeClubId": "c_450303e6e40901a7",
+            "awayClubId": "c_e40a020768e7a48b"
+          },
+          {
+            "referenceMatchweek": 8,
+            "homeClubId": "c_8f3fcc6c7aa97ae1",
+            "awayClubId": "c_7efb9348d4cd27a0"
+          },
+          {
+            "referenceMatchweek": 8,
+            "homeClubId": "c_b3a57fe4caec260c",
+            "awayClubId": "c_54eb6479bb9705d2"
+          },
+          {
+            "referenceMatchweek": 8,
+            "homeClubId": "c_1c22b7acd179359b",
+            "awayClubId": "c_358643febf7f3e9b"
+          },
+          {
+            "referenceMatchweek": 8,
+            "homeClubId": "c_deecdd2864cb939b",
+            "awayClubId": "c_bd8b30e82ebcfeb1"
+          },
+          {
+            "referenceMatchweek": 9,
+            "homeClubId": "c_e4b82c83ab4ede4b",
+            "awayClubId": "c_54eb6479bb9705d2"
+          },
+          {
+            "referenceMatchweek": 9,
+            "homeClubId": "c_7efb9348d4cd27a0",
+            "awayClubId": "c_450303e6e40901a7"
+          },
+          {
+            "referenceMatchweek": 9,
+            "homeClubId": "c_bd8b30e82ebcfeb1",
+            "awayClubId": "c_8f3fcc6c7aa97ae1"
+          },
+          {
+            "referenceMatchweek": 9,
+            "homeClubId": "c_54eb6479bb9705d2",
+            "awayClubId": "c_deecdd2864cb939b"
+          },
+          {
+            "referenceMatchweek": 9,
+            "homeClubId": "c_e40a020768e7a48b",
+            "awayClubId": "c_1c22b7acd179359b"
+          },
+          {
+            "referenceMatchweek": 9,
+            "homeClubId": "c_e4b82c83ab4ede4b",
+            "awayClubId": "c_358643febf7f3e9b"
+          },
+          {
+            "referenceMatchweek": 9,
+            "homeClubId": "c_96e488ba9a282ca8",
+            "awayClubId": "c_b3a57fe4caec260c"
+          },
+          {
+            "referenceMatchweek": 10,
+            "homeClubId": "c_deecdd2864cb939b",
+            "awayClubId": "c_358643febf7f3e9b"
+          },
+          {
+            "referenceMatchweek": 10,
+            "homeClubId": "c_e40a020768e7a48b",
+            "awayClubId": "c_8f3fcc6c7aa97ae1"
+          },
+          {
+            "referenceMatchweek": 10,
+            "homeClubId": "c_e4b82c83ab4ede4b",
+            "awayClubId": "c_b3a57fe4caec260c"
+          },
+          {
+            "referenceMatchweek": 10,
+            "homeClubId": "c_7efb9348d4cd27a0",
+            "awayClubId": "c_96e488ba9a282ca8"
+          },
+          {
+            "referenceMatchweek": 10,
+            "homeClubId": "c_1c22b7acd179359b",
+            "awayClubId": "c_bd8b30e82ebcfeb1"
+          },
+          {
+            "referenceMatchweek": 10,
+            "homeClubId": "c_54eb6479bb9705d2",
+            "awayClubId": "c_450303e6e40901a7"
+          },
+          {
+            "referenceMatchweek": 11,
+            "homeClubId": "c_b3a57fe4caec260c",
+            "awayClubId": "c_e40a020768e7a48b"
+          },
+          {
+            "referenceMatchweek": 11,
+            "homeClubId": "c_8f3fcc6c7aa97ae1",
+            "awayClubId": "c_e4b82c83ab4ede4b"
+          },
+          {
+            "referenceMatchweek": 11,
+            "homeClubId": "c_deecdd2864cb939b",
+            "awayClubId": "c_96e488ba9a282ca8"
+          },
+          {
+            "referenceMatchweek": 11,
+            "homeClubId": "c_bd8b30e82ebcfeb1",
+            "awayClubId": "c_358643febf7f3e9b"
+          },
+          {
+            "referenceMatchweek": 11,
+            "homeClubId": "c_7efb9348d4cd27a0",
+            "awayClubId": "c_54eb6479bb9705d2"
+          },
+          {
+            "referenceMatchweek": 11,
+            "homeClubId": "c_1c22b7acd179359b",
+            "awayClubId": "c_450303e6e40901a7"
+          },
+          {
+            "referenceMatchweek": 12,
+            "homeClubId": "c_b3a57fe4caec260c",
+            "awayClubId": "c_deecdd2864cb939b"
+          },
+          {
+            "referenceMatchweek": 12,
+            "homeClubId": "c_450303e6e40901a7",
+            "awayClubId": "c_96e488ba9a282ca8"
+          },
+          {
+            "referenceMatchweek": 12,
+            "homeClubId": "c_358643febf7f3e9b",
+            "awayClubId": "c_8f3fcc6c7aa97ae1"
+          },
+          {
+            "referenceMatchweek": 12,
+            "homeClubId": "c_54eb6479bb9705d2",
+            "awayClubId": "c_1c22b7acd179359b"
+          },
+          {
+            "referenceMatchweek": 12,
+            "homeClubId": "c_e4b82c83ab4ede4b",
+            "awayClubId": "c_7efb9348d4cd27a0"
+          },
+          {
+            "referenceMatchweek": 12,
+            "homeClubId": "c_e40a020768e7a48b",
+            "awayClubId": "c_bd8b30e82ebcfeb1"
+          },
+          {
+            "referenceMatchweek": 13,
+            "homeClubId": "c_96e488ba9a282ca8",
+            "awayClubId": "c_bd8b30e82ebcfeb1"
+          },
+          {
+            "referenceMatchweek": 13,
+            "homeClubId": "c_1c22b7acd179359b",
+            "awayClubId": "c_8f3fcc6c7aa97ae1"
+          },
+          {
+            "referenceMatchweek": 13,
+            "homeClubId": "c_e40a020768e7a48b",
+            "awayClubId": "c_54eb6479bb9705d2"
+          },
+          {
+            "referenceMatchweek": 13,
+            "homeClubId": "c_7efb9348d4cd27a0",
+            "awayClubId": "c_358643febf7f3e9b"
+          },
+          {
+            "referenceMatchweek": 13,
+            "homeClubId": "c_450303e6e40901a7",
+            "awayClubId": "c_b3a57fe4caec260c"
+          },
+          {
+            "referenceMatchweek": 13,
+            "homeClubId": "c_e4b82c83ab4ede4b",
+            "awayClubId": "c_deecdd2864cb939b"
+          },
+          {
+            "referenceMatchweek": 13,
+            "homeClubId": "c_358643febf7f3e9b",
+            "awayClubId": "c_e40a020768e7a48b"
+          },
+          {
+            "referenceMatchweek": 14,
+            "homeClubId": "c_deecdd2864cb939b",
+            "awayClubId": "c_e40a020768e7a48b"
+          },
+          {
+            "referenceMatchweek": 14,
+            "homeClubId": "c_54eb6479bb9705d2",
+            "awayClubId": "c_bd8b30e82ebcfeb1"
+          },
+          {
+            "referenceMatchweek": 14,
+            "homeClubId": "c_358643febf7f3e9b",
+            "awayClubId": "c_b3a57fe4caec260c"
+          },
+          {
+            "referenceMatchweek": 14,
+            "homeClubId": "c_8f3fcc6c7aa97ae1",
+            "awayClubId": "c_450303e6e40901a7"
+          },
+          {
+            "referenceMatchweek": 14,
+            "homeClubId": "c_96e488ba9a282ca8",
+            "awayClubId": "c_e4b82c83ab4ede4b"
+          },
+          {
+            "referenceMatchweek": 14,
+            "homeClubId": "c_1c22b7acd179359b",
+            "awayClubId": "c_7efb9348d4cd27a0"
+          },
+          {
+            "referenceMatchweek": 15,
+            "homeClubId": "c_e4b82c83ab4ede4b",
+            "awayClubId": "c_e40a020768e7a48b"
+          },
+          {
+            "referenceMatchweek": 15,
+            "homeClubId": "c_bd8b30e82ebcfeb1",
+            "awayClubId": "c_450303e6e40901a7"
+          },
+          {
+            "referenceMatchweek": 15,
+            "homeClubId": "c_358643febf7f3e9b",
+            "awayClubId": "c_1c22b7acd179359b"
+          },
+          {
+            "referenceMatchweek": 15,
+            "homeClubId": "c_deecdd2864cb939b",
+            "awayClubId": "c_7efb9348d4cd27a0"
+          },
+          {
+            "referenceMatchweek": 15,
+            "homeClubId": "c_8f3fcc6c7aa97ae1",
+            "awayClubId": "c_54eb6479bb9705d2"
+          },
+          {
+            "referenceMatchweek": 15,
+            "homeClubId": "c_b3a57fe4caec260c",
+            "awayClubId": "c_96e488ba9a282ca8"
+          },
+          {
+            "referenceMatchweek": 16,
+            "homeClubId": "c_358643febf7f3e9b",
+            "awayClubId": "c_450303e6e40901a7"
+          },
+          {
+            "referenceMatchweek": 16,
+            "homeClubId": "c_bd8b30e82ebcfeb1",
+            "awayClubId": "c_deecdd2864cb939b"
+          },
+          {
+            "referenceMatchweek": 16,
+            "homeClubId": "c_96e488ba9a282ca8",
+            "awayClubId": "c_8f3fcc6c7aa97ae1"
+          },
+          {
+            "referenceMatchweek": 16,
+            "homeClubId": "c_e4b82c83ab4ede4b",
+            "awayClubId": "c_1c22b7acd179359b"
+          },
+          {
+            "referenceMatchweek": 16,
+            "homeClubId": "c_7efb9348d4cd27a0",
+            "awayClubId": "c_e40a020768e7a48b"
+          },
+          {
+            "referenceMatchweek": 16,
+            "homeClubId": "c_54eb6479bb9705d2",
+            "awayClubId": "c_b3a57fe4caec260c"
+          },
+          {
+            "referenceMatchweek": 17,
+            "homeClubId": "c_8f3fcc6c7aa97ae1",
+            "awayClubId": "c_bd8b30e82ebcfeb1"
+          },
+          {
+            "referenceMatchweek": 17,
+            "homeClubId": "c_358643febf7f3e9b",
+            "awayClubId": "c_54eb6479bb9705d2"
+          },
+          {
+            "referenceMatchweek": 17,
+            "homeClubId": "c_e40a020768e7a48b",
+            "awayClubId": "c_b3a57fe4caec260c"
+          },
+          {
+            "referenceMatchweek": 17,
+            "homeClubId": "c_1c22b7acd179359b",
+            "awayClubId": "c_deecdd2864cb939b"
+          },
+          {
+            "referenceMatchweek": 18,
+            "homeClubId": "c_54eb6479bb9705d2",
+            "awayClubId": "c_96e488ba9a282ca8"
+          },
+          {
+            "referenceMatchweek": 18,
+            "homeClubId": "c_450303e6e40901a7",
+            "awayClubId": "c_7efb9348d4cd27a0"
+          },
+          {
+            "referenceMatchweek": 18,
+            "homeClubId": "c_358643febf7f3e9b",
+            "awayClubId": "c_e4b82c83ab4ede4b"
+          },
+          {
+            "referenceMatchweek": 19,
+            "homeClubId": "c_358643febf7f3e9b",
+            "awayClubId": "c_deecdd2864cb939b"
+          },
+          {
+            "referenceMatchweek": 19,
+            "homeClubId": "c_7efb9348d4cd27a0",
+            "awayClubId": "c_8f3fcc6c7aa97ae1"
+          },
+          {
+            "referenceMatchweek": 19,
+            "homeClubId": "c_1c22b7acd179359b",
+            "awayClubId": "c_96e488ba9a282ca8"
+          },
+          {
+            "referenceMatchweek": 19,
+            "homeClubId": "c_450303e6e40901a7",
+            "awayClubId": "c_54eb6479bb9705d2"
+          },
+          {
+            "referenceMatchweek": 19,
+            "homeClubId": "c_b3a57fe4caec260c",
+            "awayClubId": "c_e4b82c83ab4ede4b"
+          },
+          {
+            "referenceMatchweek": 19,
+            "homeClubId": "c_e40a020768e7a48b",
+            "awayClubId": "c_bd8b30e82ebcfeb1"
+          },
+          {
+            "referenceMatchweek": 20,
+            "homeClubId": "c_e4b82c83ab4ede4b",
+            "awayClubId": "c_450303e6e40901a7"
+          },
+          {
+            "referenceMatchweek": 20,
+            "homeClubId": "c_bd8b30e82ebcfeb1",
+            "awayClubId": "c_7efb9348d4cd27a0"
+          },
+          {
+            "referenceMatchweek": 20,
+            "homeClubId": "c_96e488ba9a282ca8",
+            "awayClubId": "c_358643febf7f3e9b"
+          },
+          {
+            "referenceMatchweek": 20,
+            "homeClubId": "c_1c22b7acd179359b",
+            "awayClubId": "c_e40a020768e7a48b"
+          },
+          {
+            "referenceMatchweek": 20,
+            "homeClubId": "c_8f3fcc6c7aa97ae1",
+            "awayClubId": "c_b3a57fe4caec260c"
+          },
+          {
+            "referenceMatchweek": 20,
+            "homeClubId": "c_deecdd2864cb939b",
+            "awayClubId": "c_54eb6479bb9705d2"
+          },
+          {
+            "referenceMatchweek": 21,
+            "homeClubId": "c_deecdd2864cb939b",
+            "awayClubId": "c_e40a020768e7a48b"
+          },
+          {
+            "referenceMatchweek": 21,
+            "homeClubId": "c_8f3fcc6c7aa97ae1",
+            "awayClubId": "c_358643febf7f3e9b"
+          },
+          {
+            "referenceMatchweek": 21,
+            "homeClubId": "c_b3a57fe4caec260c",
+            "awayClubId": "c_bd8b30e82ebcfeb1"
+          },
+          {
+            "referenceMatchweek": 21,
+            "homeClubId": "c_96e488ba9a282ca8",
+            "awayClubId": "c_7efb9348d4cd27a0"
+          },
+          {
+            "referenceMatchweek": 21,
+            "homeClubId": "c_54eb6479bb9705d2",
+            "awayClubId": "c_e4b82c83ab4ede4b"
+          },
+          {
+            "referenceMatchweek": 21,
+            "homeClubId": "c_450303e6e40901a7",
+            "awayClubId": "c_1c22b7acd179359b"
+          },
+          {
+            "referenceMatchweek": 22,
+            "homeClubId": "c_b3a57fe4caec260c",
+            "awayClubId": "c_450303e6e40901a7"
+          },
+          {
+            "referenceMatchweek": 22,
+            "homeClubId": "c_bd8b30e82ebcfeb1",
+            "awayClubId": "c_96e488ba9a282ca8"
+          },
+          {
+            "referenceMatchweek": 22,
+            "homeClubId": "c_deecdd2864cb939b",
+            "awayClubId": "c_8f3fcc6c7aa97ae1"
+          },
+          {
+            "referenceMatchweek": 22,
+            "homeClubId": "c_358643febf7f3e9b",
+            "awayClubId": "c_7efb9348d4cd27a0"
+          },
+          {
+            "referenceMatchweek": 22,
+            "homeClubId": "c_e40a020768e7a48b",
+            "awayClubId": "c_e4b82c83ab4ede4b"
+          },
+          {
+            "referenceMatchweek": 22,
+            "homeClubId": "c_54eb6479bb9705d2",
+            "awayClubId": "c_1c22b7acd179359b"
+          },
+          {
+            "referenceMatchweek": 23,
+            "homeClubId": "c_e4b82c83ab4ede4b",
+            "awayClubId": "c_bd8b30e82ebcfeb1"
+          },
+          {
+            "referenceMatchweek": 23,
+            "homeClubId": "c_54eb6479bb9705d2",
+            "awayClubId": "c_e40a020768e7a48b"
+          },
+          {
+            "referenceMatchweek": 23,
+            "homeClubId": "c_7efb9348d4cd27a0",
+            "awayClubId": "c_deecdd2864cb939b"
+          },
+          {
+            "referenceMatchweek": 23,
+            "homeClubId": "c_450303e6e40901a7",
+            "awayClubId": "c_358643febf7f3e9b"
+          },
+          {
+            "referenceMatchweek": 23,
+            "homeClubId": "c_8f3fcc6c7aa97ae1",
+            "awayClubId": "c_96e488ba9a282ca8"
+          },
+          {
+            "referenceMatchweek": 23,
+            "homeClubId": "c_b3a57fe4caec260c",
+            "awayClubId": "c_1c22b7acd179359b"
+          },
+          {
+            "referenceMatchweek": 24,
+            "homeClubId": "c_bd8b30e82ebcfeb1",
+            "awayClubId": "c_54eb6479bb9705d2"
+          },
+          {
+            "referenceMatchweek": 24,
+            "homeClubId": "c_e40a020768e7a48b",
+            "awayClubId": "c_96e488ba9a282ca8"
+          },
+          {
+            "referenceMatchweek": 24,
+            "homeClubId": "c_358643febf7f3e9b",
+            "awayClubId": "c_e4b82c83ab4ede4b"
+          },
+          {
+            "referenceMatchweek": 24,
+            "homeClubId": "c_1c22b7acd179359b",
+            "awayClubId": "c_7efb9348d4cd27a0"
+          },
+          {
+            "referenceMatchweek": 24,
+            "homeClubId": "c_450303e6e40901a7",
+            "awayClubId": "c_8f3fcc6c7aa97ae1"
+          },
+          {
+            "referenceMatchweek": 24,
+            "homeClubId": "c_deecdd2864cb939b",
+            "awayClubId": "c_b3a57fe4caec260c"
+          },
+          {
+            "referenceMatchweek": 25,
+            "homeClubId": "c_e40a020768e7a48b",
+            "awayClubId": "c_450303e6e40901a7"
+          },
+          {
+            "referenceMatchweek": 25,
+            "homeClubId": "c_bd8b30e82ebcfeb1",
+            "awayClubId": "c_358643febf7f3e9b"
+          },
+          {
+            "referenceMatchweek": 25,
+            "homeClubId": "c_b3a57fe4caec260c",
+            "awayClubId": "c_7efb9348d4cd27a0"
+          },
+          {
+            "referenceMatchweek": 25,
+            "homeClubId": "c_1c22b7acd179359b",
+            "awayClubId": "c_e4b82c83ab4ede4b"
+          },
+          {
+            "referenceMatchweek": 25,
+            "homeClubId": "c_8f3fcc6c7aa97ae1",
+            "awayClubId": "c_54eb6479bb9705d2"
+          },
+          {
+            "referenceMatchweek": 25,
+            "homeClubId": "c_96e488ba9a282ca8",
+            "awayClubId": "c_deecdd2864cb939b"
+          },
+          {
+            "referenceMatchweek": 26,
+            "homeClubId": "c_7efb9348d4cd27a0",
+            "awayClubId": "c_8f3fcc6c7aa97ae1"
+          },
+          {
+            "referenceMatchweek": 26,
+            "homeClubId": "c_bd8b30e82ebcfeb1",
+            "awayClubId": "c_e40a020768e7a48b"
+          },
+          {
+            "referenceMatchweek": 26,
+            "homeClubId": "c_e4b82c83ab4ede4b",
+            "awayClubId": "c_54eb6479bb9705d2"
+          },
+          {
+            "referenceMatchweek": 26,
+            "homeClubId": "c_450303e6e40901a7",
+            "awayClubId": "c_deecdd2864cb939b"
+          },
+          {
+            "referenceMatchweek": 26,
+            "homeClubId": "c_358643febf7f3e9b",
+            "awayClubId": "c_b3a57fe4caec260c"
+          },
+          {
+            "referenceMatchweek": 26,
+            "homeClubId": "c_96e488ba9a282ca8",
+            "awayClubId": "c_1c22b7acd179359b"
+          },
+          {
+            "referenceMatchweek": 27,
+            "homeClubId": "c_54eb6479bb9705d2",
+            "awayClubId": "c_358643febf7f3e9b"
+          },
+          {
+            "referenceMatchweek": 27,
+            "homeClubId": "c_450303e6e40901a7",
+            "awayClubId": "c_bd8b30e82ebcfeb1"
+          },
+          {
+            "referenceMatchweek": 27,
+            "homeClubId": "c_e40a020768e7a48b",
+            "awayClubId": "c_b3a57fe4caec260c"
+          },
+          {
+            "referenceMatchweek": 27,
+            "homeClubId": "c_e4b82c83ab4ede4b",
+            "awayClubId": "c_8f3fcc6c7aa97ae1"
+          },
+          {
+            "referenceMatchweek": 27,
+            "homeClubId": "c_96e488ba9a282ca8",
+            "awayClubId": "c_7efb9348d4cd27a0"
+          },
+          {
+            "referenceMatchweek": 27,
+            "homeClubId": "c_deecdd2864cb939b",
+            "awayClubId": "c_1c22b7acd179359b"
+          },
+          {
+            "referenceMatchweek": 28,
+            "homeClubId": "c_7efb9348d4cd27a0",
+            "awayClubId": "c_bd8b30e82ebcfeb1"
+          },
+          {
+            "referenceMatchweek": 28,
+            "homeClubId": "c_450303e6e40901a7",
+            "awayClubId": "c_e4b82c83ab4ede4b"
+          },
+          {
+            "referenceMatchweek": 28,
+            "homeClubId": "c_8f3fcc6c7aa97ae1",
+            "awayClubId": "c_deecdd2864cb939b"
+          },
+          {
+            "referenceMatchweek": 28,
+            "homeClubId": "c_e40a020768e7a48b",
+            "awayClubId": "c_358643febf7f3e9b"
+          },
+          {
+            "referenceMatchweek": 28,
+            "homeClubId": "c_b3a57fe4caec260c",
+            "awayClubId": "c_96e488ba9a282ca8"
+          },
+          {
+            "referenceMatchweek": 28,
+            "homeClubId": "c_1c22b7acd179359b",
+            "awayClubId": "c_54eb6479bb9705d2"
+          }
+        ]
+      }
+    },
+    "championship": {
+      "firstGroups": {
+        "A": [
+          "c_1f622f9967554d01",
+          "c_6ebada335af87069",
+          "c_c0a69d17ec4f20b6",
+          "c_5f9288f2e80ad1a8"
+        ],
+        "B": [
+          "c_73a184f8478fe947",
+          "c_349d9322d012a884",
+          "c_45c7af3de21d1d46",
+          "c_2072e7cd67564773"
+        ],
+        "C": [
+          "c_d2d833dd29711ba4",
+          "c_06dd253d03f40a0a",
+          "c_51f9a6f62732b3bc",
+          "c_9a463ae1903a14f2"
+        ],
+        "D": [
+          "c_4a223f05cedb76cf",
+          "c_a4ed003ab1f66c9c",
+          "c_7b4148a26b573e35",
+          "c_0b6a086c7cd5f1da"
+        ]
+      },
+      "futureGroups": "Sortear os 16 clubes ativos em 4 grupos de 4 após trocas. Sem proteção de fundadores; nenhuma NPL jogável.",
+      "groupsMatches": 48,
+      "knockoutMatches": 7,
+      "quarterFinals": [
+        "A1-C2",
+        "B1-D2",
+        "C1-A2",
+        "D1-B2"
+      ],
+      "quarterHome": "líder do grupo",
+      "semi": "Semifinal 1: vencedor QF2 (B1×D2) recebe o vencedor QF1 (A1×C2). Semifinal 2: vencedor QF4 (D1×B2) recebe o vencedor QF3 (C1×A2). Cruzamento de quartas fixo; mando adaptado ao precedente oficial de 2026, em que Broadmeadow recebeu South Melbourne e Preston recebeu Sydney United 58.",
+      "final": "jogo único, estádio definido pelo organizador",
+      "points": [
+        3,
+        1,
+        0
+      ],
+      "penaltyShootoutInGroups": false,
+      "ranking": [
+        "campeão",
+        "vice",
+        "semifinalistas",
+        "perdedores das quartas",
+        "eliminados nos grupos"
+      ],
+      "withinTier": [
+        "pontos grupos",
+        "saldo grupos",
+        "gols grupos",
+        "vitórias",
+        "menos cartões vermelhos",
+        "menos amarelos",
+        "sorteio"
+      ],
+      "award": "tabela integral no fim do mata-mata",
+      "promotion": "Quatro semifinalistas; troca simultânea com 9º–12º da elite ao fim da elite; nenhuma movimentação abaixo.",
+      "semiSource": {
+        "url": "https://footballaustralia.com.au/news/traditional-clubs-headline-australian-championship-final-four",
+        "edition": "2026",
+        "consultedAt": "2026-12-30",
+        "confidence": "high",
+        "rationale": "A fonte oficial confirma os mandos das duas semifinais de 2026; o cruzamento futuro segue o bracket de quartas registrado no jogo."
+      }
+    },
+    "cup": {
+      "registeredClubs": 28,
+      "externalRealClubs": [
+        "Tigers FC",
+        "SD Raiders FC",
+        "Maitland FC",
+        "Weston Bears FC",
+        "Azzurri United FC",
+        "Marlin Coast Rangers FC",
+        "Rochedale Rovers FC",
+        "Peninsula Power FC",
+        "Cumberland United FC",
+        "FK Beograd",
+        "Kingborough Lions United FC",
+        "North Sunshine Eagles FC",
+        "Heidelberg United FC",
+        "Brunswick Juventus FC",
+        "Fremantle City FC"
+      ],
+      "total": 43,
+      "eliteByes": 12,
+      "nonElite": 31,
+      "nonEliteByes": 9,
+      "prelimEntrants": 22,
+      "prelimMatches": 11,
+      "r32": 32,
+      "totalMatches": 42,
+      "draw": "Aberto; sortear 22 dos 31 não-elite para preliminar e 9 isentos; depois 32. Mandante não-elite em confronto com elite, nos demais primeiro sorteado; final sede definida. Sorteios em carreira.",
+      "externalPolicy": "Decisão de Lucas em 30/12/2026: manter o mesmo pool fixo dos 15 clubes reais externos nas temporadas seguintes. Pool participa apenas da Australia Cup; não criar clubes estaduais, não simular NPL e não duplicar clube cadastrado. Reavaliar só mediante decisão futura de Lucas.",
+      "nzEligibleDomestic": true,
+      "nzEligibleAFC": false
+    },
+    "supercup": {
+      "inaugural": [
+        "c_358643febf7f3e9b",
+        "c_1f622f9967554d01"
+      ],
+      "future": "Campeão da tabela regular anterior × campeão da Australia Cup do ano anterior; dobradinha chama vice elegível da Copa. Jogo único."
+    },
+    "afc": {
+      "source": {
+        "url": "https://assets.the-afc.com/downloads/tournament-regulations/AFC-Club-Comps-2027-28-Slot-Allocation.pdf",
+        "edition": "2027/28",
+        "consultedAt": "2026-12-30",
+        "confidence": "high"
+      },
+      "slots": [
+        {
+          "competition": "AFC Champions League Elite",
+          "direct": 1,
+          "preliminary": 1
+        },
+        {
+          "competition": "AFC Champions League Two",
+          "direct": 1
+        }
+      ],
+      "eligible": "Excluir Auckland e Wellington em qualquer divisão; sem aplicar licenças externas. Melhores da regular elegíveis Elite; campeão Copa AC Two mesmo na segunda. Se inelegível/duplicado, vice elegível, depois liga.",
+      "inauguralCup2027_28": "c_1f622f9967554d01",
+      "ofc": {
+        "source": {
+          "url": "https://www.oceaniafootball.com/cms/wp-content/uploads/2026/10/OFC-Pro-League-Competition-Regulations-ENG.pdf",
+          "edition": "2027",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        },
+        "scheduleSource": {
+          "url": "https://www.oceaniafootball.com/match-schedule-announced-for-2027-ofc-pro-league/",
+          "edition": "2027",
+          "consultedAt": "2026-12-30",
+          "confidence": "high"
+        },
+        "participants": [
+          "Auckland FC",
+          "Bula FC",
+          "PNG Hekari FC",
+          "Solomon Kings FC",
+          "South Island United",
+          "South Melbourne",
+          "Tahiti United",
+          "Vanuatu United FC"
+        ],
+        "sharedRosters": [
+          "c_8f3fcc6c7aa97ae1",
+          "c_1f622f9967554d01"
+        ],
+        "noOverlap": true,
+        "worldEligibility": "Somente clubes afiliados OFC; se South Melbourne vencer, melhor clube OFC classificado. Auckland sem AFC."
+      },
+      "historicalOpening2026_27": {
+        "elite": [
+          "Newcastle Jets",
+          "Adelaide United"
+        ],
+        "two": [
+          "Melbourne Victory"
+        ],
+        "source": "https://footballaustralia.com.au/news/asian-football-confederation-afc-provides-update-australias-acl-two-slot?page=801",
+        "note": "Referência de participantes continentais, não resultados; CON deve validar a fase de entrada."
+      }
+    },
+    "stadiumSharing": "Melbourne City e Melbourne Victory compartilham o mesmo ID AAMI Park. Respeitar restrição de mandos e finais.",
+    "gameAwards": [
+      {
+        "divisionId": "d_bdc0487d78e814eb",
+        "moeda": "BRL_JOGO",
+        "premiacao_liga_por_colocacao": [
+          {
+            "posicao": 1,
+            "valor": 4311600
+          },
+          {
+            "posicao": 2,
+            "valor": 4110100
+          },
+          {
+            "posicao": 3,
+            "valor": 3900200
+          },
+          {
+            "posicao": 4,
+            "valor": 3680600
+          },
+          {
+            "posicao": 5,
+            "valor": 3449800
+          },
+          {
+            "posicao": 6,
+            "valor": 3205500
+          },
+          {
+            "posicao": 7,
+            "valor": 2944900
+          },
+          {
+            "posicao": 8,
+            "valor": 2663900
+          },
+          {
+            "posicao": 9,
+            "valor": 2356300
+          },
+          {
+            "posicao": 10,
+            "valor": 2011400
+          },
+          {
+            "posicao": 11,
+            "valor": 1609400
+          },
+          {
+            "posicao": 12,
+            "valor": 1099200
+          }
+        ],
+        "pagamento_liga": "encerramento_competicao",
+        "copa_nacional_parametros": {
+          "vitoria": 65500,
+          "avanco_fase": 196400,
+          "titulo": 3927000
+        },
+        "supercopa_parametros": {
+          "participacao": 490900,
+          "titulo": 1145400
+        },
+        "status": "tabela_financeira_de_referencia_nao_define_formato_ou_participantes"
+      },
+      {
+        "divisionId": "d_cfa1d1fbf835cef4",
+        "moeda": "BRL_JOGO",
+        "premiacao_liga_por_colocacao": [
+          {
+            "posicao": 1,
+            "valor": 790700
+          },
+          {
+            "posicao": 2,
+            "valor": 763100
+          },
+          {
+            "posicao": 3,
+            "valor": 734700
+          },
+          {
+            "posicao": 4,
+            "valor": 705400
+          },
+          {
+            "posicao": 5,
+            "valor": 675000
+          },
+          {
+            "posicao": 6,
+            "valor": 643500
+          },
+          {
+            "posicao": 7,
+            "valor": 610600
+          },
+          {
+            "posicao": 8,
+            "valor": 576200
+          },
+          {
+            "posicao": 9,
+            "valor": 540100
+          },
+          {
+            "posicao": 10,
+            "valor": 501800
+          },
+          {
+            "posicao": 11,
+            "valor": 461000
+          },
+          {
+            "posicao": 12,
+            "valor": 417000
+          },
+          {
+            "posicao": 13,
+            "valor": 368900
+          },
+          {
+            "posicao": 14,
+            "valor": 314900
+          },
+          {
+            "posicao": 15,
+            "valor": 252000
+          },
+          {
+            "posicao": 16,
+            "valor": 172100
+          }
+        ],
+        "pagamento_liga": "encerramento_competicao",
+        "copa_nacional_parametros": {
+          "vitoria": 11800,
+          "avanco_fase": 35500,
+          "titulo": 710600
+        },
+        "supercopa_parametros": {
+          "participacao": 88800,
+          "titulo": 207200
+        },
+        "status": "tabela_financeira_de_referencia_nao_define_formato_ou_participantes"
+      }
+    ],
+    "historicalOnly": [
+      "au-aleague-finals",
+      "au-nsl",
+      "au-nsl-premiers",
+      "au-nsl-cup",
+      "au-australia-cup-1962",
+      "au-preseason-cup"
+    ],
+    "sources": [
+      {
+        "url": "https://aleagues.com.au/more/official-documents/",
+        "edition": "2026/27",
+        "consultedAt": "2026-12-30",
+        "confidence": "high"
+      },
+      {
+        "url": "https://aleagues.com.au/news/aleague-men-2026-2027-fixture-list-revealed-key-dates-fixture-information/",
+        "edition": "2026/27",
+        "consultedAt": "2026-12-30",
+        "confidence": "high"
+      },
+      {
+        "url": "https://footballaustralia.com.au/news/australian-championship-groups-confirmed-2026",
+        "edition": "2026",
+        "consultedAt": "2026-12-30",
+        "confidence": "high"
+      },
+      {
+        "url": "https://footballaustralia.com.au/news/penalty-shootout-bonus-point-model-2026-australian-championship?page=1",
+        "edition": "2026",
+        "consultedAt": "2026-12-30",
+        "confidence": "high"
+      },
+      {
+        "url": "https://www.adelaidecityfc.com.au/post/what-you-need-to-know-about-the-australian-championship",
+        "edition": "2026",
+        "consultedAt": "2026-12-30",
+        "confidence": "high"
+      },
+      {
+        "url": "https://australiacup.com.au/about-competition",
+        "edition": "2026",
+        "consultedAt": "2026-12-30",
+        "confidence": "high"
+      },
+      {
+        "url": "https://footballaustralia.com.au/news/hahn-australia-cup-2026-round-32-entrants-and-draw-details-confirmed?page=102",
+        "edition": "2026",
+        "consultedAt": "2026-12-30",
+        "confidence": "high"
+      },
+      {
+        "url": "https://assets.the-afc.com/downloads/tournament-regulations/AFC-Club-Comps-2027-28-Slot-Allocation.pdf",
+        "edition": "2027/28",
+        "consultedAt": "2026-12-30",
+        "confidence": "high"
+      },
+      {
+        "url": "https://www.oceaniafootball.com/cms/wp-content/uploads/2026/10/OFC-Pro-League-Competition-Regulations-ENG.pdf",
+        "edition": "2027",
+        "consultedAt": "2026-12-30",
+        "confidence": "high"
+      },
+      {
+        "url": "https://www.oceaniafootball.com/match-schedule-announced-for-2027-ofc-pro-league/",
+        "edition": "2027",
+        "consultedAt": "2026-12-30",
+        "confidence": "high"
+      },
+      {
+        "url": "https://footballaustralia.com.au/sites/default/files/2026-07/260526%20-%20DMC%2026-27%20-%20For%20Public%20Release.pdf",
+        "edition": "2026/27",
+        "consultedAt": "2026-12-30",
+        "confidence": "high"
+      },
+      {
+        "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/d7637f4de7174a63ac0f3e44da7d9a0778b096ae/data/source/futebas_base_completa.json.gz",
+        "edition": "2026/27",
+        "consultedAt": "2026-12-30",
+        "confidence": "high"
+      }
+    ],
+    "decisions": {
+      "DAT-015-Lucas-2026-12-30": {
+        "aLeagueOpening": "A-League 2026/27 completa do zero entre janeiro e junho de 2027. Edições 2027/28 em diante outubro–junho.",
+        "championshipOpening": "Australian Championship inaugural do zero entre janeiro e maio de 2027. A partir de 2027/28, outubro–maio, antes do encerramento da elite em junho.",
+        "externalCupClubs": "Manter nas temporadas seguintes os 15 convidados reais da Australia Cup 2026.",
+        "playerHistory": "Auditoria por ocorrência, sem valores null; estatísticas numéricas apenas quando a identidade e a fonte do total são verificáveis. Registrar status e motivo para cada registro sem total público."
+      }
+    }
+  }
+}

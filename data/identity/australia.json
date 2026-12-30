@@ -1,0 +1,2062 @@
+{
+  "countryId": "p_82a5f7f147098e8d",
+  "sourceCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "consultedAt": "2026-12-30",
+  "clubs": [
+    {
+      "clubId": "c_e4b82c83ab4ede4b",
+      "name": "Adelaide United",
+      "divisionId": "d_bdc0487d78e814eb",
+      "occurrences": 23,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 23,
+      "stadium": {
+        "sourceId": "e_667db690ddf5a2f4",
+        "sourceName": "Coopers Stadium",
+        "estimatedCapacity": 16500,
+        "verification": {
+          "venue": "Coopers Stadium",
+          "capacity": 16500,
+          "capacityStatus": "secondary_estimate",
+          "urls": [
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_A-League_Men",
+            "https://aleagues.com.au/news/aleague-men-2026-2027-fixture-list-revealed-key-dates-fixture-information/"
+          ],
+          "evidence": "Mando principal e capacidade do JSON coincidem com tabela secundária 2026/27, capacidade não atestada pelo operador."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 3,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_8f3fcc6c7aa97ae1",
+      "name": "Auckland FC",
+      "divisionId": "d_bdc0487d78e814eb",
+      "occurrences": 22,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 22,
+      "stadium": {
+        "sourceId": "e_1e5e4523e1c3b8f8",
+        "sourceName": "Go Media Stadium",
+        "estimatedCapacity": 27700,
+        "verification": {
+          "venue": "Go Media Stadium",
+          "capacity": 27700,
+          "capacityStatus": "secondary_estimate",
+          "urls": [
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_A-League_Men",
+            "https://aleagues.com.au/news/aleague-men-2026-2027-fixture-list-revealed-key-dates-fixture-information/"
+          ],
+          "evidence": "Mando principal e capacidade do JSON coincidem com tabela secundária 2026/27, capacidade não atestada pelo operador."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_54eb6479bb9705d2",
+      "name": "Brisbane Roar",
+      "divisionId": "d_bdc0487d78e814eb",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 20,
+      "stadium": {
+        "sourceId": "e_9be578432c0ba2c1",
+        "sourceName": "Suncorp Stadium",
+        "estimatedCapacity": 52500,
+        "verification": {
+          "venue": "Suncorp Stadium",
+          "capacity": 52500,
+          "capacityStatus": "secondary_estimate",
+          "urls": [
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_A-League_Men",
+            "https://aleagues.com.au/news/aleague-men-2026-2027-fixture-list-revealed-key-dates-fixture-information/"
+          ],
+          "evidence": "Mando principal e capacidade do JSON coincidem com tabela secundária 2026/27, capacidade não atestada pelo operador."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_b3a57fe4caec260c",
+      "name": "Central Coast Mariners",
+      "divisionId": "d_bdc0487d78e814eb",
+      "occurrences": 24,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 24,
+      "stadium": {
+        "sourceId": "e_7c649811b71e1182",
+        "sourceName": "Polytec Stadium",
+        "estimatedCapacity": 20059,
+        "verification": {
+          "venue": "Polytec Stadium",
+          "capacity": 20059,
+          "capacityStatus": "secondary_estimate",
+          "urls": [
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_A-League_Men",
+            "https://aleagues.com.au/news/aleague-men-2026-2027-fixture-list-revealed-key-dates-fixture-information/"
+          ],
+          "evidence": "Mando principal e capacidade do JSON coincidem com tabela secundária 2026/27, capacidade não atestada pelo operador."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_96e488ba9a282ca8",
+      "name": "Macarthur FC",
+      "divisionId": "d_bdc0487d78e814eb",
+      "occurrences": 23,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 23,
+      "stadium": {
+        "sourceId": "e_430acab9dd519c0b",
+        "sourceName": "Campbelltown Sports Stadium",
+        "estimatedCapacity": 17500,
+        "verification": {
+          "venue": "Campbelltown Sports Stadium",
+          "capacity": 17500,
+          "capacityStatus": "secondary_estimate",
+          "urls": [
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_A-League_Men",
+            "https://aleagues.com.au/news/aleague-men-2026-2027-fixture-list-revealed-key-dates-fixture-information/"
+          ],
+          "evidence": "Mando principal e capacidade do JSON coincidem com tabela secundária 2026/27, capacidade não atestada pelo operador."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_e40a020768e7a48b",
+      "name": "Melbourne City",
+      "divisionId": "d_bdc0487d78e814eb",
+      "occurrences": 23,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 23,
+      "stadium": {
+        "sourceId": "e_80170d6dc16b3508",
+        "sourceName": "AAMI Park",
+        "estimatedCapacity": 30050,
+        "verification": {
+          "venue": "AAMI Park",
+          "capacity": 30050,
+          "capacityStatus": "secondary_estimate",
+          "urls": [
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_A-League_Men",
+            "https://aleagues.com.au/news/aleague-men-2026-2027-fixture-list-revealed-key-dates-fixture-information/",
+            "https://www.coxarchitecture.com.au/project/aami-park/"
+          ],
+          "evidence": "Mando principal e capacidade do JSON coincidem com tabela secundária 2026/27, capacidade não atestada pelo operador. Projeto do estádio confirma capacidade de 30050; mesma instalação compartilhada.",
+          "sharedStadiumId": "e_80170d6dc16b3508"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_1c22b7acd179359b",
+      "name": "Melbourne Victory",
+      "divisionId": "d_bdc0487d78e814eb",
+      "occurrences": 23,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 23,
+      "stadium": {
+        "sourceId": "e_80170d6dc16b3508",
+        "sourceName": "AAMI Park",
+        "estimatedCapacity": 30050,
+        "verification": {
+          "venue": "AAMI Park",
+          "capacity": 30050,
+          "capacityStatus": "secondary_estimate",
+          "urls": [
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_A-League_Men",
+            "https://aleagues.com.au/news/aleague-men-2026-2027-fixture-list-revealed-key-dates-fixture-information/",
+            "https://www.coxarchitecture.com.au/project/aami-park/"
+          ],
+          "evidence": "Mando principal e capacidade do JSON coincidem com tabela secundária 2026/27, capacidade não atestada pelo operador. Projeto do estádio confirma capacidade de 30050; mesma instalação compartilhada.",
+          "sharedStadiumId": "e_80170d6dc16b3508"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_358643febf7f3e9b",
+      "name": "Newcastle Jets",
+      "divisionId": "d_bdc0487d78e814eb",
+      "occurrences": 21,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 21,
+      "stadium": {
+        "sourceId": "e_0b89dfd7bd8db0bb",
+        "sourceName": "McDonald Jones Stadium",
+        "estimatedCapacity": 30000,
+        "verification": {
+          "venue": "McDonald Jones Stadium",
+          "capacity": 30000,
+          "capacityStatus": "secondary_estimate",
+          "urls": [
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_A-League_Men",
+            "https://aleagues.com.au/news/aleague-men-2026-2027-fixture-list-revealed-key-dates-fixture-information/"
+          ],
+          "evidence": "Mando principal e capacidade do JSON coincidem com tabela secundária 2026/27, capacidade não atestada pelo operador."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_450303e6e40901a7",
+      "name": "Perth Glory",
+      "divisionId": "d_bdc0487d78e814eb",
+      "occurrences": 22,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 22,
+      "stadium": {
+        "sourceId": "e_5f0ed80a6a46e7db",
+        "sourceName": "HBF Park",
+        "estimatedCapacity": 20500,
+        "verification": {
+          "venue": "HBF Park",
+          "capacity": 20500,
+          "capacityStatus": "secondary_estimate",
+          "urls": [
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_A-League_Men",
+            "https://aleagues.com.au/news/aleague-men-2026-2027-fixture-list-revealed-key-dates-fixture-information/"
+          ],
+          "evidence": "Mando principal e capacidade do JSON coincidem com tabela secundária 2026/27, capacidade não atestada pelo operador."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_7efb9348d4cd27a0",
+      "name": "Sydney FC",
+      "divisionId": "d_bdc0487d78e814eb",
+      "occurrences": 23,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 23,
+      "stadium": {
+        "sourceId": "e_bc4c7b4f4249c69d",
+        "sourceName": "Allianz Stadium",
+        "estimatedCapacity": 42500,
+        "verification": {
+          "venue": "Allianz Stadium",
+          "capacity": 42500,
+          "capacityStatus": "secondary_estimate",
+          "urls": [
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_A-League_Men",
+            "https://aleagues.com.au/news/aleague-men-2026-2027-fixture-list-revealed-key-dates-fixture-information/"
+          ],
+          "evidence": "Mando principal e capacidade do JSON coincidem com tabela secundária 2026/27, capacidade não atestada pelo operador."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_bd8b30e82ebcfeb1",
+      "name": "Wellington Phoenix",
+      "divisionId": "d_bdc0487d78e814eb",
+      "occurrences": 21,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 21,
+      "stadium": {
+        "sourceId": "e_7366290144fd6771",
+        "sourceName": "Hnry Stadium",
+        "estimatedCapacity": 34500,
+        "verification": {
+          "venue": "Hnry Stadium",
+          "capacity": 34500,
+          "capacityStatus": "secondary_estimate",
+          "urls": [
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_A-League_Men",
+            "https://aleagues.com.au/news/aleague-men-2026-2027-fixture-list-revealed-key-dates-fixture-information/"
+          ],
+          "evidence": "Mando principal e capacidade do JSON coincidem com tabela secundária 2026/27, capacidade não atestada pelo operador."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 3,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_deecdd2864cb939b",
+      "name": "Western Sydney Wanderers",
+      "divisionId": "d_bdc0487d78e814eb",
+      "occurrences": 21,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 21,
+      "stadium": {
+        "sourceId": "e_ea6a6db9b324e1f9",
+        "sourceName": "CommBank Stadium",
+        "estimatedCapacity": 30000,
+        "verification": {
+          "venue": "CommBank Stadium",
+          "capacity": 30000,
+          "capacityStatus": "secondary_estimate",
+          "urls": [
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_A-League_Men",
+            "https://aleagues.com.au/news/aleague-men-2026-2027-fixture-list-revealed-key-dates-fixture-information/"
+          ],
+          "evidence": "Mando principal e capacidade do JSON coincidem com tabela secundária 2026/27, capacidade não atestada pelo operador."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 3,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_45c7af3de21d1d46",
+      "name": "Adelaide City",
+      "divisionId": "d_cfa1d1fbf835cef4",
+      "occurrences": 25,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 25,
+      "stadium": {
+        "sourceId": "e_8dc4771af3404d63",
+        "sourceName": "Adelaide City Park",
+        "estimatedCapacity": 5000,
+        "verification": {
+          "venue": "Adelaide City Park",
+          "capacity": 3000,
+          "capacityStatus": "secondary_estimate_divergence",
+          "urls": [
+            "https://www.austadiums.com/stadiums/adelaide-city-park",
+            "https://australianchampionship.com.au/news/ultimate-guide-2026-australian-championship",
+            "https://australianchampionship.com.au/fixtures?tab=results"
+          ],
+          "evidence": "estimativa secundária da capacidade total"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_349d9322d012a884",
+      "name": "Avondale FC",
+      "divisionId": "d_cfa1d1fbf835cef4",
+      "occurrences": 26,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 26,
+      "stadium": {
+        "sourceId": "e_0d18582f4f4300df",
+        "sourceName": "Avenger Park",
+        "estimatedCapacity": 2500,
+        "verification": {
+          "venue": "Avenger Park",
+          "capacity": 2500,
+          "capacityStatus": "secondary_estimate",
+          "urls": [
+            "https://www.austadiums.com/stadiums/avenger-park",
+            "https://australianchampionship.com.au/news/ultimate-guide-2026-australian-championship",
+            "https://australianchampionship.com.au/fixtures?tab=results"
+          ],
+          "evidence": "estimativa secundária"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_9a463ae1903a14f2",
+      "name": "Bayswater City",
+      "divisionId": "d_cfa1d1fbf835cef4",
+      "occurrences": 26,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 26,
+      "stadium": {
+        "sourceId": "e_e32e7ca8eb1786a6",
+        "sourceName": "Frank Drago Reserve",
+        "estimatedCapacity": 5000,
+        "verification": {
+          "venue": "Frank Drago Reserve",
+          "capacity": 5000,
+          "capacityStatus": "source_estimate_unverified",
+          "urls": [
+            "https://bayswaterrec.wa.gov.au/sporting-ground/frank-drago-reserve/",
+            "https://australianchampionship.com.au/news/ultimate-guide-2026-australian-championship",
+            "https://australianchampionship.com.au/fixtures?tab=results"
+          ],
+          "evidence": "operador identifica o estádio, sem capacidade publicada"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_2072e7cd67564773",
+      "name": "Broadmeadow Magic",
+      "divisionId": "d_cfa1d1fbf835cef4",
+      "occurrences": 26,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 26,
+      "stadium": {
+        "sourceId": "e_22ac7f3cad337a91",
+        "sourceName": "Magic Park",
+        "estimatedCapacity": 3500,
+        "verification": {
+          "venue": "Magic Park",
+          "capacity": 3500,
+          "capacityStatus": "secondary_estimate",
+          "urls": [
+            "https://en.wikipedia.org/wiki/Magic_Park",
+            "https://australianchampionship.com.au/news/ultimate-guide-2026-australian-championship",
+            "https://australianchampionship.com.au/fixtures?tab=results"
+          ],
+          "evidence": "estimativa secundária"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 3,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_c0a69d17ec4f20b6",
+      "name": "Canberra Croatia",
+      "divisionId": "d_cfa1d1fbf835cef4",
+      "occurrences": 25,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 25,
+      "stadium": {
+        "sourceId": "e_684bed10a1b2ef5d",
+        "sourceName": "Deakin Stadium",
+        "estimatedCapacity": 1500,
+        "verification": {
+          "venue": "Deakin Stadium",
+          "capacity": 1500,
+          "capacityStatus": "source_estimate_unverified",
+          "urls": [
+            "https://www.austadiums.com/stadiums/deakin-stadium",
+            "https://australianchampionship.com.au/news/ultimate-guide-2026-australian-championship",
+            "https://australianchampionship.com.au/fixtures?tab=results"
+          ],
+          "evidence": "estimativas divergentes: 1500 e cerca de 2800; não substituir a capacidade congelada sem confirmação"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_0b6a086c7cd5f1da",
+      "name": "Lions FC",
+      "divisionId": "d_cfa1d1fbf835cef4",
+      "occurrences": 26,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 26,
+      "stadium": {
+        "sourceId": "e_af6a44ab52bc3a0c",
+        "sourceName": "Luxury Paints Stadium",
+        "estimatedCapacity": 5000,
+        "verification": {
+          "venue": "Luxury Paints Stadium",
+          "capacity": 5000,
+          "capacityStatus": "secondary_estimate",
+          "urls": [
+            "https://www.austadiums.com/stadiums/lions-stadium",
+            "https://australianchampionship.com.au/news/ultimate-guide-2026-australian-championship",
+            "https://australianchampionship.com.au/fixtures?tab=results"
+          ],
+          "evidence": "estimativa secundária"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_d2d833dd29711ba4",
+      "name": "Marconi Stallions",
+      "divisionId": "d_cfa1d1fbf835cef4",
+      "occurrences": 26,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 26,
+      "stadium": {
+        "sourceId": "e_7e5c5179c345e60b",
+        "sourceName": "Marconi Stadium",
+        "estimatedCapacity": 9000,
+        "verification": {
+          "venue": "Marconi Stadium",
+          "capacity": 9000,
+          "capacityStatus": "secondary_estimate",
+          "urls": [
+            "https://www.austadiums.com/stadiums/marconi-stadium",
+            "https://australianchampionship.com.au/news/ultimate-guide-2026-australian-championship",
+            "https://australianchampionship.com.au/fixtures?tab=results"
+          ],
+          "evidence": "estimativa secundária"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_51f9a6f62732b3bc",
+      "name": "Oakleigh Cannons",
+      "divisionId": "d_cfa1d1fbf835cef4",
+      "occurrences": 26,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 26,
+      "stadium": {
+        "sourceId": "e_b534feda5620a3bf",
+        "sourceName": "Jack Edwards Reserve",
+        "estimatedCapacity": 4000,
+        "verification": {
+          "venue": "Jack Edwards Reserve",
+          "capacity": 4000,
+          "capacityStatus": "secondary_estimate",
+          "urls": [
+            "https://www.austadiums.com/stadiums/jack-edwards-reserve",
+            "https://australianchampionship.com.au/news/ultimate-guide-2026-australian-championship",
+            "https://australianchampionship.com.au/fixtures?tab=results"
+          ],
+          "evidence": "estimativa total; assentos cobertos não equivalem à capacidade"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 3,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_4a223f05cedb76cf",
+      "name": "Preston Lions",
+      "divisionId": "d_cfa1d1fbf835cef4",
+      "occurrences": 25,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 25,
+      "stadium": {
+        "sourceId": "e_4a3e8ef01681cacd",
+        "sourceName": "Genis Steel Stadium",
+        "estimatedCapacity": 9000,
+        "verification": {
+          "venue": "Genis Steel Stadium",
+          "capacity": 9000,
+          "capacityStatus": "source_estimate_unverified",
+          "urls": [
+            "https://www.austadiums.com/stadiums/bt-connor-reserve",
+            "https://australianchampionship.com.au/news/ultimate-guide-2026-australian-championship",
+            "https://australianchampionship.com.au/fixtures?tab=results"
+          ],
+          "evidence": "estimativa de 6500 inferior ao público registrado de 6673; preservar referência congelada até confirmar capacidade"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_7b4148a26b573e35",
+      "name": "South Hobart",
+      "divisionId": "d_cfa1d1fbf835cef4",
+      "occurrences": 25,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 25,
+      "stadium": {
+        "sourceId": "e_9a395b12407b4692",
+        "sourceName": "D'Arcy Street",
+        "estimatedCapacity": 1500,
+        "verification": {
+          "venue": "D'Arcy Street",
+          "capacity": 1500,
+          "capacityStatus": "secondary_estimate",
+          "urls": [
+            "https://www.austadiums.com/stadiums/south-hobart-oval",
+            "https://australianchampionship.com.au/news/ultimate-guide-2026-australian-championship",
+            "https://australianchampionship.com.au/fixtures?tab=results"
+          ],
+          "evidence": "estimativa secundária"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_1f622f9967554d01",
+      "name": "South Melbourne",
+      "divisionId": "d_cfa1d1fbf835cef4",
+      "occurrences": 26,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 26,
+      "stadium": {
+        "sourceId": "e_715a37688abf05bd",
+        "sourceName": "Lakeside Stadium",
+        "estimatedCapacity": 12000,
+        "verification": {
+          "venue": "Lakeside Stadium",
+          "capacity": 12000,
+          "capacityStatus": "club_reported",
+          "urls": [
+            "https://www.smfc.com.au/lakeside-stadium-albert-park/",
+            "https://australianchampionship.com.au/news/ultimate-guide-2026-australian-championship",
+            "https://australianchampionship.com.au/fixtures?tab=results"
+          ],
+          "evidence": "clube indica capacidade total de 12000, não confundir com 7400 sentados"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_5f9288f2e80ad1a8",
+      "name": "Sutherland Sharks",
+      "divisionId": "d_cfa1d1fbf835cef4",
+      "occurrences": 26,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 26,
+      "stadium": {
+        "sourceId": "e_f05bd37e30290017",
+        "sourceName": "Seymour Shaw Park",
+        "estimatedCapacity": 5000,
+        "verification": {
+          "venue": "Seymour Shaw Park",
+          "capacity": 5000,
+          "capacityStatus": "secondary_estimate",
+          "urls": [
+            "https://www.shirefootball.com/clubprofile.asp?ID=51",
+            "https://australianchampionship.com.au/news/ultimate-guide-2026-australian-championship",
+            "https://australianchampionship.com.au/fixtures?tab=results"
+          ],
+          "evidence": "fonte da associação local"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_06dd253d03f40a0a",
+      "name": "Sydney Olympic",
+      "divisionId": "d_cfa1d1fbf835cef4",
+      "occurrences": 22,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 22,
+      "stadium": {
+        "sourceId": "e_ebe1f9d8264eb416",
+        "sourceName": "Sydney Olympic Park Athletic Centre",
+        "estimatedCapacity": 5000,
+        "verification": {
+          "venue": "Sydney Olympic Park Athletic Centre",
+          "capacity": 5000,
+          "capacityStatus": "source_estimate_unverified",
+          "urls": [
+            "https://www.aquaticcentre.com.au/hire-a-space/competition-arena",
+            "https://australianchampionship.com.au/news/ultimate-guide-2026-australian-championship",
+            "https://australianchampionship.com.au/fixtures?tab=results"
+          ],
+          "evidence": "5000 assentos não equivalem à capacidade total; preservar estimativa congelada até confirmação"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_6ebada335af87069",
+      "name": "Sydney United 58",
+      "divisionId": "d_cfa1d1fbf835cef4",
+      "occurrences": 23,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 23,
+      "stadium": {
+        "sourceId": "e_419c87ac9c6cfacd",
+        "sourceName": "Sydney United Sports Centre",
+        "estimatedCapacity": 12000,
+        "verification": {
+          "venue": "Sydney United Sports Centre",
+          "capacity": 10000,
+          "capacityStatus": "club_reported_divergence",
+          "urls": [
+            "https://www.sydneyunited58fc.com/ourhome/ourhome",
+            "https://australianchampionship.com.au/news/ultimate-guide-2026-australian-championship",
+            "https://australianchampionship.com.au/fixtures?tab=results"
+          ],
+          "evidence": "capacidade indicada pelo próprio clube"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 3,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_73a184f8478fe947",
+      "name": "Wests APIA",
+      "divisionId": "d_cfa1d1fbf835cef4",
+      "occurrences": 26,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 26,
+      "stadium": {
+        "sourceId": "e_40c57913f8b53327",
+        "sourceName": "Lambert Park",
+        "estimatedCapacity": 7000,
+        "verification": {
+          "venue": "Lambert Park",
+          "capacity": 7000,
+          "capacityStatus": "source_estimate_unverified",
+          "urls": [
+            "https://www.austadiums.com/stadiums/lambert-park",
+            "https://australianchampionship.com.au/news/ultimate-guide-2026-australian-championship",
+            "https://australianchampionship.com.au/fixtures?tab=results"
+          ],
+          "evidence": "estimativa indireta de 7000; não atestada pelo operador"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_a4ed003ab1f66c9c",
+      "name": "Wollongong Wolves",
+      "divisionId": "d_cfa1d1fbf835cef4",
+      "occurrences": 26,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 26,
+      "stadium": {
+        "sourceId": "e_514efaa1202b9a02",
+        "sourceName": "Macedonia Park",
+        "estimatedCapacity": 5000,
+        "verification": {
+          "venue": "Macedonia Park",
+          "capacity": 3000,
+          "capacityStatus": "secondary_estimate",
+          "urls": [
+            "https://australianchampionship.com.au/news/ultimate-guide-2026-australian-championship",
+            "https://australianchampionship.com.au/fixtures?tab=results",
+            "https://www.austadiums.com/stadiums/macedonia-park-berkeley",
+            "https://wollongongwolves.com.au/about-the-club/field-locations-grounds/"
+          ],
+          "evidence": "Guia e jogos confirmam Macedonia Park em Berkeley NSW (página de fixtures atribui cidade Perth incorretamente). Austadiums informa 3.000; fonte do clube lista WIN Stadium 22.000 como outro campo. Registrar divergência 5.000→3.000, não alterar base original."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    }
+  ],
+  "rosterPolicy": {
+    "decisionBy": "Lucas",
+    "decisionDate": "2026-12-30",
+    "minimum": 16,
+    "maximum": 50,
+    "trigger": "career_start_after_reconciliation",
+    "action": "promote_from_own_youth_academy",
+    "originalFreeAgentsPreserved": 57,
+    "goalkeeperPriority": "Se faltarem profissionais e não houver goleiro, priorizar GK."
+  },
+  "screening": {
+    "candidateCount": 42,
+    "sharedReferenceGroups": 19,
+    "policy": "Sem fusão por nome ou referência; reaplicar somente decisões conclusivas; preservar separados os casos sem prova; checkpoint, não afirmar validação no PostgreSQL.",
+    "screened": [
+      {
+        "candidateId": "809963dda22cce8199c8bdd64c19fdc3dbf12df94821cd829320bcdbf41a6092",
+        "occurrences": [
+          "j_1e595f5bc772daaa",
+          "j_b08f973e1f6d2480"
+        ],
+        "policy": "existing_decision_verified",
+        "decision": "incorrect_reference",
+        "existingDecision": {
+          "candidateId": "809963dda22cce8199c8bdd64c19fdc3dbf12df94821cd829320bcdbf41a6092",
+          "decision": "incorrect_reference",
+          "justification": "Rafael Martínez (Uberlândia) / Rafael Durán Martínez (Wellington Phoenix). O identificador 239626 pertence a Rafael Durán Martínez. Desvincular a referência de Rafael Martínez (Uberlândia) sem excluir a ocorrência nem transferir sua biografia.",
+          "evidence": [
+            {
+              "category": "identity_record",
+              "source": "www.fut.gg",
+              "reference": "https://www.fut.gg/players/239626-rafael-duran/27-239626/",
+              "description": "Parte do conjunto de fontes para o par 809963dda22cce8199c8bdd64c19fdc3dbf12df94821cd829320bcdbf41a6092. Rafael Martínez (Uberlândia) / Rafael Durán Martínez (Wellington Phoenix). O identificador 239626 pertence a Rafael Durán Martínez. Desvincular a referência de Rafael Martínez (Uberlândia) sem excluir a ocorrência nem transferir sua biografia.",
+              "conclusive": true
+            },
+            {
+              "category": "identity_record",
+              "source": "www.fifacm.com",
+              "reference": "https://www.fifacm.com/26/player/239626/rafael-duran",
+              "description": "Parte do conjunto de fontes para o par 809963dda22cce8199c8bdd64c19fdc3dbf12df94821cd829320bcdbf41a6092. Rafael Martínez (Uberlândia) / Rafael Durán Martínez (Wellington Phoenix). O identificador 239626 pertence a Rafael Durán Martínez. Desvincular a referência de Rafael Martínez (Uberlândia) sem excluir a ocorrência nem transferir sua biografia.",
+              "conclusive": true
+            }
+          ],
+          "linkReference": "DAT-010 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+          "incorrectOccurrenceId": "j_1e595f5bc772daaa"
+        }
+      },
+      {
+        "candidateId": "513a0df9e7fa5211db92bbf38c1136870b60fa01cb0a8197024cf7b0bfb517be",
+        "occurrences": [
+          "j_2188b89d6c3aca3f",
+          "j_72f197be6617cf11"
+        ],
+        "policy": "same_person",
+        "reason": "Anúncio oficial do Melbourne City confirma saída de Norwich para 2026/27."
+      },
+      {
+        "candidateId": "e70bf1108d137afb35f9c7c70ee72ef0780d23fecf5f78714a2224e86c2def85",
+        "occurrences": [
+          "j_31c839035853d868",
+          "j_e73bbc24b51c52c7"
+        ],
+        "policy": "same_person",
+        "reason": "Anúncio oficial de John-Kymani Gordon, confirmar sequência Colchester na biografia."
+      },
+      {
+        "candidateId": "023ad8b9821cb5f1ad525481b74b76478312b4b13dba31c18074ddb028b143d7",
+        "occurrences": [
+          "j_33aa13c494c23261",
+          "j_b184d52e1c99ca54"
+        ],
+        "policy": "incorrect_reference",
+        "reason": "Jack Stewart aparece na Championship em novembro, não é Jack Henry Stewart Iredale do Hibernian, titular da referência 248718."
+      },
+      {
+        "candidateId": "7a859ffa6b46d4ead695dfb506628736f40615cff50a4bdd568a3c14ced9cb16",
+        "occurrences": [
+          "j_389390e3e34ae841",
+          "j_b08f973e1f6d2480"
+        ],
+        "policy": "existing_decision_verified",
+        "decision": "incorrect_reference",
+        "existingDecision": {
+          "candidateId": "7a859ffa6b46d4ead695dfb506628736f40615cff50a4bdd568a3c14ced9cb16",
+          "decision": "incorrect_reference",
+          "justification": "Rafael Martínez (Sousa) / Rafael Durán Martínez (Wellington Phoenix). O identificador 239626 pertence a Rafael Durán Martínez. Desvincular a referência de Rafael Martínez (Sousa) sem excluir a ocorrência nem transferir sua biografia.",
+          "evidence": [
+            {
+              "category": "identity_record",
+              "source": "www.fut.gg",
+              "reference": "https://www.fut.gg/players/239626-rafael-duran/27-239626/",
+              "description": "Parte do conjunto de fontes para o par 7a859ffa6b46d4ead695dfb506628736f40615cff50a4bdd568a3c14ced9cb16. Rafael Martínez (Sousa) / Rafael Durán Martínez (Wellington Phoenix). O identificador 239626 pertence a Rafael Durán Martínez. Desvincular a referência de Rafael Martínez (Sousa) sem excluir a ocorrência nem transferir sua biografia.",
+              "conclusive": true
+            },
+            {
+              "category": "identity_record",
+              "source": "www.fifacm.com",
+              "reference": "https://www.fifacm.com/26/player/239626/rafael-duran",
+              "description": "Parte do conjunto de fontes para o par 7a859ffa6b46d4ead695dfb506628736f40615cff50a4bdd568a3c14ced9cb16. Rafael Martínez (Sousa) / Rafael Durán Martínez (Wellington Phoenix). O identificador 239626 pertence a Rafael Durán Martínez. Desvincular a referência de Rafael Martínez (Sousa) sem excluir a ocorrência nem transferir sua biografia.",
+              "conclusive": true
+            }
+          ],
+          "linkReference": "DAT-010 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+          "incorrectOccurrenceId": "j_389390e3e34ae841"
+        }
+      },
+      {
+        "candidateId": "701594e799095ce9c045f9eacb3f6dc810b941cf0d11d5b3b1334f3bbb9619f3",
+        "occurrences": [
+          "j_48c915f128993f6f",
+          "j_73c8b8fb0bbd7856"
+        ],
+        "policy": "incorrect_reference",
+        "reason": "James Knowles é meio-campista norte-irlandês; Joseph James Knowles goleiro Auckland é dono do FC26."
+      },
+      {
+        "candidateId": "f2772853c9a15b9e2ec51440cf8083fd3170a1b0f0efcce1799f8abae46d6f86",
+        "occurrences": [
+          "j_48c915f128993f6f",
+          "j_8beaab3f2468ee40"
+        ],
+        "names": [
+          "James Knowles",
+          "Joseph Knowles"
+        ],
+        "clubs": [
+          "Dungannon Swifts",
+          "Oakleigh Cannons"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "James Knowles do Dungannon e Joseph Knowles de Oakleigh: dois jogadores diferentes do perfil FC26 de Auckland, não fundir. Avaliação da referência já tratada nos pares com o titular da referência.",
+        "urls": [
+          "https://www.nifootballleague.com/all-clubs/players/james-knowles/",
+          "https://oakleigh-cannons.com/players/joe-knowles/"
+        ],
+        "sharedAuditReferences": [
+          "73937"
+        ]
+      },
+      {
+        "candidateId": "4f27848269f01a3d29338dc67dd7ca5c38c6fed24f1986ba9e410f59e5851f69",
+        "occurrences": [
+          "j_4b066a2600f176b7",
+          "j_6d89a32120f19f48"
+        ],
+        "policy": "incorrect_reference",
+        "reason": "Lebib Lebib (Oakleigh, nascimento 23/08/2003) e Andriano Lebib (Perth, 2006) são jogadores distintos; referência do Perth."
+      },
+      {
+        "candidateId": "af70fc6f1e5957566dee2dc32048122f5004bf582c0012ff2ac819c626f04b82",
+        "occurrences": [
+          "j_51b3bd838be8bfe6",
+          "j_6269beb9e0a14daf"
+        ],
+        "policy": "incorrect_reference",
+        "reason": "Paulo Ricardo Ferreira, defensor brasileiro de Garudayaksa, não é Paulo Ricardo Pereira Retre, contratação do South Melbourne, dono da referência FC26."
+      },
+      {
+        "candidateId": "3b4feb8f1a5b87debed5fb001d12fa151f378f7c7ab4ea0c043271fddd2a593e",
+        "occurrences": [
+          "j_530187bd1f01e243",
+          "j_b08f973e1f6d2480"
+        ],
+        "policy": "existing_decision_verified",
+        "decision": "incorrect_reference",
+        "existingDecision": {
+          "candidateId": "3b4feb8f1a5b87debed5fb001d12fa151f378f7c7ab4ea0c043271fddd2a593e",
+          "decision": "incorrect_reference",
+          "justification": "Rafael Martínez (Gazin Porto Velho) / Rafael Durán Martínez (Wellington Phoenix). O identificador 239626 pertence a Rafael Durán Martínez. Desvincular a referência de Rafael Martínez (Gazin Porto Velho) sem excluir a ocorrência nem transferir sua biografia.",
+          "evidence": [
+            {
+              "category": "identity_record",
+              "source": "www.fut.gg",
+              "reference": "https://www.fut.gg/players/239626-rafael-duran/27-239626/",
+              "description": "Parte do conjunto de fontes para o par 3b4feb8f1a5b87debed5fb001d12fa151f378f7c7ab4ea0c043271fddd2a593e. Rafael Martínez (Gazin Porto Velho) / Rafael Durán Martínez (Wellington Phoenix). O identificador 239626 pertence a Rafael Durán Martínez. Desvincular a referência de Rafael Martínez (Gazin Porto Velho) sem excluir a ocorrência nem transferir sua biografia.",
+              "conclusive": true
+            },
+            {
+              "category": "identity_record",
+              "source": "www.fifacm.com",
+              "reference": "https://www.fifacm.com/26/player/239626/rafael-duran",
+              "description": "Parte do conjunto de fontes para o par 3b4feb8f1a5b87debed5fb001d12fa151f378f7c7ab4ea0c043271fddd2a593e. Rafael Martínez (Gazin Porto Velho) / Rafael Durán Martínez (Wellington Phoenix). O identificador 239626 pertence a Rafael Durán Martínez. Desvincular a referência de Rafael Martínez (Gazin Porto Velho) sem excluir a ocorrência nem transferir sua biografia.",
+              "conclusive": true
+            }
+          ],
+          "linkReference": "DAT-010 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+          "incorrectOccurrenceId": "j_530187bd1f01e243"
+        }
+      },
+      {
+        "candidateId": "2f73d2816ccb023bf2e144e027b62533567f53070c648753a6f27aa9df66527d",
+        "occurrences": [
+          "j_63e320e47e75ea69",
+          "j_b08f973e1f6d2480"
+        ],
+        "policy": "existing_decision_verified",
+        "decision": "incorrect_reference",
+        "existingDecision": {
+          "candidateId": "2f73d2816ccb023bf2e144e027b62533567f53070c648753a6f27aa9df66527d",
+          "decision": "incorrect_reference",
+          "justification": "Rafael Martínez (União-TO) / Rafael Durán Martínez (Wellington Phoenix). O identificador 239626 pertence a Rafael Durán Martínez. Desvincular a referência de Rafael Martínez (União-TO) sem excluir a ocorrência nem transferir sua biografia.",
+          "evidence": [
+            {
+              "category": "identity_record",
+              "source": "www.fut.gg",
+              "reference": "https://www.fut.gg/players/239626-rafael-duran/27-239626/",
+              "description": "Parte do conjunto de fontes para o par 2f73d2816ccb023bf2e144e027b62533567f53070c648753a6f27aa9df66527d. Rafael Martínez (União-TO) / Rafael Durán Martínez (Wellington Phoenix). O identificador 239626 pertence a Rafael Durán Martínez. Desvincular a referência de Rafael Martínez (União-TO) sem excluir a ocorrência nem transferir sua biografia.",
+              "conclusive": true
+            },
+            {
+              "category": "identity_record",
+              "source": "www.fifacm.com",
+              "reference": "https://www.fifacm.com/26/player/239626/rafael-duran",
+              "description": "Parte do conjunto de fontes para o par 2f73d2816ccb023bf2e144e027b62533567f53070c648753a6f27aa9df66527d. Rafael Martínez (União-TO) / Rafael Durán Martínez (Wellington Phoenix). O identificador 239626 pertence a Rafael Durán Martínez. Desvincular a referência de Rafael Martínez (União-TO) sem excluir a ocorrência nem transferir sua biografia.",
+              "conclusive": true
+            }
+          ],
+          "linkReference": "DAT-010 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+          "incorrectOccurrenceId": "j_63e320e47e75ea69"
+        }
+      },
+      {
+        "candidateId": "8a4c50da0b61d2940bcc6b7a46bbd10b48e73ae7ffb22357858017071ea02b05",
+        "occurrences": [
+          "j_8e8c23c6a487caee",
+          "j_b08f973e1f6d2480"
+        ],
+        "names": [
+          "Rafael Martínez",
+          "Rafael Durán Martínez"
+        ],
+        "clubs": [
+          "Temperley",
+          "Wellington Phoenix"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Não há prova documental suficiente de identidade individual ou de qual vínculo é correto. Nome e dados estimados/referência reutilizada não são prova. Preservar registros separados e não liberar/transferir atleta. Revisão adicional se referência compartilhada.",
+        "urls": [],
+        "sharedAuditReferences": [
+          "239626"
+        ]
+      },
+      {
+        "candidateId": "0e1aebb5ae5776b125d7e7a38b8ec4362092b0ac934f5d96ad8ed8101bbf3c9f",
+        "occurrences": [
+          "j_b08f973e1f6d2480",
+          "j_e2a4c530d5e48070"
+        ],
+        "names": [
+          "Rafael Durán Martínez",
+          "Rafael Martínez"
+        ],
+        "clubs": [
+          "Wellington Phoenix",
+          "Sarmiento (la Banda)"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Não há prova documental suficiente de identidade individual ou de qual vínculo é correto. Nome e dados estimados/referência reutilizada não são prova. Preservar registros separados e não liberar/transferir atleta. Revisão adicional se referência compartilhada.",
+        "urls": [],
+        "sharedAuditReferences": [
+          "239626"
+        ]
+      },
+      {
+        "candidateId": "6dc71d6cdf6b3b672b35afb224cf40cc6a702c12558984692de0c5fd5d6aafb9",
+        "occurrences": [
+          "j_c0b025ded02d2ad0",
+          "j_dd23fe0197b31bc5"
+        ],
+        "policy": "same_person",
+        "reason": "Clube confirma transferência após duas temporadas em Sligo."
+      },
+      {
+        "candidateId": "7209aa3ffbab2302becc599437ac35d2add498708f5697d2f18febb2ec955c97",
+        "occurrences": [
+          "j_3cf24c3433d32904",
+          "j_d2c20f75813c5a03"
+        ],
+        "names": [
+          "Adama Traoré",
+          "Adama Traore"
+        ],
+        "clubs": [
+          "Gençlerbirliği",
+          "Avondale FC"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Igualdade nominal sem comprovação documental; preservar separados conforme decisão TASK-006.",
+        "urls": [],
+        "sharedAuditReferences": []
+      },
+      {
+        "candidateId": "1bc1966b61eb46db31413b98536d428bcdfa54f99e4c937ae85de511ee308991",
+        "occurrences": [
+          "j_942ad9f32a3fb39c",
+          "j_d2c20f75813c5a03"
+        ],
+        "names": [
+          "Adama Traoré",
+          "Adama Traore"
+        ],
+        "clubs": [
+          "USM Oujda",
+          "Avondale FC"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Igualdade nominal sem comprovação documental; preservar separados conforme decisão TASK-006.",
+        "urls": [],
+        "sharedAuditReferences": []
+      },
+      {
+        "candidateId": "d631591b45be56c3e2237c656d1930c26e509201622eb042cbbefcd5a93dee05",
+        "occurrences": [
+          "j_adf1da89ee26a547",
+          "j_d2c20f75813c5a03"
+        ],
+        "names": [
+          "Adama Traoré",
+          "Adama Traore"
+        ],
+        "clubs": [
+          "Ferencvárosi TC",
+          "Avondale FC"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Igualdade nominal sem comprovação documental; preservar separados conforme decisão TASK-006.",
+        "urls": [],
+        "sharedAuditReferences": []
+      },
+      {
+        "candidateId": "b17e07259875f47d696a70af71e0fb7fad7f2d1c64d89aec3753602c99cb14ab",
+        "occurrences": [
+          "j_4c7adc968f0ca746",
+          "j_a9ad3cbbaf557b2e"
+        ],
+        "policy": "same_person",
+        "reason": "Histórico registra empréstimo ao KTP e entrada no Sutherland em setembro de 2026, corroborado pelo elenco do clube. As idades estimadas divergentes não invalidam a identidade."
+      },
+      {
+        "candidateId": "4e2a716a843003df8168e852e495772bc334d35cae885246638be63dd81b8718",
+        "occurrences": [
+          "j_9e54dffd28ad7a12",
+          "j_d8fc0eb947da5848"
+        ],
+        "policy": "incorrect_reference",
+        "reason": "Ben Gibson do Macarthur é atacante australiano de 23 anos; o Stoke tem zagueiro inglês nascido em 1993. Referência do australiano."
+      },
+      {
+        "candidateId": "6c608f75578a552c05288892e932f1877fbf45737446cd4c50b7548c6bcf8897",
+        "occurrences": [
+          "j_52201b4ac191f3e3",
+          "j_c1e1e744c34905aa"
+        ],
+        "policy": "same_person",
+        "reason": "Auckland confirma chegada de Western Springs e promoção à equipe da A-League."
+      },
+      {
+        "candidateId": "df546f8b23c5099b5a26bd1e1fc7885994f5a50f434b522be838aedb48eba0de",
+        "occurrences": [
+          "j_4d4b4e2717566062",
+          "j_e47cd267e90e281a"
+        ],
+        "policy": "same_person",
+        "reason": "Victory confirma passagem por Toulouse e contratação 2025/26."
+      },
+      {
+        "candidateId": "95018229ef0d4f992f73c44c15d61252f7514c57d33c874717cf4e1bfdea828e",
+        "occurrences": [
+          "j_18889b8a93222454",
+          "j_b96967ba413db76e"
+        ],
+        "policy": "same_person",
+        "reason": "Wellington confirma empréstimo de Ipswich após passagem pelo Braintree. Posição correta GK; não reconstruir atributos."
+      },
+      {
+        "candidateId": "b37b0c44df4fa45117443074cade008f7e6006e7abff90c81f465b067e6607d5",
+        "occurrences": [
+          "j_3670c783915fa45e",
+          "j_4322b19b98340ff5"
+        ],
+        "policy": "same_person",
+        "reason": "Isa Prins anunciado por Auckland vindo de Wellington Olympic."
+      },
+      {
+        "candidateId": "fb09007eae34a19a39da6dca20099b1dbe01f64dcb227f755057b54e3531cc29",
+        "occurrences": [
+          "j_3985fba9db3b0efb",
+          "j_56e4991908198ff0"
+        ],
+        "policy": "incorrect_reference",
+        "reason": "Sutherland inscreveu um Jack Robinson na Championship, enquanto o defensor ex-Sheffield assinou com Derby em outubro 2026. Referência FC26 199027 do inglês."
+      },
+      {
+        "candidateId": "4c74d4e00796d3eab040d343ad24cca59a02752c8d5b68414365421013dcebee",
+        "occurrences": [
+          "j_44763045e005196e",
+          "j_56e4991908198ff0"
+        ],
+        "names": [
+          "Jack Robinson",
+          "Jack Robinson"
+        ],
+        "clubs": [
+          "Gateshead",
+          "Sutherland Sharks"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Jack Robinson de Gateshead é outro jogador, de 25 anos, não dono da referência FC26 199027. O par Gateshead–Sutherland não tem evidência conclusiva de identidade compartilhada; preservar separado.",
+        "urls": [
+          "https://gateshead-fc.com/jack-robinson-joins-gateshead-fc-on-one-year-deal/",
+          "https://australianchampionship.com.au/news/official-squads-every-team-list-australian-championship-2026"
+        ],
+        "sharedAuditReferences": [
+          "199027"
+        ]
+      },
+      {
+        "candidateId": "f88e42ce3afc4d37b340e750b34553469593e660caf08cdef040d100baaad4e5",
+        "occurrences": [
+          "j_ab444c9798dd7343",
+          "j_d5cd35ee98a9591e"
+        ],
+        "names": [
+          "Jackson Stephens",
+          "Jackson Stephens"
+        ],
+        "clubs": [
+          "Bayswater City",
+          "Athletic Club Boise"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Igualdade nominal sem comprovação documental; preservar separados conforme decisão TASK-006.",
+        "urls": [],
+        "sharedAuditReferences": []
+      },
+      {
+        "candidateId": "142ba3c709b40dccc08fd8684d1654fb7033d7b918c309957e2ad90d6163c3fb",
+        "occurrences": [
+          "j_5c94472a21b36a33",
+          "j_a84dea429e1742ce"
+        ],
+        "policy": "same_person",
+        "reason": "Sydney confirma empréstimo do Portsmouth."
+      },
+      {
+        "candidateId": "42ff3fd38e7795e5788fc2c1a28c9845cc197189cad1c39ae729d31fd6e77352",
+        "occurrences": [
+          "j_73c8b8fb0bbd7856",
+          "j_8beaab3f2468ee40"
+        ],
+        "policy": "incorrect_reference",
+        "reason": "Joseph Knowles Auckland goleiro da NZ e Joe Knowles Oakleigh atacante, atleta separado; referência 73937 do Auckland."
+      },
+      {
+        "candidateId": "277027df934f66e0548ac76a91c5eaa2d105cc098ac9ff26077d212f2c556f2d",
+        "occurrences": [
+          "j_0683709cc5f8a831",
+          "j_6c5f651d36e7df96"
+        ],
+        "policy": "same_person",
+        "reason": "Adelaide informa explicitamente passagem por Willem II e contratação."
+      },
+      {
+        "candidateId": "76c0acc6e82e866f1e12146122f10de84d8c80175b476dd74d5c1ecfe645560e",
+        "occurrences": [
+          "j_135fe0fc43ecdde9",
+          "j_98e8f203922bb901"
+        ],
+        "policy": "incorrect_reference",
+        "reason": "Marko Ilic do Sarpsborg é goleiro sérvio; Marko Ilic do Brisbane é atacante alemão ex-Havelse, dono da referência."
+      },
+      {
+        "candidateId": "58effd3486f7d085ce1fb9f3047662290b649bb70063583003f41ea1599586fa",
+        "occurrences": [
+          "j_135fe0fc43ecdde9",
+          "j_f30fb320f92fb5fb"
+        ],
+        "policy": "existing_decision_verified",
+        "decision": "same_person",
+        "existingDecision": {
+          "candidateId": "58effd3486f7d085ce1fb9f3047662290b649bb70063583003f41ea1599586fa",
+          "decision": "same_person",
+          "justification": "Brisbane Roar / TSV Havelse. Trajetória de Marko Ilic nas fontes indicadas. Vínculo entre os registros disponíveis na base de 2026: Brisbane Roar.",
+          "evidence": [
+            {
+              "category": "identity_record",
+              "source": "brisbaneroar.com.au",
+              "reference": "https://brisbaneroar.com.au/news/brisbane-roar-sign-german-attacker-marko-ilic/",
+              "description": "Parte do conjunto de fontes para o par 58effd3486f7d085ce1fb9f3047662290b649bb70063583003f41ea1599586fa. Brisbane Roar / TSV Havelse. Trajetória de Marko Ilic nas fontes indicadas. Vínculo entre os registros disponíveis na base de 2026: Brisbane Roar.",
+              "conclusive": true
+            },
+            {
+              "category": "identity_record",
+              "source": "www.sarpsborg08.no",
+              "reference": "https://www.sarpsborg08.no/nyheter/marko-ilic-er-klar-for-sarpsborg-08",
+              "description": "Parte do conjunto de fontes para o par 58effd3486f7d085ce1fb9f3047662290b649bb70063583003f41ea1599586fa. Brisbane Roar / TSV Havelse. Trajetória de Marko Ilic nas fontes indicadas. Vínculo entre os registros disponíveis na base de 2026: Brisbane Roar.",
+              "conclusive": true
+            },
+            {
+              "category": "identity_record",
+              "source": "datencenter.dfb.de",
+              "reference": "https://datencenter.dfb.de/en/people/385632/player/matches-in-season/regional-league-north/18652/tsv-havelse",
+              "description": "Parte do conjunto de fontes para o par 58effd3486f7d085ce1fb9f3047662290b649bb70063583003f41ea1599586fa. Brisbane Roar / TSV Havelse. Trajetória de Marko Ilic nas fontes indicadas. Vínculo entre os registros disponíveis na base de 2026: Brisbane Roar.",
+              "conclusive": true
+            }
+          ],
+          "linkReference": "DAT-002 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+          "validLinkOccurrenceId": "j_135fe0fc43ecdde9"
+        }
+      },
+      {
+        "candidateId": "dd479d00fafb15b73fe8b270fbc2a0ecf7ec57a699dcff48c6806a645f497735",
+        "occurrences": [
+          "j_2c11d85eb543807a",
+          "j_fb1d342f07e6f9b9"
+        ],
+        "policy": "existing_decision_verified",
+        "decision": "same_person",
+        "existingDecision": {
+          "candidateId": "dd479d00fafb15b73fe8b270fbc2a0ecf7ec57a699dcff48c6806a645f497735",
+          "decision": "same_person",
+          "justification": "Matheus Rossetto (Melbourne City) / Matheus Rossetto (Fortaleza). O histórico publicado documenta as passagens do atleta pelas duas equipes. O vínculo esportivo documentado prevalece sobre posição ou nascimento estimados na origem. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Melbourne City.",
+          "evidence": [
+            {
+              "category": "identity_record",
+              "source": "ge.globo.com",
+              "reference": "https://ge.globo.com/ce/futebol/times/fortaleza/noticia/2026/07/28/fortaleza-anuncia-emprestimo-de-matheus-rossetto-a-time-australiano.ghtml",
+              "description": "Parte do conjunto de fontes para o par dd479d00fafb15b73fe8b270fbc2a0ecf7ec57a699dcff48c6806a645f497735. Matheus Rossetto (Melbourne City) / Matheus Rossetto (Fortaleza). O histórico publicado documenta as passagens do atleta pelas duas equipes. O vínculo esportivo documentado prevalece sobre posição ou nascimento estimados na origem. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Melbourne City.",
+              "conclusive": true
+            }
+          ],
+          "linkReference": "DAT-010 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+          "validLinkOccurrenceId": "j_2c11d85eb543807a"
+        }
+      },
+      {
+        "candidateId": "a7b1f0f81baaaa0b28453ed6135ab3a8803ef0d952aa6bc42b827ce762d39ba4",
+        "occurrences": [
+          "j_78a069fc341cf09c",
+          "j_db7549c584269a67"
+        ],
+        "policy": "same_person",
+        "reason": "Anúncio confirma chegada de Crawley."
+      },
+      {
+        "candidateId": "2d78aa475d926cf84893ccc00e88cd48517ab4da1a3ff6563391e52c3746d7e7",
+        "occurrences": [
+          "j_384c96e84d6f1a34",
+          "j_d1685af85996751c"
+        ],
+        "policy": "same_person",
+        "reason": "Transferência publicada por ambos os clubes."
+      },
+      {
+        "candidateId": "165b73eb46385339a04c64d30ad97b37107aef73a8e36305a416e81d045707f8",
+        "occurrences": [
+          "j_186261ec6fe09dbc",
+          "j_7567f7cf984811a8"
+        ],
+        "policy": "existing_decision_verified",
+        "decision": "same_person",
+        "existingDecision": {
+          "candidateId": "165b73eb46385339a04c64d30ad97b37107aef73a8e36305a416e81d045707f8",
+          "decision": "same_person",
+          "justification": "Philipp Ziereis (LASK) / Philipp Ziereis (Melbourne Victory). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Melbourne Victory.",
+          "evidence": [
+            {
+              "category": "identity_record",
+              "source": "melbournevictory.com.au",
+              "reference": "https://melbournevictory.com.au/news/victory-land-german-centre-back-ziereis/",
+              "description": "Parte do conjunto de fontes para o par 165b73eb46385339a04c64d30ad97b37107aef73a8e36305a416e81d045707f8. Philipp Ziereis (LASK) / Philipp Ziereis (Melbourne Victory). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Melbourne Victory.",
+              "conclusive": true
+            }
+          ],
+          "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+          "validLinkOccurrenceId": "j_7567f7cf984811a8"
+        }
+      },
+      {
+        "candidateId": "eab0b5e1b65ca20229c92695fa3ca762bb183016372f1584ea8086c258582dc6",
+        "occurrences": [
+          "j_297cc49cc49bff0b",
+          "j_5d4176f17bc799b7"
+        ],
+        "policy": "same_person",
+        "reason": "Southampton confirma transferência a Western Sydney e Macarthur confirma contratação posterior."
+      },
+      {
+        "candidateId": "74b43365dcb1c894b75f0a9126f454299b2f84562c2f9a895adc4ed2d840fd82",
+        "occurrences": [
+          "j_26baf538e16a5a69",
+          "j_fae48dd052db8680"
+        ],
+        "names": [
+          "Sebastián Hernández",
+          "Sebastian Hernandez"
+        ],
+        "clubs": [
+          "AD Sarchí",
+          "Wollongong Wolves"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Igualdade nominal sem comprovação documental; preservar separados conforme decisão TASK-006.",
+        "urls": [],
+        "sharedAuditReferences": []
+      },
+      {
+        "candidateId": "91d8c7b39d928c13964a7a5a221149c87f5e707871d1f4c8ff810e5616c9a461",
+        "occurrences": [
+          "j_4a8e2a6234fa3e09",
+          "j_fae48dd052db8680"
+        ],
+        "names": [
+          "Sebastián Hernández",
+          "Sebastian Hernandez"
+        ],
+        "clubs": [
+          "Atlético Morelia",
+          "Wollongong Wolves"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Igualdade nominal sem comprovação documental; preservar separados conforme decisão TASK-006.",
+        "urls": [],
+        "sharedAuditReferences": []
+      },
+      {
+        "candidateId": "2062a4b17035ff43ec9229a765e4f5f541e9c93ce03da0da2ef075ca8671d386",
+        "occurrences": [
+          "j_db3fd006ca42bb3b",
+          "j_fae48dd052db8680"
+        ],
+        "names": [
+          "Sebastián Hernández",
+          "Sebastian Hernandez"
+        ],
+        "clubs": [
+          "Independiente Valle del Cauca",
+          "Wollongong Wolves"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Igualdade nominal sem comprovação documental; preservar separados conforme decisão TASK-006.",
+        "urls": [],
+        "sharedAuditReferences": []
+      },
+      {
+        "candidateId": "4fef4b7f3e70aa5de617e4c3820924d09d254423c5aec4ec5eae11df77b80e84",
+        "occurrences": [
+          "j_2e94b0ec6b1db7b6",
+          "j_c18bfbb16770e487"
+        ],
+        "names": [
+          "Virgiliu Postolachi",
+          "Virgiliu Postolachi"
+        ],
+        "clubs": [
+          "fc stauceni",
+          "Brisbane Roar"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Não há prova documental suficiente de identidade individual ou de qual vínculo é correto. Nome e dados estimados/referência reutilizada não são prova. Preservar registros separados e não liberar/transferir atleta. Revisão adicional se referência compartilhada.",
+        "urls": [],
+        "sharedAuditReferences": [
+          "251977"
+        ]
+      },
+      {
+        "candidateId": "b8c082013928a6e13e8952fd9b2bd2a18d3a602c416624f6df627a83dbcc100e",
+        "occurrences": [
+          "j_827879298319d847",
+          "j_c18bfbb16770e487"
+        ],
+        "policy": "same_person",
+        "reason": "Carreira oficial do Brisbane confirma passagem pelo CFR Cluj e entrada em 2026."
+      },
+      {
+        "candidateId": "8991fa08b231a1350293896e0174bb4ad742b4778267426672ab01c8c20860ce",
+        "occurrences": [
+          "j_4a2d7143f3ffb209",
+          "j_b4c463120b8c82cc"
+        ],
+        "policy": "same_person",
+        "reason": "Auckland confirma Will Gross dos reservas para OFC; registros externos mostram mesmo atleta Auckland FC/II. Preservar vínculo principal conforme regra de elenco único aprovada, não duplicar no OFC."
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "candidateId": "513a0df9e7fa5211db92bbf38c1136870b60fa01cb0a8197024cf7b0bfb517be",
+      "decision": "same_person",
+      "justification": "Anúncio oficial do Melbourne City confirma saída de Norwich para 2026/27.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "melbournecityfc.com.au",
+          "reference": "https://melbournecityfc.com.au/news/20260820-marcondes-signs/",
+          "description": "Anúncio oficial do Melbourne City confirma saída de Norwich para 2026/27.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-015 · base congelada 2026 · 2026-12-30",
+      "validLinkOccurrenceId": "j_2188b89d6c3aca3f"
+    },
+    {
+      "candidateId": "e70bf1108d137afb35f9c7c70ee72ef0780d23fecf5f78714a2224e86c2def85",
+      "decision": "same_person",
+      "justification": "Anúncio oficial de John-Kymani Gordon, confirmar sequência Colchester na biografia.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "ccmariners.com.au",
+          "reference": "https://ccmariners.com.au/news/mariners-secure-exciting-english-attacker-john-kymani-gordon/",
+          "description": "Anúncio oficial de John-Kymani Gordon, confirmar sequência Colchester na biografia.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-015 · base congelada 2026 · 2026-12-30",
+      "validLinkOccurrenceId": "j_e73bbc24b51c52c7"
+    },
+    {
+      "candidateId": "023ad8b9821cb5f1ad525481b74b76478312b4b13dba31c18074ddb028b143d7",
+      "decision": "incorrect_reference",
+      "justification": "Jack Stewart aparece na Championship em novembro, não é Jack Henry Stewart Iredale do Hibernian, titular da referência 248718.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "australianchampionship.com.au",
+          "reference": "https://australianchampionship.com.au/news/late-winners-weather-delays-and-goals-galore-a-memorable-night-australian-championship-action",
+          "description": "Jack Stewart aparece na Championship em novembro, não é Jack Henry Stewart Iredale do Hibernian, titular da referência 248718.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.hibernianfc.co.uk",
+          "reference": "https://www.hibernianfc.co.uk/teams/mens-team/jackiredale",
+          "description": "Jack Stewart aparece na Championship em novembro, não é Jack Henry Stewart Iredale do Hibernian, titular da referência 248718.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-015 · base congelada 2026 · 2026-12-30",
+      "incorrectOccurrenceId": "j_33aa13c494c23261"
+    },
+    {
+      "candidateId": "701594e799095ce9c045f9eacb3f6dc810b941cf0d11d5b3b1334f3bbb9619f3",
+      "decision": "incorrect_reference",
+      "justification": "James Knowles é meio-campista norte-irlandês; Joseph James Knowles goleiro Auckland é dono do FC26.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.nifootballleague.com",
+          "reference": "https://www.nifootballleague.com/all-clubs/players/james-knowles/",
+          "description": "James Knowles é meio-campista norte-irlandês; Joseph James Knowles goleiro Auckland é dono do FC26.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "aucklandfc.co.nz",
+          "reference": "https://aucklandfc.co.nz/player/joseph-knowles/",
+          "description": "James Knowles é meio-campista norte-irlandês; Joseph James Knowles goleiro Auckland é dono do FC26.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-015 · base congelada 2026 · 2026-12-30",
+      "incorrectOccurrenceId": "j_48c915f128993f6f"
+    },
+    {
+      "candidateId": "4f27848269f01a3d29338dc67dd7ca5c38c6fed24f1986ba9e410f59e5851f69",
+      "decision": "incorrect_reference",
+      "justification": "Lebib Lebib (Oakleigh, nascimento 23/08/2003) e Andriano Lebib (Perth, 2006) são jogadores distintos; referência do Perth.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "oakleigh-cannons.com",
+          "reference": "https://oakleigh-cannons.com/players/lebib-lebib/",
+          "description": "Lebib Lebib (Oakleigh, nascimento 23/08/2003) e Andriano Lebib (Perth, 2006) são jogadores distintos; referência do Perth.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.com",
+          "reference": "https://www.transfermarkt.com/lebib-lebib/profil/spieler/1326256",
+          "description": "Lebib Lebib (Oakleigh, nascimento 23/08/2003) e Andriano Lebib (Perth, 2006) são jogadores distintos; referência do Perth.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "perthglory.com.au",
+          "reference": "https://perthglory.com.au/player/andriano-lebib/",
+          "description": "Lebib Lebib (Oakleigh, nascimento 23/08/2003) e Andriano Lebib (Perth, 2006) são jogadores distintos; referência do Perth.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-015 · base congelada 2026 · 2026-12-30",
+      "incorrectOccurrenceId": "j_4b066a2600f176b7"
+    },
+    {
+      "candidateId": "af70fc6f1e5957566dee2dc32048122f5004bf582c0012ff2ac819c626f04b82",
+      "decision": "incorrect_reference",
+      "justification": "Paulo Ricardo Ferreira, defensor brasileiro de Garudayaksa, não é Paulo Ricardo Pereira Retre, contratação do South Melbourne, dono da referência FC26.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.ligaindonesiabaru.com",
+          "reference": "https://www.ligaindonesiabaru.com/news/detail/garudayaksa-fc-boyong-paulo-ricardo-dari-persija",
+          "description": "Paulo Ricardo Ferreira, defensor brasileiro de Garudayaksa, não é Paulo Ricardo Pereira Retre, contratação do South Melbourne, dono da referência FC26.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.smfc.com.au",
+          "reference": "https://www.smfc.com.au/2026/07/02/south-sign-a-league-star-paulo-retre/",
+          "description": "Paulo Ricardo Ferreira, defensor brasileiro de Garudayaksa, não é Paulo Ricardo Pereira Retre, contratação do South Melbourne, dono da referência FC26.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-015 · base congelada 2026 · 2026-12-30",
+      "incorrectOccurrenceId": "j_51b3bd838be8bfe6"
+    },
+    {
+      "candidateId": "6dc71d6cdf6b3b672b35afb224cf40cc6a702c12558984692de0c5fd5d6aafb9",
+      "decision": "same_person",
+      "justification": "Clube confirma transferência após duas temporadas em Sligo.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "aucklandfc.co.nz",
+          "reference": "https://aucklandfc.co.nz/news/all-whites-defender-nando-pijnaker-to-join-auckland-fc/",
+          "description": "Clube confirma transferência após duas temporadas em Sligo.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-015 · base congelada 2026 · 2026-12-30",
+      "validLinkOccurrenceId": "j_dd23fe0197b31bc5"
+    },
+    {
+      "candidateId": "b17e07259875f47d696a70af71e0fb7fad7f2d1c64d89aec3753602c99cb14ab",
+      "decision": "same_person",
+      "justification": "Histórico registra empréstimo ao KTP e entrada no Sutherland em setembro de 2026, corroborado pelo elenco do clube. As idades estimadas divergentes não invalidam a identidade.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.sofascore.com",
+          "reference": "https://www.sofascore.com/football/player/harbas-alen/1129223",
+          "description": "Histórico registra empréstimo ao KTP e entrada no Sutherland em setembro de 2026, corroborado pelo elenco do clube. As idades estimadas divergentes não invalidam a identidade.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.sharksfc.com.au",
+          "reference": "https://www.sharksfc.com.au/teams/first-grade",
+          "description": "Histórico registra empréstimo ao KTP e entrada no Sutherland em setembro de 2026, corroborado pelo elenco do clube. As idades estimadas divergentes não invalidam a identidade.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-015 · base congelada 2026 · 2026-12-30",
+      "validLinkOccurrenceId": "j_4c7adc968f0ca746"
+    },
+    {
+      "candidateId": "4e2a716a843003df8168e852e495772bc334d35cae885246638be63dd81b8718",
+      "decision": "incorrect_reference",
+      "justification": "Ben Gibson do Macarthur é atacante australiano de 23 anos; o Stoke tem zagueiro inglês nascido em 1993. Referência do australiano.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "macarthurfc.com.au",
+          "reference": "https://macarthurfc.com.au/news/ben-gibson-joins-the-herd/",
+          "description": "Ben Gibson do Macarthur é atacante australiano de 23 anos; o Stoke tem zagueiro inglês nascido em 1993. Referência do australiano.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.premierleague.com",
+          "reference": "https://www.premierleague.com/en/players/83312/ben-gibson/overview",
+          "description": "Ben Gibson do Macarthur é atacante australiano de 23 anos; o Stoke tem zagueiro inglês nascido em 1993. Referência do australiano.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-015 · base congelada 2026 · 2026-12-30",
+      "incorrectOccurrenceId": "j_d8fc0eb947da5848"
+    },
+    {
+      "candidateId": "6c608f75578a552c05288892e932f1877fbf45737446cd4c50b7548c6bcf8897",
+      "decision": "same_person",
+      "justification": "Auckland confirma chegada de Western Springs e promoção à equipe da A-League.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "aucklandfc.co.nz",
+          "reference": "https://aucklandfc.co.nz/news/five-new-signings-as-auckland-fcs-ofc-pro-league-squad-assembles/",
+          "description": "Auckland confirma chegada de Western Springs e promoção à equipe da A-League.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "aucklandfc.co.nz",
+          "reference": "https://aucklandfc.co.nz/news/pair-promoted-to-a-league-squad-following-historic-ofc-pro-league-triumph/",
+          "description": "Auckland confirma chegada de Western Springs e promoção à equipe da A-League.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-015 · base congelada 2026 · 2026-12-30",
+      "validLinkOccurrenceId": "j_c1e1e744c34905aa"
+    },
+    {
+      "candidateId": "df546f8b23c5099b5a26bd1e1fc7885994f5a50f434b522be838aedb48eba0de",
+      "decision": "same_person",
+      "justification": "Victory confirma passagem por Toulouse e contratação 2025/26.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "melbournevictory.com.au",
+          "reference": "https://melbournevictory.com.au/news/melbourne-victory-sign-denis-genreau/",
+          "description": "Victory confirma passagem por Toulouse e contratação 2025/26.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-015 · base congelada 2026 · 2026-12-30",
+      "validLinkOccurrenceId": "j_4d4b4e2717566062"
+    },
+    {
+      "candidateId": "95018229ef0d4f992f73c44c15d61252f7514c57d33c874717cf4e1bfdea828e",
+      "decision": "same_person",
+      "justification": "Wellington confirma empréstimo de Ipswich após passagem pelo Braintree. Posição correta GK; não reconstruir atributos.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "wellingtonphoenix.com",
+          "reference": "https://wellingtonphoenix.com/news/top-young-keeper-rejoins-the-nix/",
+          "description": "Wellington confirma empréstimo de Ipswich após passagem pelo Braintree. Posição correta GK; não reconstruir atributos.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-015 · base congelada 2026 · 2026-12-30",
+      "validLinkOccurrenceId": "j_b96967ba413db76e"
+    },
+    {
+      "candidateId": "b37b0c44df4fa45117443074cade008f7e6006e7abff90c81f465b067e6607d5",
+      "decision": "same_person",
+      "justification": "Isa Prins anunciado por Auckland vindo de Wellington Olympic.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "aucklandfc.co.nz",
+          "reference": "https://aucklandfc.co.nz/news/five-new-signings-as-auckland-fcs-ofc-pro-league-squad-assembles/",
+          "description": "Isa Prins anunciado por Auckland vindo de Wellington Olympic.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-015 · base congelada 2026 · 2026-12-30",
+      "validLinkOccurrenceId": "j_3670c783915fa45e"
+    },
+    {
+      "candidateId": "fb09007eae34a19a39da6dca20099b1dbe01f64dcb227f755057b54e3531cc29",
+      "decision": "incorrect_reference",
+      "justification": "Sutherland inscreveu um Jack Robinson na Championship, enquanto o defensor ex-Sheffield assinou com Derby em outubro 2026. Referência FC26 199027 do inglês.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "australianchampionship.com.au",
+          "reference": "https://australianchampionship.com.au/news/official-squads-every-team-list-australian-championship-2026",
+          "description": "Sutherland inscreveu um Jack Robinson na Championship, enquanto o defensor ex-Sheffield assinou com Derby em outubro 2026. Referência FC26 199027 do inglês.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.dcfc.co.uk",
+          "reference": "https://www.dcfc.co.uk/teams/player/jack-robinson",
+          "description": "Sutherland inscreveu um Jack Robinson na Championship, enquanto o defensor ex-Sheffield assinou com Derby em outubro 2026. Referência FC26 199027 do inglês.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-015 · base congelada 2026 · 2026-12-30",
+      "incorrectOccurrenceId": "j_56e4991908198ff0"
+    },
+    {
+      "candidateId": "142ba3c709b40dccc08fd8684d1654fb7033d7b918c309957e2ad90d6163c3fb",
+      "decision": "same_person",
+      "justification": "Sydney confirma empréstimo do Portsmouth.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "sydneyfc.com",
+          "reference": "https://sydneyfc.com/news/sydney-fc-sign-double-championship-winner-jacob-farrell/",
+          "description": "Sydney confirma empréstimo do Portsmouth.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-015 · base congelada 2026 · 2026-12-30",
+      "validLinkOccurrenceId": "j_5c94472a21b36a33"
+    },
+    {
+      "candidateId": "42ff3fd38e7795e5788fc2c1a28c9845cc197189cad1c39ae729d31fd6e77352",
+      "decision": "incorrect_reference",
+      "justification": "Joseph Knowles Auckland goleiro da NZ e Joe Knowles Oakleigh atacante, atleta separado; referência 73937 do Auckland.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "aucklandfc.co.nz",
+          "reference": "https://aucklandfc.co.nz/player/joseph-knowles/",
+          "description": "Joseph Knowles Auckland goleiro da NZ e Joe Knowles Oakleigh atacante, atleta separado; referência 73937 do Auckland.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "oakleigh-cannons.com",
+          "reference": "https://oakleigh-cannons.com/players/joe-knowles/",
+          "description": "Joseph Knowles Auckland goleiro da NZ e Joe Knowles Oakleigh atacante, atleta separado; referência 73937 do Auckland.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "australianchampionship.com.au",
+          "reference": "https://australianchampionship.com.au/news/official-squads-every-team-list-australian-championship-2026",
+          "description": "Joseph Knowles Auckland goleiro da NZ e Joe Knowles Oakleigh atacante, atleta separado; referência 73937 do Auckland.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-015 · base congelada 2026 · 2026-12-30",
+      "incorrectOccurrenceId": "j_8beaab3f2468ee40"
+    },
+    {
+      "candidateId": "277027df934f66e0548ac76a91c5eaa2d105cc098ac9ff26077d212f2c556f2d",
+      "decision": "same_person",
+      "justification": "Adelaide informa explicitamente passagem por Willem II e contratação.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "adelaideunited.com.au",
+          "reference": "https://adelaideunited.com.au/news/adelaide-united-secures-experienced-dutch-goalkeeper-joshua-smits/",
+          "description": "Adelaide informa explicitamente passagem por Willem II e contratação.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-015 · base congelada 2026 · 2026-12-30",
+      "validLinkOccurrenceId": "j_6c5f651d36e7df96"
+    },
+    {
+      "candidateId": "76c0acc6e82e866f1e12146122f10de84d8c80175b476dd74d5c1ecfe645560e",
+      "decision": "incorrect_reference",
+      "justification": "Marko Ilic do Sarpsborg é goleiro sérvio; Marko Ilic do Brisbane é atacante alemão ex-Havelse, dono da referência.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.sarpsborg08.no",
+          "reference": "https://www.sarpsborg08.no/nyheter/marko-ilic-er-klar-for-sarpsborg-08",
+          "description": "Marko Ilic do Sarpsborg é goleiro sérvio; Marko Ilic do Brisbane é atacante alemão ex-Havelse, dono da referência.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "brisbaneroar.com.au",
+          "reference": "https://brisbaneroar.com.au/player/marko-ilic/",
+          "description": "Marko Ilic do Sarpsborg é goleiro sérvio; Marko Ilic do Brisbane é atacante alemão ex-Havelse, dono da referência.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-015 · base congelada 2026 · 2026-12-30",
+      "incorrectOccurrenceId": "j_98e8f203922bb901"
+    },
+    {
+      "candidateId": "a7b1f0f81baaaa0b28453ed6135ab3a8803ef0d952aa6bc42b827ce762d39ba4",
+      "decision": "same_person",
+      "justification": "Anúncio confirma chegada de Crawley.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "wellingtonphoenix.com",
+          "reference": "https://wellingtonphoenix.com/news/scottish-midfielder-reinforces-the-nix/",
+          "description": "Anúncio confirma chegada de Crawley.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-015 · base congelada 2026 · 2026-12-30",
+      "validLinkOccurrenceId": "j_db7549c584269a67"
+    },
+    {
+      "candidateId": "2d78aa475d926cf84893ccc00e88cd48517ab4da1a3ff6563391e52c3746d7e7",
+      "decision": "same_person",
+      "justification": "Transferência publicada por ambos os clubes.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "macarthurfc.com.au",
+          "reference": "https://macarthurfc.com.au/news/musa-toure-is-a-bull/",
+          "description": "Transferência publicada por ambos os clubes.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "randersfc.dk",
+          "reference": "https://randersfc.dk/nyheder-superliga/2026/september/musa-toure-solgt-til-macarthur-fc",
+          "description": "Transferência publicada por ambos os clubes.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-015 · base congelada 2026 · 2026-12-30",
+      "validLinkOccurrenceId": "j_d1685af85996751c"
+    },
+    {
+      "candidateId": "eab0b5e1b65ca20229c92695fa3ca762bb183016372f1584ea8086c258582dc6",
+      "decision": "same_person",
+      "justification": "Southampton confirma transferência a Western Sydney e Macarthur confirma contratação posterior.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.southamptonfc.com",
+          "reference": "https://www.southamptonfc.com/en/news/article/fraser-completes-a-league-move",
+          "description": "Southampton confirma transferência a Western Sydney e Macarthur confirma contratação posterior.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "macarthurfc.com.au",
+          "reference": "https://macarthurfc.com.au/news/bulls-transfers-2026-27/",
+          "description": "Southampton confirma transferência a Western Sydney e Macarthur confirma contratação posterior.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-015 · base congelada 2026 · 2026-12-30",
+      "validLinkOccurrenceId": "j_297cc49cc49bff0b"
+    },
+    {
+      "candidateId": "b8c082013928a6e13e8952fd9b2bd2a18d3a602c416624f6df627a83dbcc100e",
+      "decision": "same_person",
+      "justification": "Carreira oficial do Brisbane confirma passagem pelo CFR Cluj e entrada em 2026.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "brisbaneroar.com.au",
+          "reference": "https://brisbaneroar.com.au/player/virgiliu-postolachi/",
+          "description": "Carreira oficial do Brisbane confirma passagem pelo CFR Cluj e entrada em 2026.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-015 · base congelada 2026 · 2026-12-30",
+      "validLinkOccurrenceId": "j_c18bfbb16770e487"
+    },
+    {
+      "candidateId": "8991fa08b231a1350293896e0174bb4ad742b4778267426672ab01c8c20860ce",
+      "decision": "same_person",
+      "justification": "Auckland confirma Will Gross dos reservas para OFC; registros externos mostram mesmo atleta Auckland FC/II. Preservar vínculo principal conforme regra de elenco único aprovada, não duplicar no OFC.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "aucklandfc.co.nz",
+          "reference": "https://aucklandfc.co.nz/news/auckland-fc-reserves-promoted-to-ofc-pro-league-squad/",
+          "description": "Auckland confirma Will Gross dos reservas para OFC; registros externos mostram mesmo atleta Auckland FC/II. Preservar vínculo principal conforme regra de elenco único aprovada, não duplicar no OFC.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.fotmob.com",
+          "reference": "https://www.fotmob.com/en-GB/players/1932804/william-gross",
+          "description": "Auckland confirma Will Gross dos reservas para OFC; registros externos mostram mesmo atleta Auckland FC/II. Preservar vínculo principal conforme regra de elenco único aprovada, não duplicar no OFC.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-015 · base congelada 2026 · 2026-12-30",
+      "validLinkOccurrenceId": "j_4a2d7143f3ffb209"
+    }
+  ],
+  "referenceExclusions": [
+    {
+      "occurrenceId": "j_1e595f5bc772daaa",
+      "candidateId": "809963dda22cce8199c8bdd64c19fdc3dbf12df94821cd829320bcdbf41a6092"
+    },
+    {
+      "occurrenceId": "j_33aa13c494c23261",
+      "candidateId": "023ad8b9821cb5f1ad525481b74b76478312b4b13dba31c18074ddb028b143d7"
+    },
+    {
+      "occurrenceId": "j_389390e3e34ae841",
+      "candidateId": "7a859ffa6b46d4ead695dfb506628736f40615cff50a4bdd568a3c14ced9cb16"
+    },
+    {
+      "occurrenceId": "j_48c915f128993f6f",
+      "candidateId": "701594e799095ce9c045f9eacb3f6dc810b941cf0d11d5b3b1334f3bbb9619f3"
+    },
+    {
+      "occurrenceId": "j_4b066a2600f176b7",
+      "candidateId": "4f27848269f01a3d29338dc67dd7ca5c38c6fed24f1986ba9e410f59e5851f69"
+    },
+    {
+      "occurrenceId": "j_51b3bd838be8bfe6",
+      "candidateId": "af70fc6f1e5957566dee2dc32048122f5004bf582c0012ff2ac819c626f04b82"
+    },
+    {
+      "occurrenceId": "j_530187bd1f01e243",
+      "candidateId": "3b4feb8f1a5b87debed5fb001d12fa151f378f7c7ab4ea0c043271fddd2a593e"
+    },
+    {
+      "occurrenceId": "j_56e4991908198ff0",
+      "candidateId": "fb09007eae34a19a39da6dca20099b1dbe01f64dcb227f755057b54e3531cc29"
+    },
+    {
+      "occurrenceId": "j_63e320e47e75ea69",
+      "candidateId": "2f73d2816ccb023bf2e144e027b62533567f53070c648753a6f27aa9df66527d"
+    },
+    {
+      "occurrenceId": "j_8beaab3f2468ee40",
+      "candidateId": "42ff3fd38e7795e5788fc2c1a28c9845cc197189cad1c39ae729d31fd6e77352"
+    },
+    {
+      "occurrenceId": "j_98e8f203922bb901",
+      "candidateId": "76c0acc6e82e866f1e12146122f10de84d8c80175b476dd74d5c1ecfe645560e"
+    },
+    {
+      "occurrenceId": "j_d8fc0eb947da5848",
+      "candidateId": "4e2a716a843003df8168e852e495772bc334d35cae885246638be63dd81b8718"
+    }
+  ],
+  "confirmedPositionCorrections": [
+    {
+      "occurrenceId": "j_b96967ba413db76e",
+      "sourcePosition": "CDM",
+      "documentedPosition": "GK",
+      "url": "https://wellingtonphoenix.com/news/top-young-keeper-rejoins-the-nix/"
+    }
+  ],
+  "playerHistory": {
+    "coverage": 671,
+    "cutoff": "2026-12-29",
+    "statistics": {
+      "representation": "data/history/australia.json",
+      "metricRecords": 1342,
+      "metricsPerOccurrence": [
+        "appearances",
+        "goals"
+      ],
+      "nullValues": 0
+    },
+    "sourceRegistry": [
+      {
+        "id": "aleagueGuide",
+        "url": "https://aleagues.com.au/wp-content/uploads/sites/17/2026/10/Official_A-League_2026-27_Season-Guide-2.pdf",
+        "edition": "2026/27 guide; career totals through 2025/26",
+        "consultedAt": "2026-12-30",
+        "publisher": "Australian Professional Leagues",
+        "scope": "A-League Men individual career totals and active club roster profiles"
+      },
+      {
+        "id": "footballVictoriaGuide",
+        "url": "https://footballvictoria.com.au/sites/ffv/files/2026-03/NPLM_2026_OfficialSeasonGuide.pdf",
+        "edition": "2026 guide; all-time league records through 2025",
+        "consultedAt": "2026-12-30",
+        "publisher": "Football Victoria",
+        "scope": "Victoria premier-competition appearances/goals by club; individual all-time list threshold 20 appearances"
+      },
+      {
+        "id": "championshipSquads",
+        "url": "https://australianchampionship.com.au/news/official-squads-every-team-list-australian-championship-2026",
+        "edition": "Australian Championship 2026",
+        "consultedAt": "2026-12-30",
+        "publisher": "Football Australia",
+        "scope": "Official 2026 squads checked for competition identity; does not provide a career-statistics table"
+      },
+      {
+        "id": "stateCompetitionRecords",
+        "url": "https://competitions.footballnsw.com.au/results/",
+        "edition": "NSW 2026 competitions",
+        "consultedAt": "2026-12-30",
+        "publisher": "Football NSW",
+        "scope": "Match-centre data, not a complete national career aggregate"
+      }
+    ],
+    "counts": {
+      "a_league_men:identity_unresolved": 18,
+      "a_league_men:verified": 196,
+      "a_league_men:verified_zero": 52,
+      "australian_championship:source_gap_documented": 386,
+      "australian_championship:verified": 19
+    },
+    "methodology": {
+      "identityLinkage": "Exact full name within same official club roster; otherwise exact date of birth unique within that roster; otherwise unique first initial and surname within that roster for abbreviated/estimated source biographies. No name-only cross-club joins.",
+      "numericValues": "Only totals printed by official individual career/club-history sources are recorded. A verified zero is used only when the official active-club profile has no A-League debut or A-League statistics section. No value is fabricated from a missing leaderboard row.",
+      "remainingStatuses": "Every one of 671 occurrences has an explicit audit record and status. Unavailable/ambiguous values are reasoned statuses, never null or omitted rows.",
+      "scopeLimit": "A-League career totals end in 2025/26; NPL Victoria career totals end in 2025. Public records across the other Australian state associations are fragmented and do not provide one consistent career total for all current Championship players."
+    }
+  }
+}
