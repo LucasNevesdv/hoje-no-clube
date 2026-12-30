@@ -72,6 +72,7 @@ export class PostgresWorldBasePreparation {
           prior.rows[0].projection_schema_version === WORLD_BASE_PROJECTION_VERSION &&
           prior.rows[0].rules_version === WORLD_RULES_VERSION && prior.rows[0].is_current) {
         const row = prior.rows[0];
+        await client.query('SELECT refresh_catalog_monthly_payroll($1,$2::smallint)', [sourceSha256,row.projection_version]);
         await client.query("COMMIT");
         return {
           sourceSha256, projectionVersion: row.projection_version, rulesVersion: row.rules_version, reused: true,
@@ -205,6 +206,7 @@ export class PostgresWorldBasePreparation {
           Number(measured.division_count) !== expected.divisions || Number(measured.calendar_row_count) !== expected.divisions * 12) {
         throw new Error("WORLD_BASE_PUBLICATION_COUNT_MISMATCH");
       }
+      await client.query('SELECT refresh_catalog_monthly_payroll($1,$2::smallint)', [sourceSha256,projectionVersion]);
       const preparationMs = Math.round(performance.now() - startedAt);
       await client.query(
         `UPDATE catalog_world_base_versions SET player_count=$3, club_count=$4, division_count=$5,

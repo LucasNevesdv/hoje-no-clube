@@ -8,3 +8,4 @@
 /backend/migrations/0084_indexed_calendar_club_agenda.sql text eol=lf
 /backend/migrations/0085_catalog_initial_player_salary.sql text eol=lf
 /backend/migrations/0086_batch_ai_posting_event_and_control.sql text eol=lf
+/backend/migrations/0087_catalog_monthly_payroll_projection.sql text eol=lf
