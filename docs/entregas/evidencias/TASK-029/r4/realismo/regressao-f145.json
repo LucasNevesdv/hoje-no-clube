@@ -1,0 +1,261 @@
+{
+  "head": "f1452de6e777e53682280dba6c00bc701da1cd9a",
+  "node": "v26.14.0",
+  "profile": "quick",
+  "referenceHead": "df65a8c47ac9cca7e8305fdeefd62de81e94a236",
+  "start": 750000,
+  "version": 3,
+  "outcomesCompared": 3480,
+  "identical": true,
+  "scenarios": [
+    {
+      "name": "85-35",
+      "count": 120,
+      "equal": true
+    },
+    {
+      "name": "70-70",
+      "count": 120,
+      "equal": true
+    },
+    {
+      "name": "70-70-home",
+      "count": 120,
+      "equal": true
+    },
+    {
+      "name": "70-70-away",
+      "count": 120,
+      "equal": true
+    },
+    {
+      "name": "75-70",
+      "count": 120,
+      "equal": true
+    },
+    {
+      "name": "85-55",
+      "count": 120,
+      "equal": true
+    },
+    {
+      "name": "85-70",
+      "count": 120,
+      "equal": true
+    },
+    {
+      "name": "85-35-counter",
+      "count": 120,
+      "equal": true
+    },
+    {
+      "name": "80-65",
+      "count": 120,
+      "equal": true
+    },
+    {
+      "name": "65-80",
+      "count": 120,
+      "equal": true
+    },
+    {
+      "name": "bayern-mirassol",
+      "count": 120,
+      "equal": true
+    },
+    {
+      "name": "bayern-mirassol-home",
+      "count": 120,
+      "equal": true
+    },
+    {
+      "name": "mirassol-bayern-home",
+      "count": 120,
+      "equal": true
+    },
+    {
+      "name": "Guadalajara-Pachuca",
+      "count": 120,
+      "equal": true
+    },
+    {
+      "name": "Inter Miami CF-Seattle Sounders FC",
+      "count": 120,
+      "equal": true
+    },
+    {
+      "name": "Real Madrid-Real Madrid Castilla",
+      "count": 120,
+      "equal": true
+    },
+    {
+      "name": "Manchester City-Rotherham United",
+      "count": 120,
+      "equal": true
+    },
+    {
+      "name": "knockout-single",
+      "count": 120,
+      "equal": true
+    },
+    {
+      "name": "knockout-first-leg",
+      "count": 120,
+      "equal": true
+    },
+    {
+      "name": "knockout-second-leg",
+      "count": 120,
+      "equal": true
+    },
+    {
+      "name": "finishing",
+      "count": 120,
+      "equal": true
+    },
+    {
+      "name": "keeper",
+      "count": 120,
+      "equal": true
+    },
+    {
+      "name": "creation",
+      "count": 120,
+      "equal": true
+    },
+    {
+      "name": "screen",
+      "count": 120,
+      "equal": true
+    },
+    {
+      "name": "fast",
+      "count": 120,
+      "equal": true
+    },
+    {
+      "name": "attacking",
+      "count": 120,
+      "equal": true
+    },
+    {
+      "name": "vertical",
+      "count": 120,
+      "equal": true
+    },
+    {
+      "name": "formation",
+      "count": 120,
+      "equal": true
+    },
+    {
+      "name": "aligned-coach",
+      "count": 120,
+      "equal": true
+    }
+  ],
+  "controls": {
+    "checks": [
+      {
+        "id": "independent-seeds",
+        "expected": "accept",
+        "observed": "accept"
+      },
+      {
+        "id": "reused-seed",
+        "expected": "detect",
+        "observed": "detect",
+        "reason": "semente nova reutilizada"
+      },
+      {
+        "id": "forced-alternation",
+        "expected": "detect",
+        "observed": "detect",
+        "reason": "excesso estrutural"
+      },
+      {
+        "id": "rerolled-consecutive-21",
+        "expected": "detect",
+        "observed": "detect",
+        "reason": "redução estrutural"
+      },
+      {
+        "id": "legitimate-favorite-underdog-repeat",
+        "expected": "accept",
+        "observed": "accept"
+      },
+      {
+        "id": "nominal-treatment-effect",
+        "expected": "accept",
+        "observed": "accept"
+      },
+      {
+        "id": "mando-ou-forca-ignorados",
+        "expected": "detect",
+        "observed": "detect",
+        "reason": "efeito controlado"
+      },
+      {
+        "id": "mando-ou-forca-duplicados",
+        "expected": "detect",
+        "observed": "detect",
+        "reason": "efeito controlado"
+      },
+      {
+        "id": "equivalent-scorers",
+        "expected": "accept",
+        "observed": "accept"
+      },
+      {
+        "id": "all-goals-first-attacker",
+        "expected": "detect",
+        "observed": "detect",
+        "reason": "artilharia artificial"
+      },
+      {
+        "id": "off-field-scorer",
+        "expected": "detect",
+        "observed": "detect",
+        "reason": "chute fora de campo"
+      },
+      {
+        "id": "aggregate-scorer-divergence",
+        "expected": "detect",
+        "observed": "detect",
+        "reason": "deep-equal"
+      },
+      {
+        "id": "shootout-counted-as-goals",
+        "expected": "detect",
+        "observed": "detect",
+        "reason": "2 !== 7"
+      },
+      {
+        "id": "legitimate-rare-scores",
+        "expected": "accept",
+        "observed": "accept"
+      },
+      {
+        "id": "truncated-routs",
+        "expected": "detect",
+        "observed": "detect",
+        "reason": "cauda de teste alterada"
+      },
+      {
+        "id": "amplified-routs",
+        "expected": "detect",
+        "observed": "detect",
+        "reason": "cauda de teste alterada"
+      }
+    ],
+    "future": "Geração natural de cartões, expulsões e contusões aguarda a TASK-030.",
+    "replay": {
+      "version": 3,
+      "ordering": 3,
+      "identityAndRosterOrder": true,
+      "removedAndSubstituted": true,
+      "events": 400,
+      "naturalDisciplineAndInjuries": "aguarda geração da TASK-030"
+    }
+  }
+}

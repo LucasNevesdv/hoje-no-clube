@@ -1,0 +1,88 @@
+{
+  "head": "f1452de6e777e53682280dba6c00bc701da1cd9a",
+  "referenceFinances": "3a6044e26d4b622648159bb9659f04cda7724375",
+  "referenceSports": "2f44584c476f1c86d1c7795d2ed356997427bf9f",
+  "initial": {
+    "date": "2027-07-29",
+    "trials": 5,
+    "clubs": 16630,
+    "identical": true,
+    "digest": "6f8ed7ee5e236d06e1111b3d1b84421ea5d1f92a23981cf5ef4d5c4a914aea94"
+  },
+  "audit": [
+    {
+      "method": "capture",
+      "comparison": {
+        "date": "2027-08-01",
+        "trials": 5,
+        "clubs": 16630,
+        "identical": true,
+        "digest": "fa291ab0aef704f19191b3ad94e17772826ab558b32b6ae0361a48d1460285e3"
+      }
+    },
+    {
+      "method": "receipt-capture",
+      "comparison": {
+        "date": "2027-08-01",
+        "trials": 5,
+        "receipts": [
+          637,
+          637,
+          637,
+          637,
+          637
+        ],
+        "identical": true,
+        "digest": "8f17ed23ba3340f947b8f3d68ed4fb9d2450604966e2fb82d020d7e7e389b316"
+      }
+    },
+    {
+      "method": "opening-capture",
+      "comparison": {
+        "date": "2027-08-01",
+        "trials": 5,
+        "openings": [
+          3326,
+          3326,
+          3326,
+          3326,
+          3326
+        ],
+        "identical": true,
+        "digest": "91fe0408ba93f97539f0f4dbca3b30679d93a491f7b881e64349b8ae768dd33b"
+      }
+    }
+  ],
+  "sports": [
+    {
+      "pair": 1,
+      "games": 10,
+      "managerGames": 0,
+      "digest": "0497ef5d9f3b209a8230b70f99b7d21ad317417c42dcc3c66c64ee398314ee6b"
+    },
+    {
+      "pair": 2,
+      "games": 10,
+      "managerGames": 0,
+      "digest": "5485c183b88e9fac631d13d7ab001554d2723a5b6fc6888727a5a3a1077aa298"
+    },
+    {
+      "pair": 3,
+      "games": 10,
+      "managerGames": 0,
+      "digest": "d108ac016a19432ce61a0e69d2926caf0c1ed2e5add17e3d5450f5b8f539f240"
+    },
+    {
+      "pair": 4,
+      "games": 10,
+      "managerGames": 0,
+      "digest": "0872c5cb57d2f3fa920c4f4c5444034490cee5aedb4f002e02a49248a55356fd"
+    },
+    {
+      "pair": 5,
+      "games": 10,
+      "managerGames": 0,
+      "digest": "f0edca8c3c4b0b29459eeb7f57a121f5cc3095042a398d7b23bcd6dd803293d4"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Estado do projeto
 
+**TASK-029 R4 em validação, candidata `f1452de6`.** O pior clique com esporte e calendário no PC T foi de 1.314,0 ms no processo frio com 1.663 partidas. Os 15 pares contra a R3 reconciliaram as finanças dos 3.326 clubes. [Cronômetros e contraprovas](../../entregas/evidencias/TASK-029/r4/finance/medicoes-finais-f145.md)
+
 **TASK-029 R4, passagem de 30/12 no PC T.** O fechamento de julho com dez partidas levou 1.040,5 ms no primeiro clique da candidata `45cd915`. As contas e os lançamentos coincidiram com a R3 nos 3.326 clubes. No primeiro clique com 1.663 partidas em `8d36f59`, a central ficou disponível em 348,5 ms e a projeção confirmada e relida em 1.895,4 ms. O limite combinado é 1.500 ms. [Medições e oráculos](../../entregas/evidencias/TASK-029/r4/finance/benchmarks-c5-c8.md)
 
 **TASK-029 R4 em andamento no PC T, 30/12/2026.** Foram registrados 50 cliques no Chromium da C6. O fechamento de julho com dez jogos chegou a 1.522,1 ms no executor compilado. Na série de estresse, o máximo com 1.663 jogos foi 1.665,3 ms. [Medições, configuração e limites](../../entregas/evidencias/TASK-029/r4/finance/medicoes-c6.md)

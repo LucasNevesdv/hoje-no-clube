@@ -1,0 +1,132 @@
+{
+  "head": "2f44584c476f1c86d1c7795d2ed356997427bf9f",
+  "mode": "witness-faults",
+  "identity": {
+    "cluster": "futebas_t029r3qa55450",
+    "port": "55450",
+    "fsync": "on",
+    "synchronous_commit": "on",
+    "full_page_writes": "on",
+    "saves": 0,
+    "accounts": 0
+  },
+  "node": "v26.14.0",
+  "compression": "lz4",
+  "checks": {
+    "corruptionRejected": true,
+    "wrongDateAndVersionRejected": true,
+    "incompleteReadInvisible": true,
+    "sqlAtomicBlock": true,
+    "sameBlockReplayed": true,
+    "staleRevisionRejected": true,
+    "foreignScopeRejected": true,
+    "replayFromNewProcess": true,
+    "lostResponseReplayed": true,
+    "doubleClickPublicationEffects": 1,
+    "unresolvedDependencyRejected": true,
+    "stored": {
+      "readMs": 1.635599999999954,
+      "decodeMs": 2.0066000000000486,
+      "bytes": 35227,
+      "events": 1228,
+      "timeline": {
+        "matches": 4,
+        "events": 1228,
+        "bytes": 35227
+      },
+      "aggregate": {
+        "matches": 0,
+        "facts": 0,
+        "bytes": 0,
+        "goals": 0,
+        "cards": 0,
+        "injuries": 0
+      },
+      "digest": "7bca0a454c0172d6f92b1f78282e7370288feacf26d872e1dee4ceef2e64935f"
+    }
+  },
+  "workerChecks": {
+    "attempted": 14,
+    "threadsCreated": 3,
+    "injectedSlowWriterMs": 125,
+    "submissions": 8,
+    "interruptedThreadRecovered": true,
+    "exactBufferParity": true,
+    "invisibleWhileWriterDelayed": true,
+    "queueBound": 2,
+    "peakPendingBlocks": 2,
+    "factoryFallbackBlocks": 8
+  },
+  "wireChecks": {
+    "unchanged": {
+      "revision": "1",
+      "game_date": "2027-07-28",
+      "cash": "1000000",
+      "staged": 0,
+      "published": 0,
+      "standings": 0
+    },
+    "away": {
+      "managerReadyMs": 5.138500000000022,
+      "matches": 2
+    },
+    "cup": {
+      "seedIndex": 79403,
+      "rejectedSummaries": 3,
+      "rejectedWinnerOutsideFixture": true,
+      "confirmed": 1,
+      "extraTime": {
+        "homeGoals": 1,
+        "awayGoals": 1
+      },
+      "penalties": {
+        "homeGoals": 1,
+        "awayGoals": 3
+      },
+      "events": 396
+    }
+  },
+  "aggregateChecks": {
+    "forgedFormatRejected": true,
+    "forgedAggregateFieldsRejected": 3,
+    "zeroFactsPersisted": true,
+    "readMs": 0.6981000000000677,
+    "decodeMs": 0.4739999999999327,
+    "bytes": 8625,
+    "events": 292,
+    "timeline": {
+      "matches": 1,
+      "events": 292,
+      "bytes": 8288
+    },
+    "aggregate": {
+      "matches": 2,
+      "facts": 1,
+      "bytes": 337,
+      "goals": 1,
+      "cards": 0,
+      "injuries": 0
+    },
+    "digest": "d45b7f5bc825ae78602d434bffa92bb0c3f9b765c3eb0c9088dba6923447d110"
+  },
+  "witnessChecks": {
+    "forgedBytesRejected": true,
+    "forgedVersionRejected": true,
+    "forgedStatisticsRejected": true,
+    "forgedIdentityRejected": true,
+    "wrongScopeAndRevisionRejected": true,
+    "wrongSeedRejected": true,
+    "changedOrderRejected": true,
+    "forgedDigestOnCloneRejected": true,
+    "validClonePath": "decoder",
+    "untrustedDecoderMs": 3.513099999999895,
+    "authenticatedBlockPath": "witness",
+    "authenticatedVerificationMs": 1.2494999999998981,
+    "lastBlockFailureInvisible": true,
+    "recoveredMatches": 3,
+    "digest": "82d89bb2e064f557f41d57925eda8f2341e944ed951e0a257a93a22505883a19"
+  },
+  "authorityChecks": null,
+  "versionChecks": null,
+  "rows": []
+}

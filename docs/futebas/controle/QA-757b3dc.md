@@ -1,5 +1,7 @@
 # Controle QA da auditoria 757b3dc
 
+**TASK-029 R4, PC T, `f1452de6`.** Dos 131 avanços via Chromium, 86 foram da candidata. Todos os 86 respeitaram os limites do respectivo cenário. O QA confirmou as datas, os centavos e os fatos esportivos publicados. O maior tempo combinado foi de 1.314,0 ms, com margem observada de 186,0 ms. O ensaio de mudança salarial na véspera confirmou a diferença de 200 centavos no caixa de um clube e igualdade nos outros 3.324 clubes de IA. [Amostras por clique e provas PostgreSQL](../../entregas/evidencias/TASK-029/r4/finance/medicoes-finais-f145.md)
+
 **TASK-029 R4, PC T, 30/12/2026.** A C6 excedeu o teto combinado de julho por 22,1 ms no executor compilado. Na série TSX com 1.663 jogos, três de cinco cliques excederam 1.500 ms. O fechamento com 500 jogos sintéticos passou nos cinco. [Amostras e decomposição](../../entregas/evidencias/TASK-029/r4/finance/medicoes-c6.md)
 
 **Revisão de referência:** 757b3dc4c6a4b82dca0ff29dfafd848982496a93 · 13/12/2026

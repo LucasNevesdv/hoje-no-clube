@@ -1,0 +1,131 @@
+{
+  "head": "f1452de6e777e53682280dba6c00bc701da1cd9a",
+  "source": "r4-f145-nativo",
+  "port": 55458,
+  "catalog": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "chromium": "Playwright chromium",
+  "http5xx": 0,
+  "samples": [
+    {
+      "trial": 1,
+      "kind": "ordinary",
+      "date": "2027-01-27",
+      "maxMs": 1500,
+      "nativeGames": 10,
+      "reloadAfter": true,
+      "load": "native-ordinary",
+      "status": 202,
+      "acceptedMs": 44.700000047683716,
+      "usefulMs": 281.60000002384186,
+      "fullMs": 313.7000000476837,
+      "combinedMs": 525.4000000953674,
+      "worldReadyMs": 525.4000000953674,
+      "projection": {
+        "type": "done",
+        "method": "values",
+        "source": "official_read_only",
+        "date": "2027-01-27",
+        "startup": {
+          "importsFinishedMs": 133.4585,
+          "identityFinishedMs": 186.8831,
+          "schemaFinishedMs": 200.0836,
+          "firstReadyMs": 252.1779
+        },
+        "bindingReadyMs": 134.06799999999998,
+        "manifestReadyMs": 150.6701,
+        "preparationMs": 119.20300000000003,
+        "durableMs": 239.25350000000003,
+        "readyMs": 242.3569,
+        "rereadMs": 2.2749000000000024,
+        "validationMs": 0,
+        "workerValidationMs": 1.7030999999998926,
+        "verificationMs": 1.7176000000000045,
+        "witnessedBlocks": 2,
+        "fallbackBlocks": 0,
+        "rosterValidation": {
+          "submitted": 2,
+          "digest": 0,
+          "replay": 0
+        },
+        "preparationQueries": 13,
+        "revalidationMs": 4.033299999999997,
+        "revalidationQueries": 6,
+        "games": 10,
+        "clubs": 20,
+        "pending": 0,
+        "events": 0,
+        "bytes": 2376,
+        "timeline": {
+          "matches": 0,
+          "events": 0,
+          "bytes": 0
+        },
+        "aggregate": {
+          "matches": 10,
+          "facts": 42,
+          "bytes": 2376,
+          "goals": 42,
+          "cards": 0,
+          "injuries": 0
+        },
+        "digest": "dc82074477e0beed66e121cbb307aabf97b86c84b8d22ded89b65957730d3eaa",
+        "transportBytes": 4454,
+        "walBytes": 37800,
+        "peakRss": 121360384,
+        "blockSize": 8,
+        "writerConcurrency": 1,
+        "firstWriteMs": 210.8567,
+        "workerPreparationMs": 42.44670000000002,
+        "workerSimulationMs": 20.205799999999954,
+        "workerPackingMs": 0.3950000000000955,
+        "queueMs": 3.789299999999969,
+        "publishMs": 5.215300000000013,
+        "publishCommitMs": 0.24160000000000537
+      },
+      "initializationMs": 279.10709999999995,
+      "startedProbeOnClick": true,
+      "projectionSeedIndex": 1,
+      "projectionRuntime": "compiled-node",
+      "marginTo1500Ms": 974.5999999046326,
+      "exceeded": false,
+      "exceededFinancialReference": false,
+      "display": {
+        "date": "2027-01-27",
+        "revision": "54",
+        "cashCents": "823200000"
+      },
+      "endToEndMs": 525.4000000953674,
+      "apiRequestMs": 39.236299999999574,
+      "requestToClaimStartMs": 50,
+      "apiToClaimStartMs": 10,
+      "apiToTransactionStartMs": 12,
+      "queue": {
+        "listenerReady": true,
+        "notifications": [
+          {
+            "afterApiMs": 0,
+            "busy": false
+          }
+        ],
+        "phasesDuringWait": [
+          {
+            "phase": "worker.initialization",
+            "overlapMs": 4
+          }
+        ]
+      },
+      "browserAcceptedToCentralMs": 269,
+      "claimMs": 1.9919999999992797,
+      "transactionMs": 77.79109999999946,
+      "commitMs": 0.6057000000000698,
+      "readMs": 0,
+      "calculationMs": 0,
+      "writeMs": 0,
+      "instrumentedNonOverlappingMs": 0,
+      "transactionResidualMs": 77.18539999999939,
+      "readStages": {},
+      "calculationStages": {},
+      "writeStages": {}
+    }
+  ]
+}

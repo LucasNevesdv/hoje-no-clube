@@ -2,11 +2,19 @@
 
 ## R4 no PC T
 
+Em `f1452de6`, o pior clique combinado levou **1.314,0 ms** no PC T. Nesse primeiro clique o Chromium acionou 1.663 partidas de IA, a central ficou disponível em 380,2 ms e a projeção esportiva terminou de gravar, reler e conferir os 4.960 gols. O relógio acompanhou as operações simultâneas. A carga esportiva usou uma projeção de QA, e o calendário e o caixa usaram o save da carreira. [Relatório dos 131 cliques, configuração e amostras](evidencias/TASK-029/r4/finance/medicoes-finais-f145.md)
+
+Nos 15 pares alternados, o pior fechamento com dez jogos levou 1.253,6 ms, contra 3.377,2 ms na R3. A segunda série de cinco carreiras chegou a 1.277,2 ms. Com 500 jogos, o máximo foi 1.300,2 ms. Os fechamentos financeiros isolados levaram até 1.071,5 ms no anual e 1.167,2 ms no cruzado. A releitura confirmou caixa, obrigações e lançamentos dos 3.326 clubes em cada carreira. [Série cruzada com dez jogos](evidencias/TASK-029/r4/finance/f145-pares-cruzado-carga.json) · [Segunda série e reconciliação](evidencias/TASK-029/r4/finance/f145-julho-oraculo.json)
+
+Os testes de realismo mediram 1.791 vitórias do clube de força 35 frente ao de força 85 em 100.000 partidas neutras. Os 3.480 placares de regressão executados no SHA da candidata, cobrindo 29 cenários, coincidiram jogo a jogo com a matriz V3. [Experiência de quem escolhe o time menor](evidencias/TASK-029/r4/realismo/experiencia.md) · [Regressão no SHA da candidata](evidencias/TASK-029/r4/realismo/regressao-f145.json)
+
+### Medições intermediárias
+
 No primeiro clique sob a carga de dez partidas, o fechamento de julho em `45cd915` levou 1.040,5 ms. A reconciliação encontrou os mesmos valores dos 3.326 clubes, a mesma sequência dos 637 recibos e as mesmas 3.326 aberturas da R3. O primeiro clique com 1.663 partidas em `8d36f59` levou 1.895,4 ms, dos quais 348,5 ms até a central ficar utilizável. A confirmação e a releitura esportiva determinaram o tempo total. [Resultados do Chromium](evidencias/TASK-029/r4/finance/benchmarks-c5-c8.md)
 
 O fechamento de julho da C6, com dez partidas simultâneas, teve mediana de 1.268,8 ms e máximo de 1.522,1 ms usando o executor compilado. O limite é 1.500 ms em cada clique. O estresse de 1.663 partidas também excedeu o limite na C6. [Tabela e dados por clique](evidencias/TASK-029/r4/finance/medicoes-c6.md)
 
-A TASK-029 segue em andamento. Na V3, o clube de força 35 venceu o de força 85 em 1.791 de 100.000 partidas neutras na amostra reservada. Nos ensaios pareados, reforçar o clube inferior ou mudar sua tática alterou as chances de vitória. A bateria contém 440.000 partidas contando a reprodução V2, a matriz V3 e as duas confirmações. Os replays de versões anteriores continuam reproduzíveis. Cartões e lesões naturais aguardam a TASK-030. [Experiência do jogador](evidencias/TASK-029/r4/realismo/experiencia.md) · [Revisões independentes](evidencias/TASK-029/r4/revisoes.md)
+A bateria contém 440.000 partidas contando a reprodução V2, a matriz V3 e as duas confirmações. Os replays de versões anteriores continuam reproduzíveis. Cartões e lesões naturais aguardam a TASK-030. [Experiência do jogador](evidencias/TASK-029/r4/realismo/experiencia.md) · [Revisões independentes](evidencias/TASK-029/r4/revisoes.md)
 
 Com dez partidas sobrepostas, o pior clique de fechamento de julho passou de 3.638,5 ms na R3 para 2.064,0 ms na C4. No dia comum de estresse da C4, os piores cliques de 500 e 1.663 jogos foram 1.456,1 e 2.019,0 ms. O critério de 1.500 ms inclui a central usável e a confirmação e releitura da projeção de QA. [Datas, decomposição e amostras](evidencias/TASK-029/r4/finance/medicoes-c4.md)
 
