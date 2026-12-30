@@ -209,6 +209,7 @@ export function compareFinanceText(a: string, b: string): number {
 }
 
 function compareCodePoints(a: string, b: string): number {
+  if (a === b) return 0;
   let left = 0, right = 0;
   while (left < a.length && right < b.length) {
     const aPoint = a.codePointAt(left)!;

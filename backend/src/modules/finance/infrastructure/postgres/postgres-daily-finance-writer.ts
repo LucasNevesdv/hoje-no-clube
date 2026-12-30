@@ -391,21 +391,24 @@ export class PostgresDailyFinanceWriter {
 
   private async ensureOpenings(context: SaveContext, career: FinanceCareer,
     openings: Array<DailyFinanceOpening & { clubId: string }>): Promise<number> {
+    if (!openings.length) return 0;
+    const sourceReference = (balanceSource: string) => JSON.stringify({ worldModel: career.worldModel,
+      catalogVersion: career.catalogVersion, worldBaseVersion: career.worldBaseVersion, worldDate: career.worldDate,
+      balanceSource });
+    const references = [sourceReference('save_world_clubs.balance_cents'),
+      sourceReference('save_world_club_overrides.balanceCents'), sourceReference('catalog_world_club_base.balance_cents')];
     let inserted = 0;
     for (const batch of chunks(openings)) {
       const result = await this.measuredQuery(
         `INSERT INTO save_finance_openings(account_id,save_id,source_sha256,club_id,
            opening_balance_cents,opening_source,source_reference)
          SELECT $1,$2,$3,p.club_id,p.cents,p.source,
-           jsonb_build_object('worldModel',$4::smallint,'catalogVersion',$3::text,
-             'worldBaseVersion',$5::smallint,'worldDate',$6::text,
-             'balanceSource',CASE p.source WHEN 'snapshot_v1' THEN 'save_world_clubs.balance_cents'
-               WHEN 'legacy_catalog_override' THEN 'save_world_club_overrides.balanceCents'
-               ELSE 'catalog_world_club_base.balance_cents' END)
+           CASE p.source WHEN 'snapshot_v1' THEN $4::jsonb
+             WHEN 'legacy_catalog_override' THEN $5::jsonb ELSE $6::jsonb END
          FROM unnest($7::text[],$8::bigint[],$9::text[]) AS p(club_id,cents,source)
          ON CONFLICT (account_id,save_id,club_id) DO NOTHING`,
-        [context.accountId, context.saveId, career.catalogVersion, career.worldModel, career.worldBaseVersion,
-          career.worldDate, batch.map(row => row.clubId), batch.map(row => row.cents), batch.map(row => row.source)]);
+        [context.accountId, context.saveId, career.catalogVersion, ...references,
+          batch.map(row => row.clubId), batch.map(row => row.cents), batch.map(row => row.source)]);
       if (result.rowCount === null) throw new Error('FINANCE_DAILY_OPENING_WRITE_FAILED');
       inserted += result.rowCount;
     }

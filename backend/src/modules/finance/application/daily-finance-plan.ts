@@ -280,6 +280,13 @@ function buildDailyFinance(input: DailyFinanceInput, compactNewGroups: boolean):
     openAlertsAtStart: input.openAlerts, balancesAtStart: input.balances });
   mark('alertPlanMs');
   const alertEffects = alertPlan.effects;
+  const alertsByStep = new Map<number, FinanceObligationAlert[]>();
+  for (const observation of alertPlan.observations) {
+    if (observation.alert === null) continue;
+    const list = alertsByStep.get(observation.afterStep);
+    if (list) list.push(observation.alert);
+    else alertsByStep.set(observation.afterStep, [observation.alert]);
+  }
   const effectsByStep = new Map<number, DailyAlertEffect[]>();
   for (const effect of alertEffects) {
     const list = effectsByStep.get(effect.afterStep) ?? [];
@@ -305,9 +312,7 @@ function buildDailyFinance(input: DailyFinanceInput, compactNewGroups: boolean):
     const key = `finance-due:${gameDate}:${revision}:${dueKeyHash}`;
     const plannedSettled: Array<{ obligationId: string; amountCents: string; transactionId: string; eventId: string }> = [];
     const plannedOverdue: Array<{ obligationId: string; payerClubId: string; amountCents: string }> = [];
-    const plannedAlerts: FinanceObligationAlert[] = alertPlan.observations
-      .filter(observation => observation.afterStep === stepIndex && observation.alert !== null)
-      .map(observation => observation.alert!);
+    const plannedAlerts = alertsByStep.get(stepIndex) ?? [];
     const result = { revision: (revision + 1n).toString(), gameDate,
       settled: plannedSettled, overdue: plannedOverdue, alerts: plannedAlerts,
       initialBalances, finalBalances };

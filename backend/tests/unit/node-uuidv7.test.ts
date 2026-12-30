@@ -19,3 +19,23 @@ it("keeps save IDs name-based UUIDv5 and idempotent", () => {
   expect(first).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
   expect(nodeIdempotentSaveIdGenerator.forAccountKey(account, "same-key")).toBe(first);
 });
+
+it("preserves all timestamp and counter bits through carry and millisecond overflow", async () => {
+  vi.resetModules();
+  const samples = ["03fffffffffffffffffe", "0123456789abcdef0123"];
+  vi.doMock("node:crypto", async importOriginal => ({
+    ...await importOriginal<typeof import("node:crypto")>(),
+    randomBytes: () => Buffer.from(samples.shift()!, "hex")
+  }));
+  try {
+    vi.spyOn(Date, "now").mockReturnValue(0x123456789abc);
+    const { nodeIdGenerator: ids } = await import("../../src/modules/save-context/infrastructure/postgres/node-runtime-services.js");
+    expect(ids.next()).toBe("12345678-9abc-7fff-bfff-fffffffffffe");
+    expect(ids.next()).toBe("12345678-9abc-7fff-bfff-ffffffffffff");
+    expect(ids.next()).toBe("12345678-9abd-748d-8567-89abcdef0123");
+    expect(samples).toEqual([]);
+  } finally {
+    vi.doUnmock("node:crypto");
+    vi.resetModules();
+  }
+});

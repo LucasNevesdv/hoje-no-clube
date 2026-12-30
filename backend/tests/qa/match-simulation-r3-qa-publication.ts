@@ -980,16 +980,20 @@ function checkSyntheticClick(value: SyntheticClick): SyntheticClick {
 
 type FirstSyntheticClick = {
   command: SyntheticClick;
-  confirmed: ReturnType<typeof Promise.withResolvers<void>>;
+  confirm(): void;
+  cancel(error: Error): void;
   result: ReturnType<typeof pipeline>;
 };
 
 function beginSyntheticClick(engine: ReturnType<typeof createMatchWorkerPool>, command: SyntheticClick): FirstSyntheticClick {
-  const confirmed = Promise.withResolvers<void>();
+  let confirm!: () => void;
+  let cancel!: (error: Error) => void;
+  const confirmed = new Promise<void>((resolve, reject) => { confirm = resolve; cancel = reject; });
+  void confirmed.catch(() => undefined);
   const result = pipeline(command.matches, 61000 + command.sample * 1700, "values", engine,
-    false, benchmarkBlockSize, undefined, true, undefined, command.targetDate, confirmed.promise);
+    false, benchmarkBlockSize, undefined, true, undefined, command.targetDate, confirmed);
   void result.catch(() => undefined);
-  return { command, confirmed, result };
+  return { command, confirm, cancel, result };
 }
 
 async function runSyntheticSession(engine: ReturnType<typeof createMatchWorkerPool>, first?: FirstSyntheticClick) {
@@ -1006,7 +1010,7 @@ async function runSyntheticSession(engine: ReturnType<typeof createMatchWorkerPo
     usedSamples.add(sample);
     if (first) {
       assert.deepEqual(command, first.command);
-      first.confirmed.resolve();
+      first.confirm();
     }
     const result = await (first?.result ?? pipeline(matches, 61000 + sample * 1700, "values", engine,
       false, benchmarkBlockSize, undefined, true, undefined, targetDate));
@@ -1199,7 +1203,7 @@ try {
     else if (!single) console.info(JSON.stringify(evidence, null, 2));
   }
 } finally {
-  firstSynthetic?.confirmed.reject(new Error("Synthetic projection session ended"));
+  firstSynthetic?.cancel(new Error("Synthetic projection session ended"));
   if (firstSynthetic) await Promise.allSettled([firstSynthetic.result]);
   await syntheticWorkers?.close();
   await Promise.all(owned.map(scope => store.clear(scope)));
