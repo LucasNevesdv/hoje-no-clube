@@ -23,10 +23,19 @@ export interface PhysiotherapyInterval { from: string; until: string; qualityBps
 export class PlayerHealthError extends Error {
   constructor(readonly code: string) { super(code); }
 }
+// Date ordinals are immutable mathematical values, independent of health, person, save or wall clock.
+// FIFO bounds retained valid ISO strings; invalid inputs never enter the cache.
+const dayNumberCache = new Map<string, number>();
+const DAY_NUMBER_CACHE_LIMIT = 512;
 export function dayNumber(date: string): number {
+  const cached = typeof date === "string" ? dayNumberCache.get(date) : undefined;
+  if (cached !== undefined) return cached;
   const time = typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date) ? Date.parse(`${date}T00:00:00Z`) : NaN;
   if (!Number.isFinite(time) || new Date(time).toISOString().slice(0, 10) !== date) throw new PlayerHealthError("health_date_invalid");
-  return time / 86400000;
+  const ordinal = time / 86400000;
+  if (dayNumberCache.size === DAY_NUMBER_CACHE_LIMIT) dayNumberCache.delete(dayNumberCache.keys().next().value!);
+  dayNumberCache.set(date, ordinal);
+  return ordinal;
 }
 export function addHealthDays(date: string, days: number): string {
   return new Date((dayNumber(date) + days) * 86400000).toISOString().slice(0, 10);

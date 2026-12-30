@@ -1,0 +1,55 @@
+{
+  "baseline": "26dbda4d5c42941e892e3800bd8be39fe7189454 model.ts, only import path relocated",
+  "candidate": "bounded ISO ordinal FIFO512",
+  "database": "none",
+  "equivalence": {
+    "parserCases": 2079,
+    "recoveryCases": 80,
+    "additionalMalformedStates": 4,
+    "failures": 0
+  },
+  "dataset": {
+    "dates": 32,
+    "dateCallsPerSample": 1000000,
+    "states": 11000,
+    "healthCallsPerSample": 44000,
+    "date": "2027-07-29",
+    "offsets": [
+      0,
+      1,
+      3,
+      7
+    ],
+    "samples": 3,
+    "order": "AB/BA/AB",
+    "source": "predeclared synthetic, not a C20 measurement"
+  },
+  "samples": [
+    {
+      "oldDatesMs": 935.895,
+      "newDatesMs": 15.726599999999962,
+      "oldHealthMs": 296.87210000000005,
+      "newHealthMs": 51.737300000000005
+    },
+    {
+      "oldDatesMs": 910.5295000000001,
+      "newDatesMs": 19.314000000000078,
+      "oldHealthMs": 274.55610000000024,
+      "newHealthMs": 39.05839999999989
+    },
+    {
+      "oldDatesMs": 908.3723,
+      "newDatesMs": 13.82510000000002,
+      "oldHealthMs": 279.87919999999986,
+      "newHealthMs": 37.908500000000004
+    }
+  ],
+  "median": {
+    "oldDatesMs": 910.5295000000001,
+    "newDatesMs": 15.726599999999962,
+    "oldHealthMs": 279.87919999999986,
+    "newHealthMs": 39.05839999999989
+  },
+  "checksum": 127910288700,
+  "limitation": "Isolated CPU microbenchmark; does not qualify click, IPC, PostgreSQL, world readiness or C20 budgets."
+}

@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { fromPreparedRoster, mergeConsequenceDiscipline, readConsequenceHealth } from "../../src/modules/player-health/application/consequence-snapshot.js";
 import { initialHealth, recoverHealth } from "../../src/modules/player-health/domain/model.js";
 import { beginDisciplineEdition } from "../../src/modules/discipline/domain/model.js";
+import { buildPlayerConsequences } from "../../src/modules/player-health/application/player-consequences.js";
+import { qaMatch, qaTeam } from "../fixtures/match-simulation-qa-fixture.js";
 import type { WorldMatchPreparationData, WorldMatchRosterPlayer } from "../../src/modules/world-initialization/application/world-state-reader.js";
 
 const player = (occurrenceId = "bench", personId = "person"): WorldMatchRosterPlayer => ({ occurrenceId, personId, name: occurrenceId,
@@ -12,6 +14,24 @@ function roster(players: WorldMatchRosterPlayer[], sources: NonNullable<WorldMat
     clubs: new Map([["club", { id: "club", name: "Club", coachStyle: null, coachFormation: null, players }]]), consequenceSourceMap: sources };
 }
 describe("TASK030 prepared consequence snapshot", () => {
+  it("serves an injured suspended reserve and rejects the same preparation with that reserve truncated", () => {
+    const raw = { lesionado: true };
+    const suspended = { ...beginDisciplineEdition("bench", "league", "edition", "2027-01-01"), remainingMatches: 1 };
+    const reserve = { ...player(), contractData: { startsOn: "2027-01-01", endsOn: "2029-01-01" } };
+    const complete = roster([reserve], new Map([["bench", { initialState: raw, health: undefined, discipline: [suspended] }]]));
+    const fixture = { ...qaMatch(qaTeam("club"), qaTeam("opponent")).fixture, date: complete.worldDate, competitionId: "league", editionId: "edition" };
+    expect(buildPlayerConsequences(fromPreparedRoster(complete), fixture, [], [], true).discipline)
+      .toEqual([{ expectedRevision: 0, state: { ...suspended, remainingMatches: 0, revision: 1 } }]);
+    const truncated = { ...complete, clubs: new Map([["club", { ...complete.clubs.get("club")!, players: [] }]]) };
+    expect(() => fromPreparedRoster(truncated)).toThrow("player_effects_preparation_membership_invalid");
+  });
+  it("rejects extra provenance and accepts an empty complete preparation", () => {
+    const source = { initialState: {}, health: undefined, discipline: [] };
+    expect(() => fromPreparedRoster(roster([player()], new Map([["bench", source], ["extra", source]]))))
+      .toThrow("player_effects_preparation_membership_invalid");
+    const empty = fromPreparedRoster(roster([], new Map()));
+    expect(empty.health.size).toBe(0); expect(empty.memberships.size).toBe(0); expect(empty.discipline).toEqual([]);
+  });
   it("keeps canonical health raw for staff intervals before the sporting projection date", () => {
     const health = { ...initialHealth("person", "2027-01-01"), conditionBps: 1000, revision: 2,
       injury: { injuryId: "injury", startedOn: "2027-01-01", diagnosis: "muscle_strain" as const, severity: "moderate" as const,

@@ -85,6 +85,7 @@ export function fromPreparedRoster(roster: WorldMatchPreparationData): PlayerCon
       canonical.push(discipline);
     }
   }
+  if (roster.consequenceSourceMap.size !== memberships.size) throw new ConsequenceSnapshotError("player_effects_preparation_membership_invalid");
   return { health, memberships, origin: roster.origin,
     discipline: mergeConsequenceDiscipline(legacy, canonical, roster.origin?.date ?? roster.worldDate) };
 }

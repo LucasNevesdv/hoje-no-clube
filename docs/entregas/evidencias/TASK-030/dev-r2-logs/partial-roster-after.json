@@ -1,0 +1,13 @@
+{
+  "kind": "pure internal contract oracle, no database or simulation",
+  "completeMembers": 23,
+  "provenanceMembers": 23,
+  "expectedSuspensionConsumption": 1,
+  "observed": {
+    "accepted": false,
+    "code": "player_effects_preparation_membership_invalid",
+    "message": "player_effects_preparation_membership_invalid"
+  },
+  "passed": true,
+  "scope": "A malformed internal caller filters the injured suspended reserve but retains the complete provenance. The current QA consumer supplies the full roster."
+}

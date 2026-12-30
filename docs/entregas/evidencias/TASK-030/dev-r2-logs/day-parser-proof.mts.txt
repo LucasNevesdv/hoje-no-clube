@@ -1,0 +1,51 @@
+import * as old from "./day-parser-baseline.mts";
+import * as next from "file:///C:/Pj/FUTEBAS/backend/src/modules/player-health/domain/model.ts";
+import { strict as assert } from "node:assert";
+import { writeFile } from "node:fs/promises";
+import { performance } from "node:perf_hooks";
+const capture = (run: () => unknown) => { try { return { value: run() }; } catch (e) { const error = e as Error & { code?: string }; return { error: { name: error.constructor.name, code: error.code, message: error.message } }; } };
+const base = Date.parse("6000-01-01T00:00:00Z");
+const dates = Array.from({ length: 2048 }, (_, i) => new Date(base + i * 86400000).toISOString().slice(0, 10));
+const values: unknown[] = [...dates, "0000-01-01", "0000-02-29", "0099-12-31", "1600-02-29", "1900-02-28", "1900-02-29", "1969-12-31", "1970-01-01", "2000-02-29", "2100-02-29", "2400-02-29", "9999-12-31",
+  "2027-02-29", "2028-02-29", "2028-02-30", "2027-13-01", "9999-99-99", "2027-00-01", "2027-01-00", "2027-1-01", "2027-01-01T00:00:00Z", "", " 2027-01-01", null, undefined, 0, NaN, true, {}, [], Object("2027-01-01")];
+for (const value of values) assert.deepEqual(capture(() => next.dayNumber(value as string)), capture(() => old.dayNumber(value as string)));
+const starts = ["0000-02-27", "1899-12-29", "1900-02-27", "1999-12-29", "2000-02-27", "2099-12-29", "2100-02-27", "2399-12-29", "2400-02-27", "9999-11-20"];
+let healthCases = 0;
+for (const start of starts) for (const days of [0, 1, 3, 7]) for (const quality of [0, 8000]) {
+  const state = { ...old.initialHealth("person", start), conditionBps: 2000, revision: 3, loadBuckets: [{ date: start, load: 80 }],
+    injury: { injuryId: "injury", startedOn: start, diagnosis: "muscle_strain" as const, severity: "moderate" as const,
+      forecastReturnOn: old.addHealthDays(start, 20), recoveryUnitsRemaining: 10000, lastProgressOn: start } };
+  const staff = quality ? [{ from: old.addHealthDays(start, 1), until: old.addHealthDays(start, 5), qualityBps: quality }] : [];
+  const on = old.addHealthDays(start, days);
+  assert.deepEqual(next.recoverHealth(state, on, staff), old.recoverHealth(state, on, staff));
+  assert.deepEqual(capture(() => next.recoverHealth(state, old.addHealthDays(start, -1), staff)), capture(() => old.recoverHealth(state, old.addHealthDays(start, -1), staff)));
+  assert.deepEqual(next.validateHealth(state), old.validateHealth(state));
+  healthCases++;
+}
+for (const assessedOn of [null, "broken", "1900-02-29", "9999-99-99"]) {
+  const state = { ...old.initialHealth("person", "2027-07-29"), assessedOn };
+  assert.deepEqual(capture(() => next.recoverHealth(state as next.HealthState, "2027-07-30")), capture(() => old.recoverHealth(state as old.HealthState, "2027-07-30")));
+}
+const repeatedDates = Array.from({ length: 32 }, (_, i) => old.addHealthDays("2027-07-01", i));
+const states = Array.from({ length: 11000 }, (_, i) => ({ ...old.initialHealth(`synthetic-${i}`, "2027-07-29"), conditionBps: 2000 + i % 5000,
+  revision: i % 200, loadBuckets: [{ date: "2027-07-29", load: 60 + i % 60 }] }));
+let checksum = 0;
+const runDates = (module: typeof old) => { for (let i = 0; i < 1000000; i++) checksum += module.dayNumber(repeatedDates[i % 32]!); };
+const runHealth = (module: typeof old) => { for (const state of states) for (const days of [0, 1, 3, 7]) checksum += module.recoverHealth(state, module.addHealthDays(state.assessedOn, days)).conditionBps; };
+const elapsed = (run: () => void) => { const start = performance.now(); run(); return performance.now() - start; };
+for (let i = 0; i < 3000; i++) { old.dayNumber(repeatedDates[i % 32]!); next.dayNumber(repeatedDates[i % 32]!); }
+const samples: { oldDatesMs: number; newDatesMs: number; oldHealthMs: number; newHealthMs: number }[] = [];
+for (let i = 0; i < 3; i++) {
+  let oldDatesMs: number, newDatesMs: number, oldHealthMs: number, newHealthMs: number;
+  if (i % 2 === 0) { oldDatesMs = elapsed(() => runDates(old)); newDatesMs = elapsed(() => runDates(next)); oldHealthMs = elapsed(() => runHealth(old)); newHealthMs = elapsed(() => runHealth(next)); }
+  else { newDatesMs = elapsed(() => runDates(next)); oldDatesMs = elapsed(() => runDates(old)); newHealthMs = elapsed(() => runHealth(next)); oldHealthMs = elapsed(() => runHealth(old)); }
+  samples.push({ oldDatesMs, newDatesMs, oldHealthMs, newHealthMs });
+}
+const median = (key: keyof typeof samples[number]) => samples.map(s => s[key]).sort((a, b) => a - b)[1]!;
+const report = { baseline: "26dbda4d5c42941e892e3800bd8be39fe7189454 model.ts, only import path relocated", candidate: "bounded ISO ordinal FIFO512", database: "none",
+  equivalence: { parserCases: values.length, recoveryCases: healthCases, additionalMalformedStates: 4, failures: 0 },
+  dataset: { dates: 32, dateCallsPerSample: 1000000, states: 11000, healthCallsPerSample: 44000, date: "2027-07-29", offsets: [0, 1, 3, 7], samples: 3, order: "AB/BA/AB", source: "predeclared synthetic, not a C20 measurement" },
+  samples, median: { oldDatesMs: median("oldDatesMs"), newDatesMs: median("newDatesMs"), oldHealthMs: median("oldHealthMs"), newHealthMs: median("newHealthMs") }, checksum,
+  limitation: "Isolated CPU microbenchmark; does not qualify click, IPC, PostgreSQL, world readiness or C20 budgets." };
+await writeFile("C:/Pj/FUTEBAS/docs/entregas/evidencias/TASK-030/dev-r2-logs/day-parser-equivalence-bench.json", JSON.stringify(report, null, 2));
+console.log(JSON.stringify({ equivalence: report.equivalence, median: report.median }));
