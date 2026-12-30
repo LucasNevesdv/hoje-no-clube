@@ -6,8 +6,8 @@ import { validateMatchFixture } from "../../match-simulation/domain/validate-inp
 import { supportedMatchVersions } from "../../match-simulation/domain/model.js";
 import { validateDiscipline, type DisciplineState } from "../../discipline/domain/model.js";
 import { readDisciplineRecords } from "../../discipline/infrastructure/discipline-record.js";
-import { recoverHealth, validateHealth, type HealthState } from "../domain/model.js";
-import { legacyHealth } from "../domain/legacy-health.js";
+import { validateHealth, type HealthState } from "../domain/model.js";
+import { readConsequenceHealth, mergeConsequenceDiscipline } from "../application/consequence-snapshot.js";
 import { membershipActiveOn, type PlayerConsequenceBatch, type PlayerConsequenceMany, type PlayerConsequenceRead, type PlayerConsequenceSnapshot, type PlayerConsequenceStore } from "../application/player-consequences.js";
 import { PostgresWorldStateReader } from "../../world-initialization/infrastructure/postgres/postgres-world-state-reader.js";
 
@@ -55,33 +55,14 @@ export class PostgresPlayerConsequenceStore implements PlayerConsequenceStore {
     [scope.accountId, scope.saveId, request.personIds, request.occurrenceIds ?? [], request.clubIds ?? []]);
     const people = [...new Set(identity.rows.map(row => row.person_id))];
     const stored = await this.tx.query<{ state: HealthState }>("SELECT state FROM save_player_health WHERE account_id=$1 AND save_id=$2 AND person_id=ANY($3::uuid[])", [scope.accountId, scope.saveId, people]);
-    const health = new Map(stored.rows.map(row => { validateHealth(row.state); return [row.state.personId, row.state] as const; }));
+    const canonicalHealth = new Map(stored.rows.map(row => { validateHealth(row.state); return [row.state.personId, row.state] as const; }));
+    const health = new Map<string, HealthState>();
     for (const row of identity.rows) if (!health.has(row.person_id)) {
-      const raw = row.initial_state && typeof row.initial_state === "object" && !Array.isArray(row.initial_state) ? row.initial_state as Record<string, unknown> : {};
-      if (row.initial_state === null || raw.condicao_fisica === null || raw.lesionado === null) continue;
-      health.set(row.person_id, recoverHealth(legacyHealth(row.person_id, row.initial_state, saved.rows[0].origin_date), saved.rows[0].world_date));
+      const state = readConsequenceHealth(row.person_id, row.initial_state, canonicalHealth.get(row.person_id), saved.rows[0].origin_date, saved.rows[0].world_date);
+      if (state) health.set(row.person_id, state);
     }
-    const discipline = await readDisciplineRecords(this.tx, scope, request);
-    const known = new Set(discipline.map(state => key(state.competitionId, state.editionId, state.occurrenceId)));
-    for (const row of identity.rows) {
-      const raw = row.initial_state && typeof row.initial_state === "object" && !Array.isArray(row.initial_state) ? row.initial_state as Record<string, unknown> : {};
-      if (raw.suspensions === undefined) continue;
-      const suspensions = raw.suspensions;
-      if (!Array.isArray(suspensions)) throw new PlayerConsequenceError("player_effects_legacy_discipline_invalid");
-      for (const item of suspensions) {
-        if (!item || typeof item !== "object") fail("player_effects_legacy_discipline_invalid");
-        const suspension = item as Record<string, unknown>;
-        if (request.competitionId !== undefined && suspension.competitionId !== request.competitionId ||
-            request.editionId !== undefined && suspension.editionId !== request.editionId) continue;
-        const state: DisciplineState = { schemaVersion: 1, occurrenceId: row.occurrence_id,
-          competitionId: suspension.competitionId as string, editionId: suspension.editionId as string,
-          yellowBalance: 0, remainingMatches: suspension.remainingMatches as number,
-          effectiveFrom: typeof suspension.effectiveFrom === "string" ? suspension.effectiveFrom : saved.rows[0].origin_date, revision: 0 };
-        try { validateDiscipline(state); } catch { throw new PlayerConsequenceError("player_effects_legacy_discipline_invalid"); }
-        const identityKey = key(state.competitionId, state.editionId, state.occurrenceId);
-        if (!known.has(identityKey)) { known.add(identityKey); discipline.push(state); }
-      }
-    }
+    const discipline = mergeConsequenceDiscipline(identity.rows.map(row => ({ occurrenceId: row.occurrence_id, initialState: row.initial_state })),
+      await readDisciplineRecords(this.tx, scope, request), saved.rows[0].origin_date, request);
     const clubIds = [...new Set([...request.clubIds ?? [], ...identity.rows.flatMap(row => row.club_id === null ? [] : [row.club_id])])];
     const prepared = clubIds.length ? await new PostgresWorldStateReader(this.tx).getContractMembershipData(scope, clubIds, identity.rows.map(row => row.occurrence_id)) : null;
     const contracts = prepared?.players;

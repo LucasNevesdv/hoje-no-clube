@@ -285,7 +285,8 @@ export function createPostgresMatchDayPreparation(pool: Pool) {
         }
         const other = await readMatchRosterSnapshot(reader, day.scope, subject ? day.fixtures.filter(fixture => fixture !== subject) : day.fixtures);
         const roster = priority && other ? {
-          ...other, clubs: new Map([...priority.clubs, ...other.clubs]), confirmed: new Map([...priority.confirmed, ...other.confirmed])
+          ...other, clubs: new Map([...priority.clubs, ...other.clubs]), confirmed: new Map([...priority.confirmed, ...other.confirmed]),
+          consequenceSourceMap: new Map([...priority.consequenceSourceMap ?? [], ...other.consequenceSourceMap ?? []])
         } : other ?? priority;
         options.signal?.throwIfAborted();
         if (roster && roster.worldDate !== day.worldDate) stale();

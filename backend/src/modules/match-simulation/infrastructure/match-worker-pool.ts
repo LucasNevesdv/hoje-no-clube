@@ -309,10 +309,14 @@ export function createMatchWorkerPool(options: MatchWorkerPoolOptions): MatchBlo
         // Copy the maps before serialization. The witness retains only these
         // private memberships and the values actually sent in the retry snapshot.
         const retainRoster = options.retainSubmittedRoster && !request.preload && !workerFactory;
-        const roster = retainRoster ? { worldDate: request.roster.worldDate, origin: request.roster.origin,
-          clubs: new Map(request.roster.clubs), confirmed: new Map(request.roster.confirmed) } : request.roster;
-        const fixed = request.preload ? { ...request, roster } : {
-          ...request, roster, day: structuredClone(request.day), jobs: request.jobs.map(({ fixture, attempt }) =>
+        // Preparation-only consequence provenance must never cross the sporting worker boundary.
+        const roster = { worldDate: request.roster.worldDate, origin: request.roster.origin,
+          clubs: retainRoster ? new Map(request.roster.clubs) : request.roster.clubs,
+          confirmed: retainRoster ? new Map(request.roster.confirmed) : request.roster.confirmed };
+        const { scope, date, worldDate, saveRevision, calendarRevision, catalogVersion, managerClubId } = request.day;
+        const day = { scope, date, worldDate, saveRevision, calendarRevision, catalogVersion, managerClubId };
+        const fixed = request.preload ? { ...request, roster, day } : {
+          ...request, roster, day: structuredClone(day), jobs: request.jobs.map(({ fixture, attempt }) =>
             ({ fixture: structuredClone(fixture), attempt: copyDayMatchAttempt(attempt) }))
         };
         const provenance = provenanceOf(fixed);

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { once } from "node:events";
-import { serialize } from "node:v8";
+import { deserialize, serialize } from "node:v8";
 import { Worker } from "node:worker_threads";
 import { describe, expect, it, vi } from "vitest";
 import { calendarMatchKey } from "../../src/modules/competition-catalog/domain/calendar/model.js";
@@ -209,6 +209,33 @@ describe("executor técnico do dia", () => {
     } finally {
       await Promise.all([standard.close(), transport.close()]);
     }
+  });
+
+  it("excludes consequence provenance from IPC and preserves the sporting digest and result", async () => {
+    const day = fixtureDay(false), fixture = day.fixtures[0]!;
+    const roster = day.roster!;
+    const enriched = { ...roster, consequenceSourceMap: new Map([["private", { initialState: { private: true }, health: undefined, discipline: [] }]]) };
+    expect(deriveMatchRosterDigest(enriched, [fixture])).toBe(deriveMatchRosterDigest(roster, [fixture]));
+    const jobs = [{ fixture, attempt: attemptsFor(day).get(calendarMatchKey(fixture))! }];
+    const request = { day: { ...day, roster: enriched }, roster: enriched, jobs, manager: false };
+    const captures: MatchDayBlockRequest[] = [];
+    const pool = createMatchWorkerPool({ workers: 1, workerFactory: (url, options) => {
+      const worker = new Worker(url, options), send = worker.postMessage.bind(worker);
+      vi.spyOn(worker, "postMessage").mockImplementation((message, transfer) => {
+        captures.push(deserialize(message.snapshot) as MatchDayBlockRequest);
+        send(message, transfer);
+      });
+      return worker;
+    } });
+    try {
+      const reference = await createDirectMatchBlockExecutor().submit({ ...request, roster });
+      const result = await pool.submit(request);
+      expect(Buffer.from(result.compact)).toEqual(Buffer.from(reference.compact));
+      expect(captures).toHaveLength(1);
+      expect(captures[0]!.roster).not.toHaveProperty("consequenceSourceMap");
+      expect(captures[0]!.day).not.toHaveProperty("roster");
+      expect(deriveMatchRosterDigest(captures[0]!.roster, [fixture])).toBe(deriveMatchRosterDigest(roster, [fixture]));
+    } finally { await pool.close(); }
   });
 
   it("never issues a witness for an injected worker, even with retention enabled", async () => {

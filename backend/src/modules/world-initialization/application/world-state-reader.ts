@@ -57,10 +57,17 @@ export interface WorldContractMembershipData {
   readonly players: ReadonlyMap<string, WorldContractMembership>;
 }
 
+export interface WorldConsequenceSource {
+  readonly initialState: unknown;
+  readonly health: unknown;
+  readonly discipline: readonly unknown[];
+}
 export interface WorldMatchPreparationData {
   readonly worldDate: string;
   readonly origin: CareerOrigin | null;
   readonly clubs: ReadonlyMap<string, WorldMatchClubData>;
+  /** Internal preparation provenance, never a public roster or sporting worker input. */
+  readonly consequenceSourceMap?: ReadonlyMap<string, WorldConsequenceSource>;
 }
 
 export interface WorldStandingsResult {

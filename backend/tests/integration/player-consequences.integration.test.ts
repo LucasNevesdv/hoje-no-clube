@@ -11,6 +11,7 @@ import { PostgresPlayerConsequenceStore } from "../../src/modules/player-health/
 import { buildPlayerConsequences, noPhysiotherapy, preparePlayerConsequences, type PhysiotherapyPort, type PlayerConsequenceBatch } from "../../src/modules/player-health/application/player-consequences.js";
 import { addHealthDays, applyHealthExposure, recoverHealth, type PhysiotherapyInterval } from "../../src/modules/player-health/domain/model.js";
 import { PostgresWorldStateReader } from "../../src/modules/world-initialization/infrastructure/postgres/postgres-world-state-reader.js";
+import { fromPreparedRoster } from "../../src/modules/player-health/application/consequence-snapshot.js";
 import { PostgresSaveRecovery } from "../../src/modules/save-context/infrastructure/postgres/postgres-save-recovery.js";
 import type { SaveContext } from "../../src/modules/save-context/domain/model.js";
 import type { PostgresQueryExecutor } from "../../src/modules/save-context/infrastructure/postgres/postgres-transaction.js";
@@ -222,6 +223,22 @@ describe.each([0, 1])("TASK030 persisted consequences storage model %i", modelIn
       await expect(preparePlayerConsequences(store, noPhysiotherapy, scope, fixture, effects, [], true)).rejects.toThrow("health_injured_participant");
       const recovered = await preparePlayerConsequences(store, port, scope, fixture, effects, [], true);
       expect(recovered.health[0]!.state.injury).toBeNull();
+      // A later sporting projection must retain raw canonical recovery intervals for the same persisted staff port.
+      await client.query("UPDATE saves SET world_date=$3 WHERE account_id=$1 AND id=$2", [scope.accountId, scope.saveId, fixture.date]);
+      await client.query("UPDATE save_worlds SET world_date=$3 WHERE account_id=$1 AND save_id=$2", [scope.accountId, scope.saveId, fixture.date]);
+      const prepared = await new PostgresWorldStateReader(client).getMatchPreparationData(scope, [tacticsClub, qaAwayClub]);
+      const converted = fromPreparedRoster(prepared);
+      const current = await store.readMany(scope, { personIds: [], clubIds: [tacticsClub, qaAwayClub] });
+      expect(converted.health.size).toBe(current.health.size);
+      for (const [id, state] of current.health) expect(converted.health.get(id), id).toEqual(state);
+      expect(converted.memberships).toEqual(current.memberships);
+      expect(converted.origin).toEqual(current.origin);
+      expect([...converted.discipline].sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b))))
+        .toEqual([...current.discipline].sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b))));
+      expect(converted.health.get(personId)!.assessedOn).toBe(batch.fixture.date);
+      const preparedStore = { readMany: async () => converted, applyBatch: store.applyBatch.bind(store), applyMany: store.applyMany.bind(store) };
+      expect(await preparePlayerConsequences(preparedStore, port, scope, fixture, effects, [], true)).toEqual(recovered);
+      await expect(preparePlayerConsequences(preparedStore, noPhysiotherapy, scope, fixture, effects, [], true)).rejects.toThrow("health_injured_participant");
       await client.query("ROLLBACK");
     } finally {
       await client.query("ROLLBACK"); await client.query("DROP TABLE IF EXISTS task030_physiotherapy"); client.release();
@@ -335,6 +352,8 @@ describe.each([0, 1])("TASK030 persisted consequences storage model %i", modelIn
         const frozen = await createPostgresMatchInputLoader(runtime)(scope, [batch.fixture]);
         expect(frozen[0]!.home.players.some(item => item.occurrenceId === player.occurrenceId)).toBe(false);
         await expect(new PostgresPlayerConsequenceStore(runtime).readMany(scope, { personIds: [], clubIds: [tacticsClub] })).rejects.toThrow("player_effects_legacy_discipline_invalid");
+        const prepared = await new PostgresWorldStateReader(runtime).getMatchPreparationData(scope, [tacticsClub]);
+        expect(() => fromPreparedRoster(prepared)).toThrow("player_effects_legacy_discipline_invalid");
       }
     } finally {
       if (modelIndex === 0) await admin.query("UPDATE save_world_players SET base_state=jsonb_set(base_state,'{initialState}',$4::jsonb) WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", [scope.accountId, scope.saveId, player.occurrenceId, JSON.stringify(prior.rows[0]!.data)]);
@@ -440,6 +459,49 @@ describe.each([0, 1])("TASK030 persisted consequences storage model %i", modelIn
       else await admin.query("UPDATE save_world_player_overrides SET state_overrides=$4::jsonb WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", [scope.accountId, scope.saveId, player.occurrenceId, JSON.stringify(priorState.rows[0]!.data)]);
     }
   });
+  it("converts raw legacy absent/null/invalid states and an unavailable reserve exactly like readMany", async () => {
+    const scope = scopes[modelIndex]!, reader = new PostgresWorldStateReader(runtime), clubIds = [tacticsClub, qaAwayClub];
+    const original = await reader.getMatchPreparationData(scope, clubIds);
+    const player = original.clubs.get(tacticsClub)!.players.at(-1)!;
+    const base = await runtime.query<{ state: Record<string, unknown> }>(`SELECT p.initial_state AS state FROM catalog_players p
+      JOIN saves s ON s.catalog_version_sha256=p.source_sha256 WHERE s.account_id=$1 AND s.id=$2 AND p.id=$3`, [scope.accountId, scope.saveId, player.occurrenceId]);
+    const prior = modelIndex === 0
+      ? await admin.query<{ data: unknown }>("SELECT base_state AS data FROM save_world_players WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", [scope.accountId, scope.saveId, player.occurrenceId])
+      : await admin.query<{ data: unknown }>("SELECT state_overrides AS data FROM save_world_player_overrides WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", [scope.accountId, scope.saveId, player.occurrenceId]);
+    const patch = async (initialState: unknown) => {
+      if (modelIndex === 0) await admin.query("UPDATE save_world_players SET base_state=jsonb_set(base_state,'{initialState}',$4::jsonb) WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", [scope.accountId, scope.saveId, player.occurrenceId, JSON.stringify(initialState)]);
+      else await admin.query(`INSERT INTO save_world_player_overrides(account_id,save_id,occurrence_id,state_overrides) VALUES($1,$2,$3,$4::jsonb)
+        ON CONFLICT(account_id,save_id,occurrence_id) DO UPDATE SET state_overrides=EXCLUDED.state_overrides`, [scope.accountId, scope.saveId, player.occurrenceId, JSON.stringify({ initialState })]);
+    };
+    const normalize = (value: ReturnType<typeof fromPreparedRoster>) => ({ ...value, discipline: [...value.discipline].sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b))) });
+    const before = await counts(scope);
+    try {
+      for (const raw of [{}, null, { condicao_fisica: null }, { lesionado: null }, { condicao_fisica: 20, lesionado: true,
+        suspensions: [{ competitionId: "reserve-cup", editionId: "crossed", remainingMatches: 1 }] }]) {
+        await patch(raw);
+        const prepared = await reader.getMatchPreparationData(scope, clubIds);
+        const converted = fromPreparedRoster(prepared);
+        expect(normalize(converted)).toEqual(normalize(await new PostgresPlayerConsequenceStore(runtime).readMany(scope, { personIds: [], clubIds })));
+        const expected = modelIndex === 1 && raw !== null && typeof raw === "object" ? { ...base.rows[0]!.state, ...raw } : raw;
+        expect(converted.memberships.get(player.occurrenceId)!.initialState).toEqual(expected);
+      }
+      await patch({ condicao_fisica: "broken" });
+      const prepared = await reader.getMatchPreparationData(scope, clubIds);
+      expect(() => fromPreparedRoster(prepared)).toThrow("health_legacy_condition_invalid");
+      await expect(new PostgresPlayerConsequenceStore(runtime).readMany(scope, { personIds: [], clubIds })).rejects.toThrow("health_legacy_condition_invalid");
+      for (const raw of [[], "broken"]) {
+        await patch(raw);
+        const invalid = await reader.getMatchPreparationData(scope, clubIds);
+        expect(() => fromPreparedRoster(invalid)).toThrow("health_legacy_state_invalid");
+        await expect(new PostgresPlayerConsequenceStore(runtime).readMany(scope, { personIds: [], clubIds })).rejects.toThrow("health_legacy_state_invalid");
+      }
+    } finally {
+      if (modelIndex === 0) await admin.query("UPDATE save_world_players SET base_state=$4::jsonb WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", [scope.accountId, scope.saveId, player.occurrenceId, JSON.stringify(prior.rows[0]!.data)]);
+      else if (!prior.rows.length) await admin.query("DELETE FROM save_world_player_overrides WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", [scope.accountId, scope.saveId, player.occurrenceId]);
+      else await admin.query("UPDATE save_world_player_overrides SET state_overrides=$4::jsonb WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", [scope.accountId, scope.saveId, player.occurrenceId, JSON.stringify(prior.rows[0]!.data)]);
+    }
+    expect(await counts(scope)).toEqual(before);
+  });
   it("rereads committed future health through contract metadata without projecting it backwards", async () => {
     const { scope, batch } = await prepare("future-health-reread");
     const reader = new PostgresWorldStateReader(runtime);
@@ -449,6 +511,14 @@ describe.each([0, 1])("TASK030 persisted consequences storage model %i", modelIn
     const metadata = await new PostgresWorldStateReader({ query: (sql, values) => { queries.push(sql); return executor.query(sql, values); } }).getContractMembershipData(scope, clubIds);
     expect(queries.join("\n")).not.toMatch(/save_player_health|save_player_discipline|p\.attributes|p\.overall_by_position|p\.initial_state|base_state->'initialState'/);
     const sport = await reader.getMatchPreparationData(scope, clubIds);
+    const snapshot = await new PostgresPlayerConsequenceStore(runtime).readMany(scope, { personIds: [], clubIds });
+    const converted = fromPreparedRoster(sport);
+    const normalized = (value: typeof snapshot) => ({ ...value, discipline: [...value.discipline].sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b))) });
+    expect(normalized(converted)).toEqual(normalized(snapshot));
+    expect(sport.consequenceSourceMap!.size).toBe([...sport.clubs.values()].reduce((sum, club) => sum + club.players.length, 0));
+    const publicRoster = await reader.getRoster(scope, tacticsClub);
+    expect(publicRoster).not.toHaveProperty("consequenceSourceMap");
+    expect(publicRoster.players.every(player => !Object.hasOwn(player, "consequenceSourceMap"))).toBe(true);
     expect(metadata.origin).toEqual(sport.origin);
     const selected = [...metadata.players.keys()].filter((_, index) => index % 3 === 0);
     expect((await reader.getContractMembershipData(scope, clubIds, selected)).players).toEqual(new Map([...metadata.players].filter(([id]) => selected.includes(id))));

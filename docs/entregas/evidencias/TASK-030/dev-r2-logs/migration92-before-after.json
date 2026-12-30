@@ -1,0 +1,365 @@
+{
+  "before": {
+    "schema": {
+      "owner": "futebas_migrator",
+      "acl": "{futebas_migrator=arwdDxtm/futebas_migrator,futebas_app=ar/futebas_migrator}",
+      "definition": " SELECT p.account_id,\n    p.save_id,\n    p.occurrence_id,\n    p.person_id,\n    p.club_id,\n    p.base_state -> 'initialState'::text AS initial_state\n   FROM save_world_players p\n     JOIN save_worlds w USING (account_id, save_id)\n  WHERE w.storage_model = 'snapshot_v1'::text\nUNION ALL\n SELECT w.account_id,\n    w.save_id,\n    b.occurrence_id,\n    b.person_id,\n        CASE\n            WHEN COALESCE(o.club_override_present, false) THEN o.club_id\n            ELSE b.original_club_id\n        END AS club_id,\n        CASE\n            WHEN o.state_overrides ? 'initialState'::text THEN (COALESCE(p.initial_state, '{}'::jsonb) || o.state_overrides) -> 'initialState'::text\n            ELSE p.initial_state\n        END AS initial_state\n   FROM save_worlds w\n     JOIN catalog_world_player_base b ON b.source_sha256 = w.source_sha256 AND b.projection_version = w.world_base_version\n     JOIN catalog_players p ON p.source_sha256 = b.source_sha256 AND p.id = b.occurrence_id\n     LEFT JOIN save_world_player_overrides o ON o.account_id = w.account_id AND o.save_id = w.save_id AND o.occurrence_id = b.occurrence_id\n  WHERE w.storage_model = 'catalog_base_v2'::text;",
+      "columns": [
+        [
+          "account_id",
+          "uuid"
+        ],
+        [
+          "save_id",
+          "uuid"
+        ],
+        [
+          "occurrence_id",
+          "text"
+        ],
+        [
+          "person_id",
+          "uuid"
+        ],
+        [
+          "club_id",
+          "text"
+        ],
+        [
+          "initial_state",
+          "jsonb"
+        ]
+      ]
+    },
+    "data": {
+      "accounts": "0",
+      "saves": "0",
+      "catalogs": "2",
+      "players": "127",
+      "health": "0",
+      "discipline": "0",
+      "migrations": "91"
+    }
+  },
+  "applied": {
+    "applied": [
+      "0092_canonical_effective_initial_state"
+    ],
+    "versions": [
+      "0001_persistence_core",
+      "0002_versioned_catalog",
+      "0003_preserve_season_types",
+      "0004_identity_reconciliation",
+      "0005_identity_reference_cascade",
+      "0006_identity_candidate_sources",
+      "0007_server_authentication",
+      "0008_save_lifecycle",
+      "0009_world_initialization",
+      "0010_world_initialization_cascade",
+      "0011_world_player_contracts_club_idx",
+      "0012_pre_entry_alignment",
+      "0013_save_format_recovery",
+      "0014_manager_name",
+      "0015_prepared_world_base",
+      "0016_prepared_world_current_version",
+      "0017_pre_entry_match_discipline",
+      "0018_world_player_directory_indexes",
+      "0019_confirmed_tactics",
+      "0020_finance_ledger",
+      "0021_tactics_choices_and_order",
+      "0022_world_base_statement_invalidation",
+      "0023_finance_obligations",
+      "0024_validate_interclub_obligations",
+      "0025_recurring_contract_terms",
+      "0026_salary_term_overlap_guard",
+      "0027_recurring_schedule_progress",
+      "0028_world_advance",
+      "0029_finance_cascade_indexes",
+      "0030_world_time_lookup_indexes",
+      "0031_validate_finance_event_payload",
+      "0032_finance_ledger_append_only",
+      "0033_finance_read_indexes_and_fk_cleanup",
+      "0034_finance_validation_batch",
+      "0035_restore_obligation_save_cascade",
+      "0036_finance_validation_efficiency",
+      "0037_restore_obligation_creation_revalidation",
+      "0038_finance_validation_direct_queue",
+      "0039_finance_validation_set_based_tx_coverage",
+      "0040_finance_validation_set_difference",
+      "0041_ai_payroll_groups",
+      "0042_ai_payroll_header_lookup",
+      "0043_ai_catalog_revenue_groups",
+      "0044_guard_ai_payroll_detail_cardinality",
+      "0045_ai_revenue_header_lookup",
+      "0046_ai_payroll_detail_integrity_without_fk",
+      "0047_batch_ai_group_integrity",
+      "0048_finance_cash_balance_lookup",
+      "0049_ai_group_validation_set_aggregate",
+      "0050_ai_payroll_aggregate_details",
+      "0051_controlled_club_history",
+      "0052_recovery_chunked_snapshot",
+      "0053_recovery_chunk_limit",
+      "0054_finance_validation_insert_settlement_coverage",
+      "0055_ai_revenue_group_detail_totals",
+      "0056_ai_revenue_detail_group_guard",
+      "0057_ai_payroll_group_detail_totals",
+      "0058_ai_payroll_counter_and_legacy_guard",
+      "0059_ai_payroll_pending_projection",
+      "0060_ai_payroll_pending_delete_guard",
+      "0061_ai_payroll_input_epoch",
+      "0062_ai_payroll_pending_activation",
+      "0063_ai_payroll_aggregate_from_assumption",
+      "0064_ai_revenue_aggregate_without_details",
+      "0065_ai_revenue_individual_guard_alias",
+      "0066_ai_aggregate_takeover_origin_guard",
+      "0067_outbox_set_based_event_integrity",
+      "0068_ai_daily_finance_aggregate",
+      "0069_ai_late_settlement_batch_sum",
+      "0070_ai_late_settlement_guard_alias",
+      "0071_ai_posted_game_date",
+      "0072_ai_historical_control_guard",
+      "0073_historical_individual_origin_guard",
+      "0074_outbox_concurrent_identity_guard",
+      "0075_ai_aggregate_journal_entries",
+      "0076_ai_journal_catchup_date",
+      "0077_ai_journal_legacy_insert_guard",
+      "0078_ai_compact_payroll_settlements",
+      "0079_ai_inline_journal",
+      "0080_ai_daily_virtual_paid_and_cash",
+      "0081_ai_daily_posting_catalog_identity",
+      "0082_durable_competition_calendar",
+      "0083_indexed_world_calendar_dates",
+      "0084_indexed_calendar_club_agenda",
+      "0085_catalog_initial_player_salary",
+      "0086_batch_ai_posting_event_and_control",
+      "0087_catalog_monthly_payroll_projection",
+      "0088_payroll_projection_planner_statistics",
+      "0089_player_health_and_discipline",
+      "0090_strict_player_consequences",
+      "0091_preserve_player_effect_origins",
+      "0092_canonical_effective_initial_state"
+    ]
+  },
+  "after": {
+    "schema": {
+      "owner": "futebas_migrator",
+      "acl": "{futebas_migrator=arwdDxtm/futebas_migrator,futebas_app=ar/futebas_migrator}",
+      "definition": " SELECT p.account_id,\n    p.save_id,\n    p.occurrence_id,\n    p.person_id,\n    p.club_id,\n    p.base_state -> 'initialState'::text AS initial_state\n   FROM save_world_players p\n     JOIN save_worlds w USING (account_id, save_id)\n  WHERE w.storage_model = 'snapshot_v1'::text\nUNION ALL\n SELECT w.account_id,\n    w.save_id,\n    b.occurrence_id,\n    b.person_id,\n        CASE\n            WHEN COALESCE(o.club_override_present, false) THEN o.club_id\n            ELSE b.original_club_id\n        END AS club_id,\n        CASE\n            WHEN o.state_overrides ? 'initialState'::text THEN\n            CASE\n                WHEN jsonb_typeof(p.initial_state) = 'object'::text AND jsonb_typeof(o.state_overrides -> 'initialState'::text) = 'object'::text THEN p.initial_state || (o.state_overrides -> 'initialState'::text)\n                ELSE o.state_overrides -> 'initialState'::text\n            END\n            ELSE p.initial_state\n        END AS initial_state\n   FROM save_worlds w\n     JOIN catalog_world_player_base b ON b.source_sha256 = w.source_sha256 AND b.projection_version = w.world_base_version\n     JOIN catalog_players p ON p.source_sha256 = b.source_sha256 AND p.id = b.occurrence_id\n     LEFT JOIN save_world_player_overrides o ON o.account_id = w.account_id AND o.save_id = w.save_id AND o.occurrence_id = b.occurrence_id\n  WHERE w.storage_model = 'catalog_base_v2'::text;",
+      "columns": [
+        [
+          "account_id",
+          "uuid"
+        ],
+        [
+          "save_id",
+          "uuid"
+        ],
+        [
+          "occurrence_id",
+          "text"
+        ],
+        [
+          "person_id",
+          "uuid"
+        ],
+        [
+          "club_id",
+          "text"
+        ],
+        [
+          "initial_state",
+          "jsonb"
+        ]
+      ]
+    },
+    "data": {
+      "accounts": "0",
+      "saves": "0",
+      "catalogs": "2",
+      "players": "127",
+      "health": "0",
+      "discipline": "0",
+      "migrations": "92"
+    }
+  },
+  "repeated": {
+    "applied": [],
+    "versions": [
+      "0001_persistence_core",
+      "0002_versioned_catalog",
+      "0003_preserve_season_types",
+      "0004_identity_reconciliation",
+      "0005_identity_reference_cascade",
+      "0006_identity_candidate_sources",
+      "0007_server_authentication",
+      "0008_save_lifecycle",
+      "0009_world_initialization",
+      "0010_world_initialization_cascade",
+      "0011_world_player_contracts_club_idx",
+      "0012_pre_entry_alignment",
+      "0013_save_format_recovery",
+      "0014_manager_name",
+      "0015_prepared_world_base",
+      "0016_prepared_world_current_version",
+      "0017_pre_entry_match_discipline",
+      "0018_world_player_directory_indexes",
+      "0019_confirmed_tactics",
+      "0020_finance_ledger",
+      "0021_tactics_choices_and_order",
+      "0022_world_base_statement_invalidation",
+      "0023_finance_obligations",
+      "0024_validate_interclub_obligations",
+      "0025_recurring_contract_terms",
+      "0026_salary_term_overlap_guard",
+      "0027_recurring_schedule_progress",
+      "0028_world_advance",
+      "0029_finance_cascade_indexes",
+      "0030_world_time_lookup_indexes",
+      "0031_validate_finance_event_payload",
+      "0032_finance_ledger_append_only",
+      "0033_finance_read_indexes_and_fk_cleanup",
+      "0034_finance_validation_batch",
+      "0035_restore_obligation_save_cascade",
+      "0036_finance_validation_efficiency",
+      "0037_restore_obligation_creation_revalidation",
+      "0038_finance_validation_direct_queue",
+      "0039_finance_validation_set_based_tx_coverage",
+      "0040_finance_validation_set_difference",
+      "0041_ai_payroll_groups",
+      "0042_ai_payroll_header_lookup",
+      "0043_ai_catalog_revenue_groups",
+      "0044_guard_ai_payroll_detail_cardinality",
+      "0045_ai_revenue_header_lookup",
+      "0046_ai_payroll_detail_integrity_without_fk",
+      "0047_batch_ai_group_integrity",
+      "0048_finance_cash_balance_lookup",
+      "0049_ai_group_validation_set_aggregate",
+      "0050_ai_payroll_aggregate_details",
+      "0051_controlled_club_history",
+      "0052_recovery_chunked_snapshot",
+      "0053_recovery_chunk_limit",
+      "0054_finance_validation_insert_settlement_coverage",
+      "0055_ai_revenue_group_detail_totals",
+      "0056_ai_revenue_detail_group_guard",
+      "0057_ai_payroll_group_detail_totals",
+      "0058_ai_payroll_counter_and_legacy_guard",
+      "0059_ai_payroll_pending_projection",
+      "0060_ai_payroll_pending_delete_guard",
+      "0061_ai_payroll_input_epoch",
+      "0062_ai_payroll_pending_activation",
+      "0063_ai_payroll_aggregate_from_assumption",
+      "0064_ai_revenue_aggregate_without_details",
+      "0065_ai_revenue_individual_guard_alias",
+      "0066_ai_aggregate_takeover_origin_guard",
+      "0067_outbox_set_based_event_integrity",
+      "0068_ai_daily_finance_aggregate",
+      "0069_ai_late_settlement_batch_sum",
+      "0070_ai_late_settlement_guard_alias",
+      "0071_ai_posted_game_date",
+      "0072_ai_historical_control_guard",
+      "0073_historical_individual_origin_guard",
+      "0074_outbox_concurrent_identity_guard",
+      "0075_ai_aggregate_journal_entries",
+      "0076_ai_journal_catchup_date",
+      "0077_ai_journal_legacy_insert_guard",
+      "0078_ai_compact_payroll_settlements",
+      "0079_ai_inline_journal",
+      "0080_ai_daily_virtual_paid_and_cash",
+      "0081_ai_daily_posting_catalog_identity",
+      "0082_durable_competition_calendar",
+      "0083_indexed_world_calendar_dates",
+      "0084_indexed_calendar_club_agenda",
+      "0085_catalog_initial_player_salary",
+      "0086_batch_ai_posting_event_and_control",
+      "0087_catalog_monthly_payroll_projection",
+      "0088_payroll_projection_planner_statistics",
+      "0089_player_health_and_discipline",
+      "0090_strict_player_consequences",
+      "0091_preserve_player_effect_origins",
+      "0092_canonical_effective_initial_state"
+    ]
+  },
+  "comparisons": [
+    {
+      "name": "partial",
+      "before": {
+        "lesionado": true
+      },
+      "after": {
+        "moral": 70,
+        "lesionado": true,
+        "condicao_fisica": 20
+      },
+      "expected": {
+        "condicao_fisica": 20,
+        "moral": 70,
+        "lesionado": true
+      }
+    },
+    {
+      "name": "empty",
+      "before": {},
+      "after": {
+        "moral": 70,
+        "condicao_fisica": 20
+      },
+      "expected": {
+        "condicao_fisica": 20,
+        "moral": 70
+      }
+    },
+    {
+      "name": "explicit-null",
+      "before": null,
+      "after": null,
+      "expected": null
+    },
+    {
+      "name": "base-null-object",
+      "before": {
+        "moral": 70
+      },
+      "after": {
+        "moral": 70
+      },
+      "expected": {
+        "moral": 70
+      }
+    },
+    {
+      "name": "absent",
+      "before": {
+        "condicao_fisica": 20
+      },
+      "after": {
+        "condicao_fisica": 20
+      },
+      "expected": {
+        "condicao_fisica": 20
+      }
+    },
+    {
+      "name": "array",
+      "before": [],
+      "after": [],
+      "expected": []
+    },
+    {
+      "name": "malformed",
+      "before": "broken",
+      "after": "broken",
+      "expected": "broken"
+    },
+    {
+      "name": "base-array-object",
+      "before": null,
+      "after": {
+        "moral": 70
+      },
+      "expected": {
+        "moral": 70
+      }
+    }
+  ],
+  "correction": "The earlier array-null hypothesis was not confirmed. pg_get_viewdef proves left-associated operator precedence discards base fields."
+}

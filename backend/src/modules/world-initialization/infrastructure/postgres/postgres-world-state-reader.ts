@@ -5,7 +5,7 @@ import type { SaveContext } from "../../../save-context/domain/model.js";
 import {
   WorldQueryError, type WorldClubProfile, type WorldClubSearchFilters, type WorldClubSummary,
   type WorldPage, type WorldPlayerContract, type WorldPlayerProfile, type WorldPlayerSearchFilters, type WorldPlayerSummary,
-  type WorldMatchPreparationData, type WorldMatchRosterPlayer, type WorldContractMembership, type WorldContractMembershipData, type WorldPotentialEstimate, type WorldRosterPlayer, type WorldRosterResult,
+  type WorldMatchPreparationData, type WorldMatchRosterPlayer, type WorldContractMembership, type WorldContractMembershipData, type WorldConsequenceSource, type WorldPotentialEstimate, type WorldRosterPlayer, type WorldRosterResult,
   type WorldStandingsResult, type WorldStateReader
 } from "../../application/world-state-reader.js";
 import { assignChosenClubContracts } from "../../domain/initial-contracts.js";
@@ -109,8 +109,9 @@ export class PostgresWorldStateReader implements WorldStateReader {
     if (clubIds.some(id => !clubs.has(id))) throw new WorldQueryError("CLUB_NOT_FOUND_IN_CATALOG");
     const players = header.storage_model === "catalog_base_v2" ?
       await this.readPreparedMatchPlayers(context, clubIds, header) : await this.readSnapshotMatchPlayers(context, clubIds);
-    for (const player of await this.applyPlayerConsequences(context, players, header.world_date, origin)) clubs.get(player.clubId!)!.players.push(player);
-    return { worldDate: header.world_date, origin, clubs };
+    const consequenceSourceMap = new Map<string, WorldConsequenceSource>();
+    for (const player of await this.applyPlayerConsequences(context, players, header.world_date, origin, consequenceSourceMap)) clubs.get(player.clubId!)!.players.push(player);
+    return { worldDate: header.world_date, origin, clubs, consequenceSourceMap };
   }
 
   /** Contract facts have no health projection date; safe to read after effects for a later fixture were committed. */
@@ -219,7 +220,8 @@ export class PostgresWorldStateReader implements WorldStateReader {
 
   /** One indexed overlay query for all relevant people/occurrences, independent of match count. */
   private async applyPlayerConsequences<T extends { occurrenceId: string; personId: string; initialState: unknown }>(
-    context: SaveContext, players: T[], on: string, origin: CareerOrigin | null): Promise<T[]> {
+    context: SaveContext, players: T[], on: string, origin: CareerOrigin | null,
+    source?: Map<string, WorldConsequenceSource>): Promise<T[]> {
     if (!players.length) return players;
     const rows = await this.pool.query<{ occurrence_id: string; health: HealthState | null; discipline: DisciplineState[] }>(`SELECT p.occurrence_id,h.state AS health,
       COALESCE(jsonb_agg(d.state) FILTER(WHERE d.occurrence_id IS NOT NULL),'[]'::jsonb) AS discipline
@@ -243,6 +245,7 @@ export class PostgresWorldStateReader implements WorldStateReader {
     const contextsByEdition = new Map(editionContexts.map(item => [JSON.stringify([item.competitionId, item.editionId]), item]));
     return players.map(player => {
       const stored = byOccurrence.get(player.occurrenceId);
+      source?.set(player.occurrenceId, { initialState: player.initialState, health: stored?.health, discipline: stored?.discipline ?? [] });
       let health = stored?.health ?? undefined;
       const raw = player.initialState && typeof player.initialState === "object" && !Array.isArray(player.initialState) ? player.initialState as Record<string, unknown> : {};
       if (player.initialState === null || (player.initialState !== undefined && (typeof player.initialState !== "object" || Array.isArray(player.initialState)))) return player;
