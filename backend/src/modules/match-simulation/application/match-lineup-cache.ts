@@ -82,7 +82,7 @@ export class MatchLineupCache {
         }, maximumPositionOverall);
       }
       const key = JSON.stringify([...prefix, clubId]);
-      const materials = new Map(input.players.map(player => [player, adaptationMaterial(player)]));
+      const materials = new Map(input.players.map(player => [player, JSON.stringify(adaptationMaterial(player))]));
       const material = this.fingerprint(JSON.stringify([input.preferredFormation, input.preferredStyle, input.rosterOrder,
         input.players.map(player => [player.occurrenceId, player.clubId, player.contract !== null,
           object(player.initialState).condicao_fisica, materials.get(player)])]));
@@ -99,12 +99,16 @@ export class MatchLineupCache {
       const nextClub = new Map<string, PlayerAssessment>();
       let assessmentBytes = 2 * key.length;
       const activeAssessments = new Map<AssessmentPlayer, Adaptations>();
+      // Equal rating inputs imply the same role and projected overall at a position.
+      // Athlete identity, availability and fitness still participate in the lineup.
+      const equivalent = new Map<string, Adaptations>();
       const value = recommendLineup(input, (player, position) => {
         let row = activeAssessments.get(player);
         if (!row) {
-          const playerMaterial = JSON.stringify(materials.get(player));
+          const playerMaterial = materials.get(player)!;
           const cached = lastClub?.get(player.occurrenceId);
-          row = cached?.material === playerMaterial ? cached.positions : {};
+          row = cached?.material === playerMaterial ? cached.positions : equivalent.get(playerMaterial) ?? {};
+          equivalent.set(playerMaterial, row);
           nextClub.set(player.occurrenceId, { material: playerMaterial, positions: row });
           assessmentBytes += 2 * (player.occurrenceId.length + playerMaterial.length) + 192 + positions.length * 64;
           activeAssessments.set(player, row);

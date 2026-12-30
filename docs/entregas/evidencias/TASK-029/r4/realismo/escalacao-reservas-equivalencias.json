@@ -1,0 +1,107 @@
+{
+  "baseline": "45cd915a4f680a0687590d2979258117b6a3f653",
+  "scenario": "1663 different fixtures, 3326 clubs, cold cache on each arm; preparation only; alternating AB/BA; SHA256 of formation, tactic, starters and reserves in that order",
+  "firstFixture": 92700,
+  "pairs": [
+    {
+      "round": 1,
+      "old": {
+        "preparationMs": 713.7587999999972,
+        "sha256": "6621dcb5952d5f697e307e5359883d21c5f2664fb3ca8791046bd65ea5d00341",
+        "metrics": {
+          "recommendations": 3326,
+          "hits": 0,
+          "invalidated": 0,
+          "adaptations": 776943,
+          "adaptationHits": 0
+        }
+      },
+      "candidate": {
+        "preparationMs": 620.6025000000014,
+        "sha256": "6621dcb5952d5f697e307e5359883d21c5f2664fb3ca8791046bd65ea5d00341",
+        "metrics": {
+          "recommendations": 3326,
+          "hits": 0,
+          "invalidated": 0,
+          "adaptations": 373479,
+          "adaptationHits": 403464
+        }
+      }
+    },
+    {
+      "round": 2,
+      "old": {
+        "preparationMs": 561.9039999999918,
+        "sha256": "6621dcb5952d5f697e307e5359883d21c5f2664fb3ca8791046bd65ea5d00341",
+        "metrics": {
+          "recommendations": 3326,
+          "hits": 0,
+          "invalidated": 0,
+          "adaptations": 776943,
+          "adaptationHits": 0
+        }
+      },
+      "candidate": {
+        "preparationMs": 450.59139999999434,
+        "sha256": "6621dcb5952d5f697e307e5359883d21c5f2664fb3ca8791046bd65ea5d00341",
+        "metrics": {
+          "recommendations": 3326,
+          "hits": 0,
+          "invalidated": 0,
+          "adaptations": 373479,
+          "adaptationHits": 403464
+        }
+      }
+    },
+    {
+      "round": 3,
+      "old": {
+        "preparationMs": 543.4553999999962,
+        "sha256": "6621dcb5952d5f697e307e5359883d21c5f2664fb3ca8791046bd65ea5d00341",
+        "metrics": {
+          "recommendations": 3326,
+          "hits": 0,
+          "invalidated": 0,
+          "adaptations": 776943,
+          "adaptationHits": 0
+        }
+      },
+      "candidate": {
+        "preparationMs": 477.79949999999235,
+        "sha256": "6621dcb5952d5f697e307e5359883d21c5f2664fb3ca8791046bd65ea5d00341",
+        "metrics": {
+          "recommendations": 3326,
+          "hits": 0,
+          "invalidated": 0,
+          "adaptations": 373479,
+          "adaptationHits": 403464
+        }
+      }
+    },
+    {
+      "round": 4,
+      "old": {
+        "preparationMs": 558.4455999999946,
+        "sha256": "6621dcb5952d5f697e307e5359883d21c5f2664fb3ca8791046bd65ea5d00341",
+        "metrics": {
+          "recommendations": 3326,
+          "hits": 0,
+          "invalidated": 0,
+          "adaptations": 776943,
+          "adaptationHits": 0
+        }
+      },
+      "candidate": {
+        "preparationMs": 476.96509999999444,
+        "sha256": "6621dcb5952d5f697e307e5359883d21c5f2664fb3ca8791046bd65ea5d00341",
+        "metrics": {
+          "recommendations": 3326,
+          "hits": 0,
+          "invalidated": 0,
+          "adaptations": 373479,
+          "adaptationHits": 403464
+        }
+      }
+    }
+  ]
+}

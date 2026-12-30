@@ -55,20 +55,31 @@ type FormationSlot = FormationDefinition["slots"][number];
 type ScoredFormation = { formation: FormationDefinition; slots: readonly FormationSlot[]; indexes: number[]; score: number };
 
 function bench(players:AssessmentPlayer[],chosen:Set<string>,assess:AssessPosition):string[] {
-  const candidates=players.filter(player=>!chosen.has(player.occurrenceId));
-  const remaining=new Map(candidates.map(player=>[player.occurrenceId,player]));const result:string[]=[];
-  const coverage:Position[][]=[["GK"],["CB","RB","LB","RWB","LWB"],["CDM","CM","CAM","RM","LM"],["RW","LW","CF","ST"]];
-  for(const positions of coverage){
-    const best=[...remaining.values()].map(player=>({player,value:Math.max(...positions.map(position=>{
-      const rated = assess(player, position);
-      return rated.projectedOverall * 100 + (rated.role === "primary" ? 600 : rated.role === "secondary" ? 250 : 0);
-    }))}))
-      .sort((a,b)=>b.value-a.value||a.player.occurrenceId.localeCompare(b.player.occurrenceId))[0];
-    if(best){result.push(best.player.occurrenceId);remaining.delete(best.player.occurrenceId);}
+  const remaining = new Map(players.filter(player => !chosen.has(player.occurrenceId))
+    .map(player => [player.occurrenceId, player]));
+  const result: string[] = [];
+  const coverage: Position[][] = [["GK"], ["CB","RB","LB","RWB","LWB"], ["CDM","CM","CAM","RM","LM"], ["RW","LW","CF","ST"]];
+  for (const positions of coverage) {
+    let best: AssessmentPlayer | undefined;
+    let bestScore = Number.NEGATIVE_INFINITY;
+    for (const player of remaining.values()) {
+      let value = Number.NEGATIVE_INFINITY;
+      for (const position of positions) {
+        const rated = assess(player, position);
+        value = Math.max(value, rated.projectedOverall * 100 + (rated.role === "primary" ? 600 : rated.role === "secondary" ? 250 : 0));
+      }
+      if (!best || value > bestScore || (value === bestScore && player.occurrenceId.localeCompare(best.occurrenceId) < 0)) {
+        best = player;
+        bestScore = value;
+      }
+    }
+    if (best) {
+      result.push(best.occurrenceId);
+      remaining.delete(best.occurrenceId);
+    }
   }
-  return [...result,...[...remaining.keys()].sort((a,b)=>{
-    const left=remaining.get(a)!,right=remaining.get(b)!;return right.overall-left.overall||a.localeCompare(b);
-  })].slice(0,15);
+  const others = [...remaining.values()].sort((a,b) => b.overall - a.overall || a.occurrenceId.localeCompare(b.occurrenceId));
+  return result.concat(others.map(player => player.occurrenceId)).slice(0, 15);
 }
 
 export function recommendLineup(input:{players:AssessmentPlayer[];rosterOrder:string[];preferredFormation:string|null;preferredStyle:string|null},
