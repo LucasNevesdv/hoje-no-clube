@@ -83,7 +83,7 @@ export class PostgresPlayerConsequenceStore implements PlayerConsequenceStore {
       }
     }
     const clubIds = [...new Set([...request.clubIds ?? [], ...identity.rows.flatMap(row => row.club_id === null ? [] : [row.club_id])])];
-    const prepared = clubIds.length ? await new PostgresWorldStateReader(this.tx).getContractMembershipData(scope, clubIds) : null;
+    const prepared = clubIds.length ? await new PostgresWorldStateReader(this.tx).getContractMembershipData(scope, clubIds, identity.rows.map(row => row.occurrence_id)) : null;
     const contracts = prepared?.players;
     return { health, discipline, origin: prepared?.origin ?? null,
       memberships: new Map(identity.rows.map(row => {
@@ -187,13 +187,15 @@ export class PostgresPlayerConsequenceStore implements PlayerConsequenceStore {
     await this.tx.query(`INSERT INTO save_player_effect_batches(account_id,save_id,competition_id,edition_id,match_id,attempt_id,command_id,payload_hash,payload,applied_revision)
       SELECT $1,$2,item->>'competitionId',item->>'editionId',item->>'matchId',item->>'attemptId',$3,item->>'payloadHash',item->'payload',$4
       FROM jsonb_array_elements($5::jsonb) item`, [scope.accountId, scope.saveId, envelope.commandId, revision.toString(), JSON.stringify(rows)]);
+    const eventRows = rows.map(row => ({ competitionId: row.competitionId, editionId: row.editionId, matchId: row.matchId,
+      attemptId: row.attemptId, payloadHash: row.payloadHash, eventId: row.eventId, eventIndex: row.eventIndex, date: row.date }));
     await this.tx.query(`WITH event AS (
       INSERT INTO events(event_id,account_id,save_id,command_id,correlation_id,aggregate_revision,event_index,event_type,schema_version,effective_game_date,payload)
       SELECT (item->>'eventId')::uuid,$1,$2,$3,$3,$4,(item->>'eventIndex')::integer,'player-consequences.applied',1,(item->>'date')::date,
         jsonb_build_object('competitionId',item->>'competitionId','editionId',item->>'editionId','matchId',item->>'matchId','attemptId',item->>'attemptId','payloadHash',item->>'payloadHash')
       FROM jsonb_array_elements($5::jsonb) item RETURNING event_id,account_id,save_id)
       INSERT INTO event_outbox(event_id,account_id,save_id) SELECT event_id,account_id,save_id FROM event`,
-    [scope.accountId, scope.saveId, envelope.commandId, revision.toString(), JSON.stringify(rows)]);
+    [scope.accountId, scope.saveId, envelope.commandId, revision.toString(), JSON.stringify(eventRows)]);
     await this.tx.query("UPDATE saves SET revision=$3,updated_at=clock_timestamp() WHERE account_id=$1 AND id=$2", [scope.accountId, scope.saveId, revision.toString()]);
     return { revision, replayed: false };
   }

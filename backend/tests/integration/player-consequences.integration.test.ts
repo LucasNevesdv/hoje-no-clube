@@ -164,12 +164,30 @@ describe.each([0, 1])("TASK030 persisted consequences storage model %i", modelIn
       throw new Error("single-query-budget-probe-rollback");
     })).rejects.toThrow("single-query-budget-probe-rollback");
     expect(await counts(scope)).toEqual(before);
-    const queries: string[] = [];
-    const result = await transaction(async (_store, tx) => new PostgresPlayerConsequenceStore({ query: (sql, values) => { calls++; queries.push(sql); return tx.query(sql, values); } })
+    const queries: string[] = [], writes: { sql: string; value: string }[] = [];
+    const result = await transaction(async (_store, tx) => new PostgresPlayerConsequenceStore({ query: (sql, values) => {
+      calls++; queries.push(sql);
+      if (sql.includes("INSERT INTO save_player_effect_batches") || sql.includes("INSERT INTO events")) writes.push({ sql, value: String(values![4]) });
+      return tx.query(sql, values);
+    } })
       .applyMany(scope, { commandId: randomUUID(), idempotencyKey: randomUUID(), expectedSaveRevision: batch.expectedSaveRevision, matches }));
     // Contract membership reuses the existing batched world reader: six/seven fixed reads, not one per match.
     expect(result.revision).toBe(batch.expectedSaveRevision + 1n); expect(calls).toBe(modelIndex === 0 ? 18 : 19); expect(calls).toBe(singleCalls);
     expect(queries.some(sql => sql.startsWith('SELECT wanted."competitionId"'))).toBe(false);
+    const origins = JSON.parse(writes.find(item => item.sql.includes("INSERT INTO save_player_effect_batches"))!.value);
+    const eventWire = writes.find(item => item.sql.includes("INSERT INTO events"))!.value;
+    const events = JSON.parse(eventWire);
+    expect(events).toEqual(origins.map((item: Record<string, unknown>) => ({ competitionId: item.competitionId, editionId: item.editionId,
+      matchId: item.matchId, attemptId: item.attemptId, payloadHash: item.payloadHash, eventId: item.eventId, eventIndex: item.eventIndex, date: item.date })));
+    expect(Buffer.byteLength(eventWire)).toBeLessThan(Buffer.byteLength(JSON.stringify(origins)));
+    expect(origins.map((item: { payload: unknown }) => item.payload)).toEqual(matches);
+    const persistedEvents = await runtime.query<{ event_index: number; event_id: string; command_id: string; correlation_id: string; payload: unknown; schema_version: number; outbox: string }>(`SELECT e.event_index,e.event_id,e.command_id,e.correlation_id,e.payload,e.schema_version,o.event_id AS outbox
+      FROM events e JOIN event_outbox o ON o.event_id=e.event_id AND o.account_id=e.account_id AND o.save_id=e.save_id
+      WHERE e.account_id=$1 AND e.save_id=$2 AND e.event_type='player-consequences.applied' AND e.aggregate_revision=$3 ORDER BY e.event_index`,
+      [scope.accountId, scope.saveId, result.revision.toString()]);
+    expect(persistedEvents.rows).toEqual(events.map((item: typeof origins[number]) => ({ event_index: item.eventIndex, event_id: item.eventId,
+      command_id: persistedEvents.rows[0]!.command_id, correlation_id: persistedEvents.rows[0]!.command_id, schema_version: 1, outbox: item.eventId,
+      payload: { competitionId: item.competitionId, editionId: item.editionId, matchId: item.matchId, attemptId: item.attemptId, payloadHash: item.payloadHash } })));
     const after = await counts(scope); expect(after.batches).toBe(before.batches + 128); expect(after.receipts).toBe(before.receipts + 1);
     expect(after.events).toBe(before.events + 128); expect(after.outbox).toBe(before.outbox + 128);
     const persisted = await new PostgresPlayerConsequenceStore(runtime).readMany(scope, { personIds: [personId] });
@@ -351,6 +369,7 @@ describe.each([0, 1])("TASK030 persisted consequences storage model %i", modelIn
       const prepared = await reader.getMatchPreparationData(scope, [tacticsClub, qaAwayClub]);
       const sport = [...prepared.clubs.values()].flatMap(club => club.players).find(player => player.occurrenceId === occurrenceId)!;
       expect(metadata.players.get(occurrenceId)).toEqual({ occurrenceId, personId, clubId: sport.clubId, contractData: sport.contractData, contract: sport.contract });
+      expect((await reader.getContractMembershipData(scope, [tacticsClub, qaAwayClub], [occurrenceId])).players).toEqual(new Map([[occurrenceId, metadata.players.get(occurrenceId)!]]));
       expect(expired.memberships.get(occurrenceId)!.contractData).toEqual({ startsOn: addHealthDays(fixture.date, -10), endsOn: fixture.date });
       expect(buildPlayerConsequences(expired, fixture, [], [], true).discipline).toEqual([]);
       await expect(transaction(store => store.applyBatch(scope, { ...batch, fixture }))).rejects.toMatchObject({ code: "player_effects_contract_inactive" });
@@ -431,6 +450,10 @@ describe.each([0, 1])("TASK030 persisted consequences storage model %i", modelIn
     expect(queries.join("\n")).not.toMatch(/save_player_health|save_player_discipline|p\.attributes|p\.overall_by_position|p\.initial_state|base_state->'initialState'/);
     const sport = await reader.getMatchPreparationData(scope, clubIds);
     expect(metadata.origin).toEqual(sport.origin);
+    const selected = [...metadata.players.keys()].filter((_, index) => index % 3 === 0);
+    expect((await reader.getContractMembershipData(scope, clubIds, selected)).players).toEqual(new Map([...metadata.players].filter(([id]) => selected.includes(id))));
+    expect((await reader.getContractMembershipData(scope, clubIds, [])).players.size).toBe(0);
+    expect((await reader.getContractMembershipData(scope, [tacticsClub], [...metadata.players.keys()])).players).toEqual(new Map([...metadata.players].filter(([, member]) => member.clubId === tacticsClub)));
     expect(metadata.players).toEqual(new Map([...sport.clubs.values()].flatMap(club => club.players.map(player => [player.occurrenceId, {
       occurrenceId: player.occurrenceId, personId: player.personId, clubId: player.clubId, contractData: player.contractData, contract: player.contract
     }]))));

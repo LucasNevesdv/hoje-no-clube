@@ -114,8 +114,8 @@ export class PostgresWorldStateReader implements WorldStateReader {
   }
 
   /** Contract facts have no health projection date; safe to read after effects for a later fixture were committed. */
-  async getContractMembershipData(context: SaveContext, requestedClubIds: readonly string[]): Promise<WorldContractMembershipData> {
-    if (this.snapshotPool) return this.snapshot(context, reader => reader.getContractMembershipData(context, requestedClubIds));
+  async getContractMembershipData(context: SaveContext, requestedClubIds: readonly string[], occurrenceIds?: readonly string[]): Promise<WorldContractMembershipData> {
+    if (this.snapshotPool) return this.snapshot(context, reader => reader.getContractMembershipData(context, requestedClubIds, occurrenceIds));
     const clubIds = [...new Set(requestedClubIds)];
     const header = await this.requireReadyWorld(context);
     const origin = await this.readCareerOrigin(context);
@@ -123,14 +123,14 @@ export class PostgresWorldStateReader implements WorldStateReader {
     const known = new Set(clubs.rows.map(row => row.id));
     if (clubIds.some(id => !known.has(id))) throw new WorldQueryError("CLUB_NOT_FOUND_IN_CATALOG");
     const players = header.storage_model === "catalog_base_v2"
-      ? await this.readPreparedMatchPlayers(context, clubIds, header, "membership")
-      : await this.readSnapshotMatchPlayers(context, clubIds, "membership");
+      ? await this.readPreparedMatchPlayers(context, clubIds, header, "membership", occurrenceIds)
+      : await this.readSnapshotMatchPlayers(context, clubIds, "membership", occurrenceIds);
     return { origin, players: new Map(players.map(player => [player.occurrenceId, player])) };
   }
 
   private async readSnapshotMatchPlayers(context: SaveContext, clubIds: string[]): Promise<WorldMatchRosterPlayer[]>;
-  private async readSnapshotMatchPlayers(context: SaveContext, clubIds: string[], projection: "membership"): Promise<WorldContractMembership[]>;
-  private async readSnapshotMatchPlayers(context: SaveContext, clubIds: string[], projection: "match" | "membership" = "match"): Promise<WorldContractMembership[]> {
+  private async readSnapshotMatchPlayers(context: SaveContext, clubIds: string[], projection: "membership", occurrenceIds?: readonly string[]): Promise<WorldContractMembership[]>;
+  private async readSnapshotMatchPlayers(context: SaveContext, clubIds: string[], projection: "match" | "membership" = "match", occurrenceIds?: readonly string[]): Promise<WorldContractMembership[]> {
     const { rows } = await this.pool.query<MatchRosterIdentityRow & {
       club_id: string; profile: Record<string, unknown>; contract_years: number | null;
       salary_cents: string | null; assignment_kind: string | null;
@@ -143,8 +143,9 @@ export class PostgresWorldStateReader implements WorldStateReader {
        FROM save_world_players p
        JOIN catalog_players c ON c.source_sha256=p.source_sha256 AND c.id=p.occurrence_id
        LEFT JOIN save_world_player_contracts k ON k.account_id=p.account_id AND k.save_id=p.save_id AND k.occurrence_id=p.occurrence_id
-       WHERE p.account_id=$1 AND p.save_id=$2 AND p.club_id=ANY($3::text[]) ORDER BY p.occurrence_id`,
-    [context.accountId, context.saveId, clubIds]);
+       WHERE p.account_id=$1 AND p.save_id=$2 AND p.club_id=ANY($3::text[])
+         ${occurrenceIds === undefined ? "" : "AND p.occurrence_id=ANY($4::text[])"} ORDER BY p.occurrence_id`,
+    [context.accountId, context.saveId, clubIds, ...(occurrenceIds === undefined ? [] : [occurrenceIds])]);
     return rows.map(row => {
       requireContractSalary(row.salary_cents);
       const contract = {
@@ -156,8 +157,8 @@ export class PostgresWorldStateReader implements WorldStateReader {
   }
 
   private async readPreparedMatchPlayers(context: SaveContext, clubIds: string[], header: WorldHeader): Promise<WorldMatchRosterPlayer[]>;
-  private async readPreparedMatchPlayers(context: SaveContext, clubIds: string[], header: WorldHeader, projection: "membership"): Promise<WorldContractMembership[]>;
-  private async readPreparedMatchPlayers(context: SaveContext, clubIds: string[], header: WorldHeader, projection: "match" | "membership" = "match"): Promise<WorldContractMembership[]> {
+  private async readPreparedMatchPlayers(context: SaveContext, clubIds: string[], header: WorldHeader, projection: "membership", occurrenceIds?: readonly string[]): Promise<WorldContractMembership[]>;
+  private async readPreparedMatchPlayers(context: SaveContext, clubIds: string[], header: WorldHeader, projection: "match" | "membership" = "match", occurrenceIds?: readonly string[]): Promise<WorldContractMembership[]> {
     const source = header.source_sha256;
     const version = header.world_base_version ?? 0;
     const seed = header.random_seed.toString("hex");
@@ -193,7 +194,8 @@ export class PostgresWorldStateReader implements WorldStateReader {
        LEFT JOIN save_world_player_contract_overrides co ON co.account_id=$1 AND co.save_id=$2 AND co.occurrence_id=base.occurrence_id
        WHERE base.source_sha256=$3 AND base.projection_version=$4
          AND CASE WHEN COALESCE(o.club_override_present,false) THEN o.club_id=ANY($5::text[]) ELSE base.original_club_id=ANY($5::text[]) END
-       ORDER BY base.occurrence_id`, [context.accountId, context.saveId, source, version, clubIds]);
+         ${occurrenceIds === undefined ? "" : "AND base.occurrence_id=ANY($6::text[])"}
+       ORDER BY base.occurrence_id`, [context.accountId, context.saveId, source, version, clubIds, ...(occurrenceIds === undefined ? [] : [occurrenceIds])]);
     return rows.map(row => {
       const contract = resolvePlayerContract({
         seed, selectedClubId: header.selected_club_id, occurrenceId: row.occurrence_id,
