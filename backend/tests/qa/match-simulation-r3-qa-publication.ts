@@ -221,7 +221,7 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
   const attempt = await open(official?.date ?? syntheticTarget, official?.originDate ?? originDate);
   const beforeAgenda = performance.now();
   const queriesBefore = official?.queryCount() ?? 0;
-  const prepared = official ? await official.prepare() : syntheticDay(size, start, attempt, hasManager, originDate);
+  const prepared = official ? await official.prepare() : syntheticDay(size, start, attempt, hasManager, originDate, true);
   const sourcePreparationMs = performance.now() - beforeAgenda;
   const sourcePreparationQueries = (official?.queryCount() ?? 0) - queriesBefore;
   const actualSize = prepared.fixtures.length;
@@ -236,8 +236,11 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
     [calendarMatchKey(fixture), qaBatchAttempt(start + index)]));
   const binding = capturePublicationBinding(attempt, prepared, attempts, worldOutput);
   const bindingReadyMs = performance.now() - begin;
-  await store.prepare(attempt, fixtures);
-  const preparedMs = performance.now() - begin;
+  // Workers read only the captured input. Join the concurrent manifest write
+  // before staging the first block, including when the schedule is empty.
+  const manifest = store.prepare(attempt, fixtures).then(() => performance.now() - begin);
+  void manifest.catch(() => undefined);
+  let preparedMs: number;
   const facts = new Map<string, WireFact>();
   const acceptedMatches = new Set<string>();
   let stageMs = 0, stageCommitMs = 0, validationMs = 0, transportBytes = 0, blockCount = 0, recommendations = 0, peakRss = memoryBefore.rss;
@@ -262,6 +265,7 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
       workerPackMs += block.metrics.packingMs;
       workerValidationMs += block.metrics.validationMs ?? 0;
       largestWorkerQueueMs = Math.max(largestWorkerQueueMs, block.metrics.queueMs ?? 0);
+      if (!blockCount) await manifest;
       const writeBegin = performance.now();
       firstWriteMs ??= writeBegin - begin;
       const onValidated = (matches: readonly string[]) => {
@@ -295,9 +299,10 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
       }
       blockCount++;
     }
+    preparedMs = await manifest;
     await Promise.all(writes);
   } finally {
-    await Promise.allSettled(writes);
+    await Promise.allSettled([manifest, ...writes]);
   }
   assert.equal(facts.size, actualSize);
   assert.equal(managerReadyMs !== null, Boolean(manager));
@@ -946,47 +951,44 @@ function validStress(matches: unknown, sample: unknown): asserts sample is numbe
   assert(typeof sample === "number" && Number.isSafeInteger(sample) && sample >= 0 && sample <= 100);
 }
 
-async function runSyntheticSession() {
+async function runSyntheticSession(engine: ReturnType<typeof createMatchWorkerPool>) {
   assert(process.send);
   const start = once(process, "message", { signal: AbortSignal.timeout(90_000) });
-  const engine = createMatchWorkerPool({ workers: 4, reserveManagerWorker: false, retainSubmittedRoster: true });
   const usedSamples = new Set<number>();
-  try {
-    startup.firstReadyMs = performance.now();
-    process.send({ type: "ready", startup });
-    let [received] = await start;
-    while (received?.type === "execute") {
-      const { matches, sample, targetDate } = received as { matches: number; sample: number; targetDate: string };
-      validStress(matches, sample);
-      assert.match(targetDate, /^\d{4}-\d{2}-\d{2}$/);
-      assert.equal(new Date(targetDate).toISOString().slice(0, 10), targetDate);
-      assert(!usedSamples.has(sample));
-      usedSamples.add(sample);
-      // The real click already requested this batch. Import the worker modules
-      // concurrently with the agenda, roster input and SQL manifest preparation.
-      engine.startWorkers();
-      const result = await pipeline(matches, 61000 + sample * 1700, "values", engine, false, benchmarkBlockSize,
-        undefined, true, undefined, targetDate);
-      const release = once(process, "message", { signal: AbortSignal.timeout(90_000) });
-      process.send(clockEvidence(result, "synthetic_stress"));
-      const [message] = await release;
-      assert.deepEqual(message, { type: "release" });
-      const scope = owned.at(-1);
-      assert(scope);
-      await store.clear(scope);
-      owned.pop();
-      const next = once(process, "message", { signal: AbortSignal.timeout(90_000) });
-      process.send({ type: "released" });
-      [received] = await next;
-    }
-    assert.deepEqual(received, { type: "finish" });
-    process.disconnect?.();
-  } finally {
-    await engine.close();
+  startup.firstReadyMs = performance.now();
+  process.send({ type: "ready", startup });
+  let [received] = await start;
+  while (received?.type === "execute") {
+    const { matches, sample, targetDate } = received as { matches: number; sample: number; targetDate: string };
+    validStress(matches, sample);
+    assert.match(targetDate, /^\d{4}-\d{2}-\d{2}$/);
+    assert.equal(new Date(targetDate).toISOString().slice(0, 10), targetDate);
+    assert(!usedSamples.has(sample));
+    usedSamples.add(sample);
+    const result = await pipeline(matches, 61000 + sample * 1700, "values", engine, false, benchmarkBlockSize,
+      undefined, true, undefined, targetDate);
+    const release = once(process, "message", { signal: AbortSignal.timeout(90_000) });
+    process.send(clockEvidence(result, "synthetic_stress"));
+    const [message] = await release;
+    assert.deepEqual(message, { type: "release" });
+    const scope = owned.at(-1);
+    assert(scope);
+    await store.clear(scope);
+    owned.pop();
+    const next = once(process, "message", { signal: AbortSignal.timeout(90_000) });
+    process.send({ type: "released" });
+    [received] = await next;
   }
+  assert.deepEqual(received, { type: "finish" });
+  process.disconnect?.();
 }
 
+// Synthetic sessions are forked by the click. Loading the four computation
+// threads requires no database access and can overlap PostgreSQL's identity checks.
+const syntheticWorkers = mode === "synthetic-session"
+  ? createMatchWorkerPool({ workers: 4, reserveManagerWorker: false, retainSubmittedRoster: true }) : undefined;
 try {
+  syntheticWorkers?.startWorkers();
   await verifyDatabaseIdentity(migrator, "test", "futebas_migrator");
   const { rows: [identity] } = await migrator.query("SELECT current_setting('cluster_name') AS cluster, " +
     "inet_server_port()::text AS port, current_setting('fsync') AS fsync,current_setting('synchronous_commit') AS synchronous_commit, " +
@@ -1077,7 +1079,7 @@ try {
         await engine.close();
       }
     }
-    if (syntheticSession) await runSyntheticSession();
+    if (syntheticWorkers) await runSyntheticSession(syntheticWorkers);
     let sourceIdentity: unknown;
     if (mode === "official-read" || mode === "official-once" || clock) {
       const manifest = JSON.parse(readFileSync(target!, "utf8")) as {
@@ -1146,6 +1148,7 @@ try {
     else if (!single) console.info(JSON.stringify(evidence, null, 2));
   }
 } finally {
+  await syntheticWorkers?.close();
   await Promise.all(owned.map(scope => store.clear(scope)));
   await migrator.end();
 }
