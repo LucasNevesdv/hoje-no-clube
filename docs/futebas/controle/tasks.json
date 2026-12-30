@@ -889,13 +889,13 @@
       "O relatório docs/entregas/TASK-029.md informa os testes realmente executados e um roteiro de conferência."
     ],
     "excluded": "Cartões/lesões completos, modo interativo, placar independente das ações, ajustes secretos para favorecer usuário.",
-    "extra": "Contexto futuro: TASK-053 (moral, crise e expectativas), TASK-054 (relações, hierarquia e promessas assumidas) e TASK-055 (notícias e repercussão de eventos persistidos). Essas tasks continuam EM_ANDAMENTO e não fornecem cotas nem compensações de placar.",
+    "extra": "Contexto futuro: TASK-053 (moral, crise e expectativas), TASK-054 (relações, hierarquia e promessas assumidas) e TASK-055 (notícias e repercussão de eventos persistidos). Essas tasks continuam EM_ANDAMENTO e não fornecem cotas nem compensações de placar. Aceite pessoal de Lucas em 30/12/2026 para o produto 3ed9200 e fechamento 07dd706. Decisão em docs/decisoes/2026-12-30-aceite-task-029-r4.md.",
     "deps": [
       "TASK-018",
       "TASK-025",
       "TASK-026"
     ],
-    "status": "EM_ANDAMENTO",
+    "status": "APROVADA",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-029"
   },

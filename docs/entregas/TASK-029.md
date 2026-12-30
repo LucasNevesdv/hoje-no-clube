@@ -1,5 +1,7 @@
 # TASK-029 · Núcleo probabilístico da partida
 
+**Aceite pessoal de Lucas em 30/12/2026.** Produto `3ed9200` e fechamento `07dd706` aprovados expressamente na autorização de início da TASK-030. [Decisão de aceite](../decisoes/2026-12-30-aceite-task-029-r4.md)
+
 ## R4 no PC T
 
 **Pronta para revisão de Lucas.** Em 30/12/2026, GPT-6.3 Astra concluiu a auditoria independente de `3ed9200adbc0c3209fab4365c010afdfee93d9f6` sem bloqueio técnico. O Vitest passou nos 696 testes e o Chromium em 53 nas duas bases, nova e reutilizada. O clube de força 35 venceu 1.791 dos 100.000 encontros reservados contra o de força 85. A simulação decide cada jogada com os participantes, atributos, táticas e semente da partida. A série de 3.480 placares comparados no SHA de produto conservou a distribuição e o replay medidos. A integração definitiva dos resultados mundiais ao save pertence à etapa posterior de integração. [Parecer independente](evidencias/TASK-029/r4/revisoes.md) · [Suítes](evidencias/TASK-029/r4/validacao-ordinaria.md) · [Experiência de quem escolhe o time menor](evidencias/TASK-029/r4/realismo/experiencia.md)
