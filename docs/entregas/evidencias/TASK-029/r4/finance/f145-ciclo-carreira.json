@@ -1,0 +1,245 @@
+{
+  "baseline": "3a6044e26d4b622648159bb9659f04cda7724375",
+  "candidate": "f1452de6e777e53682280dba6c00bc701da1cd9a",
+  "http5xx": 0,
+  "specSha256": "C89AAF7F370805D974367A796D87C1FCCB2F666F8F1EFA0625A3FDE5D4A05AB2",
+  "reference": {
+    "club": "Eintracht Frankfurt",
+    "date": "2027-07-01",
+    "catalog": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+    "cashCents": "18442900000"
+  },
+  "aggregate": {
+    "A": {
+      "createPost": {
+        "minMs": 24.5,
+        "medianMs": 36.40000009536743,
+        "maxMs": 66.30000007152557
+      },
+      "createReadyRoute": {
+        "minMs": 1271.6000000238419,
+        "medianMs": 1312,
+        "maxMs": 2549.600000023842
+      },
+      "createCentral": {
+        "minMs": 1441.1000000238419,
+        "medianMs": 1622.2999999523163,
+        "maxMs": 2896.8000000715256
+      },
+      "reopenCentral": {
+        "minMs": 138.20000004768372,
+        "medianMs": 147.89999997615814,
+        "maxMs": 153.10000002384186
+      }
+    },
+    "B": {
+      "createPost": {
+        "minMs": 23.100000023841858,
+        "medianMs": 36,
+        "maxMs": 42
+      },
+      "createReadyRoute": {
+        "minMs": 1256.6000000238419,
+        "medianMs": 1308,
+        "maxMs": 1308.5
+      },
+      "createCentral": {
+        "minMs": 1439.6000000238419,
+        "medianMs": 1582,
+        "maxMs": 1585
+      },
+      "reopenCentral": {
+        "minMs": 114.39999997615814,
+        "medianMs": 129.80000007152557,
+        "maxMs": 210.5
+      }
+    }
+  },
+  "paired": [
+    {
+      "pair": 1,
+      "createCentralDeltaMs": -1311.8000000715256,
+      "reopenCentralDeltaMs": -23.299999952316284
+    },
+    {
+      "pair": 2,
+      "createCentralDeltaMs": -182.69999992847443,
+      "reopenCentralDeltaMs": 72.29999995231628
+    },
+    {
+      "pair": 3,
+      "createCentralDeltaMs": 140.89999997615814,
+      "reopenCentralDeltaMs": -33.5
+    }
+  ],
+  "measurements": [
+    {
+      "arm": "A",
+      "pair": 1,
+      "sha": "3a6044e26d4b622648159bb9659f04cda7724375",
+      "dbPort": 55457,
+      "run": "h2",
+      "firstInService": true,
+      "capturedAt": "2026-12-30T12:08:26.133Z",
+      "createStatus": 201,
+      "create": {
+        "preparingScreenMs": 77.89999997615814,
+        "clickToPostStartMs": 0.5,
+        "postNetworkMs": 66.30000007152557,
+        "clickToPostResponseMs": 66.80000007152557,
+        "clickToReadyRouteMs": 2549.600000023842,
+        "clickToUsableCentralMs": 2896.8000000715256,
+        "postStartToUsableCentralMs": 2896.3000000715256
+      },
+      "reopen": {
+        "clickToRouteMs": 13.199999928474426,
+        "clickToUsableCentralMs": 153.10000002384186
+      },
+      "durable": {
+        "date": "2027-07-01",
+        "status": "ready",
+        "model": 2
+      }
+    },
+    {
+      "arm": "B",
+      "pair": 1,
+      "sha": "f1452de6e777e53682280dba6c00bc701da1cd9a",
+      "dbPort": 55458,
+      "run": "g7",
+      "firstInService": true,
+      "capturedAt": "2026-12-30T12:08:51.409Z",
+      "createStatus": 201,
+      "create": {
+        "preparingScreenMs": 47,
+        "clickToPostStartMs": 0.5,
+        "postNetworkMs": 42,
+        "clickToPostResponseMs": 42.5,
+        "clickToReadyRouteMs": 1308.5,
+        "clickToUsableCentralMs": 1585,
+        "postStartToUsableCentralMs": 1584.5
+      },
+      "reopen": {
+        "clickToRouteMs": 12.300000071525574,
+        "clickToUsableCentralMs": 129.80000007152557
+      },
+      "durable": {
+        "date": "2027-07-01",
+        "status": "ready",
+        "model": 2
+      }
+    },
+    {
+      "arm": "B",
+      "pair": 2,
+      "sha": "f1452de6e777e53682280dba6c00bc701da1cd9a",
+      "dbPort": 55458,
+      "run": "g7",
+      "firstInService": false,
+      "capturedAt": "2026-12-30T12:08:51.409Z",
+      "createStatus": 201,
+      "create": {
+        "preparingScreenMs": 29.100000023841858,
+        "clickToPostStartMs": 0.3999999761581421,
+        "postNetworkMs": 23.100000023841858,
+        "clickToPostResponseMs": 23.5,
+        "clickToReadyRouteMs": 1256.6000000238419,
+        "clickToUsableCentralMs": 1439.6000000238419,
+        "postStartToUsableCentralMs": 1439.2000000476837
+      },
+      "reopen": {
+        "clickToRouteMs": 9.200000047683716,
+        "clickToUsableCentralMs": 210.5
+      },
+      "durable": {
+        "date": "2027-07-01",
+        "status": "ready",
+        "model": 2
+      }
+    },
+    {
+      "arm": "A",
+      "pair": 2,
+      "sha": "3a6044e26d4b622648159bb9659f04cda7724375",
+      "dbPort": 55457,
+      "run": "m3",
+      "firstInService": true,
+      "capturedAt": "2026-12-30T12:09:04.082Z",
+      "createStatus": 201,
+      "create": {
+        "preparingScreenMs": 45.89999997615814,
+        "clickToPostStartMs": 0.7999999523162842,
+        "postNetworkMs": 36.40000009536743,
+        "clickToPostResponseMs": 37.200000047683716,
+        "clickToReadyRouteMs": 1312,
+        "clickToUsableCentralMs": 1622.2999999523163,
+        "postStartToUsableCentralMs": 1621.5
+      },
+      "reopen": {
+        "clickToRouteMs": 12.700000047683716,
+        "clickToUsableCentralMs": 138.20000004768372
+      },
+      "durable": {
+        "date": "2027-07-01",
+        "status": "ready",
+        "model": 2
+      }
+    },
+    {
+      "arm": "A",
+      "pair": 3,
+      "sha": "3a6044e26d4b622648159bb9659f04cda7724375",
+      "dbPort": 55457,
+      "run": "m3",
+      "firstInService": false,
+      "capturedAt": "2026-12-30T12:09:04.082Z",
+      "createStatus": 201,
+      "create": {
+        "preparingScreenMs": 30.800000071525574,
+        "clickToPostStartMs": 0.5,
+        "postNetworkMs": 24.5,
+        "clickToPostResponseMs": 25,
+        "clickToReadyRouteMs": 1271.6000000238419,
+        "clickToUsableCentralMs": 1441.1000000238419,
+        "postStartToUsableCentralMs": 1440.6000000238419
+      },
+      "reopen": {
+        "clickToRouteMs": 13.200000047683716,
+        "clickToUsableCentralMs": 147.89999997615814
+      },
+      "durable": {
+        "date": "2027-07-01",
+        "status": "ready",
+        "model": 2
+      }
+    },
+    {
+      "arm": "B",
+      "pair": 3,
+      "sha": "f1452de6e777e53682280dba6c00bc701da1cd9a",
+      "dbPort": 55458,
+      "run": "s5",
+      "firstInService": true,
+      "capturedAt": "2026-12-30T12:09:13.095Z",
+      "createStatus": 201,
+      "create": {
+        "preparingScreenMs": 46.800000071525574,
+        "clickToPostStartMs": 0.6000000238418579,
+        "postNetworkMs": 36,
+        "clickToPostResponseMs": 36.60000002384186,
+        "clickToReadyRouteMs": 1308,
+        "clickToUsableCentralMs": 1582,
+        "postStartToUsableCentralMs": 1581.3999999761581
+      },
+      "reopen": {
+        "clickToRouteMs": 11.299999952316284,
+        "clickToUsableCentralMs": 114.39999997615814
+      },
+      "durable": {
+        "date": "2027-07-01",
+        "status": "ready",
+        "model": 2
+      }
+    }
+  ]
+}

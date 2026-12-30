@@ -2,6 +2,8 @@
 
 ## R4 no PC T
 
+**Pronta para revisão de Lucas em 30/12/2026.** GPT-6.3 Astra emitiu parecer final sem bloqueio técnico sobre o produto `f1452de6e777e53682280dba6c00bc701da1cd9a`. Nas bases isoladas nova e reutilizada, passaram 695 testes do Vitest e 53 do Chromium em cada uma. O navegador também criou e reabriu seis carreiras oficiais. Na R4, as medianas até a central ficar utilizável foram 1.582,0 ms na criação e 129,8 ms na reabertura. [Parecer independente](evidencias/TASK-029/r4/revisoes.md) · [Criação e reabertura](evidencias/TASK-029/r4/finance/ciclo-carreira-reproducao/README.md) · [Verificações e capturas](evidencias/TASK-029/r4/validacao-ordinaria.md)
+
 Em `f1452de6`, o pior clique combinado levou **1.314,0 ms** no PC T. Nesse primeiro clique o Chromium acionou 1.663 partidas de IA, a central ficou disponível em 380,2 ms e a projeção esportiva terminou de gravar, reler e conferir os 4.960 gols. O relógio acompanhou as operações simultâneas. A carga esportiva usou uma projeção de QA, e o calendário e o caixa usaram o save da carreira. [Relatório dos 131 cliques, configuração e amostras](evidencias/TASK-029/r4/finance/medicoes-finais-f145.md)
 
 Nos 15 pares alternados, o pior fechamento com dez jogos levou 1.253,6 ms, contra 3.377,2 ms na R3. A segunda série de cinco carreiras chegou a 1.277,2 ms. Com 500 jogos, o máximo foi 1.300,2 ms. Os fechamentos financeiros isolados levaram até 1.071,5 ms no anual e 1.167,2 ms no cruzado. A releitura confirmou caixa, obrigações e lançamentos dos 3.326 clubes em cada carreira. [Série cruzada com dez jogos](evidencias/TASK-029/r4/finance/f145-pares-cruzado-carga.json) · [Segunda série e reconciliação](evidencias/TASK-029/r4/finance/f145-julho-oraculo.json)

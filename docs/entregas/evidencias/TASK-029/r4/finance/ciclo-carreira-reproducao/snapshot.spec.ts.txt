@@ -1,0 +1,145 @@
+import { randomBytes, randomUUID } from "node:crypto";
+import { writeFileSync } from "node:fs";
+import { expect, type Page } from "@playwright/test";
+import { createBackendComposition } from "../../../backend/src/shared/composition.js";
+import { readTestDatabaseSettings } from "../../../backend/src/shared/config/database-config.js";
+import { createPostgresPool } from "../../../backend/src/modules/save-context/infrastructure/postgres/database-pool.js";
+import { verifyDatabaseIdentity } from "../../../backend/src/modules/save-context/infrastructure/postgres/migration-runner.js";
+import { formatDivisionDisplayName } from "../../../backend/src/modules/catalog/domain/display-names.js";
+import { test } from "./api-http-monitor.js";
+import { API_BASE_URL } from "./test-urls.js";
+
+type Marks = { routeMs: number; centralMs: number; readyScreenMs: number | null; postStartMs: number | null;
+  postEndMs: number | null; date: string; cashCents: string };
+type Choice = { country: string; division: string; club: string; club_id: string; start: string };
+const catalog = "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987";
+
+async function arm(page: Page, name: string, date: string, creates: boolean) {
+  const dateLabel = new Intl.DateTimeFormat("pt-BR", { dateStyle: "long", timeZone: "UTC" }).format(new Date(date + "T00:00:00Z"));
+  await page.evaluate(({ name, date, dateLabel, creates, apiUrl }) => {
+    const sample = window as typeof window & { careerClock?: Promise<Marks> };
+    performance.setResourceTimingBufferSize(1024);
+    const button = Array.from(document.querySelectorAll("button")).find(item => item.textContent?.trim() === name);
+    if (!button) throw new Error("Ação de carreira ausente");
+    sample.careerClock = new Promise((resolve, reject) => {
+      button.addEventListener("click", event => {
+        if (!event.isTrusted) { reject(new Error("Clique de carreira não confiável")); return; }
+        const click = performance.now();
+        let readyScreenMs: number | null = null;
+        let routeMs: number | null = null;
+        function observe() {
+          const elapsed = performance.now() - click;
+          if (elapsed > 60_000) { reject(new Error("A central da carreira não ficou utilizável em 60 s")); return; }
+          if (/^\/saves\/[0-9a-f-]+\/preparing$/i.test(location.pathname)) readyScreenMs ??= elapsed;
+          if (/^\/career\/[0-9a-f-]+$/i.test(location.pathname)) routeMs ??= elapsed;
+          const cash = document.querySelector(".finance-preview");
+          const cashCents = cash?.getAttribute("data-cash-cents") ?? "";
+          const advance = Array.from(document.querySelectorAll<HTMLButtonElement>(".career-world-time button"))
+            .find(item => item.textContent?.trim() === "Avançar um dia");
+          if (routeMs !== null && document.querySelector(".career-essential-date dd")?.textContent?.trim() === dateLabel &&
+              cash?.getAttribute("data-game-date") === date && /^-?\d+$/.test(cashCents) && advance && !advance.disabled) {
+            const post = creates ? performance.getEntriesByName(apiUrl, "resource").find(entry => entry.startTime >= click) : undefined;
+            resolve({ routeMs, centralMs: elapsed, readyScreenMs, postStartMs: post ? post.startTime - click : null,
+              postEndMs: post ? post.startTime + post.duration - click : null, date, cashCents });
+          } else requestAnimationFrame(observe);
+        }
+        requestAnimationFrame(observe);
+      }, { capture: true, once: true });
+    });
+  }, { name, date, dateLabel, creates, apiUrl: new URL("/saves", API_BASE_URL).toString() });
+}
+
+async function waitForCentral(page: Page) {
+  return page.evaluate(() => (window as typeof window & { careerClock: Promise<Marks> }).careerClock);
+}
+
+async function selectOption(page: Page, label: string, value: string) {
+  await page.getByRole("combobox", { name: label, exact: true }).fill(value);
+  await page.getByRole("option", { name: value, exact: true }).click();
+}
+
+test("TASK-029 · criação e abertura real da carreira", async ({ page }) => {
+  test.setTimeout(160_000);
+  const trials = (process.env.FUTEBAS_R4_LIFE_TRIALS ?? "").split(",").map(Number);
+  const port = process.env.FUTEBAS_R4_LIFE_PORT;
+  const cluster = process.env.FUTEBAS_R4_LIFE_CLUSTER;
+  const destination = process.env.FUTEBAS_R4_LIFE_OUT;
+  expect(trials.length >= 1 && trials.length <= 2 && trials.every(n => [1, 2, 3].includes(n))).toBeTruthy();
+  expect(["55457", "55458"]).toContain(port);
+  expect(destination).toBeTruthy();
+  const settings = readTestDatabaseSettings();
+  for (const [url, role] of [[settings.migratorUrl, "futebas_migrator"], [settings.runtimeUrl, "futebas_app"]]) {
+    const endpoint = new URL(url!);
+    expect([endpoint.host, endpoint.pathname, endpoint.username]).toEqual([`127.0.0.1:${port}`, "/gestor_futebol_test", role]);
+  }
+  const admin = createPostgresPool(settings.migratorUrl, 1);
+  const runtime = createPostgresPool(settings.runtimeUrl, 1);
+  const app = createBackendComposition("test");
+  const measurements = [];
+  try {
+    await verifyDatabaseIdentity(admin, "test", "futebas_migrator");
+    await verifyDatabaseIdentity(runtime, "test", "futebas_app");
+    const { rows: [identity] } = await admin.query("SELECT system_identifier::text AS cluster, " +
+      "(SELECT count(*)::int FROM schema_migrations) AS migrations FROM pg_control_system()");
+    expect(identity).toEqual({ cluster, migrations: port === "55457" ? 84 : 87 });
+    const { rows: [choice] } = await admin.query<Choice>(`WITH picked AS (
+      SELECT home_club_id FROM catalog_world_match_templates
+      WHERE source_sha256=$1 AND projection_version=1 AND edition_id LIKE 'de-bundesliga-2027-28%'
+      ORDER BY match_date,match_id LIMIT 1
+    ) SELECT country.name AS country, division.name AS division, club.name AS club, club.id AS club_id, '2027-07-01'::text AS start
+      FROM picked JOIN catalog_clubs club ON club.source_sha256=$1 AND club.id=picked.home_club_id
+      JOIN catalog_divisions division ON (division.source_sha256,division.id)=(club.source_sha256,club.division_id)
+      JOIN catalog_countries country ON (country.source_sha256,country.id)=(club.source_sha256,club.country_id)`, [catalog]);
+    if (!choice) throw new Error("Carreira oficial cruzada indisponível");
+    expect(choice.start).toBe("2027-07-01");
+
+    for (const trial of trials) {
+      const login = "qa_029_life_" + randomUUID().replaceAll("-", "");
+      const password = randomBytes(24).toString("hex") + "V8!";
+      await app.authApplication.createInitialAccount(login, password);
+      await page.context().clearCookies();
+      await page.goto("/login");
+      await page.getByLabel("Login", { exact: true }).fill(login);
+      await page.getByLabel("Senha", { exact: true }).fill(password);
+      await page.getByRole("button", { name: "Entrar", exact: true }).click();
+      await expect(page.getByRole("heading", { name: "Meus jogos" })).toBeVisible();
+      await page.locator(".slot-empty").filter({ hasText: "Vaga 1" }).getByRole("button", { name: "Novo jogo", exact: true }).click();
+      await page.getByLabel("Nome do gestor", { exact: true }).fill("QA criação e abertura");
+      await selectOption(page, "País", choice.country);
+      await selectOption(page, "Divisão", formatDivisionDisplayName(choice.division));
+      await page.getByLabel("Buscar clube", { exact: true }).fill(choice.club);
+      await page.getByRole("button", { name: choice.club, exact: true }).click();
+      await arm(page, "Iniciar jogo", choice.start, true);
+      const response = page.waitForResponse(res => res.request().method() === "POST" && res.url() === new URL("/saves", API_BASE_URL).href);
+      await page.getByRole("button", { name: "Iniciar jogo", exact: true }).click();
+      const created = await response;
+      expect(created.status()).toBe(201);
+      expect(created.headers()["idempotency-replayed"]).toBe("false");
+      const { save: { id } } = await created.json() as { save: { id: string } };
+      const create = await waitForCentral(page);
+      expect(create.postEndMs).not.toBeNull();
+      expect(create.postEndMs!).toBeLessThanOrEqual(create.routeMs);
+      await expect(page).toHaveURL("/career/" + id);
+      await expect(page.getByRole("heading", { name: choice.club, exact: true })).toBeVisible();
+
+      await page.goto("/saves");
+      await expect(page.getByRole("heading", { name: "Meus jogos" })).toBeVisible();
+      await expect(page.getByRole("button", { name: "Continuar jogo", exact: true })).toHaveCount(1);
+      await arm(page, "Continuar jogo", choice.start, false);
+      await page.getByRole("button", { name: "Continuar jogo", exact: true }).click();
+      const reopen = await waitForCentral(page);
+      await expect(page).toHaveURL("/career/" + id);
+      await expect(page.getByRole("heading", { name: choice.club, exact: true })).toBeVisible();
+      expect(reopen.cashCents).toBe(create.cashCents);
+      const { rows } = await admin.query(`SELECT s.world_date::text AS date,s.lifecycle_state AS status,s.world_model AS model
+        FROM saves s JOIN account_credentials c ON c.account_id=s.account_id
+        WHERE s.id=$1 AND c.login_normalized=$2 AND s.club_id=$3 AND s.catalog_version_sha256=$4`, [id, login, choice.club_id, catalog]);
+      expect(rows).toEqual([{ date: choice.start, status: "ready", model: 2 }]);
+      measurements.push({ trial, createStatus: 201, create, reopen, durable: rows[0] });
+    }
+    writeFileSync(destination!, JSON.stringify({ catalog, calendar: "crossed", club: choice.club, date: choice.start,
+      capturedAt: new Date().toISOString(), measurements }, null, 2) + "\n", { flag: "wx" });
+  } finally {
+    await Promise.all([admin.end(), runtime.end(), app.close()]);
+  }
+});

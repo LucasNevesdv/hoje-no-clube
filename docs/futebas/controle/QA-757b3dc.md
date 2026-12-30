@@ -1,5 +1,7 @@
 # Controle QA da auditoria 757b3dc
 
+**TASK-029 R4, testes de carreira.** O Chromium criou e reabriu seis carreiras oficiais em três pares R3/R4. O PostgreSQL confirmou clube, data, caixa e estado pronto em cada par. Houve seis respostas de criação HTTP 201. O Vitest passou nos 695 casos em cada base. O navegador passou em 53 casos por base, com dois condicionais da TASK-024 pulados. [Amostras e reprodução](../../entregas/evidencias/TASK-029/r4/finance/ciclo-carreira-reproducao/README.md) · [Suítes e capturas](../../entregas/evidencias/TASK-029/r4/validacao-ordinaria.md)
+
 **TASK-029 R4, PC T, `f1452de6`.** Dos 131 avanços via Chromium, 86 foram da candidata. Todos os 86 respeitaram os limites do respectivo cenário. O QA confirmou as datas, os centavos e os fatos esportivos publicados. O maior tempo combinado foi de 1.314,0 ms, com margem observada de 186,0 ms. O ensaio de mudança salarial na véspera confirmou a diferença de 200 centavos no caixa de um clube e igualdade nos outros 3.324 clubes de IA. [Amostras por clique e provas PostgreSQL](../../entregas/evidencias/TASK-029/r4/finance/medicoes-finais-f145.md)
 
 **TASK-029 R4, PC T, 30/12/2026.** A C6 excedeu o teto combinado de julho por 22,1 ms no executor compilado. Na série TSX com 1.663 jogos, três de cinco cliques excederam 1.500 ms. O fechamento com 500 jogos sintéticos passou nos cinco. [Amostras e decomposição](../../entregas/evidencias/TASK-029/r4/finance/medicoes-c6.md)

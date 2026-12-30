@@ -1,6 +1,6 @@
 # Estado do projeto
 
-**TASK-029 R4 em validação, candidata `f1452de6`.** O pior clique com esporte e calendário no PC T foi de 1.314,0 ms no processo frio com 1.663 partidas. Os 15 pares contra a R3 reconciliaram as finanças dos 3.326 clubes. [Cronômetros e contraprovas](../../entregas/evidencias/TASK-029/r4/finance/medicoes-finais-f145.md)
+**TASK-029 R4 pronta para revisão de Lucas em 30/12/2026.** GPT-6.3 Astra concluiu a revisão do produto `f1452de6` sem bloqueio técnico. O pior clique com esporte e calendário no PC T foi de 1.314,0 ms no processo frio com 1.663 partidas. Nos 15 pares contra a R3, o QA reconciliou as finanças dos 3.326 clubes. [Cronômetros e contraprovas](../../entregas/evidencias/TASK-029/r4/finance/medicoes-finais-f145.md) · [Parecer independente](../../entregas/evidencias/TASK-029/r4/revisoes.md)
 
 **TASK-029 R4, passagem de 30/12 no PC T.** O fechamento de julho com dez partidas levou 1.040,5 ms no primeiro clique da candidata `45cd915`. As contas e os lançamentos coincidiram com a R3 nos 3.326 clubes. No primeiro clique com 1.663 partidas em `8d36f59`, a central ficou disponível em 348,5 ms e a projeção confirmada e relida em 1.895,4 ms. O limite combinado é 1.500 ms. [Medições e oráculos](../../entregas/evidencias/TASK-029/r4/finance/benchmarks-c5-c8.md)
 
@@ -79,7 +79,7 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | TASK-026 | APROVADA | [Relatório](../../entregas/TASK-026.md) · [Parecer R4](../../entregas/evidencias/TASK-026/revisao-sol/sol-r4.md) · [Aceite de Lucas](../../decisoes/2026-12-28-aceite-task-026.md) | Aceite pessoal em 28/12/2026 para o código `4500e72` e o fechamento `35d7d78`, Actions #110 e #111 verdes. |
 | TASK-027 | APROVADA | [Relatório](../../entregas/TASK-027.md) · [Matriz R4](../../entregas/evidencias/TASK-027/r4/qa16.json) · [Parecer R4](../../entregas/evidencias/TASK-027/r4/sol-r4.md) | [Aceite pessoal de Lucas em 28/12/2026](../../decisoes/2026-12-28-aceite-task-027-r4.md) |
 | TASK-028 | APROVADA | [Relatório R3](../../entregas/evidencias/TASK-028/r3/validacao.md) · [Sol](../../entregas/evidencias/TASK-028/r3/parecer-sol-ci.md) · [Actions #130](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52510540570) | [Aceite pessoal de Lucas em 29/12/2026](../../decisoes/2026-12-29-aceite-task-028-r3.md). |
-| TASK-029 | EM_ANDAMENTO | [Relatório](../../entregas/TASK-029.md) | R4 em validação no PC T. Variabilidade e possibilidade de zebra medidas no núcleo V3. Qualificação do fechamento combinado e revisão técnica em andamento. |
+| TASK-029 | PRONTA_PARA_REVISAO | [Relatório](../../entregas/TASK-029.md) | R4 revisada por GPT-6.3 Astra. Fechamento combinado, replay, variabilidade e possibilidade de zebra medidos no PC T. Aguarda aceite de Lucas. |
 | TASK-030 | NAO_INICIADA | — | — |
 | TASK-031 | NAO_INICIADA | — | — |
 | TASK-032 | NAO_INICIADA | — | — |
