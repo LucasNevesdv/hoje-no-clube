@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
+import type { Pool } from 'pg';
 import { expect, it } from 'vitest';
 import { ImportCatalog } from '../../src/modules/catalog/application/use-cases/import-catalog.js';
 import { validateCatalog } from '../../src/modules/catalog/domain/validate-catalog.js';
@@ -10,6 +11,24 @@ import { createPostgresPool } from '../../src/modules/save-context/infrastructur
 import { verifyDatabaseIdentity } from '../../src/modules/save-context/infrastructure/postgres/migration-runner.js';
 import { nodePayloadHasher } from '../../src/modules/save-context/infrastructure/postgres/node-runtime-services.js';
 import { readTestDatabaseSettings } from '../../src/shared/config/database-config.js';
+
+async function refreshWhileStatisticsLocked(db: Pool, projectionKey: [string, number]): Promise<void> {
+  const locker = await db.connect();
+  try {
+    await locker.query('BEGIN');
+    await locker.query('LOCK TABLE catalog_initial_player_salary IN SHARE UPDATE EXCLUSIVE MODE');
+    const probe = await db.connect();
+    try {
+      await probe.query('BEGIN');
+      await probe.query("SET LOCAL lock_timeout = '250ms'");
+      await probe.query('SELECT refresh_catalog_monthly_payroll($1,$2::smallint)', projectionKey);
+    } finally {
+      try { await probe.query('ROLLBACK'); } finally { probe.release(); }
+    }
+  } finally {
+    try { await locker.query('ROLLBACK'); } finally { locker.release(); }
+  }
+}
 
 it('keeps the catalog salary projection synchronized with import and changes to a source occurrence', async () => {
   const settings = readTestDatabaseSettings();
@@ -66,11 +85,12 @@ it('keeps the catalog salary projection synchronized with import and changes to 
     await new PostgresIdentityReconciliationStore(db).initializeAssignments(version);
     const prep = new PostgresWorldBasePreparation(db);
     const { projectionVersion, clubCount } = await prep.prepare(version);
-    const projectionKey = [version, projectionVersion];
+    const projectionKey: [string, number] = [version, projectionVersion];
     const freshRows = `SELECT count(*)::int AS count FROM catalog_monthly_payroll_projection p
       LEFT JOIN catalog_payroll_projection_epochs e USING(source_sha256)
       WHERE p.source_sha256=$1 AND p.projection_version=$2 AND p.epoch=COALESCE(e.epoch,0)`;
     expect((await db.query(freshRows,projectionKey)).rows[0]?.count).toBe(clubCount);
+    await expect(refreshWhileStatisticsLocked(db, projectionKey)).resolves.toBeUndefined();
 
     const subject = (await db.query<{ occurrence_id: string; original_club_id: string }>(
       `SELECT occurrence_id,original_club_id FROM catalog_world_player_base
@@ -89,6 +109,8 @@ it('keeps the catalog salary projection synchronized with import and changes to 
       expect((await db.query(freshRows,projectionKey)).rows[0]?.count).toBe(0);
     } finally { try { await oldSnapshot.query('ROLLBACK'); } finally { oldSnapshot.release(); } }
 
+    await expect(refreshWhileStatisticsLocked(db, projectionKey)).rejects.toMatchObject({ code: '55P03' });
+    expect((await db.query(freshRows,projectionKey)).rows[0]?.count).toBe(0);
     expect((await prep.prepare(version)).reused).toBe(true);
     expect((await db.query(freshRows,projectionKey)).rows[0]?.count).toBe(clubCount);
     const actual = (await db.query<{ summary: string; exact: string }>(
@@ -107,7 +129,8 @@ it('keeps the catalog salary projection synchronized with import and changes to 
     [...projectionKey,different.club_id,subject.occurrence_id]);
     expect((await db.query(freshRows,projectionKey)).rows[0]?.count).toBe(0);
     expect((await db.query(`SELECT has_table_privilege('futebas_app','catalog_monthly_payroll_projection','INSERT,UPDATE,DELETE')
-      OR has_table_privilege('futebas_app','catalog_payroll_projection_epochs','INSERT,UPDATE,DELETE') AS can_write`)).rows[0]?.can_write)
+      OR has_table_privilege('futebas_app','catalog_payroll_projection_epochs','INSERT,UPDATE,DELETE')
+      OR has_function_privilege('futebas_app','refresh_catalog_monthly_payroll(text,smallint)','EXECUTE') AS can_write`)).rows[0]?.can_write)
       .toBe(false);
   } finally {
     try {

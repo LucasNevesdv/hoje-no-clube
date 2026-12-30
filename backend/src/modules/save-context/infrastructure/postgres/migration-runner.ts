@@ -148,6 +148,12 @@ export async function runMigrations(
         continue;
       }
 
+      if (migration.version === "0087_catalog_monthly_payroll_projection") {
+        // Its historical backfill runs before the new refresh function is installed.
+        // Salary rows written by 0085 are still invisible to autoanalyze.
+        await client.query(`ANALYZE catalog_world_player_base (source_sha256,projection_version,original_club_id,occurrence_id),
+          catalog_initial_player_salary (source_sha256,occurrence_id), catalog_clubs (source_sha256,id)`);
+      }
       await client.query(migration.sql);
       await client.query(
         "INSERT INTO schema_migrations (version, checksum) VALUES ($1, $2)",
