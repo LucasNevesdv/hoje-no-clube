@@ -66,12 +66,21 @@ function scenario(size: number, start: number) {
   return { jobs, fixtures };
 }
 
-async function open(targetDate = date, originDate = "2027-07-28") {
-  const scope = { account: randomUUID(), save: randomUUID() };
+function createAttempt(targetDate: string) {
+  return { account: randomUUID(), save: randomUUID(), request: randomUUID(), revision: 1, target: targetDate,
+    engine: MATCH_ENGINE_VERSION, params: MATCH_PARAMETERS_VERSION, packet: MATCH_TIMELINE_SCHEMA_VERSION } satisfies ProjectionAttempt;
+}
+
+async function registerAttempt(attempt: ProjectionAttempt, originDate: string) {
+  const scope = { account: attempt.account, save: attempt.save };
   await store.open(scope, originDate);
   owned.push(scope);
-  return { ...scope, request: randomUUID(), revision: 1, target: targetDate,
-    engine: MATCH_ENGINE_VERSION, params: MATCH_PARAMETERS_VERSION, packet: MATCH_TIMELINE_SCHEMA_VERSION } satisfies ProjectionAttempt;
+}
+
+async function open(targetDate = date, originDate = "2027-07-28") {
+  const attempt = createAttempt(targetDate);
+  await registerAttempt(attempt, originDate);
+  return attempt;
 }
 
 function sportFact(output: ReturnType<typeof collect>[number], input?: MatchSimulationJob["input"]): CompactFact {
@@ -212,13 +221,24 @@ interface OfficialSource {
 
 async function pipeline(size: number, start: number, method: WriterMethod, executor: MatchBlockExecutor,
   hasManager: boolean | "away" = false, blockSize = 64, official?: OfficialSource, keepProjection = false,
-  worldOutput?: "timeline", syntheticTarget?: string) {
-  const beforeWal = await readWal();
+  worldOutput?: "timeline", syntheticTarget?: string, databaseGate?: Promise<void>) {
+  const writerConcurrency = official ? 1 : Number(process.env.FUTEBAS_QA_MATCH_WRITERS ?? 1);
+  assert(writerConcurrency === 1 || writerConcurrency === 2);
   const begin = performance.now();
   const memoryBefore = process.memoryUsage();
   const originDate = syntheticTarget === undefined ? undefined : new Date(Date.parse(syntheticTarget + "T12:00:00Z") - 86_400_000)
     .toISOString().slice(0, 10);
-  const attempt = await open(official?.date ?? syntheticTarget, official?.originDate ?? originDate);
+  const attempt = createAttempt(official?.date ?? syntheticTarget ?? date);
+  // The first synthetic request already came from the click. Its fixture needs no SQL.
+  // Both the identity checks and confirmation of that exact request precede all SQL here.
+  const database = (async () => {
+    if (databaseGate) await databaseGate;
+    const beforeWal = await readWal();
+    await registerAttempt(attempt, official?.originDate ?? originDate ?? "2027-07-28");
+    return beforeWal;
+  })();
+  void database.catch(() => undefined);
+  if (!databaseGate) await database;
   const beforeAgenda = performance.now();
   const queriesBefore = official?.queryCount() ?? 0;
   const prepared = official ? await official.prepare() : syntheticDay(size, start, attempt, hasManager, originDate, true);
@@ -238,7 +258,7 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
   const bindingReadyMs = performance.now() - begin;
   // Workers read only the captured input. Join the concurrent manifest write
   // before staging the first block, including when the schedule is empty.
-  const manifest = store.prepare(attempt, fixtures).then(() => performance.now() - begin);
+  const manifest = database.then(() => store.prepare(attempt, fixtures)).then(() => performance.now() - begin);
   void manifest.catch(() => undefined);
   let preparedMs: number;
   const facts = new Map<string, WireFact>();
@@ -249,8 +269,6 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
   let verificationMs = 0, witnessedBlocks = 0, fallbackBlocks = 0;
   const rosterValidation = { submitted: 0, digest: 0, replay: 0 };
   let firstWriteMs: number | null = null, lastBlockReadyMs: number | null = null;
-  const writerConcurrency = official ? 1 : Number(process.env.FUTEBAS_QA_MATCH_WRITERS ?? 1);
-  assert(writerConcurrency === 1 || writerConcurrency === 2);
   const writes = new Set<Promise<void>>();
   try {
     for await (const block of executeMatchDay({ ...prepared, roster: binding.roster }, { attempts, blockSize, worldOutput }, executor)) {
@@ -318,7 +336,7 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
   const durableMs = performance.now() - begin;
   assert.deepEqual(publication.result.reply, { matches: actualSize, revision: "2", date: attempt.target,
     cash: String(fixtures.reduce((balance, item) => balance + BigInt(item.cash), 1000000n)) });
-  const wal = await migrator.query<{ bytes: string }>("SELECT pg_wal_lsn_diff(pg_current_wal_insert_lsn(),$1)::text AS bytes", [beforeWal]);
+  const wal = await migrator.query<{ bytes: string }>("SELECT pg_wal_lsn_diff(pg_current_wal_insert_lsn(),$1)::text AS bytes", [await database]);
   const reread = await compareRound(attempt, fixtures, facts);
   const totalMs = performance.now() - begin;
   if (!keepProjection) await store.clear(attempt);
@@ -951,7 +969,30 @@ function validStress(matches: unknown, sample: unknown): asserts sample is numbe
   assert(typeof sample === "number" && Number.isSafeInteger(sample) && sample >= 0 && sample <= 100);
 }
 
-async function runSyntheticSession(engine: ReturnType<typeof createMatchWorkerPool>) {
+type SyntheticClick = { matches: 500 | 1663; sample: number; targetDate: string };
+
+function checkSyntheticClick(value: SyntheticClick): SyntheticClick {
+  validStress(value.matches, value.sample);
+  assert.match(value.targetDate, /^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(new Date(value.targetDate).toISOString().slice(0, 10), value.targetDate);
+  return { matches: value.matches, sample: value.sample, targetDate: value.targetDate };
+}
+
+type FirstSyntheticClick = {
+  command: SyntheticClick;
+  confirmed: ReturnType<typeof Promise.withResolvers<void>>;
+  result: ReturnType<typeof pipeline>;
+};
+
+function beginSyntheticClick(engine: ReturnType<typeof createMatchWorkerPool>, command: SyntheticClick): FirstSyntheticClick {
+  const confirmed = Promise.withResolvers<void>();
+  const result = pipeline(command.matches, 61000 + command.sample * 1700, "values", engine,
+    false, benchmarkBlockSize, undefined, true, undefined, command.targetDate, confirmed.promise);
+  void result.catch(() => undefined);
+  return { command, confirmed, result };
+}
+
+async function runSyntheticSession(engine: ReturnType<typeof createMatchWorkerPool>, first?: FirstSyntheticClick) {
   assert(process.send);
   const start = once(process, "message", { signal: AbortSignal.timeout(90_000) });
   const usedSamples = new Set<number>();
@@ -959,14 +1000,17 @@ async function runSyntheticSession(engine: ReturnType<typeof createMatchWorkerPo
   process.send({ type: "ready", startup });
   let [received] = await start;
   while (received?.type === "execute") {
-    const { matches, sample, targetDate } = received as { matches: number; sample: number; targetDate: string };
-    validStress(matches, sample);
-    assert.match(targetDate, /^\d{4}-\d{2}-\d{2}$/);
-    assert.equal(new Date(targetDate).toISOString().slice(0, 10), targetDate);
+    const command = checkSyntheticClick(received);
+    const { matches, sample, targetDate } = command;
     assert(!usedSamples.has(sample));
     usedSamples.add(sample);
-    const result = await pipeline(matches, 61000 + sample * 1700, "values", engine, false, benchmarkBlockSize,
-      undefined, true, undefined, targetDate);
+    if (first) {
+      assert.deepEqual(command, first.command);
+      first.confirmed.resolve();
+    }
+    const result = await (first?.result ?? pipeline(matches, 61000 + sample * 1700, "values", engine,
+      false, benchmarkBlockSize, undefined, true, undefined, targetDate));
+    first = undefined;
     const release = once(process, "message", { signal: AbortSignal.timeout(90_000) });
     process.send(clockEvidence(result, "synthetic_stress"));
     const [message] = await release;
@@ -987,9 +1031,16 @@ async function runSyntheticSession(engine: ReturnType<typeof createMatchWorkerPo
 // threads requires no database access and can overlap PostgreSQL's identity checks.
 const syntheticWorkers = mode === "synthetic-session"
   ? createMatchWorkerPool({ workers: 4, reserveManagerWorker: false, retainSubmittedRoster: true }) : undefined;
+let firstSynthetic: FirstSyntheticClick | undefined;
 try {
   syntheticWorkers?.startWorkers();
-  await verifyDatabaseIdentity(migrator, "test", "futebas_migrator");
+  const identityCheck = verifyDatabaseIdentity(migrator, "test", "futebas_migrator");
+  void identityCheck.catch(() => undefined);
+  if (syntheticWorkers && process.env.FUTEBAS_QA_FIRST_SYNTHETIC_CLICK) {
+    const command = checkSyntheticClick(JSON.parse(process.env.FUTEBAS_QA_FIRST_SYNTHETIC_CLICK));
+    firstSynthetic = beginSyntheticClick(syntheticWorkers, command);
+  }
+  await identityCheck;
   const { rows: [identity] } = await migrator.query("SELECT current_setting('cluster_name') AS cluster, " +
     "inet_server_port()::text AS port, current_setting('fsync') AS fsync,current_setting('synchronous_commit') AS synchronous_commit, " +
     "current_setting('full_page_writes') AS full_page_writes,(SELECT count(*)::int FROM saves) AS saves, " +
@@ -1079,7 +1130,7 @@ try {
         await engine.close();
       }
     }
-    if (syntheticWorkers) await runSyntheticSession(syntheticWorkers);
+    if (syntheticWorkers) await runSyntheticSession(syntheticWorkers, firstSynthetic);
     let sourceIdentity: unknown;
     if (mode === "official-read" || mode === "official-once" || clock) {
       const manifest = JSON.parse(readFileSync(target!, "utf8")) as {
@@ -1148,6 +1199,8 @@ try {
     else if (!single) console.info(JSON.stringify(evidence, null, 2));
   }
 } finally {
+  firstSynthetic?.confirmed.reject(new Error("Synthetic projection session ended"));
+  if (firstSynthetic) await Promise.allSettled([firstSynthetic.result]);
   await syntheticWorkers?.close();
   await Promise.all(owned.map(scope => store.clear(scope)));
   await migrator.end();

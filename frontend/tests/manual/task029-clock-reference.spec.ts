@@ -31,7 +31,7 @@ type ProjectionResult = { type: "done"; source: Probe["source"]; date?: string; 
   digest: string; preparationMs: number; durableMs: number; readyMs: number; rereadMs: number; revalidationMs: number;
   validationMs?: number };
 
-function startProjection(probe: Probe, trial: number) {
+function startProjection(probe: Probe, trial: number, clickedDate?: string) {
   const start = performance.now();
   const selection = probe.source === "synthetic_stress"
     ? ["synthetic-session", "", "", "", "32"]
@@ -41,7 +41,9 @@ function startProjection(probe: Probe, trial: number) {
     : "backend/tests/qa/match-simulation-r3-qa-publication.ts";
   const child = fork(resolve(entry),
     ["55450", "futebas_t029r3qa55450", ...selection],
-    { execArgv: compiled ? [] : ["--import", "tsx"], stdio: ["ignore", "ignore", "inherit", "ipc"] });
+    { execArgv: compiled ? [] : ["--import", "tsx"], stdio: ["ignore", "ignore", "inherit", "ipc"],
+      env: { ...process.env, FUTEBAS_QA_FIRST_SYNTHETIC_CLICK: probe.source === "synthetic_stress" && clickedDate
+        ? JSON.stringify({ matches: probe.games, sample: trial, targetDate: clickedDate }) : "" } });
   const exited = once(child, "exit");
   function receive<T>(type: string): Promise<T> {
     return new Promise((accept, reject) => {
@@ -193,7 +195,7 @@ test("TASK-029 · referência real do avanço normal", async ({ page, context })
             initializationMs = await probe.ready;
           }
           runProjection = async () => {
-            probe ??= startProjection(plan, projectionTrial);
+            probe ??= startProjection(plan, projectionTrial, scenario.date);
             if (isSynthetic) syntheticProbe = probe;
             if (!reusedProbe) initializationMs ??= await probe.ready;
             projection = await probe.run(plan, projectionTrial, scenario.date);
