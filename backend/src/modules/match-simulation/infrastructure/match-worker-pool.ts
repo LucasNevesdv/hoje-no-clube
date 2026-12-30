@@ -97,7 +97,7 @@ function validDigest(value: unknown): value is string {
   return typeof value === "string" && /^[0-9a-f]{64}$/.test(value);
 }
 
-export function createMatchWorkerPool(options: MatchWorkerPoolOptions): MatchBlockExecutor & { close(): Promise<void> } {
+export function createMatchWorkerPool(options: MatchWorkerPoolOptions): MatchBlockExecutor & { startWorkers(): void; close(): Promise<void> } {
   const { workers, maxBlockBytes = DEFAULT_MATCH_BLOCK_BYTES, cacheBytes = 16 * 1024 * 1024,
     cacheEntries = 1536, reserveManagerWorker = true, affinity = "dynamic", workerFactory } = options;
   if (!bounded(workers, 1, 4) || !bounded(maxBlockBytes, 1024, 16 * 1024 * 1024) ||
@@ -209,6 +209,10 @@ export function createMatchWorkerPool(options: MatchWorkerPoolOptions): MatchBlo
   return {
     parallelism: workers,
     overlapsConsumer: true,
+    startWorkers() {
+      if (closed) throw new MatchSimulationError("match_day_worker_pool_closed", "Executor de partidas encerrado.");
+      for (const slot of slots) if (!slot.worker) workerFor(slot);
+    },
     submit(request, signal) {
       return new Promise((resolve, reject) => {
         if (closed) return reject(new MatchSimulationError("match_day_worker_pool_closed", "Executor de partidas encerrado."));

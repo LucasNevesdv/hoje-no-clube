@@ -78,6 +78,7 @@ describe("executor técnico do dia", () => {
     const changed = { ...day, roster: { ...roster, clubs }, saveRevision: day.saveRevision + 1n };
     const updated = await collect(executeMatchDay(changed, { attempts }, direct));
     expect(updated[0]?.metrics).toMatchObject({ recommendations: 1, hits: 7, invalidated: 1 });
+    expect(updated[0]!.metrics.adaptationHits).toBeGreaterThan(0);
     expect(wire(updated)).toEqual(wire(await collect(executeMatchDay(changed, { attempts }, raw))));
   });
 
@@ -94,6 +95,10 @@ describe("executor técnico do dia", () => {
     const attempts = attemptsFor(day);
     const pool = createMatchWorkerPool({ workers: 2 });
     try {
+      if (manager === "away") {
+        pool.startWorkers();
+        pool.startWorkers();
+      }
       const mixed = await collect(executeMatchDay(day, { attempts, blockSize: 2 }, pool));
       const original = await collect(executeMatchDay(day, { attempts, worldOutput: "timeline" }, createDirectMatchBlockExecutor()));
       const fullById = new Map(original.flatMap(block => block.summaries.map(summary => [summary.matchId, summary] as const)));
@@ -121,5 +126,6 @@ describe("executor técnico do dia", () => {
     } finally {
       await pool.close();
     }
+    expect(() => pool.startWorkers()).toThrow(expect.objectContaining({ code: "match_day_worker_pool_closed" }));
   });
 });

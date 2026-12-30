@@ -953,6 +953,9 @@ async function runSyntheticSession() {
       assert.equal(new Date(targetDate).toISOString().slice(0, 10), targetDate);
       assert(!usedSamples.has(sample));
       usedSamples.add(sample);
+      // The real click already requested this batch. Import the worker modules
+      // concurrently with the agenda, roster input and SQL manifest preparation.
+      engine.startWorkers();
       const result = await pipeline(matches, 61000 + sample * 1700, "values", engine, false, benchmarkBlockSize,
         undefined, true, undefined, targetDate);
       const release = once(process, "message", { signal: AbortSignal.timeout(90_000) });

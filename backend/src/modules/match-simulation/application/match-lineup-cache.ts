@@ -13,6 +13,7 @@ export interface MatchLineupCacheMetrics {
 }
 
 type Adaptations = Partial<Record<Position, ReturnType<AssessPosition>>>;
+type PlayerAssessment = { material: string; positions: Adaptations };
 
 interface Entry<T> {
   material: string;
@@ -61,13 +62,13 @@ class BoundedMatchCache<T> {
 /** Reuses only derived positional scores and recommendations after live eligibility is evaluated for a fixture. */
 export class MatchLineupCache {
   private readonly recommendations: BoundedMatchCache<ReturnType<MatchLineupSelector>>;
-  private readonly assessments: BoundedMatchCache<Adaptations>;
+  private readonly assessments: BoundedMatchCache<Map<string, PlayerAssessment>>;
 
   constructor(private readonly maxEntries = 256, maxBytes = 8 * 1024 * 1024, ttlMs = 120_000,
     private readonly fingerprint: (material: string) => string = material => material) {
     const adaptationBytes = Math.floor(maxBytes / 4);
     this.recommendations = new BoundedMatchCache(maxEntries, maxBytes - adaptationBytes, ttlMs);
-    this.assessments = new BoundedMatchCache(maxEntries * 26, adaptationBytes, ttlMs);
+    this.assessments = new BoundedMatchCache(maxEntries, adaptationBytes, ttlMs);
   }
 
   selector(day: MatchDayIdentity, versions: string, metrics: MatchLineupCacheMetrics): MatchLineupSelector {
@@ -92,19 +93,20 @@ export class MatchLineupCache {
         return existing.value;
       }
       if (existing) metrics.invalidated++;
+      // Eligibility has already selected this match's players. Retain a club at
+      // a time so a first visit need not hash, insert and evict one LRU per player.
+      const lastClub = this.assessments.get(key, now)?.value;
+      const nextClub = new Map<string, PlayerAssessment>();
+      let assessmentBytes = 2 * key.length;
       const activeAssessments = new Map<AssessmentPlayer, Adaptations>();
       const value = recommendLineup(input, (player, position) => {
         let row = activeAssessments.get(player);
         if (!row) {
-          const playerKey = JSON.stringify([key, player.occurrenceId]);
-          const playerMaterial = this.fingerprint(JSON.stringify(materials.get(player)));
-          const cached = this.assessments.get(playerKey, now);
-          if (cached?.material === playerMaterial) row = cached.value;
-          else {
-            row = {};
-            this.assessments.put(playerKey, playerMaterial, row,
-              2 * (playerKey.length + playerMaterial.length) + 192 + positions.length * 64, now);
-          }
+          const playerMaterial = JSON.stringify(materials.get(player));
+          const cached = lastClub?.get(player.occurrenceId);
+          row = cached?.material === playerMaterial ? cached.positions : {};
+          nextClub.set(player.occurrenceId, { material: playerMaterial, positions: row });
+          assessmentBytes += 2 * (player.occurrenceId.length + playerMaterial.length) + 192 + positions.length * 64;
           activeAssessments.set(player, row);
         }
         const found = row[position];
@@ -116,6 +118,7 @@ export class MatchLineupCache {
         metrics.adaptations++;
         return row[position] = { projectedOverall, role };
       }, maximumPositionOverall);
+      this.assessments.put(key, "", nextClub, assessmentBytes, now);
       metrics.recommendations++;
       this.recommendations.put(key, material, value, 2 * (key.length + material.length + JSON.stringify(value).length), now);
       return value;
