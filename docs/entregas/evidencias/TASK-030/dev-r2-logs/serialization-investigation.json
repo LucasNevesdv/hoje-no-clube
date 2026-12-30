@@ -1,0 +1,37 @@
+{
+  "baseline": "0e045dd4a6d09d958a949e40c62be5563903a5a5",
+  "scope": "Persisted replay4 targetQA only, BEGIN READ ONLY, no C20 rerun",
+  "matches": 500,
+  "health": 11000,
+  "bytes": 3029598,
+  "exactCanonicalAndStoredHashMatches": 500,
+  "edgeCases": 7,
+  "candidate": "Operation-local cache of sorted property-index layouts, bounded256; Object.entries getter order preserved; no value/person/save data cached; no product edit",
+  "samples": [
+    {
+      "baselineMs": 31.15089999999998,
+      "candidateMs": 39.156799999999976
+    },
+    {
+      "baselineMs": 30.235600000000034,
+      "candidateMs": 33.399
+    },
+    {
+      "baselineMs": 30.979000000000042,
+      "candidateMs": 33.498899999999935
+    },
+    {
+      "baselineMs": 31.02139999999997,
+      "candidateMs": 33.18769999999995
+    },
+    {
+      "baselineMs": 30.23230000000001,
+      "candidateMs": 32.89490000000001
+    }
+  ],
+  "median": {
+    "baselineMs": 30.979000000000042,
+    "candidateMs": 33.399
+  },
+  "limitation": "CPU serialization+SHA only; PostgreSQL, validation and membership paths unchanged and not timed here."
+}

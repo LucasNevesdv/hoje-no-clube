@@ -175,21 +175,13 @@ export class PostgresWorldStateReader implements WorldStateReader {
       state_overrides: Record<string, unknown> | null;
       initial_monthly_salary: string | null; contract_state: "active" | "released" | null; contract_club_id: string | null;
       contract_years: number | null; contract_salary: string | null;
-    }>(`WITH roster_candidates AS MATERIALIZED (
-         SELECT occurrence_id FROM catalog_world_player_base
-           WHERE source_sha256=$3 AND projection_version=$4 AND original_club_id=ANY($5::text[])
-         UNION
-         SELECT occurrence_id FROM save_world_player_overrides
-           WHERE account_id=$1 AND save_id=$2 AND club_override_present AND club_id=ANY($5::text[])
-       )
-       SELECT base.occurrence_id,base.person_id::text,base.original_club_id,${projection === "match" ? "p.name," : ""}
+    }>(`SELECT base.occurrence_id,base.person_id::text,base.original_club_id,${projection === "match" ? "p.name," : ""}
          CASE WHEN COALESCE(o.club_override_present,false) THEN o.club_id ELSE base.original_club_id END AS club_id,
          ${projection === "match" ? "p.overall,p.primary_position,p.secondary_positions,p.attributes,p.overall_by_position,p.initial_state," : ""}p.contract_data,
          p.financial_data->>'salario_mensal' AS initial_monthly_salary,
          ${projection === "match" ? "o.state_overrides" : "CASE WHEN o.state_overrides ? 'contractData' THEN jsonb_build_object('contractData',o.state_overrides->'contractData') ELSE '{}'::jsonb END"} AS state_overrides,
          co.state AS contract_state,co.club_id AS contract_club_id,co.years_remaining AS contract_years,co.monthly_salary_cents::text AS contract_salary
        FROM catalog_world_player_base base
-       JOIN roster_candidates candidates ON candidates.occurrence_id=base.occurrence_id
        JOIN catalog_players p ON p.source_sha256=base.source_sha256 AND p.id=base.occurrence_id
        LEFT JOIN save_world_player_overrides o ON o.account_id=$1 AND o.save_id=$2 AND o.occurrence_id=base.occurrence_id
        LEFT JOIN save_world_player_contract_overrides co ON co.account_id=$1 AND co.save_id=$2 AND co.occurrence_id=base.occurrence_id

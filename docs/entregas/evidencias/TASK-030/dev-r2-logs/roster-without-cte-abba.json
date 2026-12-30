@@ -1,0 +1,76 @@
+{
+  "scope": "QA55478 source2 BEGIN READ ONLY, no C20",
+  "order": "ABBA",
+  "output": [
+    {
+      "size": 500,
+      "runs": [
+        {
+          "name": "A",
+          "elapsedMs": 450.50609999999995,
+          "rows": 23639,
+          "bytes": 29246150,
+          "hash": "b82972e367adba5c6a3f33d8d0043f7bf198a92cb5ab0942d70fbdfd34810833"
+        },
+        {
+          "name": "B",
+          "elapsedMs": 362.246,
+          "rows": 23639,
+          "bytes": 29246150,
+          "hash": "b82972e367adba5c6a3f33d8d0043f7bf198a92cb5ab0942d70fbdfd34810833"
+        },
+        {
+          "name": "B",
+          "elapsedMs": 454.31460000000015,
+          "rows": 23639,
+          "bytes": 29246150,
+          "hash": "b82972e367adba5c6a3f33d8d0043f7bf198a92cb5ab0942d70fbdfd34810833"
+        },
+        {
+          "name": "A",
+          "elapsedMs": 523.8564999999999,
+          "rows": 23639,
+          "bytes": 29246150,
+          "hash": "b82972e367adba5c6a3f33d8d0043f7bf198a92cb5ab0942d70fbdfd34810833"
+        }
+      ],
+      "meanA": 487.1812999999999,
+      "meanB": 408.28030000000007
+    },
+    {
+      "size": 1663,
+      "runs": [
+        {
+          "name": "A",
+          "elapsedMs": 1155.6857,
+          "rows": 78348,
+          "bytes": 96933736,
+          "hash": "e57217ee1f2b9b078d2bfe2480fb04abe89c8c32319c837ba7991815d9f43f76"
+        },
+        {
+          "name": "B",
+          "elapsedMs": 1062.0218,
+          "rows": 78348,
+          "bytes": 96933736,
+          "hash": "e57217ee1f2b9b078d2bfe2480fb04abe89c8c32319c837ba7991815d9f43f76"
+        },
+        {
+          "name": "B",
+          "elapsedMs": 971.8432000000003,
+          "rows": 78348,
+          "bytes": 96933736,
+          "hash": "e57217ee1f2b9b078d2bfe2480fb04abe89c8c32319c837ba7991815d9f43f76"
+        },
+        {
+          "name": "A",
+          "elapsedMs": 1177.4902999999995,
+          "rows": 78348,
+          "bytes": 96933736,
+          "hash": "e57217ee1f2b9b078d2bfe2480fb04abe89c8c32319c837ba7991815d9f43f76"
+        }
+      ],
+      "meanA": 1166.5879999999997,
+      "meanB": 1016.9325000000001
+    }
+  ]
+}

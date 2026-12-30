@@ -25,3 +25,17 @@ Recomendou preservar “Condição não informada” enquanto não houver estado
 ## Incidente e exceção
 
 O revisor foi informado da autorização específica de Lucas para manter o estado atual do teste5432 após o incidente publicado. Essa exceção deve permanecer no fechamento; não representa igualdade integral comprovada com o estado anterior, nem aceite da TASK-030.
+
+## Leitura contratual e snapshot: f331481 e 26dbda4
+
+O Sol auditou a restrição da consulta contratual e o envio de metadados ao SQL de eventos, sem comprovar novo defeito nesses deltas. Ressalvou que os experimentos estatísticos condicionados a partidas concluídas podem ter viés de censura e que os intervalos não corrigem esse viés; o perfil permanente incompleto continua incompleto.
+
+Em `26dbda4`, executou sete provas próprias em memória para saúde bruta, recuperação com staff, condição explicitamente desconhecida, identidade, condição e disciplina inválidas e proveniência ausente. Todas passaram. Não afirmou ter conferido PostgreSQL ou ACL nessa rodada.
+
+## Cache matemático e completude: 0e045dd
+
+Parecer parcial sem novo achado comprovado no delta. O revisor executou 1.700 datas contra o ordinal UTC, incluindo reinserção depois de exceder 512 entradas e ordinal zero, e rejeitou 14 entradas com datas ou tipos inválidos. Confirmou aceitação de roster completo, rejeição de roster recortado com proveniência original, ocorrência duplicada e fonte ausente, e preservação da saúde canônica bruta de reserva lesionado. `git diff --check` passou e seu checkout permaneceu limpo.
+
+A guarda confere correspondência entre jogadores e mapa fornecido. Não prova completude se um chamador recortar simultaneamente ambos; a garantia depende da construção interna do mapa pelo leitor. O Sol não encontrou tal recorte no delta.
+
+Não executou PostgreSQL, IPC real ou desempenho completo nessa revisão. O diagnóstico C20 de 3.332,12 ms continua acima de 1.500 ms; não houve aprovação final da tarefa nem relaxamento do teto.

@@ -459,6 +459,58 @@ describe.each([0, 1])("TASK030 persisted consequences storage model %i", modelIn
       else await admin.query("UPDATE save_world_player_overrides SET state_overrides=$4::jsonb WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", [scope.accountId, scope.saveId, player.occurrenceId, JSON.stringify(priorState.rows[0]!.data)]);
     }
   });
+  it("preserves roster and nominal contracts against the previous CTE under club and state overrides", async () => {
+    const scope = scopes[modelIndex]!, client = await admin.connect();
+    try {
+      await client.query("BEGIN");
+      const reader = new PostgresWorldStateReader(client);
+      const executor: PostgresQueryExecutor = client;
+      const old = new PostgresWorldStateReader({ query: (sql, values) => {
+        if (sql.includes("FROM catalog_world_player_base base") && sql.includes("AS club_id")) {
+          sql = `WITH roster_candidates AS MATERIALIZED (
+            SELECT occurrence_id FROM catalog_world_player_base WHERE source_sha256=$3 AND projection_version=$4 AND original_club_id=ANY($5::text[])
+            UNION SELECT occurrence_id FROM save_world_player_overrides WHERE account_id=$1 AND save_id=$2 AND club_override_present AND club_id=ANY($5::text[])) ` +
+            sql.replace("FROM catalog_world_player_base base", "FROM catalog_world_player_base base JOIN roster_candidates candidates ON candidates.occurrence_id=base.occurrence_id");
+        }
+        return executor.query(sql, values);
+      } });
+      const initial = await reader.getMatchPreparationData(scope, [tacticsClub, qaAwayClub]);
+      const home = initial.clubs.get(tacticsClub)!.players[12]!, away = initial.clubs.get(qaAwayClub)!.players[12]!;
+      const otherScope = scopes[1 - modelIndex]!;
+      const foreign = await reader.getContractMembershipData(otherScope, [tacticsClub, qaAwayClub]);
+      await client.query("SAVEPOINT matrix");
+      const cases = [
+        { id: home.occurrenceId, club: tacticsClub, present: true },
+        { id: home.occurrenceId, club: qaAwayClub, present: true },
+        { id: away.occurrenceId, club: tacticsClub, present: true },
+        { id: home.occurrenceId, club: null, present: true },
+        { id: home.occurrenceId, club: null, present: false }
+      ];
+      for (const item of cases) {
+        await client.query("ROLLBACK TO SAVEPOINT matrix");
+        if (modelIndex === 0) {
+          if (item.present) await client.query("UPDATE save_world_players SET club_id=$4 WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", [scope.accountId, scope.saveId, item.id, item.club]);
+        } else {
+          await client.query(`INSERT INTO save_world_player_overrides(account_id,save_id,occurrence_id,club_override_present,club_id,state_overrides)
+            VALUES($1,$2,$3,$4,$5,'{"initialState":{"lesionado":true}}') ON CONFLICT(account_id,save_id,occurrence_id)
+            DO UPDATE SET club_override_present=EXCLUDED.club_override_present,club_id=EXCLUDED.club_id,state_overrides=EXCLUDED.state_overrides`,
+            [scope.accountId, scope.saveId, item.id, item.present, item.club]);
+          const effectiveClub = item.present ? item.club : tacticsClub;
+          await client.query(`INSERT INTO save_world_player_contract_overrides(account_id,save_id,occurrence_id,state,club_id,years_remaining,monthly_salary_cents)
+            VALUES($1,$2,$3,$4,$5,$6,$7) ON CONFLICT(account_id,save_id,occurrence_id) DO UPDATE SET state=EXCLUDED.state,club_id=EXCLUDED.club_id,
+            years_remaining=EXCLUDED.years_remaining,monthly_salary_cents=EXCLUDED.monthly_salary_cents`,
+            [scope.accountId, scope.saveId, item.id, effectiveClub === null ? "released" : "active", effectiveClub, effectiveClub === null ? null : 2, effectiveClub === null ? null : "1000"]);
+        }
+        for (const clubs of [[tacticsClub], [qaAwayClub], [qaAwayClub, tacticsClub, tacticsClub], []]) {
+          const actual = await reader.getMatchPreparationData(scope, clubs);
+          expect(actual).toEqual(await old.getMatchPreparationData(scope, clubs));
+          const contracts = await reader.getContractMembershipData(scope, clubs, [home.occurrenceId, away.occurrenceId]);
+          expect(contracts).toEqual(await old.getContractMembershipData(scope, clubs, [home.occurrenceId, away.occurrenceId]));
+        }
+        expect(await reader.getContractMembershipData(otherScope, [tacticsClub, qaAwayClub])).toEqual(foreign);
+      }
+    } finally { await client.query("ROLLBACK"); client.release(); }
+  });
   it("converts raw legacy absent/null/invalid states and an unavailable reserve exactly like readMany", async () => {
     const scope = scopes[modelIndex]!, reader = new PostgresWorldStateReader(runtime), clubIds = [tacticsClub, qaAwayClub];
     const original = await reader.getMatchPreparationData(scope, clubIds);

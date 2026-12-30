@@ -1,0 +1,13 @@
+{
+  "commit": "0e045dd4a6d09d958a949e40c62be5563903a5a5",
+  "runId": 52810230753,
+  "jobId": 163469792102,
+  "url": "https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52810230753",
+  "conclusion": "success",
+  "summaries": [
+    "2026-12-30T18:17:31.6495953Z \u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m105 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m1 skipped\u001b[39m\u001b[90m (106)\u001b[39m",
+    "2026-12-30T18:22:59.1887330Z   2 skipped",
+    "2026-12-30T18:22:59.1888620Z   57 passed (5.4m)"
+  ],
+  "scope": "Ordinary CI only; C20 end-to-end latency remains blocked."
+}

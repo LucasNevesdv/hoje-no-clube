@@ -1,0 +1,32 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { createRequire } from 'node:module';
+import { strict as assert } from 'node:assert';
+const { Client } = createRequire('C:/Pj/FUTEBAS/package.json')('pg');
+const profile = JSON.parse(await readFile('C:/w/t030-runs/c20-replay3-registered.private.json','utf8'));
+const item = profile.cases.find((x:any)=>x.sample===3);
+const url = new URL(process.env.TEST_DATABASE_URL!); assert.equal(url.port,'55478');
+url.searchParams.set('options','-c default_transaction_read_only=on');
+const client = new Client({connectionString:url.toString()}); await client.connect();
+const output=[];
+try {
+ await client.query('BEGIN READ ONLY');
+ const h=(await client.query('SELECT source_sha256,world_base_version FROM save_worlds WHERE account_id=$1 AND save_id=$2',[item.source.accountId,item.source.saveId])).rows[0];
+ for(const size of [500,1663]) {
+  const folder='C:/Pj/FUTEBAS/docs/entregas/evidencias/TASK-030/qa/source-query-plan-profile'+(size===1663?'/stress1663':'');
+  const old=JSON.parse(await readFile(folder+'/original.json','utf8')), next=JSON.parse(await readFile(folder+'/without-candidate-cte.json','utf8'));
+  const clubs=(await client.query('SELECT id FROM catalog_clubs WHERE source_sha256=$1 ORDER BY id LIMIT $2',[h.source_sha256,size*2])).rows.map((x:any)=>x.id);
+  const args=[item.source.accountId,item.source.saveId,h.source_sha256,h.world_base_version,clubs];
+  const runs=[];
+  for(const name of ['A','B','B','A']) {
+   const start=performance.now(), result=await client.query(name==='A'?old.sql:next.sql,args), elapsedMs=performance.now()-start;
+   const serial=JSON.stringify(result.rows), hash=createHash('sha256').update(serial).digest('hex');
+   assert.equal(hash,old.hash);
+   runs.push({name,elapsedMs,rows:result.rows.length,bytes:Buffer.byteLength(serial),hash});
+  }
+  output.push({size,runs,meanA:runs.filter(x=>x.name==='A').reduce((s,x)=>s+x.elapsedMs,0)/2,meanB:runs.filter(x=>x.name==='B').reduce((s,x)=>s+x.elapsedMs,0)/2});
+ }
+ await client.query('ROLLBACK');
+ await writeFile('C:/Pj/FUTEBAS/docs/entregas/evidencias/TASK-030/dev-r2-logs/roster-without-cte-abba.json',JSON.stringify({scope:'QA55478 source2 BEGIN READ ONLY, no C20',order:'ABBA',output},null,2));
+ console.log(JSON.stringify(output));
+}finally{await client.end();}

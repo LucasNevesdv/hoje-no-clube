@@ -1,0 +1,68 @@
+import { readFile, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { performance } from "node:perf_hooks";
+import { strict as assert } from "node:assert";
+import { calendarCanonical } from "file:///C:/Pj/FUTEBAS/backend/src/modules/competition-catalog/domain/calendar/revision-delta.ts";
+import { createPostgresPool } from "file:///C:/Pj/FUTEBAS/backend/src/modules/save-context/infrastructure/postgres/database-pool.ts";
+const artifact = JSON.parse(await readFile("C:/Pj/FUTEBAS/docs/entregas/evidencias/TASK-030/qa/c20-smoke-500-replay4-0e045.json", "utf8"));
+const scope = artifact.result.playerConsequences.scopes.target;
+let rows: { payload: any; payload_hash: string }[] = [];
+for (const env of ["TEST_DATABASE_URL", "DATABASE_URL"]) {
+  const url = new URL(process.env[env]!);
+  if (url.hostname !== "127.0.0.1" || url.port !== "55478") throw Error("unsafe source");
+  const pool = createPostgresPool(process.env[env]!, 1);
+  const tx = await pool.connect();
+  try {
+    await tx.query("BEGIN READ ONLY");
+    rows = (await tx.query("SELECT payload,payload_hash FROM save_player_effect_batches WHERE account_id=$1 AND save_id=$2 ORDER BY competition_id,edition_id,match_id", [scope.accountId, scope.saveId])).rows;
+    await tx.query("ROLLBACK");
+  } finally { tx.release(); await pool.end(); }
+  if (rows.length) break;
+}
+assert.equal(rows.length, 500);
+function cachedSerializer() {
+  const layouts = new Map<string, number[]>();
+  return (value: unknown) => JSON.stringify(value, (_key, item) => {
+    if (!item || typeof item !== "object" || Array.isArray(item)) return item;
+    const entries = Object.entries(item), signature = JSON.stringify(entries.map(([key]) => key));
+    let order = layouts.get(signature);
+    if (!order) {
+      order = entries.map((_, i) => i).sort((a, b) => entries[a]![0] < entries[b]![0] ? -1 : entries[a]![0] > entries[b]![0] ? 1 : 0);
+      if (layouts.size === 256) layouts.delete(layouts.keys().next().value!);
+      layouts.set(signature, order);
+    }
+    const sorted = Object.create(null);
+    for (const i of order) sorted[entries[i]![0]] = entries[i]![1];
+    return sorted;
+  });
+}
+const hash = (text: string) => createHash("sha256").update(text).digest("hex");
+const candidate = cachedSerializer();
+let bytes = 0;
+for (const row of rows) {
+  const old = calendarCanonical(row.payload), newer = candidate(row.payload);
+  assert.equal(newer, old); assert.equal(hash(old), row.payload_hash);
+  bytes += Buffer.byteLength(old);
+}
+const edgeCases = [undefined, null, [undefined, NaN, Infinity, -0, , {}], JSON.parse('{"__proto__":1,"10":2,"2":3,"a\\u0000b":4}'),
+  { "a\u0000b": 1 }, { a: 1, b: 2 }, { z: { b: 1, a: 2 }, toJSON() { return { b: 2, a: 1 }; } }];
+for (const edge of edgeCases) assert.equal(candidate(edge), calendarCanonical(edge));
+const workloads = (serialize: (value: unknown) => string) => rows.map(row => hash(serialize(row.payload)));
+const reference = workloads(calendarCanonical);
+workloads(cachedSerializer());
+const samples = [];
+for (let i = 0; i < 5; i++) {
+  const run = (serialize: (value: unknown) => string) => { const start = performance.now(); const hashes = workloads(serialize); assert.deepEqual(hashes, reference); return performance.now() - start; };
+  let baselineMs, candidateMs;
+  if (i % 2 === 0) { baselineMs = run(calendarCanonical); candidateMs = run(cachedSerializer()); }
+  else { candidateMs = run(cachedSerializer()); baselineMs = run(calendarCanonical); }
+  samples.push({ baselineMs, candidateMs });
+}
+const med = (key: string) => samples.map(row => row[key]).sort((a, b) => a - b)[2];
+const report = { baseline: "0e045dd4a6d09d958a949e40c62be5563903a5a5", scope: "Persisted replay4 targetQA only, BEGIN READ ONLY, no C20 rerun", matches: rows.length,
+  health: rows.reduce((n, row) => n + row.payload.health.length, 0), bytes, exactCanonicalAndStoredHashMatches: rows.length, edgeCases: edgeCases.length,
+  candidate: "Operation-local cache of sorted property-index layouts, bounded256; Object.entries getter order preserved; no value/person/save data cached; no product edit",
+  samples, median: { baselineMs: med("baselineMs"), candidateMs: med("candidateMs") },
+  limitation: "CPU serialization+SHA only; PostgreSQL, validation and membership paths unchanged and not timed here." };
+await writeFile("C:/Pj/FUTEBAS/docs/entregas/evidencias/TASK-030/dev-r2-logs/serialization-investigation.json", JSON.stringify(report, null, 2));
+console.log(JSON.stringify(report));
