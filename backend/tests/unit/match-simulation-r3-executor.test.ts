@@ -1,10 +1,15 @@
+import { createHash } from "node:crypto";
+import { once } from "node:events";
+import { serialize } from "node:v8";
+import { Worker } from "node:worker_threads";
 import { describe, expect, it, vi } from "vitest";
 import { calendarMatchKey } from "../../src/modules/competition-catalog/domain/calendar/model.js";
 import { createDirectMatchBlockExecutor, executeMatchDay, prewarmMatchDay, startMatchDay,
-  type MatchBlockExecutor, type MatchDayBlockResult } from "../../src/modules/match-simulation/application/match-day-execution.js";
+  type MatchBlockExecutor, type MatchDayBlockRequest, type MatchDayBlockResult } from "../../src/modules/match-simulation/application/match-day-execution.js";
 import type { MatchDayPreparer, PreparedMatchDay } from "../../src/modules/match-simulation/application/match-day-preparation.js";
 import { MatchLineupCache } from "../../src/modules/match-simulation/application/match-lineup-cache.js";
-import { copyValidatedMatchWorkerBlock, createMatchWorkerPool } from "../../src/modules/match-simulation/infrastructure/match-worker-pool.js";
+import { copyValidatedMatchWorkerBlock, createMatchWorkerPool,
+  deriveMatchRosterDigest, hasSubmittedMatchRoster } from "../../src/modules/match-simulation/infrastructure/match-worker-pool.js";
 import { qaSeed } from "../fixtures/match-simulation-qa-fixture.js";
 import { syntheticDay } from "../qa/match-simulation-r3-qa-publication-wire.js";
 
@@ -127,5 +132,110 @@ describe("executor técnico do dia", () => {
       await pool.close();
     }
     expect(() => pool.startWorkers()).toThrow(expect.objectContaining({ code: "match_day_worker_pool_closed" }));
+  });
+
+  it("binds the snapshot sent before a queued source mutates and preserves the canonical fallback", async () => {
+    const day = fixtureDay(false);
+    const fixture = day.fixtures[0]!;
+    const roster = day.roster!;
+    const player = roster.clubs.get(fixture.homeClubId)!.players[0]!;
+    const special = { minusZero: -0, nan: NaN, overflow: Infinity, missing: undefined, data: new Array<unknown>(3) };
+    special.data[1] = undefined;
+    special.data[2] = null;
+    player.initialState = { condicao_fisica: 100, special, alias: special };
+    const original = structuredClone(roster);
+    const expected = deriveMatchRosterDigest(original, [fixture]);
+    const jobs = [{ fixture, attempt: attemptsFor(day).get(calendarMatchKey(fixture))! }];
+    const request: MatchDayBlockRequest = { day, roster, jobs, manager: false };
+    const pool = createMatchWorkerPool({ workers: 1, retainSubmittedRoster: true });
+    try {
+      const first = pool.submit({ ...request, preload: true, jobs: [{ fixture }] });
+      const queued = pool.submit(request);
+      special.minusZero = 0;
+      special.data[0] = undefined;
+      player.occurrenceId += "-later";
+      expect(deriveMatchRosterDigest(roster, [fixture])).not.toBe(expected);
+      expect(copyValidatedMatchWorkerBlock(await first)).toBeUndefined();
+      const result = await queued;
+      const proof = copyValidatedMatchWorkerBlock(result)!;
+      expect(hasSubmittedMatchRoster(result, original, [fixture])).toBe(false);
+      expect(proof.rosterDigest).toBe(expected);
+      expect(proof.rosterDigest).toBe(expected);
+      const reference = await createDirectMatchBlockExecutor().submit({ ...request, roster: original });
+      expect(proof.bytes).toEqual(Buffer.from(reference.compact));
+      proof.bytes[0] = 0;
+      expect(copyValidatedMatchWorkerBlock(result)?.bytes).toEqual(Buffer.from(reference.compact));
+      new Uint8Array(result.compact)[0] = 0;
+      expect(() => copyValidatedMatchWorkerBlock(result)).toThrow(expect.objectContaining({ code: "match_day_wire_witness_invalid" }));
+    } finally {
+      await pool.close();
+    }
+  });
+
+  it("requires the same supported runtime data for both forms of worker attestation", async () => {
+    const day = fixtureDay(false);
+    const fixture = day.fixtures[0]!;
+    const roster = day.roster!;
+    const player = roster.clubs.get(fixture.homeClubId)!.players[0]!;
+    const cyclic = { next: {} };
+    cyclic.next = cyclic;
+    const jobs = [{ fixture, attempt: attemptsFor(day).get(calendarMatchKey(fixture))! }];
+    const request: MatchDayBlockRequest = { day, roster, jobs, manager: false };
+    const standard = createMatchWorkerPool({ workers: 1 });
+    const transport = createMatchWorkerPool({ workers: 1, retainSubmittedRoster: true });
+    try {
+      for (const material of [cyclic, new Date(0), new Map([["value", 15]]), new Uint8Array([15]), 2n]) {
+        player.initialState = { condicao_fisica: 100, material };
+        for (const pool of [standard, transport])
+          await expect(pool.submit(request)).rejects.toMatchObject({ code: "match_player_profile_invalid" });
+      }
+      // Both threads remain usable after an unsupported profile.
+      player.initialState = { condicao_fisica: 87 };
+      const expected = deriveMatchRosterDigest(roster, [fixture]);
+      for (const pool of [standard, transport]) {
+        const result = await pool.submit(request);
+        expect(copyValidatedMatchWorkerBlock(result)?.rosterDigest).toBe(expected);
+        expect(hasSubmittedMatchRoster(result, roster, [fixture])).toBe(pool === transport);
+      }
+    } finally {
+      await Promise.all([standard.close(), transport.close()]);
+    }
+  });
+
+  it("never issues a witness for an injected worker, even with retention enabled", async () => {
+    const day = fixtureDay(false);
+    const transport = createMatchWorkerPool({ workers: 1, retainSubmittedRoster: true,
+      workerFactory: (url, options) => new Worker(url, options) });
+    try {
+      const results = await collect(executeMatchDay(day, { attempts: attemptsFor(day) }, transport));
+      expect(results).toHaveLength(1);
+      expect(copyValidatedMatchWorkerBlock(results[0]!)).toBeUndefined();
+      expect(hasSubmittedMatchRoster(results[0]!, day.roster!, day.fixtures)).toBe(false);
+    } finally {
+      await transport.close();
+    }
+  });
+
+  it("attests exact native transport bytes and refuses unreadable snapshots", async () => {
+    const day = fixtureDay(false);
+    const fixture = day.fixtures[0]!;
+    const request: MatchDayBlockRequest = { day, manager: false, roster: day.roster!,
+      jobs: [{ fixture, attempt: attemptsFor(day).get(calendarMatchKey(fixture))! }] };
+    const worker = new Worker(new URL("../../src/modules/match-simulation/infrastructure/match-day-worker.ts", import.meta.url),
+      { execArgv: ["--import", "tsx"], workerData: { cacheEntries: 0, cacheBytes: 0, maxBlockBytes: 1024 * 1024 } });
+    try {
+      const snapshot = serialize(request);
+      const verified = once(worker, "message");
+      worker.postMessage({ id: 1, snapshot, attestSnapshot: true });
+      const [reply] = await verified;
+      expect(reply).toMatchObject({ id: 1, snapshotDigest: createHash("sha256").update(snapshot).digest("hex"),
+        rosterDigest: undefined, validatedDigest: expect.stringMatching(/^[0-9a-f]{64}$/) });
+
+      const rejected = once(worker, "message");
+      worker.postMessage({ id: 2, snapshot: new Uint8Array(1), attestSnapshot: true });
+      await expect(rejected).resolves.toMatchObject([{ id: 2, error: { code: "match_day_worker_error" } }]);
+    } finally {
+      await worker.terminate();
+    }
   });
 });

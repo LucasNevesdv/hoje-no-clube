@@ -2,13 +2,12 @@ import { createHash } from "node:crypto";
 import type { MatchRosterSnapshot } from "../application/load-tactics-match-input.js";
 import { MatchSimulationError, type MatchFixture } from "../domain/model.js";
 
-function encodeRosterValue(value: unknown): [string, string] {
+function validateRosterValue(value: unknown, exceptions?: Array<number | string>): void {
   const references = new Map<object, number>();
-  const exceptions: Array<number | string> = [];
   let sequence = 0;
 
   function read(original: unknown, key: string | number, own = true): void {
-    const position = sequence++;
+    const position = exceptions ? sequence++ : 0;
     if (typeof original === "object" && original !== null) {
       const array = Array.isArray(original);
       const prototype = Object.getPrototypeOf(original);
@@ -18,6 +17,7 @@ function encodeRosterValue(value: unknown): [string, string] {
       const previous = references.get(original);
       if (previous !== undefined) {
         if (previous < 0) throw new MatchSimulationError("match_player_profile_invalid", "O material esportivo contém uma referência circular.");
+        if (!exceptions) return;
         exceptions.push(position, "reference", previous - 1);
       }
       const reference = previous ?? position + 1;
@@ -25,7 +25,7 @@ function encodeRosterValue(value: unknown): [string, string] {
       if (array) {
         for (let index = 0; index < original.length; index++) {
           const entry = original[index];
-          read(entry, index, entry !== undefined || Object.hasOwn(original, index));
+          read(entry, index, !exceptions || entry !== undefined || Object.hasOwn(original, index));
         }
       } else {
         const record = original as Record<string, unknown>;
@@ -34,8 +34,8 @@ function encodeRosterValue(value: unknown): [string, string] {
       references.set(original, reference);
     } else if (original === undefined) {
       // Native JSON omits an own undefined property. Its name must remain in the commitment.
-      exceptions.push(position, own ? "undefined" : "hole", key);
-    } else if (typeof original === "number" && (!Number.isFinite(original) || Object.is(original, -0))) {
+      exceptions?.push(position, own ? "undefined" : "hole", key);
+    } else if (exceptions && typeof original === "number" && (!Number.isFinite(original) || Object.is(original, -0))) {
       exceptions.push(position, "number", Object.is(original, -0) ? "-0" : String(original));
     } else if (typeof original === "bigint" || typeof original === "symbol" || typeof original === "function") {
       throw new MatchSimulationError("match_player_profile_invalid", "O material esportivo contém um tipo que não pode ser atestado.");
@@ -43,16 +43,29 @@ function encodeRosterValue(value: unknown): [string, string] {
   }
 
   read(value, "");
-  return [JSON.stringify(value), JSON.stringify(exceptions)];
 }
 
-/** Hashes the captured sporting material, independently of fixture and map iteration order. */
-export function deriveMatchRosterDigest(roster: MatchRosterSnapshot, fixtures: readonly MatchFixture[]): string {
+function* rosterMaterial(roster: MatchRosterSnapshot, fixtures: readonly MatchFixture[]) {
   const clubIds = new Set<string>();
   for (const fixture of fixtures) {
     clubIds.add(fixture.homeClubId);
     clubIds.add(fixture.awayClubId);
   }
+  yield ["match-roster-v2", roster.worldDate, roster.origin];
+  for (const id of [...clubIds].sort()) {
+    const club = roster.clubs.get(id);
+    if (!club || club.id !== id) throw new MatchSimulationError("match_team_invalid", "Clube ausente na preparação do lote.", id);
+    yield [id, club, roster.confirmed.get(id) ?? null];
+  }
+}
+
+/** Checks sports data after transport decoding, with the same contract as the canonical digest. */
+export function validateMatchRosterData(roster: MatchRosterSnapshot, fixtures: readonly MatchFixture[]): void {
+  for (const material of rosterMaterial(roster, fixtures)) validateRosterValue(material);
+}
+
+/** Hashes the captured sporting material, independently of fixture and map iteration order. */
+export function deriveMatchRosterDigest(roster: MatchRosterSnapshot, fixtures: readonly MatchFixture[]): string {
   const digest = createHash("sha256");
   const length = Buffer.alloc(4);
   const add = (text: string) => {
@@ -60,11 +73,11 @@ export function deriveMatchRosterDigest(roster: MatchRosterSnapshot, fixtures: r
     length.writeUInt32BE(bytes.length);
     digest.update(length).update(bytes);
   };
-  for (const text of encodeRosterValue(["match-roster-v2", roster.worldDate, roster.origin])) add(text);
-  for (const id of [...clubIds].sort()) {
-    const club = roster.clubs.get(id);
-    if (!club || club.id !== id) throw new MatchSimulationError("match_team_invalid", "Clube ausente na preparação do lote.", id);
-    for (const text of encodeRosterValue([id, club, roster.confirmed.get(id) ?? null])) add(text);
+  for (const material of rosterMaterial(roster, fixtures)) {
+    const exceptions: Array<number | string> = [];
+    validateRosterValue(material, exceptions);
+    add(JSON.stringify(material));
+    add(JSON.stringify(exceptions));
   }
   return digest.digest("hex");
 }

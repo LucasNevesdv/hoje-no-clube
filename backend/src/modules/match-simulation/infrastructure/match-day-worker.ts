@@ -8,15 +8,16 @@ import { MatchLineupCache } from "../application/match-lineup-cache.js";
 import { MatchSimulationError } from "../domain/model.js";
 import { consolidateMatch } from "../domain/statistics.js";
 import { decodeMatchTimeline } from "../domain/timeline-codec.js";
-import { deriveMatchRosterDigest } from "./match-roster-digest.js";
+import { deriveMatchRosterDigest, validateMatchRosterData } from "./match-roster-digest.js";
 
 export interface MatchWorkerRequest {
   readonly id: number;
   readonly snapshot: Uint8Array;
+  readonly attestSnapshot?: boolean;
 }
 
 export type MatchWorkerReply = { readonly id: number; readonly result: MatchDayBlockResult;
-  readonly validatedDigest?: string; readonly rosterDigest?: string } |
+  readonly validatedDigest?: string; readonly rosterDigest?: string; readonly snapshotDigest?: string } |
   { readonly id: number; readonly error: { code: string; message: string } };
 
 const verifyLine: MatchDayLineVerifier = (line, input, summary, eventCount) => {
@@ -44,13 +45,19 @@ if (parentPort) {
   const port = parentPort;
   const cache = new MatchLineupCache(workerData.cacheEntries, workerData.cacheBytes, 120_000,
     material => createHash("sha256").update(material).digest("hex"));
-  port.on("message", ({ id, snapshot }: MatchWorkerRequest) => {
+  port.on("message", ({ id, snapshot, attestSnapshot }: MatchWorkerRequest) => {
     try {
+      const snapshotDigest = attestSnapshot ? createHash("sha256").update(snapshot).digest("hex") : undefined;
       const block = deserialize(snapshot) as MatchDayBlockRequest;
-      const rosterDigest = block.preload ? undefined : deriveMatchRosterDigest(block.roster, block.jobs.map(job => job.fixture));
+      let rosterDigest: string | undefined;
+      if (!block.preload) {
+        const fixtures = block.jobs.map(job => job.fixture);
+        if (attestSnapshot) validateMatchRosterData(block.roster, fixtures);
+        else rosterDigest = deriveMatchRosterDigest(block.roster, fixtures);
+      }
       const result = runMatchDayBlock(block, cache, workerData.maxBlockBytes, verifyLine);
       const validatedDigest = block.preload ? undefined : createHash("sha256").update(new Uint8Array(result.compact)).digest("hex");
-      port.postMessage({ id, result, validatedDigest, rosterDigest } satisfies MatchWorkerReply, [result.compact]);
+      port.postMessage({ id, result, validatedDigest, rosterDigest, snapshotDigest } satisfies MatchWorkerReply, [result.compact]);
     } catch (error) {
       port.postMessage({ id, error: {
         code: error instanceof MatchSimulationError ? error.code : "match_day_worker_error",

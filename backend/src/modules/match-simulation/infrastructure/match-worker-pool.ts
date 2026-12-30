@@ -1,7 +1,7 @@
 import { Worker, type WorkerOptions } from "node:worker_threads";
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
-import { serialize } from "node:v8";
+import { deserialize, serialize } from "node:v8";
 import { DEFAULT_MATCH_BLOCK_BYTES, copyDayMatchAttempt, matchDayOutputFormat, type MatchBlockExecutor,
   type MatchDayBlockRequest, type MatchDayBlockResult, type MatchDayOutputFormat } from "../application/match-day-execution.js";
 import type { MatchDayIdentity } from "../application/match-day-preparation.js";
@@ -9,7 +9,9 @@ import type { MatchRosterSnapshot } from "../application/load-tactics-match-inpu
 import { MATCH_ENGINE_VERSION, MATCH_PARAMETERS_VERSION, MatchSimulationError, type MatchFixture, type MatchInput } from "../domain/model.js";
 import type { MatchWorkerReply, MatchWorkerRequest } from "./match-day-worker.js";
 
-export { deriveMatchRosterDigest } from "./match-roster-digest.js";
+import { deriveMatchRosterDigest } from "./match-roster-digest.js";
+
+export { deriveMatchRosterDigest };
 
 interface MatchWorkerPoolOptions {
   readonly workers: number;
@@ -26,6 +28,7 @@ interface PendingBlock {
   readonly id: number;
   readonly key: string;
   readonly snapshot: Uint8Array;
+  readonly snapshotDigest?: string;
   readonly manager: boolean;
   readonly format: MatchDayOutputFormat;
   readonly preload: boolean;
@@ -56,7 +59,8 @@ interface WorkerProvenance {
 interface WorkerWitness extends WorkerProvenance {
   readonly size: number;
   readonly digest: string;
-  readonly rosterDigest: string;
+  rosterDigest?: string;
+  rosterSnapshot?: Uint8Array;
   readonly summaries: MatchDayBlockResult["summaries"];
   readonly eventCount: number;
 }
@@ -82,7 +86,7 @@ export function hasSubmittedMatchRoster(block: MatchDayBlockResult, expected: Ma
 
 /** The caller consumes only the isolated byte copy and metadata verified by the trusted worker. */
 export function copyValidatedMatchWorkerBlock(block: MatchDayBlockResult):
-  (WorkerProvenance & Pick<WorkerWitness, "summaries" | "eventCount" | "rosterDigest"> & { readonly bytes: Buffer }) | undefined {
+  (WorkerProvenance & Pick<WorkerWitness, "summaries" | "eventCount"> & { readonly rosterDigest: string; readonly bytes: Buffer }) | undefined {
   const witness = workerWitnesses.get(block);
   if (!witness) return undefined;
   const source = block.compact;
@@ -95,8 +99,20 @@ export function copyValidatedMatchWorkerBlock(block: MatchDayBlockResult):
   if (createHash("sha256").update(bytes).digest("hex") !== witness.digest) {
     throw new MatchSimulationError("match_day_wire_witness_invalid", "Os bytes do bloco divergem da validação do worker.");
   }
-  return { bytes, manager: witness.manager, format: witness.format, eventCount: witness.eventCount, rosterDigest: witness.rosterDigest,
-    ...structuredClone({ day: witness.day, jobs: witness.jobs, summaries: witness.summaries }) };
+  return {
+    bytes, manager: witness.manager, format: witness.format, eventCount: witness.eventCount,
+    // Independent captures can compare canonical content. Read the exact submitted
+    // bytes if needed, never the possibly mutable references supplied by the caller.
+    get rosterDigest() {
+      if (witness.rosterDigest === undefined) {
+        const block = deserialize(witness.rosterSnapshot!) as MatchDayBlockRequest;
+        witness.rosterDigest = deriveMatchRosterDigest(block.roster, block.jobs.map(job => job.fixture));
+        witness.rosterSnapshot = undefined;
+      }
+      return witness.rosterDigest;
+    },
+    ...structuredClone({ day: witness.day, jobs: witness.jobs, summaries: witness.summaries })
+  };
 }
 
 function provenanceOf(request: MatchDayBlockRequest): WorkerProvenance | undefined {
@@ -166,13 +182,15 @@ export function createMatchWorkerPool(options: MatchWorkerPoolOptions): MatchBlo
               return summary.attemptId !== expected.attemptId || summary.matchId !== expected.fixture.matchId ||
                 summary.editionId !== expected.fixture.editionId;
             })) job.reject(new MatchSimulationError("match_day_worker_protocol", "Os resultados do worker divergem dos confrontos do bloco."));
-        else if (!workerFactory && job.provenance && (!validDigest(reply.validatedDigest) || !validDigest(reply.rosterDigest))) {
+        else if (!workerFactory && job.provenance && (!validDigest(reply.validatedDigest) || (job.snapshotDigest === undefined
+          ? !validDigest(reply.rosterDigest) : reply.snapshotDigest !== job.snapshotDigest))) {
           job.reject(new MatchSimulationError("match_day_worker_protocol", "O worker não atestou a validação do bloco."));
         } else {
           const delivered = { ...reply.result, metrics: { ...metrics, queueMs: job.started! - job.received, elapsedMs: ended - job.received } };
           if (!workerFactory && job.provenance) {
             workerWitnesses.set(delivered, { ...job.provenance, size: compact.byteLength,
-              digest: reply.validatedDigest!, rosterDigest: reply.rosterDigest!,
+              digest: reply.validatedDigest!, ...(job.snapshotDigest === undefined
+                ? { rosterDigest: reply.rosterDigest! } : { rosterSnapshot: job.snapshot }),
               summaries: structuredClone(summaries), eventCount: metrics.eventCount });
             if (job.roster) submittedRosters.set(delivered, job.roster);
           }
@@ -219,7 +237,9 @@ export function createMatchWorkerPool(options: MatchWorkerPoolOptions): MatchBlo
       slot.running = job;
       job!.started = performance.now();
       try {
-        (slot.worker ?? workerFor(slot)).postMessage({ id: job!.id, snapshot: job!.snapshot } satisfies MatchWorkerRequest);
+        const snapshot = workerFactory ? new Uint8Array(job!.snapshot) : job!.snapshot;
+        (slot.worker ?? workerFor(slot)).postMessage({ id: job!.id, snapshot,
+          attestSnapshot: job!.snapshotDigest !== undefined } satisfies MatchWorkerRequest);
       } catch (error) {
         slot.running = undefined;
         release(job!);
@@ -270,7 +290,8 @@ export function createMatchWorkerPool(options: MatchWorkerPoolOptions): MatchBlo
         const provenance = provenanceOf(fixed);
         // Capture the full input once. Queued work and retries carry the same serialized bytes.
         const snapshot = serialize(fixed);
-        const job: PendingBlock = { id: ++sequence, key, snapshot, ...(retainRoster && { roster }), manager: fixed.manager, format: matchDayOutputFormat(fixed), preload: Boolean(fixed.preload),
+        const snapshotDigest = retainRoster ? createHash("sha256").update(snapshot).digest("hex") : undefined;
+        const job: PendingBlock = { id: ++sequence, key, snapshot, snapshotDigest, ...(retainRoster && { roster }), manager: fixed.manager, format: matchDayOutputFormat(fixed), preload: Boolean(fixed.preload),
           resolve, reject, signal, received, failures: 0, lane, provenance };
         if (signal) {
           job.cancel = () => {
