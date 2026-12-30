@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { isDeepStrictEqual } from "node:util";
+import { isDeepStrictEqual, types } from "node:util";
 import type { Pool, PoolClient } from "pg";
 import { calendarMatchKey } from "../../src/modules/competition-catalog/domain/calendar/model.js";
 import {
@@ -18,7 +18,7 @@ import { simulateSeededMatch, simulateSeededMatchAggregate, type MatchSimulation
 import {
   copyValidatedMatchWorkerBlock, deriveMatchRosterDigest, hasSubmittedMatchRoster
 } from "../../src/modules/match-simulation/infrastructure/match-worker-pool.js";
-import { aggregateFactCount, aggregatePacket, wireFacts } from "./match-simulation-r3-qa-publication-wire.js";
+import { aggregateFactCount, aggregatePacket, hasOwnedSyntheticPublicationMaterial, wireFacts } from "./match-simulation-r3-qa-publication-wire.js";
 export const schema = "qa_task029_day_v2";
 export const projectionSql = [
   "CREATE SCHEMA IF NOT EXISTS " + schema,
@@ -135,16 +135,35 @@ function publicationDestination({ account, save, request, revision, target, engi
   return { account, save, request, revision, target, engine, params, packet };
 }
 
-function freezeCapturedData(value: unknown) {
-  if (!value || typeof value !== "object" || Object.isFrozen(value)) return;
-  const prototype = Object.getPrototypeOf(value);
-  if (!Array.isArray(value) && prototype !== Object.prototype && prototype !== null) throw new Error("qa_capture_data_type");
-  Object.freeze(value);
-  for (const child of Object.values(value)) freezeCapturedData(child);
+function ownCapturedData<T>(source: T, copies: WeakMap<object, unknown>): T {
+  if (source === null || typeof source !== "object") {
+    if (typeof source === "function" || typeof source === "symbol") throw new Error("qa_capture_data_type");
+    return source;
+  }
+  if (hasOwnedSyntheticPublicationMaterial(source)) return source;
+  if (types.isProxy(source)) throw new Error("qa_capture_data_type");
+  const existing = copies.get(source);
+  if (existing !== undefined) return existing as T;
+  const array = Array.isArray(source);
+  const prototype = Object.getPrototypeOf(source);
+  if (array ? prototype !== Array.prototype : prototype !== Object.prototype && prototype !== null)
+    throw new Error("qa_capture_data_type");
+  const target = (array ? new Array(source.length) : prototype === null ? Object.create(null) : {}) as Record<string, unknown>;
+  copies.set(source, target);
+  for (const key of Reflect.ownKeys(source)) {
+    if (array && key === "length") continue;
+    if (typeof key !== "string") throw new Error("qa_capture_data_type");
+    const field = Object.getOwnPropertyDescriptor(source, key);
+    if (!field?.enumerable || !Object.hasOwn(field, "value")) throw new Error("qa_capture_data_type");
+    const value = field.value === null || (typeof field.value !== "object" && typeof field.value !== "function" &&
+      typeof field.value !== "symbol") ? field.value : ownCapturedData(field.value, copies);
+    if (key === "__proto__") Object.defineProperty(target, key, { value, enumerable: true, writable: true, configurable: true });
+    else target[key] = value;
+  }
+  return Object.freeze(target) as T;
 }
 
-function capturedMap<K, V>(entries: readonly (readonly [K, V])[]): ReadonlyMap<K, V> {
-  const entriesByKey = new Map(entries);
+function capturedMap<K, V>(entriesByKey: Map<K, V>): ReadonlyMap<K, V> {
   const view: ReadonlyMap<K, V> = {
     get size() { return entriesByKey.size; },
     get: key => entriesByKey.get(key),
@@ -165,20 +184,26 @@ export function capturePublicationBinding(destination: ProjectionAttempt, prepar
   worldOutput?: "timeline"): WorkerBinding {
   const { scope, date, worldDate, catalogVersion, saveRevision, calendarRevision, managerClubId, roster } = prepared;
   assert.equal(destination.target, date, "A data de destino diverge da preparação autorizada");
-  // Clone the whole graph at once, preserving shared values within the captured roster.
-  const snapshot = structuredClone({
-    destination: publicationDestination(destination),
-    day: { scope, date, worldDate, catalogVersion, saveRevision, calendarRevision, managerClubId },
-    roster: roster && { worldDate: roster.worldDate, origin: roster.origin,
-      clubs: [...roster.clubs], confirmed: [...roster.confirmed] },
-    fixtures: prepared.fixtures.map(fixture => [calendarMatchKey(fixture), fixture] as const),
-    attempts: [...attempts].map(([match, attempt]) => [match, copyDayMatchAttempt(attempt)] as const)
-  });
-  freezeCapturedData(snapshot);
-  const capturedRoster = snapshot.roster && Object.freeze({ ...snapshot.roster,
-    clubs: capturedMap(snapshot.roster.clubs), confirmed: capturedMap(snapshot.roster.confirmed) });
-  const binding = new WorkerBinding(snapshot.destination, snapshot.day, capturedRoster, capturedMap(snapshot.fixtures),
-    capturedMap(snapshot.attempts), worldOutput);
+  // The map is shared by all parts of this capture so repeated references keep their topology.
+  const copies = new WeakMap<object, unknown>();
+  const own = <T>(value: T) => ownCapturedData(value, copies);
+  function captureEntries<T>(source: ReadonlyMap<string, T>) {
+    const entriesByKey = new Map<string, T>();
+    for (const [id, value] of source) entriesByKey.set(id, own(value));
+    return capturedMap(entriesByKey);
+  }
+  const capturedRoster = roster && Object.freeze({ worldDate: roster.worldDate, origin: own(roster.origin),
+    clubs: captureEntries(roster.clubs), confirmed: captureEntries(roster.confirmed) });
+  const fixturesByKey = new Map<string, MatchFixture>();
+  for (const fixture of prepared.fixtures) {
+    const owned = own(fixture);
+    fixturesByKey.set(calendarMatchKey(owned), owned);
+  }
+  const capturedAttempts = new Map<string, DayMatchAttempt>();
+  for (const [match, attempt] of attempts) capturedAttempts.set(match, own(copyDayMatchAttempt(attempt)));
+  const binding = new WorkerBinding(Object.freeze(publicationDestination(destination)),
+    own({ scope, date, worldDate, catalogVersion, saveRevision, calendarRevision, managerClubId }),
+    capturedRoster, capturedMap(fixturesByKey), capturedMap(capturedAttempts), worldOutput);
   capturedBindings.add(binding);
   return binding;
 }

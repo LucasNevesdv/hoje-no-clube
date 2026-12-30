@@ -11,33 +11,67 @@ import { qaBatchDefinition } from "../fixtures/match-simulation-qa-batch.js";
 import { qaTeam } from "../fixtures/match-simulation-qa-fixture.js";
 import type { ProjectionAttempt, WireFact } from "./match-simulation-r3-qa-publication-store.js";
 
+const immutableSyntheticMaterial = new WeakSet<object>();
+
+export function hasOwnedSyntheticPublicationMaterial(value: object): boolean {
+  return immutableSyntheticMaterial.has(value);
+}
+
 export function syntheticDay(size: number, start: number, publication: ProjectionAttempt, hasManager: boolean | "away",
-  worldDate = "2027-07-28"): PreparedMatchDay {
-  const startDate = "2027-01-01", endDate = "2029-01-01";
-  const rosterContract = { startsOn: startDate, endsOn: endDate };
+  worldDate = "2027-07-28", immutableSource = false): PreparedMatchDay {
+  const date = publication.target;
+  if (immutableSource && typeof date !== "string") throw new Error("qa_capture_data_type");
+  const rosterContract = { startsOn: "2027-01-01", endsOn: "2029-01-01" };
+  if (immutableSource) Object.freeze(rosterContract);
+
   function club(spec: ReturnType<typeof qaBatchDefinition>["home"], index: number): WorldMatchClubData {
     const id = spec.clubId;
     const sample = qaTeam(id, spec.level, spec.formation, 5 + index % 11);
-    return {
-      id, name: sample.name!, coachStyle: "equilibrado", coachFormation: sample.formation,
-      players: sample.players.map((player): WorldMatchRosterPlayer => ({
+    const players = sample.players.map((player): WorldMatchRosterPlayer => {
+      const secondaryPositions = [...player.secondaryPositions];
+      const attributes = player.attributes;
+      const overallByPosition = player.overallByPosition ?? {};
+      const initialState = { condicao_fisica: 100 };
+      const contract = { yearsRemaining: 2, assignmentKind: "qa" };
+      const result: WorldMatchRosterPlayer = {
         occurrenceId: player.occurrenceId, name: player.name!, clubId: player.clubId, overall: player.overall,
-        primaryPosition: player.primaryPosition, secondaryPositions: [...player.secondaryPositions],
-        attributes: player.attributes, overallByPosition: player.overallByPosition ?? {},
-        initialState: { condicao_fisica: 100 }, contractData: rosterContract,
-        contract: { yearsRemaining: 2, assignmentKind: "qa" }
-      }))
-    };
+        primaryPosition: player.primaryPosition, secondaryPositions, attributes, overallByPosition,
+        initialState, contractData: rosterContract, contract
+      };
+      if (immutableSource) {
+        Object.freeze(secondaryPositions);
+        Object.freeze(attributes);
+        Object.freeze(overallByPosition);
+        Object.freeze(initialState);
+        Object.freeze(contract);
+        Object.freeze(result);
+      }
+      return result;
+    });
+    const result = { id, name: sample.name!, coachStyle: "equilibrado", coachFormation: sample.formation, players };
+    if (immutableSource) {
+      Object.freeze(players);
+      Object.freeze(result);
+      immutableSyntheticMaterial.add(result);
+    }
+    return result;
   }
+
   const clubs = new Map<string, WorldMatchClubData>();
   const fixtures = Array.from({ length: size }, (_, index) => {
     const { fixture, home, away } = qaBatchDefinition(start + index);
     clubs.set(home.clubId, club(home, index));
     clubs.set(away.clubId, club(away, index + 1));
-    return { ...fixture, date: publication.target };
+    const result = { ...fixture, date };
+    if (immutableSource && result.rules.kind === "league") {
+      Object.freeze(result.rules);
+      Object.freeze(result);
+      immutableSyntheticMaterial.add(result);
+    }
+    return result;
   });
   return { scope: { accountId: publication.account, saveId: publication.save },
-    date: publication.target, worldDate, saveRevision: BigInt(publication.revision), calendarRevision: 1,
+    date, worldDate, saveRevision: BigInt(publication.revision), calendarRevision: 1,
     catalogVersion: "qa-catalog-projection-" + randomUUID(), managerClubId: hasManager && fixtures.length > 0
       ? (hasManager === "away" ? fixtures.at(-1)!.awayClubId : fixtures.at(-1)!.homeClubId) : "qa-manager-absent", fixtures, pending: [],
     roster: !size ? null : { worldDate, origin: null, clubs, confirmed: new Map() } };

@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import type { Pool } from "pg";
 import { describe, expect, it, vi } from "vitest";
 import { calendarMatchKey } from "../../src/modules/competition-catalog/domain/calendar/model.js";
@@ -8,7 +9,7 @@ import type { ConfirmedLineup } from "../../src/modules/tactics/application/port
 import { knockout } from "../fixtures/match-simulation-qa-fixture.js";
 import { qaBatchAttempt } from "../fixtures/match-simulation-qa-batch.js";
 import { capturePublicationBinding, projectionStore, type ProjectionAttempt } from "../qa/match-simulation-r3-qa-publication-store.js";
-import { syntheticDay } from "../qa/match-simulation-r3-qa-publication-wire.js";
+import { hasOwnedSyntheticPublicationMaterial, syntheticDay } from "../qa/match-simulation-r3-qa-publication-wire.js";
 
 const newDestination = (): ProjectionAttempt => ({ account: "qa-account", save: "qa-save", request: "qa-request",
   revision: 1, target: "2027-07-29", engine: 2, params: 2, packet: 2 });
@@ -18,11 +19,15 @@ describe("captura QA da publicação de partidas", () => {
     const destination = newDestination();
     const day = syntheticDay(1, 4, destination, false);
     const originalRoster = day.roster!;
-    const format = { ...knockout(1, true), extraTime: { ...knockout(1, true).extraTime } };
+    const knockoutFormat = knockout(1, true);
+    assert(knockoutFormat.extraTime.status === "approved");
+    const extraTime = { ...knockoutFormat.extraTime };
+    const format = { ...knockoutFormat, extraTime };
     const fixture: MatchFixture = Object.freeze({ ...day.fixtures[0]!, rules: { kind: "cup-single" as const, format } });
     const id = fixture.homeClubId;
     const originalClub = originalRoster.clubs.get(id)!;
     const player = originalClub.players[0]!;
+    assert(player.attributes !== null && typeof player.attributes === "object");
     const attributes = { ...player.attributes, testRating: 63 };
     const contractData = { startsOn: "2027-01-01", endsOn: "2029-01-01" };
     const preparedPlayer = { ...player, attributes, contractData };
@@ -35,7 +40,7 @@ describe("captura QA da publicação de partidas", () => {
     const origin = { date: "2027-01-01", source: "initialization_event" as const, referenceId: "event-original" };
     const roster = Object.freeze({ ...originalRoster, clubs, confirmed, origin });
     const match = calendarMatchKey(fixture);
-    const versions = { engineVersion: 2, parametersVersion: 2 };
+    const versions: { engineVersion: 1 | 2; parametersVersion: 1 | 2 } = { engineVersion: 2, parametersVersion: 2 };
     const attempt = { ...qaBatchAttempt(4), versions };
     const attempts = new Map([[match, attempt]]);
     const expectedAttempt = structuredClone(attempt);
@@ -47,7 +52,7 @@ describe("captura QA da publicação de partidas", () => {
     preparedPlayer.name = "Nome atualizado";
     confirmedLineup.lineup.tactic.tempo = "fast";
     origin.referenceId = "event-later";
-    format.extraTime.value = false;
+    extraTime.value = false;
     day.scope.saveId = "other-source";
     destination.request = "other-request";
     destination.revision = 2;
@@ -63,11 +68,12 @@ describe("captura QA da publicação de partidas", () => {
     expect(binding.fixtures.get(match)?.rules).toMatchObject({ kind: "cup-single", format: { extraTime: { value: true } } });
     const rosterCopy = binding.roster!;
     const playerCopy = rosterCopy.clubs.get(id)!.players[0]!;
-    expect(playerCopy.attributes.testRating).toBe(63);
+    expect(playerCopy.attributes).toMatchObject({ testRating: 63 });
     expect(playerCopy.contractData).toEqual({ startsOn: "2027-01-01", endsOn: "2029-01-01" });
     expect(rosterCopy.confirmed.get(id)?.lineup.tactic.tempo).toBe("controlled");
     expect(rosterCopy.origin?.referenceId).toBe("event-original");
     expect(deriveMatchRosterDigest(rosterCopy, [binding.fixtures.get(match)!])).toBe(before);
+    assert(playerCopy.attributes !== null && typeof playerCopy.attributes === "object");
     expect(Reflect.set(playerCopy.attributes, "testRating", 0)).toBe(false);
     expect(Reflect.set(binding.day.scope, "saveId", "updated")).toBe(false);
     expect(Reflect.set(binding.destination, "request", "updated")).toBe(false);
@@ -97,5 +103,75 @@ describe("captura QA da publicação de partidas", () => {
     await expect(store.stageBlock(destination, block, copy, "unnest"))
       .rejects.toThrow("A captura de publicação não foi emitida pela fábrica");
     expect(connect).not.toHaveBeenCalled();
+  });
+
+  it("preserva referências compartilhadas, posições vazias e valores próprios sem ler getters", () => {
+    const destination = newDestination();
+    const day = syntheticDay(1, 2, destination, false);
+    const roster = day.roster!;
+    const fixture = day.fixtures[0]!;
+    const id = fixture.homeClubId;
+    const original = roster.clubs.get(id)!;
+    const clubs = new Map(roster.clubs);
+    const sparse = new Array<number | undefined>(4);
+    sparse[1] = undefined;
+    sparse[2] = -0;
+    sparse[3] = NaN;
+    const shared = { sparse, explicit: undefined, startsOn: null };
+    const player = { ...original.players[0]!, initialState: shared, contractData: shared };
+    clubs.set(id, { ...original, players: [player, ...original.players.slice(1)] });
+    const source = { ...day, roster: { ...roster, clubs } };
+    const binding = capturePublicationBinding(destination, source, new Map());
+    const captured = binding.roster!.clubs.get(id)!.players[0]!;
+    expect(captured.initialState).toBe(captured.contractData);
+    const capturedSparse = (captured.contractData as typeof shared).sparse;
+    expect(Object.hasOwn(capturedSparse, 0)).toBe(false);
+    expect(Object.hasOwn(capturedSparse, 1)).toBe(true);
+    expect(capturedSparse[2]).toBe(-0);
+    expect(capturedSparse[3]).toBeNaN();
+    assert(captured.initialState !== null && typeof captured.initialState === "object");
+    expect(Object.hasOwn(captured.initialState, "explicit")).toBe(true);
+    expect(deriveMatchRosterDigest(binding.roster!, [fixture])).toBe(deriveMatchRosterDigest(source.roster, [fixture]));
+
+    const read = vi.fn(() => "2027-08-01");
+    const accessor = Object.defineProperty({}, "endsOn", { enumerable: true, get: read });
+    clubs.set(id, { ...original, players: [{ ...player, contractData: accessor }] });
+    expect(() => capturePublicationBinding(destination, source, new Map())).toThrow("qa_capture_data_type");
+    expect(read).not.toHaveBeenCalled();
+    const readProxy = vi.fn(() => []);
+    const proxy = new Proxy({}, { ownKeys: readProxy });
+    clubs.set(id, { ...original, players: [{ ...player, contractData: proxy }] });
+    expect(() => capturePublicationBinding(destination, source, new Map())).toThrow("qa_capture_data_type");
+    expect(readProxy).not.toHaveBeenCalled();
+    clubs.set(id, { ...original, players: [{ ...player, contractData: new Date() }] });
+    expect(() => capturePublicationBinding(destination, source, new Map())).toThrow("qa_capture_data_type");
+  });
+
+  it("reuses only synthetic data sealed at construction and isolates the input maps", () => {
+    const destination = newDestination();
+    const source = syntheticDay(2, 14, destination, false, "2027-07-28", true);
+    const mutable = syntheticDay(2, 14, destination, false);
+    const roster = source.roster!;
+    const { fixtures } = source;
+    const binding = capturePublicationBinding(destination, source, new Map());
+    const rosterCopy = binding.roster!;
+    const club = roster.clubs.get(fixtures[0]!.homeClubId)!;
+    const player = club.players[0]!;
+    assert(player.attributes !== null && typeof player.attributes === "object");
+
+    expect(deriveMatchRosterDigest(rosterCopy, fixtures)).toBe(deriveMatchRosterDigest(mutable.roster!, mutable.fixtures));
+    expect(rosterCopy.clubs.get(club.id)).toBe(club);
+    expect(binding.fixtures.get(calendarMatchKey(fixtures[0]!))).toBe(fixtures[0]);
+    expect(hasOwnedSyntheticPublicationMaterial(Object.freeze({ ...club }))).toBe(false);
+    expect(player.attributes).not.toBe(club.players[1]!.attributes);
+    expect(player.contractData).toBe(club.players[1]!.contractData);
+    expect(Reflect.set(player.attributes, "speed", 0)).toBe(false);
+    expect(Reflect.set(player.secondaryPositions, 0, "GK")).toBe(false);
+    expect(Reflect.set(fixtures[0]!.rules, "kind", "cup-single")).toBe(false);
+
+    assert(roster.clubs instanceof Map);
+    roster.clubs.clear();
+    expect(rosterCopy.clubs.size).toBe(4);
+    expect(binding.fixtures.size).toBe(2);
   });
 });
