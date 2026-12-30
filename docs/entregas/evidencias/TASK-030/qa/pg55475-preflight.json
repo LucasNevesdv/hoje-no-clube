@@ -1,0 +1,44 @@
+{
+  "identity": {
+    "current_user": "postgres",
+    "host": "127.0.0.1/32",
+    "port": 55475,
+    "data_directory": "C:/w/t030-runs/pg55475/data",
+    "version": "18.7",
+    "system_identifier": "7725096114544615044"
+  },
+  "initialNonSystemDatabases": [],
+  "databases": [
+    {
+      "datname": "gestor_futebol_dev",
+      "owner": "futebas_migrator",
+      "marker": "futebas:task-004:development"
+    },
+    {
+      "datname": "gestor_futebol_test",
+      "owner": "futebas_migrator",
+      "marker": "futebas:task-004:test"
+    }
+  ],
+  "inventories": [
+    {
+      "database": "gestor_futebol_dev",
+      "current_user": "futebas_migrator",
+      "accounts": 0,
+      "saves": 0,
+      "tables": 82
+    },
+    {
+      "database": "gestor_futebol_test",
+      "current_user": "futebas_migrator",
+      "accounts": 0,
+      "saves": 0,
+      "tables": 82
+    }
+  ],
+  "migrations": {
+    "development": "Migrations aplicadas: 0001_persistence_core, 0002_versioned_catalog, 0003_preserve_season_types, 0004_identity_reconciliation, 0005_identity_reference_cascade, 0006_identity_candidate_sources, 0007_server_authentication, 0008_save_lifecycle, 0009_world_initialization, 0010_world_initialization_cascade, 0011_world_player_contracts_club_idx, 0012_pre_entry_alignment, 0013_save_format_recovery, 0014_manager_name, 0015_prepared_world_base, 0016_prepared_world_current_version, 0017_pre_entry_match_discipline, 0018_world_player_directory_indexes, 0019_confirmed_tactics, 0020_finance_ledger, 0021_tactics_choices_and_order, 0022_world_base_statement_invalidation, 0023_finance_obligations, 0024_validate_interclub_obligations, 0025_recurring_contract_terms, 0026_salary_term_overlap_guard, 0027_recurring_schedule_progress, 0028_world_advance, 0029_finance_cascade_indexes, 0030_world_time_lookup_indexes, 0031_validate_finance_event_payload, 0032_finance_ledger_append_only, 0033_finance_read_indexes_and_fk_cleanup, 0034_finance_validation_batch, 0035_restore_obligation_save_cascade, 0036_finance_validation_efficiency, 0037_restore_obligation_creation_revalidation, 0038_finance_validation_direct_queue, 0039_finance_validation_set_based_tx_coverage, 0040_finance_validation_set_difference, 0041_ai_payroll_groups, 0042_ai_payroll_header_lookup, 0043_ai_catalog_revenue_groups, 0044_guard_ai_payroll_detail_cardinality, 0045_ai_revenue_header_lookup, 0046_ai_payroll_detail_integrity_without_fk, 0047_batch_ai_group_integrity, 0048_finance_cash_balance_lookup, 0049_ai_group_validation_set_aggregate, 0050_ai_payroll_aggregate_details, 0051_controlled_club_history, 0052_recovery_chunked_snapshot, 0053_recovery_chunk_limit, 0054_finance_validation_insert_settlement_coverage, 0055_ai_revenue_group_detail_totals, 0056_ai_revenue_detail_group_guard, 0057_ai_payroll_group_detail_totals, 0058_ai_payroll_counter_and_legacy_guard, 0059_ai_payroll_pending_projection, 0060_ai_payroll_pending_delete_guard, 0061_ai_payroll_input_epoch, 0062_ai_payroll_pending_activation, 0063_ai_payroll_aggregate_from_assumption, 0064_ai_revenue_aggregate_without_details, 0065_ai_revenue_individual_guard_alias, 0066_ai_aggregate_takeover_origin_guard, 0067_outbox_set_based_event_integrity, 0068_ai_daily_finance_aggregate, 0069_ai_late_settlement_batch_sum, 0070_ai_late_settlement_guard_alias, 0071_ai_posted_game_date, 0072_ai_historical_control_guard, 0073_historical_individual_origin_guard, 0074_outbox_concurrent_identity_guard, 0075_ai_aggregate_journal_entries, 0076_ai_journal_catchup_date, 0077_ai_journal_legacy_insert_guard, 0078_ai_compact_payroll_settlements, 0079_ai_inline_journal, 0080_ai_daily_virtual_paid_and_cash, 0081_ai_daily_posting_catalog_identity, 0082_durable_competition_calendar, 0083_indexed_world_calendar_dates, 0084_indexed_calendar_club_agenda, 0085_catalog_initial_player_salary, 0086_batch_ai_posting_event_and_control, 0087_catalog_monthly_payroll_projection, 0088_payroll_projection_planner_statistics\n",
+    "test": "Migrations aplicadas: 0001_persistence_core, 0002_versioned_catalog, 0003_preserve_season_types, 0004_identity_reconciliation, 0005_identity_reference_cascade, 0006_identity_candidate_sources, 0007_server_authentication, 0008_save_lifecycle, 0009_world_initialization, 0010_world_initialization_cascade, 0011_world_player_contracts_club_idx, 0012_pre_entry_alignment, 0013_save_format_recovery, 0014_manager_name, 0015_prepared_world_base, 0016_prepared_world_current_version, 0017_pre_entry_match_discipline, 0018_world_player_directory_indexes, 0019_confirmed_tactics, 0020_finance_ledger, 0021_tactics_choices_and_order, 0022_world_base_statement_invalidation, 0023_finance_obligations, 0024_validate_interclub_obligations, 0025_recurring_contract_terms, 0026_salary_term_overlap_guard, 0027_recurring_schedule_progress, 0028_world_advance, 0029_finance_cascade_indexes, 0030_world_time_lookup_indexes, 0031_validate_finance_event_payload, 0032_finance_ledger_append_only, 0033_finance_read_indexes_and_fk_cleanup, 0034_finance_validation_batch, 0035_restore_obligation_save_cascade, 0036_finance_validation_efficiency, 0037_restore_obligation_creation_revalidation, 0038_finance_validation_direct_queue, 0039_finance_validation_set_based_tx_coverage, 0040_finance_validation_set_difference, 0041_ai_payroll_groups, 0042_ai_payroll_header_lookup, 0043_ai_catalog_revenue_groups, 0044_guard_ai_payroll_detail_cardinality, 0045_ai_revenue_header_lookup, 0046_ai_payroll_detail_integrity_without_fk, 0047_batch_ai_group_integrity, 0048_finance_cash_balance_lookup, 0049_ai_group_validation_set_aggregate, 0050_ai_payroll_aggregate_details, 0051_controlled_club_history, 0052_recovery_chunked_snapshot, 0053_recovery_chunk_limit, 0054_finance_validation_insert_settlement_coverage, 0055_ai_revenue_group_detail_totals, 0056_ai_revenue_detail_group_guard, 0057_ai_payroll_group_detail_totals, 0058_ai_payroll_counter_and_legacy_guard, 0059_ai_payroll_pending_projection, 0060_ai_payroll_pending_delete_guard, 0061_ai_payroll_input_epoch, 0062_ai_payroll_pending_activation, 0063_ai_payroll_aggregate_from_assumption, 0064_ai_revenue_aggregate_without_details, 0065_ai_revenue_individual_guard_alias, 0066_ai_aggregate_takeover_origin_guard, 0067_outbox_set_based_event_integrity, 0068_ai_daily_finance_aggregate, 0069_ai_late_settlement_batch_sum, 0070_ai_late_settlement_guard_alias, 0071_ai_posted_game_date, 0072_ai_historical_control_guard, 0073_historical_individual_origin_guard, 0074_outbox_concurrent_identity_guard, 0075_ai_aggregate_journal_entries, 0076_ai_journal_catchup_date, 0077_ai_journal_legacy_insert_guard, 0078_ai_compact_payroll_settlements, 0079_ai_inline_journal, 0080_ai_daily_virtual_paid_and_cash, 0081_ai_daily_posting_catalog_identity, 0082_durable_competition_calendar, 0083_indexed_world_calendar_dates, 0084_indexed_calendar_club_agenda, 0085_catalog_initial_player_salary, 0086_batch_ai_posting_event_and_control, 0087_catalog_monthly_payroll_projection, 0088_payroll_projection_planner_statistics\n"
+  },
+  "preservation": "New empty cluster only. No original cluster connections. No prior saves or backup required for empty initial state."
+}

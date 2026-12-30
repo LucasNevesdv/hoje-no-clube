@@ -82,7 +82,7 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | TASK-027 | APROVADA | [Relatório](../../entregas/TASK-027.md) · [Matriz R4](../../entregas/evidencias/TASK-027/r4/qa16.json) · [Parecer R4](../../entregas/evidencias/TASK-027/r4/sol-r4.md) | [Aceite pessoal de Lucas em 28/12/2026](../../decisoes/2026-12-28-aceite-task-027-r4.md) |
 | TASK-028 | APROVADA | [Relatório R3](../../entregas/evidencias/TASK-028/r3/validacao.md) · [Sol](../../entregas/evidencias/TASK-028/r3/parecer-sol-ci.md) · [Actions #130](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52510540570) | [Aceite pessoal de Lucas em 29/12/2026](../../decisoes/2026-12-29-aceite-task-028-r3.md). |
 | TASK-029 | APROVADA | [Relatório](../../entregas/TASK-029.md) | R4 no PC T. Produto 3ed9200 e fechamento 07dd706 aprovados por Lucas em 30/12/2026. |
-| TASK-030 | NAO_INICIADA | — | — |
+| TASK-030 | EM_ANDAMENTO | [Relatório](../../entregas/TASK-030.md) | Autorizada em 30/12/2026. Saúde, disciplina D01 e integração do motor. Revisão por GPT-6.1 Sol. |
 | TASK-031 | NAO_INICIADA | — | — |
 | TASK-032 | NAO_INICIADA | — | — |
 | TASK-033 | NAO_INICIADA | — | — |

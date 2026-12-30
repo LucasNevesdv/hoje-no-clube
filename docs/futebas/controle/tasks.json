@@ -917,12 +917,12 @@
       "Atleta expulso/lesionado retirado não marca depois; sobrecarga aumenta risco em amostra"
     ],
     "excluded": "Punições reais diferentes da regra do usuário; cartão sem evento; antecipar a UI de funcionários.",
-    "extra": "D01 precisa estar aprovada. Quantidade de substituições vem de regra esportiva aplicável, não do limite de 26 relacionados.",
+    "extra": "D01 precisa estar aprovada. Quantidade de substituições vem de regra esportiva aplicável, não do limite de 26 relacionados. Execução autorizada por Lucas em 30/12/2026, com revisão independente por GPT-6.1 Sol e parada na cota semanal restante de 9%, quando aferível. Relatório em docs/entregas/TASK-030.md.",
     "deps": [
       "TASK-024",
       "TASK-029"
     ],
-    "status": "NAO_INICIADA",
+    "status": "EM_ANDAMENTO",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-030"
   },

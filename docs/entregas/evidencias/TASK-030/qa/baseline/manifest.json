@@ -1,0 +1,33 @@
+{
+  "sha": "07dd706b2f7a4244ad82d1cefce666d5c24b30ff",
+  "node": "v26.14.0",
+  "seed": "task030-qa-independent-20261230|discovery|<scenario>|<index padded6> SHA256 first32hex",
+  "scenarios": [
+    "league",
+    "cup-single",
+    "cup-second-leg",
+    "field-removal"
+  ],
+  "indices": [
+    0,
+    15
+  ],
+  "versions": [
+    1,
+    2,
+    3
+  ],
+  "counts": {
+    "matches": 192,
+    "replay": 192,
+    "codecs": 192,
+    "aggregate": 192,
+    "batch": 192,
+    "extraTime": 12,
+    "penalties": 6,
+    "fieldChanges": 96
+  },
+  "elapsedMs": 726.2592999999999,
+  "outputsSha256": "885815ea59c7bafed52de0650121a4d82386e33ffd3380571834a9741bf1d6f2",
+  "semantics": "field-removal is injected; historical cards/injuries absent; domain only, no PostgreSQL"
+}
