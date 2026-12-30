@@ -16,10 +16,20 @@ const attributes = [
   "folego", "gk_reflexos", "gk_elasticidade", "gk_manejo", "gk_posicionamento", "gk_reposicao"
 ];
 
+const ratingTemplates = new Map<number, Record<string, number>>();
+function qaAttributes(level: number) {
+  const reusable = Number.isInteger(level) && level >= 0 && level <= 100 && !Object.is(level, -0);
+  const template = reusable && ratingTemplates.get(level);
+  if (template) return { ...template };
+  const ratings = Object.fromEntries(attributes.map(key => [key, level]));
+  if (reusable) ratingTemplates.set(level, { ...ratings });
+  return ratings;
+}
+
 function qaPlayer(clubId: string, occurrenceId: string, position: string, level: number): MatchPlayer {
   return {
     occurrenceId, clubId, name: "Homônimo QA", overall: level, primaryPosition: position, secondaryPositions: [],
-    eligible: true, attributes: Object.fromEntries(attributes.map(key => [key, level]))
+    eligible: true, attributes: qaAttributes(level)
   };
 }
 

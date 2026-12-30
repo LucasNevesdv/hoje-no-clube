@@ -1,0 +1,155 @@
+{
+    "referenceLineup":  "ee1106cc71de28664aec8f69df63a5f17647b42b",
+    "referenceFixture":  "d9ab9b34928e84c5b5fcbe8e804efb63337ea9ab",
+    "fixtures":  1663,
+    "clubs":  3326,
+    "lineup":  [
+                   {
+                       "round":  1,
+                       "old":  {
+                                   "preparationMs":  969.1127000000056,
+                                   "sha256":  "6621dcb5952d5f697e307e5359883d21c5f2664fb3ca8791046bd65ea5d00341",
+                                   "metrics":  {
+                                                   "recommendations":  3326,
+                                                   "hits":  0,
+                                                   "invalidated":  0,
+                                                   "adaptations":  776943,
+                                                   "adaptationHits":  0
+                                               }
+                               },
+                       "candidate":  {
+                                         "preparationMs":  598.747099999998,
+                                         "sha256":  "6621dcb5952d5f697e307e5359883d21c5f2664fb3ca8791046bd65ea5d00341",
+                                         "metrics":  {
+                                                         "recommendations":  3326,
+                                                         "hits":  0,
+                                                         "invalidated":  0,
+                                                         "adaptations":  776943,
+                                                         "adaptationHits":  0
+                                                     }
+                                     }
+                   },
+                   {
+                       "round":  2,
+                       "old":  {
+                                   "preparationMs":  962.5691999999999,
+                                   "sha256":  "6621dcb5952d5f697e307e5359883d21c5f2664fb3ca8791046bd65ea5d00341",
+                                   "metrics":  {
+                                                   "recommendations":  3326,
+                                                   "hits":  0,
+                                                   "invalidated":  0,
+                                                   "adaptations":  776943,
+                                                   "adaptationHits":  0
+                                               }
+                               },
+                       "candidate":  {
+                                         "preparationMs":  553.2149000000018,
+                                         "sha256":  "6621dcb5952d5f697e307e5359883d21c5f2664fb3ca8791046bd65ea5d00341",
+                                         "metrics":  {
+                                                         "recommendations":  3326,
+                                                         "hits":  0,
+                                                         "invalidated":  0,
+                                                         "adaptations":  776943,
+                                                         "adaptationHits":  0
+                                                     }
+                                     }
+                   },
+                   {
+                       "round":  3,
+                       "old":  {
+                                   "preparationMs":  800.4488000000051,
+                                   "sha256":  "6621dcb5952d5f697e307e5359883d21c5f2664fb3ca8791046bd65ea5d00341",
+                                   "metrics":  {
+                                                   "recommendations":  3326,
+                                                   "hits":  0,
+                                                   "invalidated":  0,
+                                                   "adaptations":  776943,
+                                                   "adaptationHits":  0
+                                               }
+                               },
+                       "candidate":  {
+                                         "preparationMs":  604.8555000000215,
+                                         "sha256":  "6621dcb5952d5f697e307e5359883d21c5f2664fb3ca8791046bd65ea5d00341",
+                                         "metrics":  {
+                                                         "recommendations":  3326,
+                                                         "hits":  0,
+                                                         "invalidated":  0,
+                                                         "adaptations":  776943,
+                                                         "adaptationHits":  0
+                                                     }
+                                     }
+                   },
+                   {
+                       "round":  4,
+                       "old":  {
+                                   "preparationMs":  781.2904000000026,
+                                   "sha256":  "6621dcb5952d5f697e307e5359883d21c5f2664fb3ca8791046bd65ea5d00341",
+                                   "metrics":  {
+                                                   "recommendations":  3326,
+                                                   "hits":  0,
+                                                   "invalidated":  0,
+                                                   "adaptations":  776943,
+                                                   "adaptationHits":  0
+                                               }
+                               },
+                       "candidate":  {
+                                         "preparationMs":  555.3229000000138,
+                                         "sha256":  "6621dcb5952d5f697e307e5359883d21c5f2664fb3ca8791046bd65ea5d00341",
+                                         "metrics":  {
+                                                         "recommendations":  3326,
+                                                         "hits":  0,
+                                                         "invalidated":  0,
+                                                         "adaptations":  776943,
+                                                         "adaptationHits":  0
+                                                     }
+                                     }
+                   }
+               ],
+    "construction":  [
+                         {
+                             "pair":  1,
+                             "old":  {
+                                         "ms":  144.40610000000015,
+                                         "digest":  "20181cfddf929194f8f9a67b43303003ee9ea97bffc3a88a846ffdbbcea080ad"
+                                     },
+                             "candidate":  {
+                                               "ms":  41.982499999999845,
+                                               "digest":  "20181cfddf929194f8f9a67b43303003ee9ea97bffc3a88a846ffdbbcea080ad"
+                                           }
+                         },
+                         {
+                             "pair":  2,
+                             "old":  {
+                                         "ms":  115.99029999999993,
+                                         "digest":  "20181cfddf929194f8f9a67b43303003ee9ea97bffc3a88a846ffdbbcea080ad"
+                                     },
+                             "candidate":  {
+                                               "ms":  47.526200000000244,
+                                               "digest":  "20181cfddf929194f8f9a67b43303003ee9ea97bffc3a88a846ffdbbcea080ad"
+                                           }
+                         },
+                         {
+                             "pair":  3,
+                             "old":  {
+                                         "ms":  127.67209999999977,
+                                         "digest":  "20181cfddf929194f8f9a67b43303003ee9ea97bffc3a88a846ffdbbcea080ad"
+                                     },
+                             "candidate":  {
+                                               "ms":  49.07679999999982,
+                                               "digest":  "20181cfddf929194f8f9a67b43303003ee9ea97bffc3a88a846ffdbbcea080ad"
+                                           }
+                         },
+                         {
+                             "pair":  4,
+                             "old":  {
+                                         "ms":  105.63090000000011,
+                                         "digest":  "20181cfddf929194f8f9a67b43303003ee9ea97bffc3a88a846ffdbbcea080ad"
+                                     },
+                             "candidate":  {
+                                               "ms":  37.01260000000002,
+                                               "digest":  "20181cfddf929194f8f9a67b43303003ee9ea97bffc3a88a846ffdbbcea080ad"
+                                           }
+                         }
+                     ],
+    "note":  "A construção da entrada ocorreu no mesmo horário que lint, typecheck e Vitest; seus tempos são direcionais. A escalação foi medida em janela independente."
+}
