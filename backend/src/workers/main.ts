@@ -34,13 +34,14 @@ function readArguments(args: string[]): WorkerArguments {
 const options = readArguments(process.argv.slice(2));
 if (process.env.FUTEBAS_PERF_PROFILE_FILE && options.target !== "test") throw new Error("Performance profile is restricted to test worker");
 const c5TelemetryEnabled = options.target === "test" || process.env.FUTEBAS_C5_DIAGNOSTICS === "1";
+const traceQueue = options.target === "test" && process.env.FUTEBAS_QA_TRACE_WORLD_QUEUE === "1";
 const IDLE_POLL_INTERVAL_MS = 250;
-async function profileC5Phase<T>(phase: "worker.recurring" | "worker.due" | "worker.world", action: () => Promise<T>): Promise<T> {
+async function profileC5Phase<T>(phase: "worker.initialization" | "worker.recurring" | "worker.due" | "worker.world", action: () => Promise<T>): Promise<T> {
   if (!c5TelemetryEnabled) return profile(phase, action);
   const startedAt = new Date().toISOString();
   const started = performance.now();
   const result = await profile(phase, action);
-  if (result && typeof result === 'object' && 'claimed' in result && result.claimed)
+  if (traceQueue || (result && typeof result === 'object' && 'claimed' in result && result.claimed))
     console.info("FUTEBAS_C5_PHASE_END " + JSON.stringify({ phase, startedAt,
       endedAt: new Date().toISOString(), durationMs: performance.now() - started }));
   return result;
@@ -78,7 +79,7 @@ try {
   await composition.verifyRuntimeDatabase();
   console.info(`Worker pronto para ${options.target === "test" ? "gestor_futebol_test" : "gestor_futebol_dev"}.`);
   const run = async (): Promise<boolean> => {
-    const step = await profile("worker.initialization", () => composition.worldInitializationWorker.runStep({ saveId: options.saveId, batchSize: options.batchSize }));
+    const step = await profileC5Phase("worker.initialization", () => composition.worldInitializationWorker.runStep({ saveId: options.saveId, batchSize: options.batchSize }));
     if (step.claimed && step.saveId) console.info(`Inicialização ${step.saveId}: etapa ${step.stage ?? "final"}${step.terminal ? ` (${step.terminal})` : ""}.`);
     let worldClaimed = false;
     try {
@@ -153,11 +154,17 @@ try {
       schedule(worked || wakePending ? 0 : IDLE_POLL_INTERVAL_MS);
     };
     listener = composition.worldAdvanceNotifications(() => {
+      if (traceQueue) console.info("FUTEBAS_C5_QUEUE_SIGNAL " + JSON.stringify({
+        event: "notification", at: new Date().toISOString(), busy: Boolean(runningStep)
+      }));
       wakePending = true;
       if (!runningStep) schedule(0);
     });
     try {
       await listener.start();
+      if (traceQueue) console.info("FUTEBAS_C5_QUEUE_SIGNAL " + JSON.stringify({
+        event: "listening", at: new Date().toISOString()
+      }));
     } catch {
       console.warn("Sinal de avanço indisponível. A fila continua ativa por polling.");
       await listener.close().catch(() => undefined);

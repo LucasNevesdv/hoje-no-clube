@@ -37,6 +37,7 @@ try {
   $env:E2E_USE_OFFICIAL_CATALOG = '1'
   $env:E2E_RETAIN_TEST_ACCOUNTS = '1'
   $env:FUTEBAS_AI_PREPARE_BACKGROUND = '0'
+  $env:FUTEBAS_QA_TRACE_WORLD_QUEUE = '1'
   $env:FUTEBAS_TASK029_FINANCIAL_LOAD = if ($FinancialOverlap) { '1' } else { '0' }
   $env:FUTEBAS_QA_COMPILED_PROJECTION = if ($CompiledProjection) { '1' } else { '0' }
   if ($CompiledProjection) {

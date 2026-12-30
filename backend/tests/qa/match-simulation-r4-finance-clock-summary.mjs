@@ -34,6 +34,28 @@ const claims = byJob(worker, "FUTEBAS_C5_CLAIM_END");
 const commits = byJob(worker, "FUTEBAS_C5_ATOMIC_END");
 const details = byJob(worker, "FUTEBAS_C5_DAY_COMMIT");
 const elapsed = (start, end) => Date.parse(end) - Date.parse(start);
+const stageEvents = marker => worker.split(/\r?\n/).filter(line => line.startsWith(marker + " "))
+  .map(line => JSON.parse(line.slice(marker.length + 1)));
+const signals = stageEvents("FUTEBAS_C5_QUEUE_SIGNAL");
+const phases = stageEvents("FUTEBAS_C5_PHASE_END");
+function describeQueue(acceptance, claim) {
+  if (!signals.length) return undefined;
+  const request = Date.parse(acceptance.requestStartedAt);
+  const acceptedAt = Date.parse(acceptance.acceptedAt);
+  const claimedAt = Date.parse(claim.startedAt);
+  // Notifications are deliberately anonymous. Report every observed signal in the
+  // request window rather than attributing an unrelated wake to this job.
+  return {
+    listenerReady: signals.some(signal => signal.event === "listening" && Date.parse(signal.at) <= request),
+    notifications: signals.filter(signal => signal.event === "notification" &&
+      Date.parse(signal.at) >= request && Date.parse(signal.at) <= claimedAt)
+      .map(signal => ({ afterApiMs: Date.parse(signal.at) - acceptedAt, busy: signal.busy })),
+    phasesDuringWait: phases.flatMap(phase => {
+      const overlap = Math.min(claimedAt, Date.parse(phase.endedAt)) - Math.max(acceptedAt, Date.parse(phase.startedAt));
+      return overlap > 0 ? [{ phase: phase.phase, overlapMs: overlap }] : [];
+    })
+  };
+}
 const rows = browser.samples.map(sample => {
   const acceptance = accepted.get(sample.jobId), claim = claims.get(sample.jobId);
   const transaction = commits.get(sample.jobId), finance = details.get(sample.jobId);
@@ -53,6 +75,7 @@ const rows = browser.samples.map(sample => {
   const paired = sample.combinedMs ?? sample.fullMs;
   return { ...publicSample, endToEndMs: paired,
     apiRequestMs: acceptance.requestMs, requestToClaimStartMs, apiToClaimStartMs, apiToTransactionStartMs,
+    queue: describeQueue(acceptance, claim),
     browserAcceptedToCentralMs: sample.acceptedMs === null ? null : sample.fullMs - sample.acceptedMs,
     claimMs: claim.claimMs, transactionMs: transaction.totalMs, commitMs: transaction.commitMs,
     readMs: finance.readMs, calculationMs: finance.calculationMs, writeMs: finance.writeMs,

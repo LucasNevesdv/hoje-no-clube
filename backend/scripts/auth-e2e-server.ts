@@ -173,7 +173,7 @@ async function main(): Promise<void> {
       "FUTEBAS_C5_JOB_ACCEPTED ", "FUTEBAS_C5_WORKER_RUN_START ", "FUTEBAS_C5_CLAIM_START ",
       "FUTEBAS_C5_CLAIM_END ", "FUTEBAS_C5_PHASE_START ", "FUTEBAS_C5_PHASE_END ",
       "FUTEBAS_C5_ATOMIC_START ", "FUTEBAS_C5_DAY_PRECOMMIT ", "FUTEBAS_C5_DAY_COMMIT ",
-      "FUTEBAS_C5_ATOMIC_END "
+      "FUTEBAS_C5_ATOMIC_END ", "FUTEBAS_C5_QUEUE_SIGNAL "
     ];
     const queueStageLine = (line: string) => {
       if (!stageLogPath || !c5StageMarkers.some(marker => line.startsWith(marker))) return;
