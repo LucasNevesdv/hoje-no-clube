@@ -51,6 +51,12 @@ export type WorldMatchRosterPlayer = Pick<WorldRosterPlayer, "occurrenceId" | "p
   contract: Pick<NonNullable<WorldRosterPlayer["contract"]>, "yearsRemaining" | "assignmentKind"> | null;
 };
 
+export type WorldContractMembership = Pick<WorldMatchRosterPlayer, "occurrenceId" | "personId" | "clubId" | "contractData" | "contract">;
+export interface WorldContractMembershipData {
+  readonly origin: CareerOrigin | null;
+  readonly players: ReadonlyMap<string, WorldContractMembership>;
+}
+
 export interface WorldMatchPreparationData {
   readonly worldDate: string;
   readonly origin: CareerOrigin | null;

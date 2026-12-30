@@ -83,11 +83,11 @@ export class PostgresPlayerConsequenceStore implements PlayerConsequenceStore {
       }
     }
     const clubIds = [...new Set([...request.clubIds ?? [], ...identity.rows.flatMap(row => row.club_id === null ? [] : [row.club_id])])];
-    const prepared = clubIds.length ? await new PostgresWorldStateReader(this.tx).getMatchPreparationData(scope, clubIds) : null;
-    const contracts = new Map([...(prepared?.clubs.values() ?? [])].flatMap(club => club.players.map(player => [player.occurrenceId, player] as const)));
+    const prepared = clubIds.length ? await new PostgresWorldStateReader(this.tx).getContractMembershipData(scope, clubIds) : null;
+    const contracts = prepared?.players;
     return { health, discipline, origin: prepared?.origin ?? null,
       memberships: new Map(identity.rows.map(row => {
-        const effective = contracts.get(row.occurrence_id);
+        const effective = contracts?.get(row.occurrence_id);
         return [row.occurrence_id, { personId: row.person_id, clubId: row.club_id, initialState: row.initial_state,
           contractData: effective?.contractData, contract: effective?.contract ?? null }];
       })) };
